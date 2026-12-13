@@ -1,4 +1,4 @@
-# bio — autonomous AI for scientific discovery in Latin America
+# verified-discovery
 
 An always-on system in which AI agents pick open research questions about **biotech in Latin America** —
 therapeutics, targets, clinical research and population genomics — preregister a falsifiable hypothesis,
