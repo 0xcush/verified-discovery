@@ -1,0 +1,128 @@
+{
+  "slug": "pocket-volume-vs-effort",
+  "passed": true,
+  "n_critical_failed": 0,
+  "n_major_failed": 0,
+  "ran_at": "2026-10-17T08:26:09+00:00",
+  "checks": [
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all 127 prose numbers trace to result.json",
+      "flagged": [],
+      "advisory": [],
+      "name": "number_provenance"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no key-finding value appears as a typed literal in analysis.py",
+      "flagged": [],
+      "name": "no_hardcoded_results"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all intervals ordered and containing their estimate",
+      "flagged": [],
+      "name": "ci_coherence"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all values within their declared ranges",
+      "flagged": [],
+      "name": "value_ranges"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no failed sensitivity analysis is described in affirmative language",
+      "flagged": [],
+      "name": "sensitivity_language"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "result.json is at least as new as analysis.py",
+      "name": "result_freshness"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "no interval is narrower than its stated n supports",
+      "flagged": [],
+      "name": "fake_precision"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "prereg hash matches; 0 of 10 findings share little vocabulary with the plan",
+      "flagged": [],
+      "name": "prereg_fidelity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "5 of 5 DOIs resolved in OpenAlex with matching titles",
+      "flagged": [],
+      "advisory": [],
+      "name": "citations"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "4 sources declared; 14437 cached API responses on disk across 31 source caches",
+      "flagged": [],
+      "name": "source_reality"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "4 figures present, all non-trivial and captioned",
+      "flagged": [],
+      "name": "figure_integrity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "randomness seeded from an integer (bootstrap_ci(seed=...) at line 92)",
+      "name": "determinism"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "predictive claim detected; a model is fitted, and its split, baseline and difference interval are all present",
+      "flagged": [],
+      "name": "predictive_rigour"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "6 of 10 sensitivity analyses did not hold, and the brief acknowledges it",
+      "flagged": [],
+      "name": "sensitivity_majority"
+    },
+    {
+      "passed": true,
+      "severity": "minor",
+      "n_flagged": 0,
+      "detail": "not a completed brief",
+      "name": "sensitivity_present"
+    }
+  ]
+}

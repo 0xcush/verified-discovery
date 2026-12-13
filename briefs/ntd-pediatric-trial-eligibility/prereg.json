@@ -1,0 +1,17 @@
+{
+  "slug": "ntd-pediatric-trial-eligibility",
+  "hypothesis": "Among phase 2/3 interventional drug-only ClinicalTrials.gov registrations (2010-2025) with parseable minimum age, the phase-weighted pediatric-eligibility proportion (minimum age under 18 years) is lower for the pooled Chagas disease, leishmaniasis and dengue set than for malaria.",
+  "primary_metric": "Phase-weighted risk difference (NTD pooled minus malaria) in the proportion with minimum age under 18 years, with weights set to malaria phase-2 and phase-3 trial counts.",
+  "null_model": "No age-gap between the NTD pooled set and malaria after aligning phase mix via malaria-derived weights (risk difference = 0).",
+  "decision_rule": "The pre-registered hypothesis is supported if the year-cluster bootstrap 95% confidence interval on the phase-weighted risk difference lies entirely below zero (seed 20261017, cluster = registration start year).",
+  "planned_sensitivity": [
+    "Treat trials with missing or unparseable minimum age as age 18 or older (conservative for pediatric inclusion)",
+    "Dengue alone versus malaria (same filters)",
+    "Phase 3 only (dual-phase trials classified as Phase 3)",
+    "Trials with at least one site in a LATAM country (AREA[LocationCountry] via Trials.country_filter on LATAM_COUNTRIES)",
+    "Europe PMC triangulation: ratio of pediatric-focused MEDLINE hits to all disease MEDLINE hits (2010-2025); holds if sign matches trial risk difference"
+  ],
+  "data_plan": "ClinicalTrials.gov API v2: query.cond on 'Chagas Disease', 'Leishmaniasis', 'Dengue', and 'Malaria'; filter.advanced AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[2010-01-01,2025-10-17]; fields NCTId, Phase, StartDate, OverallStatus, LeadSponsorClass, LocationCountry, MinimumAge, InterventionType. Confirm each disease pull total with Trials.count. Deduplicate on NCTId within disease query (pooled NTD dedupes across diseases). Include trials with at least one DRUG intervention and no BIOLOGICAL intervention; Phase must include PHASE2 or PHASE3 (PHASE2|PHASE3 -> Phase 3). Parse MinimumAge to years; primary denominator = parseable ages only.",
+  "written_at": "2026-10-17T18:30:00Z",
+  "worker_model": "composer-2.5"
+}

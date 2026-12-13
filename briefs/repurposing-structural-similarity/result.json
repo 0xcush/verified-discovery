@@ -1,0 +1,2537 @@
+{
+  "slug": "repurposing-structural-similarity",
+  "question": "Can approved-drug repurposing candidates for Chagas be ranked by ESM-2 similarity of their human targets to ChEMBL-druggable T. cruzi proteins, and does that ranking recover recorded actives?",
+  "status": "completed",
+  "hypothesis_supported": false,
+  "key_findings": [
+    {
+      "claim": "ROC AUC minus the random-ranking null for the ESM-2 35M cosine ranking of approved small molecules by human-target similarity to druggable Trypanosoma cruzi proteins",
+      "value": -0.039527663820822734,
+      "unit": "ROC AUC difference",
+      "n": 962,
+      "method": "target-cluster percentile bootstrap of ROC AUC minus one half",
+      "ci": "[-0.159342, 0.086626] 95%",
+      "n_pos": 29,
+      "n_clusters": 326,
+      "above_null": false
+    },
+    {
+      "claim": "ROC AUC of the ESM-2 35M embedding ranking on the same approved molecules and Trypanosoma cruzi labels",
+      "value": 0.46047233617917727,
+      "unit": "ROC AUC",
+      "n": 962,
+      "method": "shifted from the target-cluster interval of the AUC difference",
+      "ci": "[0.340658, 0.586626] 95%",
+      "n_pos": 29
+    },
+    {
+      "claim": "Precision at 10 for the ESM-2 35M ranking of approved molecules with recorded Trypanosoma cruzi activity",
+      "value": 0.0,
+      "unit": "proportion",
+      "n": 10,
+      "method": "one-sided Clopper-Pearson upper bound on the top 10 when the count is zero; the target-cluster percentile bootstrap was degenerate and is not the interval",
+      "ci": "[0.000000, 0.258866] 95%",
+      "k": 10,
+      "prevalence": 0.030145530145530147,
+      "above_null": false,
+      "n_evaluated": 962,
+      "bound": "one-sided-upper",
+      "bootstrap_degenerate": true,
+      "bootstrap_width": 0.0,
+      "n_boot_with_positive": 0,
+      "best_positive_rank": 43
+    },
+    {
+      "claim": "Paired bootstrap difference in ROC AUC between the ESM-2 35M embedding ranking and the sequence identity ranking on the same approved molecules",
+      "value": -0.05057840854492368,
+      "unit": "ROC AUC difference",
+      "n": 962,
+      "method": "paired cluster bootstrap via ml.compare, resampling the same drugs",
+      "ci": "[-0.230767, 0.116302] 95%",
+      "above_null": false,
+      "auc_embedding": 0.46047233617917727,
+      "auc_identity": 0.511050744724101
+    },
+    {
+      "claim": "Novel repurposing candidates reported among unlabelled approved molecules",
+      "value": 0,
+      "unit": "count",
+      "n": 962,
+      "method": "count is zero unless the pre-registered decision rule is met and the molecule is selective",
+      "decision_met": false
+    },
+    {
+      "claim": "Descriptive fraction of positive approved molecules whose global sequence identity to the nearest druggable Trypanosoma cruzi protein exceeds the pre-registered identity cut",
+      "value": 0.034482758620689655,
+      "unit": "proportion",
+      "n": 29,
+      "method": "Wilson score interval; descriptive, not the decision rule",
+      "ci": "[0.006113, 0.171756] 95%",
+      "k": 1,
+      "threshold": 0.3
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL mechanisms",
+        "query": "mechanism?max_phase=4",
+        "n_records": 3814,
+        "retrieved_at": "2026-10-16T23:15:09+00:00"
+      },
+      {
+        "name": "ChEMBL small molecules",
+        "query": "molecule?max_phase=4&molecule_type=Small molecule",
+        "n_records": 3475,
+        "retrieved_at": "2026-10-16T23:15:09+00:00"
+      },
+      {
+        "name": "ChEMBL Trypanosoma cruzi targets",
+        "query": "target?organism__istartswith=Trypanosoma cruzi",
+        "n_records": 29,
+        "retrieved_at": "2026-10-16T23:15:09+00:00"
+      },
+      {
+        "name": "ChEMBL activities",
+        "query": "activity?target_chembl_id in cruzi targets&pchembl_value__gte=5",
+        "n_records": 14040,
+        "retrieved_at": "2026-10-16T23:15:09+00:00"
+      },
+      {
+        "name": "UniProt sequences",
+        "query": "uniprotkb/search accession batches",
+        "n_records": 333,
+        "retrieved_at": "2026-10-17T05:17:49+00:00"
+      },
+      {
+        "name": "Europe PMC",
+        "query": "TITLE_ABS preferred name AND Trypanosoma cruzi AND SRC:MED",
+        "n_records": 58,
+        "retrieved_at": "2026-10-17T00:17:17+00:00"
+      }
+    ],
+    "n_records_analysed": 962,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL",
+        "version": "ChEMBL_37",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "doi_display": "ChEMBL_37",
+        "n_records": 14040
+      },
+      {
+        "key": "uniprot",
+        "title": "UniProtKB",
+        "version": "REST 2026-10-16",
+        "url": "https://rest.uniprot.org",
+        "doi_display": "UniProtKB",
+        "n_records": 334
+      },
+      {
+        "key": "esm2",
+        "title": "ESM-2",
+        "version": "esm2_t12_35M_UR50D",
+        "url": "https://github.com/facebookresearch/esm",
+        "doi_display": "esm2_t12_35M_UR50D",
+        "n_records": 333
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC",
+        "version": "REST",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "doi_display": "Europe PMC",
+        "n_records": 29
+      }
+    ],
+    "provenance": {
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 82,
+        "n_urls": 82,
+        "first_retrieved": "2026-10-16T20:40:21+00:00",
+        "last_retrieved": "2026-10-16T23:15:09+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/status.json",
+          "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?limit=1000&max_phase=4&offset=0",
+          "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?limit=1000&max_phase=4&offset=1000",
+          "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?limit=1000&max_phase=4&offset=2000",
+          "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?limit=1000&max_phase=4&offset=3000"
+        ]
+      },
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 9,
+        "n_urls": 9,
+        "first_retrieved": "2026-10-17T05:17:45+00:00",
+        "last_retrieved": "2026-10-17T05:17:49+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Csequence%2Clength%2Corganism_id%2Creviewed&format=json&query=accession%3AA0A0A1P6P0+OR+accession%3AB8NUK6+OR+accession%3AF2SHH3+OR+accession%3AG4WW85+OR+accession%3AO00255+OR+accession%3AO00329+OR+accession%3AO00519+OR+accession%3AO14649+OR+accession%3AO14980+OR+accession%3AO15379+OR+accession%3AO15554+OR+accession%3AO43451+OR+accession%3AO43570+OR+accession%3AO43613+OR+accession%3AO43614+OR+accession%3AO60674+OR+accession%3AO75116+OR+accession%3AO75762+OR+accession%3AO75874+OR+accession%3AO76074+OR+accession%3AO95069+OR+accession%3AO95477+OR+accession%3AO95977+OR+accession%3AP00374+OR+accession%3AP00390+OR+accession%3AP00439+OR+accession%3AP00491+OR+accession%3AP00519+OR+accession%3AP00533+OR+accession%3AP00734+OR+accession%3AP00742+OR+accession%3AP00746+OR+accession%3AP00747+OR+accession%3AP00748+OR+accession%3AP00750+OR+accession%3AP00751+OR+accession%3AP00797+OR+accession%3AP00813+OR+accession%3AP00915+OR+accession%3AP00918&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Csequence%2Clength%2Corganism_id%2Creviewed&format=json&query=accession%3AP01023+OR+accession%3AP01116+OR+accession%3AP02766+OR+accession%3AP03372+OR+accession%3AP03952+OR+accession%3AP03956+OR+accession%3AP04035+OR+accession%3AP04049+OR+accession%3AP04150+OR+accession%3AP04626+OR+accession%3AP04629+OR+accession%3AP04818+OR+accession%3AP05091+OR+accession%3AP05093+OR+accession%3AP05108+OR+accession%3AP06239+OR+accession%3AP06276+OR+accession%3AP06280+OR+accession%3AP06401+OR+accession%3AP07098+OR+accession%3AP07101+OR+accession%3AP07202+OR+accession%3AP07333+OR+accession%3AP07550+OR+accession%3AP07948+OR+accession%3AP07949+OR+accession%3AP08069+OR+accession%3AP08172+OR+accession%3AP08173+OR+accession%3AP08235+OR+accession%3AP08473+OR+accession%3AP08581+OR+accession%3AP08588+OR+accession%3AP08631+OR+accession%3AP08908+OR+accession%3AP08922+OR+accession%3AP09237+OR+accession%3AP09619+OR+accession%3AP09874+OR+accession%3AP09917&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Csequence%2Clength%2Corganism_id%2Creviewed&format=json&query=accession%3AP0DP23+OR+accession%3AP10253+OR+accession%3AP10275+OR+accession%3AP10276+OR+accession%3AP10415+OR+accession%3AP10613+OR+accession%3AP10721+OR+accession%3AP10826+OR+accession%3AP10828+OR+accession%3AP10912+OR+accession%3AP11172+OR+accession%3AP11229+OR+accession%3AP11362+OR+accession%3AP11387+OR+accession%3AP11388+OR+accession%3AP11473+OR+accession%3AP11511+OR+accession%3AP11802+OR+accession%3AP11926+OR+accession%3AP12821+OR+accession%3AP12931+OR+accession%3AP13569+OR+accession%3AP13631+OR+accession%3AP13866+OR+accession%3AP13945+OR+accession%3AP14324+OR+accession%3AP14416+OR+accession%3AP14679+OR+accession%3AP15056+OR+accession%3AP15121+OR+accession%3AP15538+OR+accession%3AP15692+OR+accession%3AP16233+OR+accession%3AP16234+OR+accession%3AP16444+OR+accession%3AP17948+OR+accession%3AP18054+OR+accession%3AP19099+OR+accession%3AP19793+OR+accession%3AP19801&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Csequence%2Clength%2Corganism_id%2Creviewed&format=json&query=accession%3AP19971+OR+accession%3AP20309+OR+accession%3AP20711+OR+accession%3AP20839+OR+accession%3AP21397+OR+accession%3AP21453+OR+accession%3AP21554+OR+accession%3AP21728+OR+accession%3AP21730+OR+accession%3AP21731+OR+accession%3AP21802+OR+accession%3AP21817+OR+accession%3AP21964+OR+accession%3AP22102+OR+accession%3AP22303+OR+accession%3AP22460+OR+accession%3AP22513+OR+accession%3AP22607+OR+accession%3AP22748+OR+accession%3AP22894+OR+accession%3AP23219+OR+accession%3AP23458+OR+accession%3AP23786+OR+accession%3AP23975+OR+accession%3AP24557+OR+accession%3AP25021+OR+accession%3AP25100+OR+accession%3AP25101+OR+accession%3AP25103+OR+accession%3AP25105+OR+accession%3AP25116+OR+accession%3AP25779+OR+accession%3AP26358+OR+accession%3AP26439+OR+accession%3AP27338+OR+accession%3AP27487+OR+accession%3AP28221+OR+accession%3AP28222+OR+accession%3AP28223+OR+accession%3AP28335&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Csequence%2Clength%2Corganism_id%2Creviewed&format=json&query=accession%3AP28593+OR+accession%3AP29218+OR+accession%3AP29274+OR+accession%3AP29317+OR+accession%3AP29371+OR+accession%3AP29597+OR+accession%3AP30518+OR+accession%3AP30530+OR+accession%3AP30531+OR+accession%3AP30536+OR+accession%3AP30556+OR+accession%3AP30613+OR+accession%3AP30939+OR+accession%3AP30968+OR+accession%3AP31213+OR+accession%3AP31327+OR+accession%3AP31639+OR+accession%3AP31645+OR+accession%3AP32320+OR+accession%3AP32754+OR+accession%3AP34995+OR+accession%3AP34998+OR+accession%3AP35348+OR+accession%3AP35354+OR+accession%3AP35367+OR+accession%3AP35372+OR+accession%3AP35462+OR+accession%3AP35499+OR+accession%3AP35610+OR+accession%3AP35869+OR+accession%3AP35916+OR+accession%3AP35968+OR+accession%3AP36507+OR+accession%3AP36888+OR+accession%3AP37231+OR+accession%3AP37288+OR+accession%3AP38435+OR+accession%3AP40238+OR+accession%3AP41143+OR+accession%3AP41145&size=500"
+        ]
+      },
+      "embed": {
+        "n_nearest_ties": 0,
+        "n_same_partner": 246,
+        "model": "esm2_t12_35M_UR50D",
+        "n_sequences": 333,
+        "computed": 0,
+        "from_cache": 333,
+        "n_truncated_embed": 58,
+        "note": "mean-pooled embeddings discard positional information; similarity in this space is NOT homology and must not be reported as such"
+      },
+      "activity_filter_counts": {
+        "label_kept": 13887,
+        "bank_candidate": 1234,
+        "duplicate": 153
+      },
+      "confidence_histogram": {
+        "8": 174,
+        "9": 1060
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "ESM-2 150M on a seeded drug subsample versus the random-ranking null",
+      "result": "Estimate 0.0166; 95% interval [-0.109006, 0.142360] 95%; null 0.0000. The interval is not entirely above the null. n 129, positives 29, clusters 87, resample target cluster.",
+      "holds": false,
+      "estimate": 0.016551724137930934,
+      "null": 0.0,
+      "n": 129,
+      "n_pos": 29,
+      "n_clusters": 87,
+      "n_valid": 2000,
+      "auc": 0.5165517241379309,
+      "widened": false,
+      "raw_lo": -0.109005901545163,
+      "raw_hi": 0.14235919618683596,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.109006, 0.142360] 95%",
+      "lo": -0.109006,
+      "hi": 0.14236
+    },
+    {
+      "what": "Single human mechanism target only",
+      "result": "Estimate -0.1041; 95% interval [-0.238553, 0.039305] 95%; null 0.0000. The interval is not entirely above the null. n 732, positives 23, clusters 197, resample target cluster.",
+      "holds": false,
+      "estimate": -0.10406573863984792,
+      "null": 0.0,
+      "n": 732,
+      "n_pos": 23,
+      "n_clusters": 197,
+      "n_valid": 2000,
+      "auc": 0.3959342613601521,
+      "widened": false,
+      "raw_lo": -0.2385522214708,
+      "raw_hi": 0.039304860263625216,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.238553, 0.039305] 95%",
+      "lo": -0.238553,
+      "hi": 0.039305
+    },
+    {
+      "what": "Positive label at pChEMBL 6 instead of 5",
+      "result": "Estimate 0.0791; 95% interval [-0.276193, 0.396059] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 4, clusters 326, resample target cluster. The positive count is 4, below the pre-registered floor of 12, so this row is underpowered relative to the decision rule.",
+      "holds": false,
+      "estimate": 0.07907098121085587,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 4,
+      "n_clusters": 326,
+      "n_valid": 1963,
+      "auc": 0.5790709812108559,
+      "widened": false,
+      "raw_lo": -0.276192223576634,
+      "raw_hi": 0.3960589270662899,
+      "cluster_unit": "target cluster",
+      "underpowered": true,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.276193, 0.396059] 95%",
+      "lo": -0.276193,
+      "hi": 0.396059
+    },
+    {
+      "what": "Druggable bank built only from non-approved molecules",
+      "result": "The non-approved-molecule rule removed 0 of 14 bank proteins. Every protein already had a qualifying activity whose parent is outside the phase-4 mechanism set. No interval is reported, because a bank that did not differ from the primary bank does not test leakage through approved ligands. The null-exclusion rule is not met.",
+      "holds": false,
+      "estimate": null,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 29,
+      "n_clusters": null,
+      "n_removed": 0,
+      "n_bank": 14,
+      "plot": false,
+      "tests_ranking": true,
+      "underpowered": false,
+      "cluster_unit": null
+    },
+    {
+      "what": "Scaffold-cluster bootstrap of the primary AUC",
+      "result": "Estimate -0.0395; 95% interval [-0.160586, 0.083607] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 29, clusters 651, resample scaffold.",
+      "holds": false,
+      "estimate": -0.039527663820822734,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 29,
+      "n_clusters": 651,
+      "n_valid": 2000,
+      "auc": 0.46047233617917727,
+      "widened": false,
+      "raw_lo": -0.16058502140028502,
+      "raw_hi": 0.08360649547498841,
+      "cluster_unit": "scaffold",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.160586, 0.083607] 95%",
+      "lo": -0.160586,
+      "hi": 0.083607
+    },
+    {
+      "what": "Promiscuity filter on a measured subset",
+      "result": "The cohort is every evaluable positive plus 80 seeded negatives, after promiscuous parents are removed. Top-ranked molecules are measured for the ranking table and are not added unless they were already in that sample. Estimate -0.0168; 95% interval [-0.327599, 0.360482] 95%; null 0.0000. The interval is not entirely above the null. n 72, positives 9, clusters 52, resample target cluster. The positive count is 9, below the pre-registered floor of 12, so this row is underpowered relative to the decision rule.",
+      "holds": false,
+      "estimate": -0.016754850088183393,
+      "null": 0.0,
+      "n": 72,
+      "n_pos": 9,
+      "n_clusters": 52,
+      "n_valid": 2000,
+      "auc": 0.4832451499118166,
+      "widened": false,
+      "raw_lo": -0.32759802851738684,
+      "raw_hi": 0.3604812661498708,
+      "cluster_unit": "target cluster",
+      "underpowered": true,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.327599, 0.360482] 95%",
+      "lo": -0.327599,
+      "hi": 0.360482
+    },
+    {
+      "what": "Sequence identity baseline paired against ESM-2 35M",
+      "result": "Estimate -0.0506; 95% interval [-0.230767, 0.116302] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 29, clusters 326, resample target cluster.",
+      "holds": false,
+      "estimate": -0.05057840854492368,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 29,
+      "n_clusters": 326,
+      "n_valid": 2000,
+      "auc": 0.46047233617917727,
+      "widened": false,
+      "raw_lo": -0.23076618189225717,
+      "raw_hi": 0.11630117165400813,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.230767, 0.116302] 95%",
+      "lo": -0.230767,
+      "hi": 0.116302
+    },
+    {
+      "what": "Europe PMC corroboration of ChEMBL positive labels",
+      "result": "This row is a MEDLINE co-mention difference, not an embedding AUC. Estimate 0.4828; 95% interval [0.256839, 0.695341] 95%; null 0.0000. The interval is entirely above the null. n 58, positives 29.",
+      "holds": true,
+      "estimate": 0.48275862068965514,
+      "null": 0.0,
+      "n": 58,
+      "n_pos": 29,
+      "n_clusters": null,
+      "n_valid": 2000,
+      "auc": null,
+      "widened": false,
+      "raw_lo": 0.25683990442054966,
+      "raw_hi": 0.6953405017921146,
+      "cluster_unit": null,
+      "underpowered": false,
+      "tests_ranking": false,
+      "plot": false,
+      "ci": "[0.256839, 0.695341] 95%",
+      "lo": 0.256839,
+      "hi": 0.695341
+    },
+    {
+      "what": "Document-block bootstrap of the primary AUC",
+      "result": "Each positive is assigned to the document of its highest pChEMBL kept row. Negatives are singleton clusters. Estimate -0.0395; 95% interval [-0.143543, 0.156693] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 29, clusters 945, resample document.",
+      "holds": false,
+      "estimate": -0.039527663820822734,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 29,
+      "n_clusters": 945,
+      "n_valid": 2000,
+      "auc": 0.46047233617917727,
+      "widened": false,
+      "raw_lo": -0.14354299747522506,
+      "raw_hi": 0.15669259345967107,
+      "cluster_unit": "document",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.143543, 0.156693] 95%",
+      "lo": -0.143543,
+      "hi": 0.156693
+    },
+    {
+      "what": "Drop the two documents that cover the most evaluable positives",
+      "result": "Kept rows from those two documents were removed and the labels rebuilt. Estimate 0.1043; 95% interval [-0.081203, 0.265311] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 13, clusters 326, resample target cluster.",
+      "holds": false,
+      "estimate": 0.10432033719704958,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 13,
+      "n_clusters": 326,
+      "n_valid": 2000,
+      "auc": 0.6043203371970496,
+      "widened": false,
+      "raw_lo": -0.0812026733404972,
+      "raw_hi": 0.2653104428135629,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.081203, 0.265311] 95%",
+      "lo": -0.081203,
+      "hi": 0.265311
+    },
+    {
+      "what": "Positive label excluding standard_type Potency",
+      "result": "Potency rows were removed and the labels rebuilt. Estimate 0.0225; 95% interval [-0.105022, 0.154794] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 22, clusters 326, resample target cluster.",
+      "holds": false,
+      "estimate": 0.022485493230174125,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 22,
+      "n_clusters": 326,
+      "n_valid": 2000,
+      "auc": 0.5224854932301741,
+      "widened": false,
+      "raw_lo": -0.10502121786919531,
+      "raw_hi": 0.1547930248793496,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.105022, 0.154794] 95%",
+      "lo": -0.105022,
+      "hi": 0.154794
+    },
+    {
+      "what": "Drop activities whose document title describes colloid formation",
+      "result": "Kept rows from 1 colloid-titled document were removed and the labels rebuilt. Estimate -0.0226; 95% interval [-0.145789, 0.102106] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 28, clusters 326, resample target cluster.",
+      "holds": false,
+      "estimate": -0.02256041602936676,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 28,
+      "n_clusters": 326,
+      "n_valid": 2000,
+      "auc": 0.47743958397063324,
+      "widened": false,
+      "raw_lo": -0.14578865204682886,
+      "raw_hi": 0.10210556118919475,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.145789, 0.102106] 95%",
+      "lo": -0.145789,
+      "hi": 0.102106
+    },
+    {
+      "what": "Bank restricted to proteins with at least two qualifying parents",
+      "result": "The bank drops 4 proteins with fewer than two qualifying parents. Estimate -0.0489; 95% interval [-0.170988, 0.083692] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 29, clusters 326, resample target cluster.",
+      "holds": false,
+      "estimate": -0.04885981446575749,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 29,
+      "n_clusters": 326,
+      "n_valid": 2000,
+      "auc": 0.4511401855342425,
+      "widened": false,
+      "raw_lo": -0.1709878323681311,
+      "raw_hi": 0.08369137022397884,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.170988, 0.083692] 95%",
+      "lo": -0.170988,
+      "hi": 0.083692
+    },
+    {
+      "what": "Score phase-4 molecules with a non-human sterol 14-demethylase mechanism",
+      "result": "This row adds 19 phase-4 molecules outside the evaluable set, of which 12 are positive. Evaluable molecules keep their human-target score. 0 of 7 mechanism accessions exceed identity 0.3000 to the bank demethylase on the truncated window. Name match alone is not called an ortholog. The interval is not a paired difference against the primary AUC. Estimate 0.1146; 95% interval [-0.125675, 0.295264] 95%; null 0.0000. The interval is not entirely above the null. n 981, positives 41, clusters 329, resample target cluster.",
+      "holds": false,
+      "estimate": 0.11455630513751947,
+      "null": 0.0,
+      "n": 981,
+      "n_pos": 41,
+      "n_clusters": 329,
+      "n_valid": 2000,
+      "auc": 0.6145563051375195,
+      "widened": false,
+      "raw_lo": -0.12567467594453377,
+      "raw_hi": 0.2952631135640574,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.125675, 0.295264] 95%",
+      "lo": -0.125675,
+      "hi": 0.295264
+    },
+    {
+      "what": "Transfer a positive label onto an unscored stereoisomer partner",
+      "result": "The positive label was copied onto 1 unlabelled evaluable stereoisomers whose partner is unscored. Estimate -0.0211; 95% interval [-0.138844, 0.111161] 95%; null 0.0000. The interval is not entirely above the null. n 962, positives 30, clusters 326, resample target cluster.",
+      "holds": false,
+      "estimate": -0.021101573676680974,
+      "null": 0.0,
+      "n": 962,
+      "n_pos": 30,
+      "n_clusters": 326,
+      "n_valid": 2000,
+      "auc": 0.478898426323319,
+      "widened": false,
+      "raw_lo": -0.13884325025687608,
+      "raw_hi": 0.1111607971043569,
+      "cluster_unit": "target cluster",
+      "underpowered": false,
+      "tests_ranking": true,
+      "plot": true,
+      "ci": "[-0.138844, 0.111161] 95%",
+      "lo": -0.138844,
+      "hi": 0.111161
+    }
+  ],
+  "limitations": [
+    "Unlabelled molecules are not known inactives. ChEMBL stores published activity, so the ROC AUC measures recovery of recorded actives in a positive-unlabelled set. A high rank among unlabelled drugs is not evidence that the label is wrong, and an interval that includes the null can reflect either a weak ranking or true actives that were never deposited.",
+    "The positive label does not filter on assay confidence_score. Whole-organism assays on the organism-level target are included and were never assigned to a molecular target. The druggable bank does filter at confidence_score >= 8, and that filter is about target assignment rather than a quality grade.",
+    "Mean-pooled ESM-2 35M embeddings discard position. Similarity in this space is not homology and is not a binding measurement. Absolute cosines are compressed, so only the order is interpreted. The model is the 35M-parameter ESM-2, not a 650M-scale model, and a failure here is not a refutation of larger models.",
+    "The parasite bank is the set of ChEMBL single-protein targets whose organism string starts with Trypanosoma cruzi, not a UniProt reference proteome. Proteins that never became ChEMBL targets are absent. Strain CL Brener and Dm28c are counted separately from the exact organism string, because sterol 14-alpha demethylase is annotated on the CL Brener string.",
+    "Identifier losses: 1 accessions had no UniProt sequence, 0 sequences were dropped for nonstandard residues, 0 drugs lost every human sequence, and 0 mechanism targets were not returned by ChEMBL.",
+    "The 150M check, when it ran, used a seeded subsample and a cap on the number of sequences. It is not a second estimate on the full evaluable set.",
+    "Promiscuity counts distinct targets at pChEMBL >= 6 on the parent molecule id, capped at 400 activity rows. Activities recorded only on a salt can be missed, and a parent that hits the cap with 10 or fewer targets leaves the promiscuity subset as unresolved.",
+    "Global identity uses the same N-terminal window the language model sees, with residues outside the alignment alphabet mapped to X. The pre-registration calls the baseline a global alignment; that alignment is global on the truncated window, not on the full sequence, for every sequence longer than the model limit. It is an alignment identity, not a BLAST or HMMER search, and a short high-identity stretch is penalised by the global denominator.",
+    "The pre-registered activity filter does not restrict standard_type, so Potency rows are kept. Several evaluable positives are supported only by one or two documents. That concentration is a property of the label, and the target-cluster bootstrap does not resample those documents. A document-block bootstrap is reported as a sensitivity.",
+    "Approved molecules whose only mechanism is a non-human sterol 14-demethylase are outside the evaluable set. An unlabelled stereoisomer of a potent unscored parent can still sit in the ranking. The AUC is recovery of the pre-registered label, not of CYP51 pharmacology.",
+    "The target-cluster bootstrap of precision at 10 did not move, so it is not reported as a confidence interval. The interval on that finding is a Clopper-Pearson bound on the ten ranked places.",
+    "Mechanism annotations are the stated targets of the drug, not a full off-target profile. Molecules with only a protein-family or complex mechanism are outside the score.",
+    "The analysis is not stratified by country. The country field is the Latin American scope of the question.",
+    "Activity-filter counts are stored with the census. Relation, assay type, validity and duplicate filters removed rows before the label was assigned (kept rows 13887).",
+    "The result is not robust: most of the sensitivity analyses failed to place their interval entirely above the null.",
+    "The pre-registered interval includes zero and at least half of the evaluable positives have every kept row inside two documents, so the number is not a statement that human-target similarity fails on the clinical anti-Chagas set."
+  ],
+  "confidence": 0.3,
+  "confidence_reason": "The pre-registered interval includes zero and at least half of the evaluable positives have every kept row inside two documents, so the number is not a statement that human-target similarity fails on the clinical anti-Chagas set.",
+  "figures": [
+    {
+      "file": "figures/roc_recovery.png",
+      "caption": "ROC curves for the ESM-2 35M ranking and the sequence-identity ranking on the same approved drugs. The band is a target-cluster bootstrap of the embedding curve. The diagonal is the random-ranking null. Absolute cosine is not shown; the curve uses rank order only."
+    },
+    {
+      "file": "figures/auc_intervals.png",
+      "caption": "Intervals for ROC AUC minus the random-ranking null. Each row names its resample, its n and its positive count. Rows are not all target-cluster bootstraps: scaffold and document resamples are marked on the axis. A row with fewer than 12 positives is marked underpowered relative to the pre-registered floor. A green point is an interval that lies entirely above zero. Sequence identity is omitted because its comparison is a paired difference of two AUCs, shown on the ROC figure. The non-approved-molecule bank row is omitted when that rule removes no protein."
+    },
+    {
+      "file": "figures/score_means.png",
+      "caption": "Mean embedding score of recorded actives and of unlabelled drugs, with target-cluster bootstrap intervals. Mean-pooled cosine similarities sit in a narrow high range; the recovery test uses their order, not the absolute value, and the value is not a binding probability."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CU",
+    "DO",
+    "HT",
+    "JM",
+    "PR",
+    "TT",
+    "CO",
+    "VE",
+    "GY",
+    "SR",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1590/s0074-02762002000100001",
+      "title": "A Critical Review on Chagas Disease Chemotherapy",
+      "year": 2002,
+      "authors": [
+        "Jos\u00e9 Rodrigues Coura",
+        "Solange Lisboa de Castro"
+      ],
+      "relevance": "Coura and de Castro review clinical chemotherapy of Chagas disease, including nifurtimox and benznidazole. The present result does not agree with using that review as evidence that an embedding rank recovers approved actives, and it does not conflict with the clinical conclusions: both drugs are positive in ChEMBL and neither enters the human-single-protein evaluable set. The paper is not a computational method being extended.",
+      "source": "openalex"
+    },
+    {
+      "doi": "10.1021/jm801313t",
+      "title": "Rational Modification of a Candidate Cancer Drug for Use Against Chagas Disease",
+      "year": 2009,
+      "authors": [
+        "James M. Kraus",
+        "Christophe L. M. J. Verlinde",
+        "Mandana Karimi",
+        "Galina I. Lepesheva"
+      ],
+      "relevance": "Kraus and colleagues modified a human cancer drug for T. cruzi using similarity between the human and parasite farnesyltransferase targets. The pre-registered recovery test conflicts with using that kind of human-to-parasite target similarity as a ranking device for approved drugs: the target-cluster interval on ROC AUC minus one half includes zero, and no novel candidate is reported. The brief does not re-test their chemical modifications and does not agree with a claim that the similarity ranking recovers actives.",
+      "source": "openalex"
+    },
+    {
+      "doi": "10.1016/j.ijpddr.2011.12.002",
+      "title": "Recent developments in sterol 14-demethylase inhibitors for Chagas disease",
+      "year": 2012,
+      "authors": [
+        "Frederick S. Buckner",
+        "Julio Alberto Urbina"
+      ],
+      "relevance": "This review covers sterol 14-demethylase inhibitors for Chagas disease, including azoles. The present result conflicts with reading a human-target embedding rank as recovery of that CYP51 pharmacology, because the potent azoles are outside the evaluable set when their only mechanism is a fungal demethylase. It does not extend the medicinal-chemistry conclusions and it does not agree with them as a ranking result.",
+      "source": "openalex"
+    },
+    {
+      "doi": "10.1128/aac.00070-13",
+      "title": "In Vitro and In Vivo Studies of the Antiparasitic Activity of Sterol 14\u03b1-Demethylase (CYP51) Inhibitor VNI against Drug-Resistant Strains of Trypanosoma cruzi",
+      "year": 2013,
+      "authors": [
+        "Maria de Nazar\u00e9 Correia Soeiro",
+        "Elen Mello de Souza",
+        "Cristiane Fran\u00e7a da Silva",
+        "Denise da Gama Ja\u00e9n Batista"
+      ],
+      "relevance": "This paper reports in vitro and in vivo activity of the CYP51 inhibitor VNI against drug-resistant T. cruzi. That is an experimental antiparasitic result, not a computational ranking. The present negative recovery test does not conflict with those measurements and does not extend them: VNI is not an approved drug in this evaluable set. The brief does not agree with treating an embedding neighbour as a substitute for that experiment.",
+      "source": "openalex"
+    },
+    {
+      "doi": "10.1128/aac.02586-18",
+      "title": "The Evolution of Azole Resistance in Candida albicans Sterol 14\u03b1-Demethylase (CYP51) through Incremental Amino Acid Substitutions",
+      "year": 2019,
+      "authors": [
+        "Andrew G. S. Warrilow",
+        "Andrew T. Nishimoto",
+        "Josie E. Parker",
+        "Claire Louise Price"
+      ],
+      "relevance": "This paper follows amino-acid substitutions that confer azole resistance in Candida albicans sterol 14-demethylase. It is resistance biology of the fungal enzyme, not a computational repurposing method, so the present result neither extends it nor agrees with a ranking claim it does not make. It also does not conflict with that resistance account. The fungal enzyme is the mechanism class that leaves approved azoles unscored under the human-single-protein rule.",
+      "source": "openalex"
+    }
+  ],
+  "capability_gaps": [
+    "ESM-2 models larger than 150M parameters are refused by biotech.embed on this machine, so the model-size check cannot reach the 650M-scale models used in published embedding papers.",
+    "The ChEMBL activity endpoint does not honour assay_organism, so phenotypic T. cruzi assays that were not assigned to a Trypanosoma cruzi target could not be added as a second label source."
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "census": {
+    "chembl_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "n_mechanisms": 3814,
+    "n_small": 3475,
+    "n_parents_with_mechanism_in_small": 1770,
+    "n_human_single_protein_targets": 314,
+    "n_cruzi_targets": 29,
+    "n_cruzi_exact": 20,
+    "n_cruzi_clbrener": 8,
+    "n_cruzi_dm28c": 1,
+    "n_activity_rows": 14040,
+    "n_label_kept": 13887,
+    "n_label_parents": 10118,
+    "n_bank_candidates": 1234,
+    "n_assays_fetched": 128,
+    "n_unjoined": 0,
+    "n_low_conf": 0,
+    "n_conf_missing": 0,
+    "n_qualifying": 1234,
+    "n_bank_targets": 14,
+    "n_bank_exact": 11,
+    "n_bank_clbrener": 3,
+    "n_accessions_requested": 334,
+    "n_unmapped": 1,
+    "n_dropped_unknown": 0,
+    "n_truncated": 58,
+    "n_residues_remapped": 2,
+    "max_len": 1022,
+    "n_drugs": 962,
+    "n_pos": 29,
+    "n_pos_clusters": 22,
+    "n_clusters": 326,
+    "n_unmapped_drugs": 0,
+    "n_no_human_target": 808,
+    "n_unparsed_smiles": 6,
+    "n_acyclic": 29,
+    "n_scaffolds": 651,
+    "constant_auc": 0.5,
+    "n_boot": 2000,
+    "seed": 20261016,
+    "min_pos": 12,
+    "prevalence": 0.030145530145530147,
+    "precision_above_null": false,
+    "n_pos_in_top10": 0,
+    "auc_identity": 0.511050744724101,
+    "auc_embedding": 0.46047233617917727,
+    "same_partner_fraction": 0.25571725571725573,
+    "n_same_partner": 246,
+    "n_nearest_ties": 0,
+    "identity_cut": 0.3,
+    "ortholog_k": 1,
+    "score_min": 0.7583253383636475,
+    "score_max": 0.9872868657112122,
+    "score_median": 0.916259765625,
+    "identity_min": 0.15809284818067754,
+    "identity_max": 0.3723608445297505,
+    "missing_targets": 0,
+    "n_prom_measured": 119,
+    "n_prom_promiscuous": 37,
+    "n_prom_unresolved": 0,
+    "n_prom_selective": 82,
+    "top_k": 10,
+    "precision_k_top": 0,
+    "precision_bound_sided": "one-sided-upper",
+    "precision_bootstrap_lo": 0.0,
+    "precision_bootstrap_hi": 0.0,
+    "precision_bootstrap_width": 0.0,
+    "precision_bootstrap_degenerate": true,
+    "precision_n_valid": 2000,
+    "precision_n_with_positive": 0,
+    "best_positive_rank": 43,
+    "best_positive_id": "CHEMBL1487",
+    "best_positive_name": "ATORVASTATIN",
+    "best_positive_score": 0.967258870601654,
+    "best_positive_nearest_acc": "P22513",
+    "best_positive_nearest_name": "Glyceraldehyde-3-phosphate dehydrogenase, glycosomal",
+    "best_positive_nearest_n_parents": 1,
+    "n_nearest_proteins_in_top10": 3,
+    "top10_score_min": 0.9834094047546387,
+    "top10_score_max": 0.9872868657112122,
+    "n_bank_proteins": 14,
+    "n_bank_single_parent": 4,
+    "n_top10_single_parent_nearest": 1
+  },
+  "majority_fail": true,
+  "ranking_head": [
+    {
+      "id": "CHEMBL1670",
+      "name": "MITOTANE",
+      "score": 0.9872868657112122,
+      "identity": 0.19889502762430938,
+      "y": 0,
+      "nearest_acc": "Q7Z1V1",
+      "nearest_name": "Sterol 14-alpha demethylase",
+      "identity_acc": "Q7Z1V1",
+      "identity_name": "Sterol 14-alpha demethylase",
+      "n_targets": 2,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 6
+    },
+    {
+      "id": "CHEMBL295698",
+      "name": "LEVOKETOCONAZOLE",
+      "score": 0.9872868657112122,
+      "identity": 0.20786516853932585,
+      "y": 0,
+      "nearest_acc": "Q7Z1V1",
+      "nearest_name": "Sterol 14-alpha demethylase",
+      "identity_acc": "Q7Z1V1",
+      "identity_name": "Sterol 14-alpha demethylase",
+      "n_targets": 4,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 1
+    },
+    {
+      "id": "CHEMBL488",
+      "name": "AMINOGLUTETHIMIDE",
+      "score": 0.9872868657112122,
+      "identity": 0.19759450171821305,
+      "y": 0,
+      "nearest_acc": "Q7Z1V1",
+      "nearest_name": "Sterol 14-alpha demethylase",
+      "identity_acc": "Q27793",
+      "identity_name": "Bifunctional dihydrofolate reductase-thymidylate synthase",
+      "n_targets": 2,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 3
+    },
+    {
+      "id": "CHEMBL1200374",
+      "name": "EXEMESTANE",
+      "score": 0.9870099425315857,
+      "identity": 0.19056603773584907,
+      "y": 0,
+      "nearest_acc": "Q7Z1V1",
+      "nearest_name": "Sterol 14-alpha demethylase",
+      "identity_acc": "Q7Z1V1",
+      "identity_name": "Sterol 14-alpha demethylase",
+      "n_targets": 1,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 3
+    },
+    {
+      "id": "CHEMBL1399",
+      "name": "ANASTROZOLE",
+      "score": 0.9870099425315857,
+      "identity": 0.19056603773584907,
+      "y": 0,
+      "nearest_acc": "Q7Z1V1",
+      "nearest_name": "Sterol 14-alpha demethylase",
+      "identity_acc": "Q7Z1V1",
+      "identity_name": "Sterol 14-alpha demethylase",
+      "n_targets": 1,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 1
+    },
+    {
+      "id": "CHEMBL1444",
+      "name": "LETROZOLE",
+      "score": 0.9870099425315857,
+      "identity": 0.19056603773584907,
+      "y": 0,
+      "nearest_acc": "Q7Z1V1",
+      "nearest_name": "Sterol 14-alpha demethylase",
+      "identity_acc": "Q7Z1V1",
+      "identity_name": "Sterol 14-alpha demethylase",
+      "n_targets": 1,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 3
+    },
+    {
+      "id": "CHEMBL1571",
+      "name": "TESTOLACTONE",
+      "score": 0.9870099425315857,
+      "identity": 0.19056603773584907,
+      "y": 0,
+      "nearest_acc": "Q7Z1V1",
+      "nearest_name": "Sterol 14-alpha demethylase",
+      "identity_acc": "Q7Z1V1",
+      "identity_name": "Sterol 14-alpha demethylase",
+      "n_targets": 1,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 0
+    },
+    {
+      "id": "CHEMBL3545313",
+      "name": "BEMPEDOIC ACID",
+      "score": 0.9839310646057129,
+      "identity": 0.17615658362989323,
+      "y": 0,
+      "nearest_acc": "P22513",
+      "nearest_name": "Glyceraldehyde-3-phosphate dehydrogenase, glycosomal",
+      "identity_acc": "Q53I60",
+      "identity_name": "Phosphodiesterase",
+      "n_targets": 1,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 0
+    },
+    {
+      "id": "CHEMBL1697725",
+      "name": "AUROTHIOGLUCOSE",
+      "score": 0.9834094047546387,
+      "identity": 0.2596439169139466,
+      "y": 0,
+      "nearest_acc": "P28593",
+      "nearest_name": "Trypanothione reductase",
+      "identity_acc": "P28593",
+      "identity_name": "Trypanothione reductase",
+      "n_targets": 1,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 1
+    },
+    {
+      "id": "CHEMBL5483015",
+      "name": "ARSENIC TRIOXIDE",
+      "score": 0.9834094047546387,
+      "identity": 0.2596439169139466,
+      "y": 0,
+      "nearest_acc": "P28593",
+      "nearest_name": "Trypanothione reductase",
+      "identity_acc": "P28593",
+      "identity_name": "Trypanothione reductase",
+      "n_targets": 1,
+      "promiscuity_status": "selective",
+      "n_promiscuity_targets": 4
+    }
+  ],
+  "novel_candidates": [],
+  "bank": [
+    {
+      "target_id": "CHEMBL1075110",
+      "target_name": "Sterol 14-alpha demethylase",
+      "organism": "Trypanosoma cruzi (strain CL Brener)",
+      "n_qualifying": 163,
+      "n_tool": 156,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 156,
+      "accessions_used": [
+        "Q7Z1V1"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q7Z1V1"
+      ]
+    },
+    {
+      "target_id": "CHEMBL1163130",
+      "target_name": "Bifunctional dihydrofolate reductase-thymidylate synthase",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 31,
+      "n_tool": 26,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 21,
+      "accessions_used": [
+        "Q27793"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q27793"
+      ]
+    },
+    {
+      "target_id": "CHEMBL3108659",
+      "target_name": "ATP-dependent 6-phosphofructokinase",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 14,
+      "n_tool": 14,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 14,
+      "accessions_used": [
+        "Q4E657"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q4E657"
+      ]
+    },
+    {
+      "target_id": "CHEMBL3563",
+      "target_name": "Cruzipain",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 932,
+      "n_tool": 930,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 794,
+      "accessions_used": [
+        "P25779"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "P25779"
+      ]
+    },
+    {
+      "target_id": "CHEMBL3987581",
+      "target_name": "Spermidine synthase",
+      "organism": "Trypanosoma cruzi (strain CL Brener)",
+      "n_qualifying": 2,
+      "n_tool": 2,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 1,
+      "accessions_used": [
+        "Q4CXJ6"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q4CXJ6"
+      ]
+    },
+    {
+      "target_id": "CHEMBL4105902",
+      "target_name": "Trans-sialidase",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 2,
+      "n_tool": 2,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 2,
+      "accessions_used": [
+        "Q26964"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q26964"
+      ]
+    },
+    {
+      "target_id": "CHEMBL4151",
+      "target_name": "Hexokinase",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 16,
+      "n_tool": 16,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 11,
+      "accessions_used": [
+        "Q8ST54"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q8ST54"
+      ]
+    },
+    {
+      "target_id": "CHEMBL4523319",
+      "target_name": "Phosphodiesterase",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 1,
+      "n_tool": 1,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 1,
+      "accessions_used": [
+        "Q53I60"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q53I60"
+      ]
+    },
+    {
+      "target_id": "CHEMBL4752",
+      "target_name": "Farnesyl diphosphate synthase",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 27,
+      "n_tool": 26,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 27,
+      "accessions_used": [
+        "Q8WS26"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q8WS26"
+      ]
+    },
+    {
+      "target_id": "CHEMBL5131",
+      "target_name": "Trypanothione reductase",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 37,
+      "n_tool": 37,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 33,
+      "accessions_used": [
+        "P28593"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "P28593"
+      ]
+    },
+    {
+      "target_id": "CHEMBL5220",
+      "target_name": "Farnesyltransferase, putative",
+      "organism": "Trypanosoma cruzi (strain CL Brener)",
+      "n_qualifying": 1,
+      "n_tool": 1,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 1,
+      "accessions_used": [
+        "Q4CXF7"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q4CXF7"
+      ]
+    },
+    {
+      "target_id": "CHEMBL5833",
+      "target_name": "Farnesyl synthetase, putative",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 3,
+      "n_tool": 3,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 2,
+      "accessions_used": [
+        "Q964Q8"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q964Q8"
+      ]
+    },
+    {
+      "target_id": "CHEMBL5926",
+      "target_name": "Glyceraldehyde-3-phosphate dehydrogenase, glycosomal",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 1,
+      "n_tool": 1,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 1,
+      "accessions_used": [
+        "P22513"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "P22513"
+      ]
+    },
+    {
+      "target_id": "CHEMBL6196084",
+      "target_name": "Macrophage infectivity potentiator",
+      "organism": "Trypanosoma cruzi",
+      "n_qualifying": 4,
+      "n_tool": 4,
+      "in_primary_bank": true,
+      "in_tool_bank": true,
+      "n_parents": 2,
+      "accessions_used": [
+        "Q09734"
+      ],
+      "used": true,
+      "used_tool": true,
+      "accessions": [
+        "Q09734"
+      ]
+    }
+  ],
+  "clinical_drugs": [
+    {
+      "query": "benznidazole",
+      "molecule_chembl_id": "CHEMBL110",
+      "pref_name": "BENZNIDAZOLE",
+      "max_phase": "4.0",
+      "molecule_type": "Small molecule",
+      "in_small_molecule_set": true,
+      "evaluable": false,
+      "positive_pchembl5": true,
+      "max_pchembl_in_label_pull": 10.4,
+      "n_human_targets": 0,
+      "error": null
+    },
+    {
+      "query": "nifurtimox",
+      "molecule_chembl_id": "CHEMBL1486475",
+      "pref_name": "nifurtimox",
+      "max_phase": null,
+      "molecule_type": "Small molecule",
+      "in_small_molecule_set": false,
+      "evaluable": false,
+      "positive_pchembl5": false,
+      "max_pchembl_in_label_pull": null,
+      "n_human_targets": 0,
+      "error": null
+    },
+    {
+      "query": "nifurtimox",
+      "molecule_chembl_id": "CHEMBL290960",
+      "pref_name": "NIFURTIMOX",
+      "max_phase": "4.0",
+      "molecule_type": "Small molecule",
+      "in_small_molecule_set": true,
+      "evaluable": false,
+      "positive_pchembl5": true,
+      "max_pchembl_in_label_pull": 6.64,
+      "n_human_targets": 0,
+      "error": null
+    }
+  ],
+  "openalex_error": null,
+  "label_audit": {
+    "n_pos": 29,
+    "n_rows": 43,
+    "pair_ids": [
+      "CHEMBL1201862",
+      "CHEMBL1629460"
+    ],
+    "n_pos_covered_by_pair": 16,
+    "n_pos_touching_pair": 19,
+    "n_pos_pchembl_at_least_6": 4,
+    "n_documents": 16,
+    "standard_type_rows": {
+      "Potency": 11,
+      "IC50": 16,
+      "EC50": 13,
+      "Ki": 3
+    },
+    "standard_type_parents": {
+      "Potency": 9,
+      "IC50": 12,
+      "EC50": 13,
+      "Ki": 2
+    },
+    "n_potency_rows": 11,
+    "n_pos_with_potency_row": 9,
+    "n_pos_only_potency": 7,
+    "document_ids": [
+      "CHEMBL1149382",
+      "CHEMBL1155017",
+      "CHEMBL1155470",
+      "CHEMBL1159187",
+      "CHEMBL1201862",
+      "CHEMBL1629460",
+      "CHEMBL1765007",
+      "CHEMBL2434933",
+      "CHEMBL3352629",
+      "CHEMBL3392926",
+      "CHEMBL3832761",
+      "CHEMBL4342474",
+      "CHEMBL4811241",
+      "CHEMBL5137001",
+      "CHEMBL5260817",
+      "CHEMBL5729483"
+    ],
+    "parents": [
+      {
+        "id": "CHEMBL1014",
+        "name": "CANDESARTAN CILEXETIL",
+        "max_pchembl": 5.2,
+        "documents": [
+          "CHEMBL1201862"
+        ],
+        "document_rows": {
+          "CHEMBL1201862": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "Potency": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL1200692",
+        "name": "OLMESARTAN MEDOXOMIL",
+        "max_pchembl": 5.1,
+        "documents": [
+          "CHEMBL1201862"
+        ],
+        "document_rows": {
+          "CHEMBL1201862": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "Potency": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL1467",
+        "name": "ALLOPURINOL",
+        "max_pchembl": 5.02,
+        "documents": [
+          "CHEMBL2434933",
+          "CHEMBL4811241"
+        ],
+        "document_rows": {
+          "CHEMBL2434933": 1,
+          "CHEMBL4811241": 1
+        },
+        "n_rows": 2,
+        "standard_types": {
+          "IC50": 2
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL1479",
+        "name": "DANAZOL",
+        "max_pchembl": 5.2,
+        "documents": [
+          "CHEMBL3392926"
+        ],
+        "document_rows": {
+          "CHEMBL3392926": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "IC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL1487",
+        "name": "ATORVASTATIN",
+        "max_pchembl": 5.15,
+        "documents": [
+          "CHEMBL1201862"
+        ],
+        "document_rows": {
+          "CHEMBL1201862": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "Potency": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL1519",
+        "name": "TRANDOLAPRIL",
+        "max_pchembl": 5.4,
+        "documents": [
+          "CHEMBL1201862"
+        ],
+        "document_rows": {
+          "CHEMBL1201862": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "Potency": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL21333",
+        "name": "PRANLUKAST",
+        "max_pchembl": 5.16,
+        "documents": [
+          "CHEMBL1155470"
+        ],
+        "document_rows": {
+          "CHEMBL1155470": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "IC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL34259",
+        "name": "METHOTREXATE",
+        "max_pchembl": 8.96,
+        "documents": [
+          "CHEMBL5137001",
+          "CHEMBL5729483"
+        ],
+        "document_rows": {
+          "CHEMBL5137001": 1,
+          "CHEMBL5729483": 1
+        },
+        "n_rows": 2,
+        "standard_types": {
+          "IC50": 2
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL41",
+        "name": "FLUOXETINE",
+        "max_pchembl": 5.29,
+        "documents": [
+          "CHEMBL1629460",
+          "CHEMBL3832761"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1,
+          "CHEMBL3832761": 1
+        },
+        "n_rows": 2,
+        "standard_types": {
+          "EC50": 1,
+          "IC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL415",
+        "name": "CLOMIPRAMINE",
+        "max_pchembl": 5.42,
+        "documents": [
+          "CHEMBL1155017",
+          "CHEMBL1159187",
+          "CHEMBL1629460",
+          "CHEMBL5260817"
+        ],
+        "document_rows": {
+          "CHEMBL1159187": 1,
+          "CHEMBL1155017": 1,
+          "CHEMBL5260817": 1,
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 4,
+        "standard_types": {
+          "Ki": 2,
+          "IC50": 1,
+          "EC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL54",
+        "name": "HALOPERIDOL",
+        "max_pchembl": 5.16,
+        "documents": [
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL554",
+        "name": "LAPATINIB",
+        "max_pchembl": 5.82,
+        "documents": [
+          "CHEMBL4342474"
+        ],
+        "document_rows": {
+          "CHEMBL4342474": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL567",
+        "name": "PERPHENAZINE",
+        "max_pchembl": 5.3,
+        "documents": [
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL623",
+        "name": "NEFAZODONE",
+        "max_pchembl": 5.1,
+        "documents": [
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL633",
+        "name": "AMIODARONE",
+        "max_pchembl": 6.1,
+        "documents": [
+          "CHEMBL1149382",
+          "CHEMBL1155470",
+          "CHEMBL1201862",
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1155470": 1,
+          "CHEMBL1201862": 1,
+          "CHEMBL1149382": 2,
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 5,
+        "standard_types": {
+          "IC50": 3,
+          "Potency": 1,
+          "EC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL639",
+        "name": "AZELASTINE",
+        "max_pchembl": 6.0,
+        "documents": [
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL71",
+        "name": "CHLORPROMAZINE",
+        "max_pchembl": 5.5,
+        "documents": [
+          "CHEMBL1155017"
+        ],
+        "document_rows": {
+          "CHEMBL1155017": 2
+        },
+        "n_rows": 2,
+        "standard_types": {
+          "Ki": 1,
+          "IC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL726",
+        "name": "FLUPHENAZINE",
+        "max_pchembl": 5.4,
+        "documents": [
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL779",
+        "name": "TADALAFIL",
+        "max_pchembl": 5.07,
+        "documents": [
+          "CHEMBL3392926"
+        ],
+        "document_rows": {
+          "CHEMBL3392926": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "IC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL809",
+        "name": "SERTRALINE",
+        "max_pchembl": 5.17,
+        "documents": [
+          "CHEMBL3392926"
+        ],
+        "document_rows": {
+          "CHEMBL3392926": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "IC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL81",
+        "name": "RALOXIFENE",
+        "max_pchembl": 5.0,
+        "documents": [
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL841",
+        "name": "LOPERAMIDE",
+        "max_pchembl": 5.52,
+        "documents": [
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL896",
+        "name": "HYDROXYZINE",
+        "max_pchembl": 5.1,
+        "documents": [
+          "CHEMBL1201862"
+        ],
+        "document_rows": {
+          "CHEMBL1201862": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "Potency": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL902",
+        "name": "FAMOTIDINE",
+        "max_pchembl": 5.0,
+        "documents": [
+          "CHEMBL1201862"
+        ],
+        "document_rows": {
+          "CHEMBL1201862": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "Potency": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL923",
+        "name": "RISEDRONIC ACID",
+        "max_pchembl": 7.57,
+        "documents": [
+          "CHEMBL1765007"
+        ],
+        "document_rows": {
+          "CHEMBL1765007": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "IC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL941",
+        "name": "IMATINIB",
+        "max_pchembl": 5.6,
+        "documents": [
+          "CHEMBL1201862",
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1201862": 2,
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 3,
+        "standard_types": {
+          "Potency": 2,
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL964",
+        "name": "DISULFIRAM",
+        "max_pchembl": 5.35,
+        "documents": [
+          "CHEMBL1201862"
+        ],
+        "document_rows": {
+          "CHEMBL1201862": 2
+        },
+        "n_rows": 2,
+        "standard_types": {
+          "Potency": 2
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      },
+      {
+        "id": "CHEMBL98",
+        "name": "VORINOSTAT",
+        "max_pchembl": 5.0,
+        "documents": [
+          "CHEMBL3352629"
+        ],
+        "document_rows": {
+          "CHEMBL3352629": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "IC50": 1
+        },
+        "only_in_pair": false,
+        "touches_pair": false
+      },
+      {
+        "id": "CHEMBL998",
+        "name": "LORATADINE",
+        "max_pchembl": 5.05,
+        "documents": [
+          "CHEMBL1629460"
+        ],
+        "document_rows": {
+          "CHEMBL1629460": 1
+        },
+        "n_rows": 1,
+        "standard_types": {
+          "EC50": 1
+        },
+        "only_in_pair": true,
+        "touches_pair": true
+      }
+    ],
+    "pair": [
+      {
+        "document_chembl_id": "CHEMBL1201862",
+        "title": "PubChem BioAssay data set",
+        "doi": "",
+        "journal": "",
+        "year": null
+      },
+      {
+        "document_chembl_id": "CHEMBL1629460",
+        "title": "Image-based high-throughput drug screening targeting the intracellular stage of Trypanosoma cruzi, the agent of Chagas' disease.",
+        "doi": "10.1128/aac.01777-09",
+        "journal": "Antimicrob Agents Chemother",
+        "year": 2010
+      }
+    ],
+    "colloid_documents": [
+      {
+        "document_chembl_id": "CHEMBL1155470",
+        "title": "Colloid formation by drugs in simulated intestinal fluid.",
+        "doi": "10.1021/jm100254w",
+        "journal": "J Med Chem",
+        "year": 2010,
+        "n_parents": 2,
+        "n_rows": 2
+      }
+    ],
+    "n_colloid_documents": 1,
+    "document_error": null
+  },
+  "potent_coverage": {
+    "n_phase4_small_pchembl6": 28,
+    "n_evaluable": 4,
+    "n_unscored": 24,
+    "n_unscored_demethylase": 12,
+    "unscored_demethylase": [
+      {
+        "id": "CHEMBL104",
+        "name": "CLOTRIMAZOLE",
+        "max_pchembl": 8.22,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL106",
+        "name": "FLUCONAZOLE",
+        "max_pchembl": 6.64,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL1200438",
+        "name": "TIOCONAZOLE",
+        "max_pchembl": 7.19,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL1262",
+        "name": "OXICONAZOLE",
+        "max_pchembl": 6.41,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL1397",
+        "name": "POSACONAZOLE",
+        "max_pchembl": 9.6,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL157101",
+        "name": "KETOCONAZOLE",
+        "max_pchembl": 9.52,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL1714574",
+        "name": "TERCONAZOLE",
+        "max_pchembl": 6.4,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL277535",
+        "name": "BIFONAZOLE",
+        "max_pchembl": 8.52,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL4662933",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Fungi",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL638",
+        "name": "VORICONAZOLE",
+        "max_pchembl": 7.01,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL64391",
+        "name": "ITRACONAZOLE",
+        "max_pchembl": 8.4,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL808",
+        "name": "ECONAZOLE",
+        "max_pchembl": 7.4,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      },
+      {
+        "id": "CHEMBL91",
+        "name": "MICONAZOLE",
+        "max_pchembl": 7.4,
+        "mechanisms": [
+          {
+            "target_id": "CHEMBL1780",
+            "name": "Lanosterol 14-alpha demethylase",
+            "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+            "target_type": "SINGLE PROTEIN",
+            "demethylase": true
+          }
+        ]
+      }
+    ],
+    "unscored": [
+      {
+        "id": "CHEMBL104",
+        "name": "CLOTRIMAZOLE",
+        "max_pchembl": 8.22,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL106",
+        "name": "FLUCONAZOLE",
+        "max_pchembl": 6.64,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL110",
+        "name": "BENZNIDAZOLE",
+        "max_pchembl": 10.4,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL1103",
+        "name": "FURAZOLIDONE",
+        "max_pchembl": 6.4,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL119",
+        "name": "TRIMETREXATE",
+        "max_pchembl": 8.18,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL1200438",
+        "name": "TIOCONAZOLE",
+        "max_pchembl": 7.19,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL125",
+        "name": "MILTEFOSINE",
+        "max_pchembl": 6.04,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL1256841",
+        "name": "NIALAMIDE",
+        "max_pchembl": 6.7,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL1262",
+        "name": "OXICONAZOLE",
+        "max_pchembl": 6.41,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL1356238",
+        "name": "PYRITHIONE",
+        "max_pchembl": 6.0,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL1397",
+        "name": "POSACONAZOLE",
+        "max_pchembl": 9.6,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL157101",
+        "name": "KETOCONAZOLE",
+        "max_pchembl": 9.52,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL1714574",
+        "name": "TERCONAZOLE",
+        "max_pchembl": 6.4,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL218650",
+        "name": "DELAMANID",
+        "max_pchembl": 6.37,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL267345",
+        "name": "AMPHOTERICIN B",
+        "max_pchembl": 6.82,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL277535",
+        "name": "BIFONAZOLE",
+        "max_pchembl": 8.52,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL290960",
+        "name": "NIFURTIMOX",
+        "max_pchembl": 6.64,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL36",
+        "name": "PYRIMETHAMINE",
+        "max_pchembl": 6.0,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL55",
+        "name": "PENTAMIDINE",
+        "max_pchembl": 8.62,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      },
+      {
+        "id": "CHEMBL638",
+        "name": "VORICONAZOLE",
+        "max_pchembl": 7.01,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL64391",
+        "name": "ITRACONAZOLE",
+        "max_pchembl": 8.4,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL808",
+        "name": "ECONAZOLE",
+        "max_pchembl": 7.4,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL91",
+        "name": "MICONAZOLE",
+        "max_pchembl": 7.4,
+        "n_human_single_protein": 0,
+        "demethylase": true
+      },
+      {
+        "id": "CHEMBL92",
+        "name": "DOCETAXEL ANHYDROUS",
+        "max_pchembl": 6.1,
+        "n_human_single_protein": 0,
+        "demethylase": false
+      }
+    ]
+  },
+  "stereo_splits": [
+    {
+      "scored_id": "CHEMBL295698",
+      "scored_name": "LEVOKETOCONAZOLE",
+      "scored_rank": 2,
+      "scored_score": 0.9872868657112122,
+      "scored_y": 0,
+      "scored_nearest_acc": "Q7Z1V1",
+      "scored_nearest_name": "Sterol 14-alpha demethylase",
+      "partner_id": "CHEMBL157101",
+      "partner_name": "KETOCONAZOLE",
+      "partner_max_pchembl": 9.52,
+      "partner_evaluable": false,
+      "partner_mechanisms": [
+        {
+          "target_id": "CHEMBL1780",
+          "name": "Lanosterol 14-alpha demethylase",
+          "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+          "target_type": "SINGLE PROTEIN",
+          "demethylase": true
+        }
+      ]
+    }
+  ],
+  "cyp51": {
+    "n_mechanism_targets": 5,
+    "n_accessions": 7,
+    "n_above_identity_cut": 0,
+    "n_added": 19,
+    "n_added_positives": 12,
+    "targets": [
+      {
+        "target_id": "CHEMBL1780",
+        "name": "Lanosterol 14-alpha demethylase",
+        "organism": "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+        "accession": "P10613",
+        "mapped": true,
+        "identity_to_bank_demethylase": 0.27911275415896486,
+        "bank_demethylase_acc": "Q7Z1V1",
+        "bank_demethylase_name": "Sterol 14-alpha demethylase",
+        "above_identity_cut": false,
+        "same_class": true
+      },
+      {
+        "target_id": "CHEMBL3307221",
+        "name": "Lanosterol 14-alpha demethylase",
+        "organism": "Trichophyton rubrum (strain ATCC MYA-4607 / CBS 118892) (Athlete'sfoot fungus)",
+        "accession": "F2SHH3",
+        "mapped": true,
+        "identity_to_bank_demethylase": 0.2620817843866171,
+        "bank_demethylase_acc": "Q7Z1V1",
+        "bank_demethylase_name": "Sterol 14-alpha demethylase",
+        "above_identity_cut": false,
+        "same_class": true
+      },
+      {
+        "target_id": "CHEMBL3390824",
+        "name": "Lanosterol 14-alpha demethylase",
+        "organism": "Aspergillus",
+        "accession": "B8NUK6",
+        "mapped": true,
+        "identity_to_bank_demethylase": 0.2742857142857143,
+        "bank_demethylase_acc": "Q7Z1V1",
+        "bank_demethylase_name": "Sterol 14-alpha demethylase",
+        "above_identity_cut": false,
+        "same_class": true
+      },
+      {
+        "target_id": "CHEMBL3390824",
+        "name": "Lanosterol 14-alpha demethylase",
+        "organism": "Aspergillus",
+        "accession": "Q9P8R0",
+        "mapped": true,
+        "identity_to_bank_demethylase": 0.29411764705882354,
+        "bank_demethylase_acc": "Q7Z1V1",
+        "bank_demethylase_name": "Sterol 14-alpha demethylase",
+        "above_identity_cut": false,
+        "same_class": true
+      },
+      {
+        "target_id": "CHEMBL3390824",
+        "name": "Lanosterol 14-alpha demethylase",
+        "organism": "Aspergillus",
+        "accession": "G4WW85",
+        "mapped": true,
+        "identity_to_bank_demethylase": 0.2870722433460076,
+        "bank_demethylase_acc": "Q7Z1V1",
+        "bank_demethylase_name": "Sterol 14-alpha demethylase",
+        "above_identity_cut": false,
+        "same_class": true
+      },
+      {
+        "target_id": "CHEMBL3390825",
+        "name": "Lanosterol 14-alpha demethylase",
+        "organism": "Mucorales",
+        "accession": "A0A0A1P6P0",
+        "mapped": false,
+        "identity_to_bank_demethylase": null,
+        "bank_demethylase_acc": null,
+        "bank_demethylase_name": null,
+        "above_identity_cut": false,
+        "same_class": false
+      },
+      {
+        "target_id": "CHEMBL4662933",
+        "name": "Lanosterol 14-alpha demethylase",
+        "organism": "Fungi",
+        "accession": "P10613",
+        "mapped": true,
+        "identity_to_bank_demethylase": 0.27911275415896486,
+        "bank_demethylase_acc": "Q7Z1V1",
+        "bank_demethylase_name": "Sterol 14-alpha demethylase",
+        "above_identity_cut": false,
+        "same_class": true
+      }
+    ],
+    "added": [
+      {
+        "id": "CHEMBL104",
+        "name": "CLOTRIMAZOLE",
+        "y": 1,
+        "max_pchembl": 8.22,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL106",
+        "name": "FLUCONAZOLE",
+        "y": 1,
+        "max_pchembl": 6.64,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL1183349",
+        "name": "ISAVUCONAZONIUM",
+        "y": 0,
+        "max_pchembl": null,
+        "score": 0.992194652557373,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:B8NUK6|G4WW85|Q9P8R0"
+      },
+      {
+        "id": "CHEMBL1200438",
+        "name": "TIOCONAZOLE",
+        "y": 1,
+        "max_pchembl": 7.19,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL1201196",
+        "name": "SERTACONAZOLE",
+        "y": 0,
+        "max_pchembl": null,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL1221",
+        "name": "SULCONAZOLE",
+        "y": 0,
+        "max_pchembl": null,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL1262",
+        "name": "OXICONAZOLE",
+        "y": 1,
+        "max_pchembl": 6.41,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL1295",
+        "name": "BUTOCONAZOLE",
+        "y": 0,
+        "max_pchembl": null,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL1397",
+        "name": "POSACONAZOLE",
+        "y": 1,
+        "max_pchembl": 9.6,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL157101",
+        "name": "KETOCONAZOLE",
+        "y": 1,
+        "max_pchembl": 9.52,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL1714574",
+        "name": "TERCONAZOLE",
+        "y": 1,
+        "max_pchembl": 6.4,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL2103877",
+        "name": "EFINACONAZOLE",
+        "y": 0,
+        "max_pchembl": null,
+        "score": 0.9915964603424072,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:F2SHH3"
+      },
+      {
+        "id": "CHEMBL2105689",
+        "name": "LULICONAZOLE",
+        "y": 0,
+        "max_pchembl": null,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL277535",
+        "name": "BIFONAZOLE",
+        "y": 1,
+        "max_pchembl": 8.52,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL3311228",
+        "name": "OTESECONAZOLE",
+        "y": 0,
+        "max_pchembl": null,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL638",
+        "name": "VORICONAZOLE",
+        "y": 1,
+        "max_pchembl": 7.01,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL64391",
+        "name": "ITRACONAZOLE",
+        "y": 1,
+        "max_pchembl": 8.4,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL808",
+        "name": "ECONAZOLE",
+        "y": 1,
+        "max_pchembl": 7.4,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      },
+      {
+        "id": "CHEMBL91",
+        "name": "MICONAZOLE",
+        "y": 1,
+        "max_pchembl": 7.4,
+        "score": 0.9895776510238647,
+        "nearest_acc": "Q7Z1V1",
+        "nearest_name": "Sterol 14-alpha demethylase",
+        "cluster": "cyp51:P10613"
+      }
+    ]
+  },
+  "bank_parents": {
+    "n_bank": 14,
+    "n_single_parent": 4,
+    "single_parent": [
+      {
+        "target_id": "CHEMBL3987581",
+        "target_name": "Spermidine synthase",
+        "accession": "Q4CXJ6",
+        "n_parents": 1,
+        "n_qualifying": 2
+      },
+      {
+        "target_id": "CHEMBL4523319",
+        "target_name": "Phosphodiesterase",
+        "accession": "Q53I60",
+        "n_parents": 1,
+        "n_qualifying": 1
+      },
+      {
+        "target_id": "CHEMBL5220",
+        "target_name": "Farnesyltransferase, putative",
+        "accession": "Q4CXF7",
+        "n_parents": 1,
+        "n_qualifying": 1
+      },
+      {
+        "target_id": "CHEMBL5926",
+        "target_name": "Glyceraldehyde-3-phosphate dehydrogenase, glycosomal",
+        "accession": "P22513",
+        "n_parents": 1,
+        "n_qualifying": 1
+      }
+    ]
+  },
+  "n_stereo_labels_moved": 1,
+  "n_tool_bank_removed": 0,
+  "score_means": {
+    "recorded_active": {
+      "mean": 0.8978747149993633,
+      "lo": 0.871975,
+      "hi": 0.920564,
+      "text": "[0.871975, 0.920564] 95%",
+      "n": 29,
+      "n_clusters": 22
+    },
+    "unlabelled": {
+      "mean": 0.9103098174383403,
+      "lo": 0.901367,
+      "hi": 0.918376,
+      "text": "[0.901367, 0.918376] 95%",
+      "n": 933,
+      "n_clusters": 319
+    }
+  },
+  "parameters": {
+    "seed": 20261016,
+    "n_boot": 2000,
+    "min_pos": 12,
+    "top_k": 10,
+    "pchembl_label": 5,
+    "pchembl_bank": 6,
+    "confidence_min": 8,
+    "negatives_150m": 100,
+    "sequence_cap_150m": 120,
+    "promiscuity_negatives": 80,
+    "promiscuity_row_cap": 400,
+    "promiscuity_target_cut": 10,
+    "identity_cut": 0.3,
+    "unknown_fraction_max": 0.05,
+    "max_len": 1022,
+    "gap_open": -10,
+    "gap_extend": -1,
+    "model_primary": "esm2_t12_35M_UR50D",
+    "model_sensitivity": "esm2_t30_150M_UR50D"
+  },
+  "model": "Grok 4.7",
+  "runtime_s": 152.2,
+  "capsule": {
+    "git_commit": "f71650a",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T05:30:57+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "0e954e03fb65f886e1ed8f3db40a5b3e1953187e5bc00c898e2558cd79bae424"
+  },
+  "m150": {
+    "auc": 0.5165517241379309,
+    "diff": 0.016551724137930934,
+    "n": 129,
+    "n_pos": 29,
+    "holds": false,
+    "reason": null,
+    "n_sequences": 107,
+    "n_negatives_kept": 100,
+    "model": "esm2_t30_150M_UR50D"
+  }
+}

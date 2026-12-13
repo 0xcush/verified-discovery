@@ -1,0 +1,114 @@
+{
+  "slug": "vl-trial-sites-vs-cases",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "Re-running analysis to `_review` reproduces the three key findings (0 LATAM-site VL NCTs among 11 deduplicated registrations, Brazil 97.529% of 2590 included 2019 cases, 100% case share under universal zero exposure). The pre-registered Δ contrast is correctly judged non-identified and status inconclusive, but key finding 3 restates a tautology (case and population shares both 100%) and leave-Brazil-out is the only sensitivity marked holds:true despite vacuous Δ=0 everywhere.",
+  "strengths": [
+    "Structured ClinicalTrials.gov pulls for both pre-registered condition strings yield 11 unique NCT IDs with zero LocationCountry matches to LATAM_COUNTRIES; per-country AREA[LocationCountry] filters for Brazil on those conditions return 0 in the same window.",
+    "WHO GHO handling is explicit: anchor 2019 with null skip, 13 countries included (2590 cases), ORALHEALTH_DENOMINATOR_TTLPOP when WHS9_86 is empty, missing burden for 13 ISO3 codes dropped not imputed.",
+    "Degenerate primary bootstrap is not reported as a zero-width CI (primary_estimand.bootstrap_ci_pp null); cutaneous analogue recomputes to Δ = −18.0175 pp with 95% interval [−42.5419, 6.1693] on n = 18 (seed 20261017, 5000 draws).",
+    "Limitations and capability_gaps name ReBEC/RPCEC, pre-2015 Brazilian trials, affiliation-string bias (Brasil token 848 vs Brazil AFF 3631), and New Mexico homonym (13 hits)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Key finding 3 (result.json value 100.0; brief.md Results bullet on 2590 of 2590) is arithmetically true but not informative for the pre-registered placement gap: with n_vl_nct_sites = 0 in all 13 included countries, case share and population share in no-trial countries are both 100%, so Δ = 0.0 pp (primary_estimand.delta_pp null). A reader who skips the inconclusive status may treat 100% as evidence that burden sits where trials do not, without the paired population share.",
+      "fix": "Lead with Δ = 0.0 pp and saturated=true in key_findings; if 100% is kept, always pair it with population share 100% in the same claim and drop placement-gap wording."
+    },
+    {
+      "severity": "major",
+      "text": "Sensitivity leave-Brazil-out has holds: true (result.json line 291; brief.md table) while the result string says both primary and leave-Brazil-out Δ are 0.0 pp and not estimable for a sign test. analysis.py sets holds True whenever n_latam_site_trials == 0 (lines 728–734), so the only flagged-true sensitivity is vacuous sign equality of two zeros; industry-only and fractional split are holds:false under the same saturation.",
+      "fix": "Mark holds false (or omit holds) whenever trial exposure does not vary across included countries, including leave-Brazil-out."
+    },
+    {
+      "severity": "major",
+      "text": "Pre-registered triangulation (Spearman of Europe PMC AFF counts vs NCT site counts) is not estimable: every included country has NCT count 0, so ρ has zero variance. The 4915 summed AFF queries measure literature affiliations, not trial registration; pubs_vs_trials.png shows bibliography concentration (Brazil 3631) unrelated to WHO case inclusion.",
+      "fix": "Record triangulation as failed/unidentified and separate literature audit from registry census; add ICTRP/ReBEC/RPCEC counts if testing whether trials run in LATAM without CT.gov location fields."
+    },
+    {
+      "severity": "minor",
+      "text": "NCT03303898 is counted in the 11-NCT census via query.cond Leishmaniasis, Visceral but its structured condition is Leishmaniasis, Cutaneous (France site only). NCT03929016 lists both Visceral Leishmaniasis and Cutaneous Leishmaniases. The 0 LATAM-site conclusion is unchanged, but the denominator is not strictly visceral-only.",
+      "fix": "Post-filter registrations to those whose condition list includes a visceral term; report exclusions and recount patient subset."
+    },
+    {
+      "severity": "minor",
+      "text": "Summing NTD_LEISHVNUM over 2015–2024 (Brazil 95.4640% of 25419 cases) appears in sensitivity but is not in prereg.json planned_sensitivity. The 4/5/1/1 enrollment split is a post-hoc title/purpose heuristic not in the data plan.",
+      "fix": "Either add these to an amended prereg for a revision round or label them exploratory in the brief."
+    },
+    {
+      "severity": "minor",
+      "text": "brief.md includes a Revision notes section (lines 78–84) aimed at reviewers rather than scientists; NCT01310738 (2011) is cited as an example pre-2015 trial but is not stored in result.json (verifier may not require narrative-only NCT IDs).",
+      "fix": "Move revision notes out of brief.md or fold one sentence into Limitations; add optional nct_examples to result.json if kept."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "0 of 11 deduplicated interventional VL NCTs (2015-01-01 to 2025-10-17) list a Latin American structured site; 0 of 4 patient VL treatment studies.",
+      "verified": true,
+      "note": "Recounted from cache with Condition field: sites are India, Bangladesh, Ethiopia, Kenya, Sudan, Uganda, China, United States, France, United Kingdom only."
+    },
+    {
+      "claim": "Brazil 97.529% of included cases (2526 of 2590, anchor 2019, n=13 countries).",
+      "verified": true,
+      "note": "country_inclusion sums to 2590; 2526/2590 = 97.52896%, rounded 97.529 in key_findings."
+    },
+    {
+      "claim": "100% of included cases are in countries with zero VL trial sites proves case-weighted placement exceeds population-weighted placement.",
+      "verified": false,
+      "note": "Universal non-exposure implies case share 100% and population share 100%; Δ = 0.0 pp; bootstrap degenerate with ci null."
+    },
+    {
+      "claim": "Cutaneous analogue Δ = −18.0175 pp, bootstrap [−42.5419, 6.1693], n = 18, interval includes 0.",
+      "verified": true,
+      "note": "Independent recompute matches result.json cutaneous_analogue; trial weights positive in BR, BO, CO, PE, PA."
+    },
+    {
+      "claim": "Multi-year burden sensitivity: Brazil 95.4640% of 25419 summed cases (24266).",
+      "verified": true,
+      "note": "Matches data.brazil_share_multi_year_burden_pct and multi_year_case_sum_total."
+    },
+    {
+      "claim": "Europe PMC audit: sum of 26 AFF queries 4915; Brazil English 3631; Brasil token 848; New Mexico homonym 13.",
+      "verified": true,
+      "note": "Recounted from cache; Mexico per-country query is 133 (120 after excluding New Mexico), used in figure annotation not brief prose."
+    },
+    {
+      "claim": "Pre-registered decision rule not met; status inconclusive.",
+      "verified": true,
+      "note": "decision_rule_met false, primary_estimand.saturated true, bootstrap_ci_pp null."
+    },
+    {
+      "claim": "Thirteen countries lack NTD_LEISHVNUM rows; thirteen included with both case and population.",
+      "verified": true,
+      "note": "n_missing_burden 13; n_records_analysed 13; PR lacks population (n_missing_population 1)."
+    }
+  ],
+  "prereg_deviations": [
+    "Primary metric Δ in percentage points is computed as 0.0 but stored as delta_pp null with key finding 3 reporting 100% case share instead.",
+    "Multi-year NTD_LEISHVNUM sum (2015–2024) added as sensitivity, not listed in planned_sensitivity.",
+    "Trial enrollment categories (4/5/1/1) are analyst-defined, not in prereg data_plan.",
+    "Leave-Brazil-out holds:true when exposure is saturated contradicts the prereg intent to flag sign change only."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.58,
+    "reviewer_confidence": 0.72,
+    "note": "High (~0.9) for the narrow registry census (zero LATAM LocationCountry on VL condition queries in-window). Low (~0.35) for answering whether trial sites reach case-reporting countries via the pre-registered Δ test (saturated estimand, 13/26 countries with WHO cases, national registries unchecked). Worker 0.58 is appropriate for inconclusive confirmatory status; headline must not be read as a positive placement gap."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T163156-review2-vl-trial-sites-vs-cases.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

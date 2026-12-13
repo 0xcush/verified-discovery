@@ -1,0 +1,16 @@
+{
+  "slug": "predicted-vs-experimental-pockets",
+  "hypothesis": "Among reviewed kinetoplastid and schistosome proteins with both an AlphaFold model and an experimental PDB structure, the geometric centroid of the largest AlphaFold-detected cavity lies within 5 Å of the largest experimental cavity centroid after Cα superposition when the AlphaFold cavity lining mean pLDDT is at least 70; agreement is worse below that threshold.",
+  "primary_metric": "Euclidean centroid distance (Å) between the rank-1 cavity on the superposition-aligned AlphaFold model and the rank-1 cavity on the experimental structure, pooled over proteins with at least one cavity on both structures.",
+  "null_model": "No spatial correspondence: a centroid distance of 5 Å or more (the order of the detector's published positive-control tolerance on HIV-1 protease) indicates the predicted and experimental top cavities are not co-localised.",
+  "decision_rule": "Primary confirmatory test: the 95% bootstrap CI (resampling proteins) for the mean rank-1 centroid distance in the lining pLDDT ≥ 70 stratum must lie entirely below 5 Å. Secondary: Spearman correlation between lining pLDDT and centroid distance reported with bootstrap CI over proteins; pre-registered exploratory if n < 20 in a stratum.",
+  "planned_sensitivity": [
+    "min_psp 7 instead of default 5 (LIGSITE burial threshold)",
+    "plddt_min 70 gating on AlphaFold pocket detection vs no gating",
+    "Experimental resolution: high (≤ 2.5 Å) vs lower (> 2.5 Å) PDB entries",
+    "Positive control: top-cavity distance to bound indinavir in PDB 1HSG (detector benchmark)"
+  ],
+  "data_plan": "UniProtKB search organism_id:5693 OR 5671 OR 6183 with reviewed:true, fields accession and xref_pdb; retain accessions with ≥1 PDB cross-reference and AlphaFold DB model (API prediction endpoint). Per accession use the PDB entry with best reported resolution from RCSB core/entry; download structures via biotech.struct.fetch_pdb/fetch_alphafold. Pocket detection: struct.pockets spacing=1.0 Å, probe=1.4 Å, reach=10 Å, min_psp=5, min_volume=60 Å³, max_pockets=8; experimental structure without pLDDT gate, AlphaFold with per-residue pLDDT from struct.plddt. Superimpose AlphaFold onto experimental using matched Cα atoms (same chain, res_id, res_name). Match rank-1 cavities in the superposed frame; lining-residue agreement as Jaccard index on chain:res_id sets.",
+  "written_at": "2026-10-17T00:30:00+00:00",
+  "worker_model": "composer-2.5"
+}

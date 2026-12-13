@@ -1,0 +1,105 @@
+{
+  "slug": "ntd-interaction-evidence-gap",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered mean contrast is reproducible and the decision rule is applied correctly: human minus the unweighted mean of the three kinetoplastid panels is −5.52 percentage points (95% CI −15.52 to 4.15; n = 125 proteins), so a positive human excess in curated partner fraction is not supported. The literature-effort analysis does not carry that conclusion either: the reported matched point −0.2943 averages bins that fail the authors' own support rule, and 27 of 47 human proteins sit in a mention bin with no parasite counterpart. The negative mean is the right tail of a few conserved or near-duplicate proteins (RPL18, RPS25, TAX-1, LinJ35.0500/LinJ35.0510), which the median contrast does not share.",
+  "strengths": [
+    "Primary estimand matches prereg.json: top 200 partners, escore+dscore ≥ 0.4, unweighted species means, protein-level percentile bootstrap, seed 20261017, N_BOOT = 2000. An independent resample of the cached panels gives Δ = −0.0552 with 95% interval [−0.1556, 0.0415], and replication.json reports zero key-finding diffs.",
+    "Status is inconclusive, decision_rule_met is false, and confidence is 0.45. The brief does not promote the TP53-versus-cruzipain anecdote, and the threshold-0.5 row correctly states that Δ = −0.1169 has interval [−0.2017, −0.0357] and fails only the positive-gap rule.",
+    "Identifier loss is counted rather than hidden: 68 of 193 accessions unresolved, T. cruzi retained only as STRING taxon 353153 (25 proteins) and T. brucei only as 185431 (21), minimum combined score 0.15, and 18 of 89 truncated lists still have the 200th partner at combined score ≥ 0.4.",
+    "Edge-pooled curated fractions (23.33%, 32.61%, 36.71%, 31.45% on 20,611 edges) and per-species medians are reported beside the means, and tscore-dominance among non-curated edges matches a recomputation (human 5195/6870 = 75.62%; T. brucei 506/1872 = 27.03%)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The length × Europe PMC 'quintile' contrast is not an effort control, but sensitivity still publishes delta_curated_matched = −0.2943. Pooled mention quantiles are 0, 0, 0, 1.4, 6 and 40 because 59 of 125 proteins have zero hits. Mention bin 4 holds 27 of 47 human proteins (6–40 hits) and zero parasite proteins, so those human proteins never enter the contrast. Of the 7 bins that remain, only 2 meet the ≥2-per-species rule. Bin 0_3 (not usable) is one human protein at curated fraction 0.34 versus T. cruzi Q4DZ41 at 1.0 and L. infantum A4IAU0 at 0.99, a bin delta of −0.655. The published −0.2943 is the unweighted mean of all 7 bin deltas, including that singleton bin, and estimable is false. The two usable bins are themselves tiny on the human side (n = 2 at mean 0.039; n = 3 at mean 0.026).",
+      "fix": "When estimable is false, omit the numeric matched delta from the sensitivity result and from brief.md. Publish the per-bin counts and means that are already in matched_delta.per_bin, and replace tied quantile bins with a coarsening that keeps every human mention stratum visible (including the 27 proteins at ≥6 hits) or state that common support is empty."
+    },
+    {
+      "severity": "major",
+      "text": "The headline point estimate −5.52 percentage points is a right-tail mean, and the tail is not independent in-species experimental evidence. Dropping proteins with curated fraction ≥ 0.8 (2 human, 3 T. cruzi, 6 L. infantum, 3 T. brucei) moves the species means to 19.7%, 18.2%, 12.8% and 17.3% and flips the point estimate to about +3.6 percentage points. L. infantum LinJ35.0500 (A4IAU0) and LinJ35.0510 (A4IAU1) each have curated fraction 0.990 and share 199 of 200 partner rows; T. brucei XPB and XPB-R share 182 of 200. T. cruzi RPL18 (Q4DZP2, fraction 1.0, 0 Europe PMC hits, mean escore 0.795), EIF6 (Q4E097, 0.965, 0 hits, mean escore 0.777) and T. brucei TAX-1 (Q38DX5, 0.995, 0 hits, mean escore 0.786, mean tscore 0.019) are conserved factors whose curated score is consistent with orthology-transferred experiments. The protein bootstrap treats those rows as independent. Figure 2 shows the skew; the results text only says the median contrast is +1.06 percentage points. A reviewer bootstrap of that median contrast is about −12 to +13 percentage points, so the sign reversal is real as a point estimate and still inconclusive as an interval.",
+      "fix": "Collapse paralog neighborhoods (or cluster the bootstrap on shared partner sets) and add a leave-high-fraction or conserved-complex sensitivity with its own interval. In Results, state that escore+dscore ≥ 0.4 on these zero-hit proteins is not an in-species experiment count, and lead with the median as well as the mean so −5.52 percentage points is not read as the direction of the gap."
+    },
+    {
+      "severity": "minor",
+      "text": "brief.md Related work cites 10.1093/nar/gky1131 for the channel decomposition, but that DOI is absent from result.json related_work. result.json instead lists 10.5772/38463 with the fallback relevance 'Pathogen PPI / network evidence in NTD research' and truncated authors ('A. Carlos', 'Mario A.'); the brief never discusses that chapter. The sentence that 10.1186/s12859-018-2105-6 'extends, rather than contradicts, our panel-level null' attaches a structural Leishmania network paper to a STRING channel contrast it does not measure. Figure 1 sets the y-limit to 100, so the overlapping means look tighter than the protein-level intervals are; epmc_vs_tscore.png stacks the zero-hit proteins, and the parasite Spearman values (0.35, −0.08, 0.39) rest on 4, 3 and 4 distinct hit counts.",
+      "fix": "Put the STRING methods paper in related_work, drop or specifically annotate 10.5772/38463, and say agree/extend/conflict only where the paper measures a channel fraction. Add n to the species axis, plot medians on figure 1, and report a tie-aware interval or the number of distinct hit counts next to each rho."
+    },
+    {
+      "severity": "minor",
+      "text": "result.json limitations say L. infantum 'includes almost the entire reviewed proteome (46 proteins)'. panel_meta has n_reviewed 46, n_eligible 43 and 32 proteins after STRING mapping. The brief's '43 eligible' is the right eligibility count; 46 is the reviewed search size.",
+      "fix": "State 46 reviewed, 43 length-eligible, 32 mapped, in both limitations and brief.md."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Primary Δ = −5.52 percentage points, 95% CI −15.52 to 4.15, n = 125, decision_rule_met false.",
+      "verified": true,
+      "note": "Cached replay: Δ = −0.055173. Published CI [−0.15516, 0.04154]; an independent 2000-draw protein bootstrap gave [−0.15562, 0.04154]. Both include 0."
+    },
+    {
+      "claim": "Species mean curated fractions 22.53% (n=47), 27.86% (n=25), 28.21% (n=32) and 28.07% (n=21), with the stated intervals; NTD average 28.05%.",
+      "verified": true,
+      "note": "Means and ns match the replay. Unweighted NTD mean is 28.048%, printed as 28.05% in effect_size."
+    },
+    {
+      "claim": "Edge-pooled curated fractions 23.33%, 32.61%, 36.71% and 31.45% on 20,611 edges; medians 16.0%, 23.0%, 10.8% and 11.0%; median contrast +1.06 percentage points.",
+      "verified": true,
+      "note": "Replay edge totals 8961+4119+4800+2731 = 20611. Median contrast arithmetic matches median_contrast in result.json. No interval is published for the median contrast."
+    },
+    {
+      "claim": "Curated threshold 0.5: Δ = −0.1169, 95% CI −0.2017 to −0.0357, excludes 0 on the negative side, holds false.",
+      "verified": true,
+      "note": "Replay delta −0.11694, CI [−0.20169, −0.03568]."
+    },
+    {
+      "claim": "Among non-curated partners, tscore is the largest channel for 75.62% of human edges and 27.03% of T. brucei edges.",
+      "verified": true,
+      "note": "Replay 5195/6870 and 506/1872. For T. brucei the plurality of non-curated edges is actually escore (610/1872), which the brief does not claim otherwise."
+    },
+    {
+      "claim": "Length and Europe PMC quintile matching gives point Δ_matched = −0.2943 on 2 of 7 usable bins and 67 proteins, and is not an effort-controlled effect estimate.",
+      "verified": true,
+      "note": "The number matches the unweighted mean of 7 bin deltas, not a supported matched estimand. Bin 0_3 alone is −0.655. Mention bin 4 (27 human proteins, 6–40 hits) has no parasite protein."
+    },
+    {
+      "claim": "The analysis is across matched protein panels (question and task framing).",
+      "verified": false,
+      "note": "The primary panels are independent Swiss-Prot draws. The pre-registered length × mention match was not estimable, and the high-literature human stratum has no parasite overlap."
+    },
+    {
+      "claim": "The Leishmania structural PPI paper (10.1186/s12859-018-2105-6) extends rather than contradicts the panel-level null.",
+      "verified": false,
+      "note": "That paper builds a structure-based Leishmania network. It does not estimate species-mean STRING escore+dscore fractions, so it neither extends nor tests this null."
+    }
+  ],
+  "prereg_deviations": [
+    "Effort matching uses joint quintiles (joint_deciles default n_quantile_bins=5) rather than the pre-registered length and Europe PMC deciles. Tied zeros then collapse the mention axis further (sample quantiles 0, 0, 0, 1.4, 6, 40).",
+    "interaction_partners is called with required_score=0. The prereg said required_score omitted. Passing 0 is the corrective choice: omitting the parameter would apply STRING's default combined-score floor of 400. The observed minimum combined score is 0.15.",
+    "The sensitivity list adds 'New World NTD only: human minus mean(T. cruzi, L. infantum)', which is not in planned_sensitivity.",
+    "The matched bootstrap adds post-hoc gates that are not in the prereg: at least 2 proteins per species in a bin, and estimable only when at least 3 bins qualify. The pre-registered rule was to resample within bins and read the interval.",
+    "The panel-cap sensitivity (n=30 for human and T. brucei) does not cap T. brucei: mapping left 21 proteins, and subsample_panel returns the panel unchanged when len <= 30."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.45,
+    "reviewer_confidence": 0.4,
+    "note": "0.45 is reasonable for the narrow statement that the pre-registered mean interval includes 0. It is high for reading −5.52 percentage points as the species gap, or for treating curated score as in-species experiments: the sign of the mean flips when the ≥0.8 tail is removed, and the effort match has no common support for the 27 best-cited human proteins."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T072553-review-ntd-interaction-evidence-gap.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

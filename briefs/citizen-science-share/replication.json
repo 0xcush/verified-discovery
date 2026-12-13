@@ -1,0 +1,32 @@
+{
+  "slug": "citizen-science-share",
+  "ok": false,
+  "inconclusive": false,
+  "diffs": [
+    "key_findings length 19 vs 10",
+    "key_findings[0].value: 5.021 vs 2.707",
+    "key_findings[0].n: 201154513 vs 198563090",
+    "key_findings[1].value: 1.404 vs 4.086",
+    "key_findings[1].n: 201154513 vs 198563090",
+    "key_findings[2].value: 78.849 vs 1.379",
+    "key_findings[2].n: 201154513 vs 198563090",
+    "key_findings[3].value: 14.726 vs 79.878",
+    "key_findings[3].n: 201154513 vs 198563090",
+    "key_findings[4].value: 3.618 vs 14.656",
+    "key_findings[4].n: 201154513 vs 198563090",
+    "key_findings[5].value: 3.764 vs 2.928",
+    "key_findings[6].value: 15.898 vs 13.741",
+    "key_findings[6].n: 23163349 vs 22564000",
+    "key_findings[7].value: 1.072 vs 0.824",
+    "key_findings[7].n: 3575475 vs 3566340",
+    "key_findings[8].value: 92.308 vs 88.462",
+    "key_findings[9].value: 5.351 vs 5.32",
+    "key_findings[9].n: 12580940 vs 10548733"
+  ],
+  "ran_at": "2026-10-17T02:20:54+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 3.43,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 10.0
+}

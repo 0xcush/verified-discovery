@@ -1,0 +1,13 @@
+[Unit]
+Description=bio: recover research runs killed at the wall clock (re-runs the analysis, no model quota)
+OnFailure=bio-alert@%n.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/bio
+Environment=PATH=%h/.local/bin:%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=%h
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/bio/.venv/bin/python %h/bio/orchestrator/rescue.py sweep --finish --limit 2
+TimeoutStartSec=3h
+KillMode=mixed

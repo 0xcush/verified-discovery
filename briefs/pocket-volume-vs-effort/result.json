@@ -1,0 +1,608 @@
+{
+  "slug": "pocket-volume-vs-effort",
+  "question": "Does largest-cavity volume on AlphaFold models add predictive signal over Europe PMC study effort for ChEMBL bioactivity presence, under a homology-grouped split and a paired comparison?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Out-of-sample on a family-grouped split, paired difference in test AUC between a logistic model with effort covariates plus log1p(largest cavity volume) and the effort-only model (pre-registered primary estimand)",
+      "value": 0.0035,
+      "unit": "AUC difference (volume + effort minus effort only)",
+      "ci": "[0.0000, 0.0187] 95%",
+      "n": 48,
+      "method": "family-grouped split frac_train=0.7, features standardised on training rows only, paired bootstrap over test families, seed 20261016",
+      "effect_size": "test AUC volume+effort 0.8850 vs effort only 0.8815"
+    },
+    {
+      "claim": "In-sample AUC of log1p(largest cavity volume) for assay-filtered ChEMBL bioactivity, 95% bootstrap CI resampled over protein families",
+      "value": 0.582,
+      "unit": "AUC",
+      "ci": "[0.3833, 0.7742] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by cluster, 95% CI; cluster = protein family; includes 22 zero-volume negatives"
+    },
+    {
+      "claim": "In-sample AUC of log1p(largest cavity volume) among proteins with a detected pocket (volume_a3 > 0), family-clustered bootstrap",
+      "value": 0.5108,
+      "unit": "AUC",
+      "ci": "[0.2791, 0.7277] 95%",
+      "n": 138,
+      "method": "conditional on pocket detection; cluster = protein family",
+      "effect_size": "pocket-detection indicator AUC 0.5728"
+    },
+    {
+      "claim": "Paired in-sample AUC difference between log Europe PMC hits and log1p(cavity volume) on the same proteins",
+      "value": 0.2921,
+      "unit": "AUC difference (Europe PMC minus volume)",
+      "ci": "[0.0964, 0.4995] 95%",
+      "n": 160,
+      "method": "paired family-clustered bootstrap, 4999 resamples",
+      "effect_size": "Europe PMC AUC 0.8742; volume AUC 0.5820"
+    },
+    {
+      "claim": "Out-of-sample paired difference in test AUC between volume-only logistic and constant baseline on the family-grouped split",
+      "value": 0.1655,
+      "unit": "AUC difference (volume only minus constant)",
+      "ci": "[-0.0435, 0.3611] 95%",
+      "n": 48,
+      "method": "family-grouped split; mandatory constant baseline (METHODS 3b)"
+    },
+    {
+      "claim": "Difference in log1p(largest cavity volume) between proteins with and without assay-filtered ChEMBL bioactivity",
+      "value": 0.7964,
+      "unit": "log1p(A³)",
+      "ci": "[-0.0367, 1.6489] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by cluster, 95% CI; family-level label permutation on mean contrast p=3.44e-01"
+    },
+    {
+      "claim": "Standardised log-odds coefficient of log1p(largest cavity volume) after adjustment for study-effort covariates",
+      "value": 0.2277,
+      "unit": "log-odds per SD",
+      "ci": "[-0.2751, 0.7746] 95%",
+      "n": 160,
+      "method": "L2 logistic, 2000 family bootstrap resamples"
+    },
+    {
+      "claim": "Prevalence of assay-filtered ChEMBL bioactivity among reviewed proteins with pocket scores",
+      "value": 5.625,
+      "unit": "percent",
+      "ci": "[2.987, 10.344] 95%",
+      "n": 160,
+      "method": "Wilson score 95% CI",
+      "effect_size": "9 positives of 160 proteins"
+    },
+    {
+      "claim": "Share of the cohort with no cavity above detection gates (volume recorded as 0)",
+      "value": 13.75,
+      "unit": "percent",
+      "ci": "[9.26, 19.94] 95%",
+      "n": 160,
+      "method": "Wilson score interval on zero-pocket count"
+    },
+    {
+      "claim": "Paired in-sample AUC difference between mean AlphaFold pLDDT and log1p(cavity volume) (triangulation structural comparator)",
+      "value": 0.2605,
+      "unit": "AUC difference (pLDDT minus volume)",
+      "ci": "[0.0930, 0.4426] 95%",
+      "n": 160,
+      "method": "paired family-clustered bootstrap; pLDDT from same AlphaFold models",
+      "effect_size": "pLDDT AUC 0.8425; volume AUC 0.5820"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "UniProtKB (reviewed)",
+        "query": "Trypanosoma cruzi: taxonomy_id:5693 AND reviewed:true; Leishmania infantum: taxonomy_id:5671 AND reviewed:true",
+        "n_records": 161,
+        "retrieved_at": "2026-10-17T07:24:48+00:00",
+        "effect_size": "Trypanosoma cruzi: 115/31643 reviewed Swiss-Prot of all UniProtKB; Leishmania infantum: 46/8317 reviewed Swiss-Prot of all UniProtKB"
+      },
+      {
+        "name": "AlphaFold DB + LIGSITE pockets",
+        "query": "pockets spacing=0.8, min_psp=5, plddt_min=70.0",
+        "n_records": 160,
+        "retrieved_at": "2026-10-17T07:24:48+00:00"
+      },
+      {
+        "name": "Europe PMC",
+        "query": "per-protein name count",
+        "n_records": 160,
+        "retrieved_at": "2026-10-17T07:24:48+00:00"
+      },
+      {
+        "name": "ChEMBL",
+        "query": "binding assays assay_type=B, pchembl_value present",
+        "n_records": 9,
+        "retrieved_at": "2026-10-17T07:24:48+00:00"
+      }
+    ],
+    "n_records_analysed": 160,
+    "datasets": [
+      {
+        "key": "uniprotkb",
+        "title": "UniProtKB Swiss-Prot REST API",
+        "n_records": 161,
+        "url": "https://rest.uniprot.org"
+      },
+      {
+        "key": "alphafold",
+        "title": "AlphaFold Protein Structure Database v6",
+        "n_records": 160,
+        "url": "https://alphafold.ebi.ac.uk/api"
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC REST API",
+        "n_records": 160,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest"
+      },
+      {
+        "key": "chembl",
+        "title": "ChEMBL REST API",
+        "n_records": 9,
+        "url": "https://www.ebi.ac.uk/chembl/api/data"
+      }
+    ],
+    "provenance": {
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 4,
+        "n_urls": 4,
+        "first_retrieved": "2026-10-16T19:36:25+00:00",
+        "last_retrieved": "2026-10-16T19:37:54+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cid%2Cprotein_name%2Cannotation_score%2Clength%2Cxref_pdb%2Cxref_chembl%2Cdate_created%2Corganism_name%2Cgene_names%2Ccc_similarity%2Cxref_pfam&format=json&query=taxonomy_id%3A5693+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&query=taxonomy_id%3A5693&size=0",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cid%2Cprotein_name%2Cannotation_score%2Clength%2Cxref_pdb%2Cxref_chembl%2Cdate_created%2Corganism_name%2Cgene_names%2Ccc_similarity%2Cxref_pfam&format=json&query=taxonomy_id%3A5671+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&query=taxonomy_id%3A5671&size=0"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 224,
+        "n_urls": 224,
+        "first_retrieved": "2026-10-16T18:03:13+00:00",
+        "last_retrieved": "2026-10-17T06:24:38+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Formimidoylglutamase%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Trypanothione+reductase%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22TPR%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Cruzipain%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Bifunctional+dihydrofolate+reductase-thymidylate+synthase%22+AND+%22Trypanosoma+cruzi%22"
+        ]
+      },
+      "chembl": {
+        "n_accessions_queried": 160,
+        "n_mapped_to_target": 160,
+        "n_unmapped": 0,
+        "n_with_target": 9,
+        "n_empty_target": 151,
+        "n_api_failures": 0,
+        "label_rule": "assay_type=B with pchembl_value present (ChEMBL activity_count default)",
+        "pchembl_potent_threshold_reported": 5.0,
+        "confidence_score_filter_applied": false,
+        "provenance": {
+          "base": "https://www.ebi.ac.uk/chembl/api/data",
+          "n_calls_live": 0,
+          "n_calls_cached": 26,
+          "n_urls": 26,
+          "first_retrieved": "2026-10-16T18:42:11+00:00",
+          "last_retrieved": "2026-10-16T19:54:25+00:00",
+          "sample_urls": [
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=Q4DSA0%2CP28593%2CP25779%2CQ27793%2CQ2VLK6%2CQ2VLK8%2CQ4CUJ8%2CQ4D3W2%2CQ4DA80%2CQ9GT49%2CP23632%2CP30190%2CQ4E657%2CQ4D9P2%2CQ4E409%2CQ966X9%2CP22513%2CQ27352%2CO76240%2CP07749",
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=P23253%2CP33447%2CQ4DUK7%2CQ7Z1V1%2CP08562%2CP18269%2CP26795%2CP26796%2CP98023%2CQ4D3E8%2CQ4DBW3%2CQ4DBX5%2CQ4DHY2%2CQ4E162%2CQ5J7P3%2CP20583%2CQ4CWX1%2CQ4D6B2%2CQ4DPN8%2CQ4DTX9",
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=Q4DUK4%2CQ4DZ91%2CP0CH27%2CP14795%2CP34715%2CP92188%2CQ03877%2CQ4CNH2%2CQ4D321%2CQ4D5J7%2CQ4DC43%2CQ4DHA1%2CQ4DHY3%2CQ868H8%2CP18061%2CP34827%2CP52270%2CP90597%2CQ4CQJ5%2CQ4DBV7",
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=Q4DJ07%2CQ4DKF7%2CQ4DLX9%2CQ4DPQ9%2CQ4E123%2CQ4E4I4%2CQ95046%2CP18270%2CP26643%2CP27795%2CP35066%2CQ09734%2CQ4CNL4%2CQ4CTY5%2CQ4CY36%2CQ4D7L5%2CQ4DCH3%2CQ4DKQ5%2CQ4DLT6%2CQ4DLX3",
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=Q4DRX4%2CQ4DYL7%2CQ9U6Z1%2CO15886%2CP40270%2CQ26327%2CQ4CUM2%2CQ4DZ41%2CO00822%2CO96507%2CP40273%2CP40274%2CP51058%2CQ4DZP2%2CO15885%2CP05456%2CP06660%2CQ4D248%2CQ4DER6%2CQ4DW94"
+          ]
+        }
+      },
+      "n_without_alphafold": 1,
+      "n_pocket_detection_failed": 0,
+      "n_zero_volume": 22,
+      "pocket_parameters": {
+        "spacing": 0.8,
+        "probe": 1.4,
+        "reach": 10.0,
+        "min_psp": 5,
+        "min_volume": 60.0,
+        "plddt_min": 70.0
+      },
+      "eval_grouped": {
+        "split": {
+          "split": "grouped",
+          "n_groups": 98,
+          "usable": true,
+          "empty_reason": null,
+          "deterministic": true,
+          "seed_used": null,
+          "n_train_groups": 50,
+          "n_test_groups": 48,
+          "n_train": 112,
+          "n_test": 48,
+          "frac_train_actual": 0.7
+        },
+        "n_test": 48,
+        "n_test_positive": 7,
+        "evaluable": true,
+        "auc": {
+          "constant": 0.5,
+          "effort only": 0.8815331010452961,
+          "volume only": 0.6655052264808362,
+          "volume + effort": 0.8850174216027874
+        },
+        "paired": {
+          "volume only minus constant": {
+            "delta": 0.1655052264808362,
+            "ci": [
+              -0.04348772913194967,
+              0.36111111111111105
+            ],
+            "metric_a": 0.5,
+            "metric_b": 0.6655052264808362,
+            "metric": "auc",
+            "p_two_sided": 0.1188951160928743,
+            "n_test": 48,
+            "n_boot": 4996,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          },
+          "volume + effort minus effort only": {
+            "delta": 0.0034843205574912606,
+            "ci": [
+              -1.1102230246251565e-16,
+              0.018749999999999933
+            ],
+            "metric_a": 0.8815331010452961,
+            "metric_b": 0.8850174216027874,
+            "metric": "auc",
+            "p_two_sided": 1.0,
+            "n_test": 48,
+            "n_boot": 4996,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          }
+        },
+        "split_note": "grouped_split is deterministic (largest families to train, ties by family string); seed does not shuffle singleton assignment; all 48 test proteins are one-per-family singletons"
+      },
+      "eval_grouped_legacy_full_sample_std": {
+        "split": {
+          "split": "grouped",
+          "n_groups": 98,
+          "usable": true,
+          "empty_reason": null,
+          "deterministic": true,
+          "seed_used": null,
+          "n_train_groups": 50,
+          "n_test_groups": 48,
+          "n_train": 112,
+          "n_test": 48,
+          "frac_train_actual": 0.7
+        },
+        "n_test": 48,
+        "n_test_positive": 7,
+        "evaluable": true,
+        "auc": {
+          "constant": 0.5,
+          "effort only": 0.8815331010452961,
+          "volume only": 0.6655052264808362,
+          "volume + effort": 0.8850174216027874
+        },
+        "paired": {
+          "volume only minus constant": {
+            "delta": 0.1655052264808362,
+            "ci": [
+              -0.04348772913194967,
+              0.36111111111111105
+            ],
+            "metric_a": 0.5,
+            "metric_b": 0.6655052264808362,
+            "metric": "auc",
+            "p_two_sided": 0.1188951160928743,
+            "n_test": 48,
+            "n_boot": 4996,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          },
+          "volume + effort minus effort only": {
+            "delta": 0.0034843205574912606,
+            "ci": [
+              -1.1102230246251565e-16,
+              0.018749999999999933
+            ],
+            "metric_a": 0.8815331010452961,
+            "metric_b": 0.8850174216027874,
+            "metric": "auc",
+            "p_two_sided": 1.0,
+            "n_test": 48,
+            "n_boot": 4996,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          }
+        }
+      },
+      "eval_plddt90_incremental": {
+        "split": {
+          "split": "grouped",
+          "n_groups": 98,
+          "usable": true,
+          "empty_reason": null,
+          "deterministic": true,
+          "seed_used": null,
+          "n_train_groups": 50,
+          "n_test_groups": 48,
+          "n_train": 112,
+          "n_test": 48,
+          "frac_train_actual": 0.7
+        },
+        "n_test": 48,
+        "n_test_positive": 7,
+        "evaluable": true,
+        "auc": {
+          "constant": 0.5,
+          "effort only": 0.8815331010452961,
+          "volume only": 0.794425087108014,
+          "volume + effort": 0.9024390243902439
+        },
+        "paired": {
+          "volume only minus constant": {
+            "delta": 0.29442508710801396,
+            "ci": [
+              0.11232638888888909,
+              0.4482193732193732
+            ],
+            "metric_a": 0.5,
+            "metric_b": 0.794425087108014,
+            "metric": "auc",
+            "p_two_sided": 0.0040032025620496394,
+            "n_test": 48,
+            "n_boot": 4996,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "volume + effort minus effort only": {
+            "delta": 0.020905923344947785,
+            "ci": [
+              -0.005681818181818232,
+              0.05624999999999991
+            ],
+            "metric_a": 0.8815331010452961,
+            "metric_b": 0.9024390243902439,
+            "metric": "auc",
+            "p_two_sided": 0.18174539631705364,
+            "n_test": 48,
+            "n_boot": 4996,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          }
+        }
+      },
+      "taxon_denominators": {
+        "Trypanosoma cruzi": {
+          "n_reviewed": 115,
+          "n_uniprotkb_all": 31643
+        },
+        "Leishmania infantum": {
+          "n_reviewed": 46,
+          "n_uniprotkb_all": 8317
+        }
+      },
+      "cohort": {
+        "n_cl_brener_strain": 58,
+        "n_positives_t_cruzi": 9,
+        "n_positives_l_infantum": 0,
+        "n_l_infantum": 46,
+        "n_test_singleton_families": 48,
+        "n_test_positives": 7,
+        "auc_granularity_test": 0.003484320557491289,
+        "n_gene_symbol_missing_analysed": 97
+      },
+      "volume_decomposition": {
+        "auc_detect_primary": 0.5728476821192053,
+        "auc_vol_given_detected": 0.5107665805340224,
+        "auc_detect_plddt90": 0.6920529801324503,
+        "auc_vol_plddt90_given_detected": 0.6397849462365591
+      },
+      "pmc_effort_examples_low_hits": [
+        {
+          "accession": "P52270",
+          "name": "Triosephosphate isomerase, glycosomal",
+          "n_act_binding": 20,
+          "pmc_hits": 1,
+          "pmc_gene_hits": 0,
+          "label": 1
+        }
+      ],
+      "seed": 20261016
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "LIGSITE burial threshold min_psp=7 instead of 5",
+      "result": "AUC 0.602 [0.394, 0.812] (n=160, 9 positives)",
+      "holds": false
+    },
+    {
+      "what": "Lining confidence gate plddt_min=90 instead of 70",
+      "result": "marginal AUC 0.778 [0.617, 0.924]; detection AUC 0.692; volume AUC given pocket 0.640 [0.384, 0.871]; OOS vol-only minus constant +0.294 [0.112, 0.448]; OOS paired increment +0.021 [-0.006, 0.056]",
+      "holds": false
+    },
+    {
+      "what": "Restrict to Trypanosoma cruzi reviewed entries only",
+      "result": "AUC 0.586 [0.388, 0.768] on n=114 with 9 positives",
+      "holds": false
+    },
+    {
+      "what": "Structural comparator (not independent DB): paired AUC mean pLDDT minus log1p(volume)",
+      "result": "delta +0.260 [0.093, 0.443]; pLDDT AUC 0.843 vs volume 0.582",
+      "holds": true
+    },
+    {
+      "what": "Random 30% stratified hold-out (optimistic reference)",
+      "result": "AUC 0.644 [0.348, 0.875]",
+      "holds": false
+    },
+    {
+      "what": "Pre-registered incremental test: paired OOS AUC delta volume+effort minus effort only",
+      "result": "delta +0.003 [-0.000, 0.019]",
+      "holds": false
+    },
+    {
+      "what": "Europe PMC gene-symbol queries (proteins with UniProt symbol only; exploratory)",
+      "result": "n=63 with symbol (97 missing symbol excluded); gene-symbol AUC 0.928 [0.839, 0.988]; paired delta vs volume +0.343 [0.046, 0.789]",
+      "holds": true
+    },
+    {
+      "what": "Europe PMC name effort: winsorize hits at 95th percentile (generic-name inflation check)",
+      "result": "AUC 0.873 [0.792, 0.940] (cap 146 hits)",
+      "holds": true
+    },
+    {
+      "what": "Europe PMC name effort: median-impute generic names (actin/calmodulin/histone/sialidase)",
+      "result": "AUC 0.909 [0.832, 0.967]",
+      "holds": true
+    },
+    {
+      "what": "Legacy OOS preprocessing: standardise on full cohort before grouped split",
+      "result": "incremental delta +0.003",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "All 9 ChEMBL binding-assay positives are Trypanosoma cruzi; Leishmania infantum contributes 0/46 positives (negatives only).",
+    "Only 9 positives among 160 proteins; pre-registration marks the analysis inconclusive below 15 positives regardless of intervals.",
+    "Marginal log1p(volume) AUC mixes a point mass at zero (all 22 zeros are label-negative) with continuous cavity size; among proteins with volume_a3>0, volume does not rank the label (AUC 0.511, CI includes 0.5).",
+    "58 of 160 proteins are T. cruzi strain CL Brener; family grouping leaves most as singletons.",
+    "22 proteins (13.8%) had no pocket in the top-8 LIGSITE list passing lining gates; a smaller pocket outside that list is not scored.",
+    "Cavities are geometric volumes on a single AlphaFold monomer conformation; cryptic pockets are invisible.",
+    "Family-grouped split is deterministic (largest families to train); seed 20261016 does not shuffle which singleton families enter test (48 test proteins, each its own family, 7 positives in test).",
+    "Europe PMC counts use exact recommended protein names; generic names inflate negatives and under-count some assay-positive proteins (e.g. triosephosphate isomerase: 20 binding activities, 1 Europe PMC hit in this cohort). Gene-symbol queries are reported as a sensitivity.",
+    "ChEMBL label uses binding assays with pchembl_value present; target confidence_score was not filtered.",
+    "ChEMBL holds published bioactivity only; absence of a record is not a validated negative.",
+    "0 protein(s) had pocket detection failures after AlphaFold fetch.",
+    "97 of 160 analysed proteins lack a UniProt gene symbol; gene-symbol Europe PMC metrics exclude them (coding missing symbols as zero hits inflates false negatives).",
+    "ChEMBL reverse-mapping returned empty target lists for 151 accessions; only 9 carry targets (all positives). n_unmapped=0 means no API resolution failure, not that every accession has a target."
+  ],
+  "confidence": 0.45,
+  "figures": [
+    {
+      "file": "figures/fig1_roc.png",
+      "caption": "ROC curves ranking proteins by log1p(largest cavity volume), Europe PMC hits, and mean pLDDT against the ChEMBL binding-assay label."
+    },
+    {
+      "file": "figures/fig2_groups.png",
+      "caption": "log1p(largest cavity volume) per protein by bioactivity label."
+    },
+    {
+      "file": "figures/fig3_coefficients.png",
+      "caption": "Adjusted logistic coefficients with family-clustered bootstrap CIs."
+    },
+    {
+      "file": "figures/fig4_sensitivity.png",
+      "caption": "Detection AUC, conditional volume AUC, and paired out-of-sample increments under pre-registered gates."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CO",
+    "VE",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1016/j.pbiomolbio.2015.01.009",
+      "title": "Flexibility and small pockets at protein–protein interfaces: New insights into druggability",
+      "year": 2015,
+      "authors": [
+        "Harry C. Jubb",
+        "Tom L. Blundell",
+        "David Benjamin Ascher"
+      ],
+      "relevance": "Discusses pocket flexibility and druggability; our null incremental volume signal is weaker than pocket-first prioritisation narratives."
+    },
+    {
+      "doi": "10.1002/pro.618",
+      "title": "Toward prediction of functional protein pockets using blind docking and pocket search algorithms",
+      "year": 2011,
+      "authors": [
+        "Csaba Hetényi",
+        "David van der Spoel"
+      ],
+      "relevance": "Methods paper for blind pocket search (LIGSITE family); not evidence that cavity volume predicts bioactivity without effort control."
+    },
+    {
+      "doi": "10.1038/s41580-019-0163-x",
+      "title": "Advances in protein structure prediction and design",
+      "year": 2019,
+      "authors": [
+        "Brian A. Kuhlman",
+        "Philip H Bradley"
+      ],
+      "relevance": "Pre-AlphaFold2 structure-prediction review; contextualises structural priors; pLDDT outranks cavity volume for the ChEMBL label here."
+    },
+    {
+      "doi": "10.1371/journal.pcbi.1002951",
+      "title": "Druggable Protein Interaction Sites Are More Predisposed to Surface Pocket Formation than the Rest of the Protein Surface",
+      "year": 2013,
+      "authors": [
+        "David K. Johnson",
+        "John Karanicolas"
+      ],
+      "relevance": "Surface pockets at interaction sites; we do not equate detected cavities with druggability."
+    },
+    {
+      "doi": "10.1186/s12859-015-0771-1",
+      "title": "AlloPred: prediction of allosteric pockets on proteins using normal mode perturbation analysis",
+      "year": 2015,
+      "authors": [
+        "Joe G. Greener",
+        "Michael J.E. Sternberg"
+      ],
+      "relevance": "Allosteric pocket prediction; single-structure scan cannot see cryptic pockets."
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "07de4d4",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T08:25:28+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "604057964b3c735565a3ea5d6a169d706bb81f23efab268b775e74f06f22cecc"
+  },
+  "runtime_s": 3640.5,
+  "model": "composer-2.5 (autonomous research worker)"
+}

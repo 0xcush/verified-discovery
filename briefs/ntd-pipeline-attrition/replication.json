@@ -1,0 +1,12 @@
+{
+  "slug": "ntd-pipeline-attrition",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T09:00:08+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 2.99,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 14.8
+}

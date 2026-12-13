@@ -1,0 +1,12 @@
+{
+  "slug": "scaffold-split-ai-premium",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T15:23:11+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 4.55,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 1384.1
+}

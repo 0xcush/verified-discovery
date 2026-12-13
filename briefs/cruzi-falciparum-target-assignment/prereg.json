@@ -1,0 +1,24 @@
+{
+  "slug": "cruzi-falciparum-target-assignment",
+  "written_at": "2026-10-17T18:35:00+00:00",
+  "worker_model": "composer-2.5",
+  "hypothesis": "Among ChEMBL assays with assay_organism Trypanosoma cruzi, the proportion with confidence_score >= 8 is lower than among assays with assay_organism Plasmodium falciparum (i.e. the difference in proportions, cruzi minus falciparum, is negative).",
+  "primary_metric": "Difference in assay-level proportions assigned to a molecular target at ChEMBL confidence_score >= 8: p_cruzi - p_falciparum, where each assay counts once in the denominator regardless of confidence_score value (scores 0 and 1 remain in the denominator as phenotypic-assay codes).",
+  "null_model": "Under the null the two proportions are equal (difference 0). Record-bias control: assay as the unit so one high-throughput screening paper cannot dominate via thousands of activity rows; Plasmodium falciparum is the pre-registered comparator with an established target-based medicinal-chemistry literature.",
+  "decision_rule": "The pre-registered hypothesis is supported if the document-clustered bootstrap 95% percentile interval on p_cruzi - p_falciparum lies entirely below zero (upper bound < 0). Otherwise the hypothesis is not supported.",
+  "planned_sensitivity": [
+    "Numerator threshold confidence_score >= 9 instead of >= 8; holds if the clustered bootstrap 95% CI on the cruzi-minus-falciparum difference excludes zero.",
+    "Drop all assays linked to the single largest document_chembl_id in the pooled cruzi+falciparum assay set; holds if the clustered bootstrap 95% CI on the difference excludes zero.",
+    "Replace Trypanosoma cruzi with Leishmania infantum as the case organism (infantum minus falciparum difference); holds if the clustered bootstrap 95% CI excludes zero.",
+    "Restrict to assay_type B (binding) only; holds if the clustered bootstrap 95% CI on the cruzi-minus-falciparum difference excludes zero.",
+    "Triangulation: Europe PMC search_meta fraction of MEDLINE-sourced hits matching (organism) AND (phenotypic OR whole-cell OR whole cell) AND SRC:MED divided by all (organism) AND SRC:MED hits, computed separately for Trypanosoma cruzi and Plasmodium falciparum; holds if the sign of (cruzi fraction minus falciparum fraction) matches the sign of the primary ChEMBL proportion difference."
+  ],
+  "data_plan": {
+    "chembl": "ChEMBL REST /assay.json via bio.chembl.ChEMBL.count and ChEMBL._page with assay_organism set to Trypanosoma cruzi, Plasmodium falciparum, and (sensitivity) Leishmania infantum. Assert assay_organism on every returned row with _assert_filter before computing proportions. If Plasmodium falciparum page_meta.total_count exceeds 20000, compute the clustered interval on a document-stratified random sample of 8000 assays (seed 20261017) and Wilson intervals from filtered counts only after a 200-row assertion that organism and confidence_score fields are present; otherwise page all assays (max_records above total_count).",
+    "bootstrap": "stats.bootstrap_ci on per-assay binary indicators (confidence_score >= threshold), clustering on document_chembl_id, seed 20261017, n_boot=2000.",
+    "wilson": "stats.wilson_ci for each organism's marginal proportion at the primary threshold.",
+    "literature": "Europe PMC via bio.lit.EuropePMC.search_meta with queries exactly as in planned_sensitivity triangulation; hit_count only.",
+    "related_work": "latam.openalex.search_works for ChEMBL assay confidence, phenotypic antimalarial screening, and Chagas target-based discovery; >=3 DOI-verified peer-reviewed works."
+  },
+  "feasibility_checks_already_run": "Before this file: ChEMBL assay counts via count('assay', assay_organism=...) — Trypanosoma cruzi 4384, Plasmodium falciparum 10717, Leishmania infantum 843 (falciparum below the 20000 subsample trigger). A 200-assay pull per organism confirmed confidence_score is present on every row and assay_organism filters hold."
+}

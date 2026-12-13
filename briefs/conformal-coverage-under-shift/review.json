@@ -1,0 +1,114 @@
+{
+  "slug": "conformal-coverage-under-shift",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered 90% test on CHEMBL368 is a real null: scaffold-split coverage 0.9055 (1,438/1,588), gap +0.0055, 95% CI [-0.008815, 0.019898], and a Wilson interval for the same proportion also covers zero, so the decision rule is correctly reported as not met. A constant baseline and a paired RMSE contrast are present, and replication matched. The brief still needs revision: calibration is already the small-scaffold tier of a largest-first split, the only interval that excludes zero (alpha=0.20, lower bound +0.000377) includes zero under a Wilson interval, and the cited papers do not study conformal coverage under chemical shift.",
+  "strengths": [
+    "Primary data handling matches the phenotypic target. CHEMBL368 is Trypanosoma cruzi (ORGANISM); all 12,508 joined rows have confidence_score 1 and min_confidence was left unset; 0 assays failed to join; filters leave 10,744 IC50 and 1,726 EC50 rows across 522 documents (top document CHEMBL3430912 is 14.9% of 12,475 kept rows), not one screen.",
+    "The 90% decision is reported as failed rather than softened: scaffold gap +0.0055 and random gap -0.0033 both have CIs containing 0 (n=1588); constant-model coverage is 0.9087 with width 2.9698 against GBT width 2.6132; paired scaffold-test ΔRMSE for GBT minus constant is -0.1615, 95% CI [-0.196620, -0.125113].",
+    "Applicability-domain bins use the pre-registered edges, the high-minus-low contrast is +0.0205 (0.8667 minus 0.8462) with a CI through zero, and monotone_increasing_with_similarity is false. replication.json reports an identical re-run (diffs empty)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The scaffold split is largest-first and the seed does not move it (ml.scaffold_split info seed_used null; same rule inside grouped_split). On the cached CHEMBL368 molecules the fit block is 4,762 molecules in 736 scaffolds (median scaffold size 10, no global singletons), the calibration block is 1,588 molecules in 1,316 scaffolds (median size 1, 65.7% global singletons), and the test block is 1,588/1,588 global singletons. Scaffold overlap across fit, calibration, and test is 0. The conformal quantile is therefore estimated on the small-scaffold tier, not on the large series the model was fit on. brief.md only says the test scaffolds are singletons and that the split 'breaks exchangeability by design'. The same cache shows the chemical shift is real and unreported: median Tanimoto (k=5) of the scaffold test set to its 6,350 training molecules is 0.452, versus 0.670 for the random split; 64.7% of random-split test molecules share a Murcko scaffold with training.",
+      "fix": "State the largest-first rule and give scaffold-size summaries for fit, calibration, and test. Report the random-split applicability-domain distribution beside the scaffold one (median similarity 0.670 vs 0.452) so the null is read as coverage after a measured shift from a small-scaffold calibration set. Do not describe the quantile as if it were calibrated on the large series."
+    },
+    {
+      "severity": "major",
+      "text": "The only interval in the brief that excludes zero is not robust. At alpha=0.20 the brief reports scaffold coverage 0.8193, gap +0.0193, 95% CI [0.000377, 0.038162] and calls this over-coverage. That is 1,301/1,588 (n_missed 287). The normal/Wald interval excludes zero by 0.0004. The Wilson 95% interval for 1,301/1,588 is [0.79958, 0.83742], so the gap versus 0.80 is [-0.00042, +0.03742] and includes zero. marginal_ci recentres a normal approximation on the bootstrap SE (analysis.py), which matches the Wald interval and is the procedure that produces the exclusion. S1 is then marked holds false by require_undercoverage=True. The written S1 rule is two-sided: holds if the scaffold gap CI excludes 0 and the random gap CI contains 0. On their own intervals the random alpha=0.20 gap is -0.0160, CI [-0.038866, 0.006876], which contains 0, so the written rule would be holds true. The brief calls the directional rewrite 'the pre-registered under-coverage reading'; under-coverage is in the hypothesis, not in the S1 holds sentence.",
+      "fix": "Report a Wilson or percentile-bootstrap interval beside the normal approximation for every coverage. Describe the alpha=0.20 scaffold result as a point estimate above 0.80 whose interval includes zero under a Wilson interval. Score S1 holds from the sentence in prereg.json, and label any directional extra rule as a deviation."
+    },
+    {
+      "severity": "major",
+      "text": "The five verified DOIs do not support the claims attached to them. 10.1021/acscatal.9b04321 is Yang, Wu, and Arnold on machine learning in enzyme engineering, not 'predictive ML for chemical bioactivity'. 10.1021/acs.jcim.0c00502 (Hirschfeld et al.) compares neural-net uncertainty on molecular properties and is not a split-conformal study; the brief says the result 'extends' that paper by measuring conformal coverage under a Murcko split. 10.1021/jm4004285 and 10.1002/wcms.1183 are general QSAR and chemoinformatics reviews. 10.1038/s41557-021-00716-z discusses realistic splits, which the brief treats as agreement with a coverage null those authors did not measure. build_literature ranks OpenAlex hits by citation count, so the conformal QSAR literature is dropped. 'None contradict the null' is not evidence of agreement.",
+      "fix": "Cite papers that actually measure conformal or prediction-interval coverage in cheminformatics, and say whether the CHEMBL368 null agrees, extends, or conflicts with their measured coverages. Drop the enzyme-engineering paper or stop describing it as chemical-bioactivity background."
+    },
+    {
+      "severity": "major",
+      "text": "CHEMBL3563 is not a second assay regime even after the 96.7% document disclosure. Of 29,531 molecules the median pChEMBL is 4.5, 56.8% are <= 4.5, and 87.5% are <= 5.0 (sd 0.50). Kept rows are 30,530 Potency, 693 IC50, and 335 Ki, with 30,530/31,558 from document CHEMBL1201862. A scaffold gap of -0.0048 on that compressed qHTS label (n_test 5,906) cannot be read as a sign disagreement with the phenotypic gap +0.0055; both point estimates sit on top of zero. S4 still codes holds from a sign test, and sensitivity_gaps.png plots the cruzipain gap on the same axis as the CHEMBL368 gaps.",
+      "fix": "Report the cruzipain pChEMBL distribution (median 4.5, 87.5% <= 5) next to the document fraction. Drop the sign test, or rerun S4 after removing CHEMBL1201862 / Potency rows, and keep that bar out of the primary sensitivity figure until the outcome is comparable."
+    },
+    {
+      "severity": "minor",
+      "text": "figures/coverage_vs_similarity.png is titled 'Coverage vs chemical distance' while the x-axis is mean Tanimoto to the five nearest training neighbours (higher means closer). The rightmost point, bin midpoint 0.855, is the 0.70-1.01 bin (coverage 0.8667, n=180), the most similar bin, and it sits below nominal. The caption says shaded bands; fill_between is called on a single x midpoint, and bin sample sizes (65 in the lowest bin versus 421 in 0.55-0.70) are not drawn.",
+      "fix": "Retitle the figure as coverage versus similarity, draw interval bars with a real width, and annotate n per bin."
+    },
+    {
+      "severity": "minor",
+      "text": "Kept CHEMBL368 rows mix IC50 (10,744, mean pChEMBL 5.52, sd 1.03) with EC50 (1,726, mean 5.86, sd 1.22) and 5 Ki values. 156 molecules have more than one standard_type and 1,916 molecules pool more than one assay into the median label. No sensitivity restricts the regression to IC50. The pool is pre-registered, and the primary target is not a pChEMBL floor artifact (12 of 7,938 molecules sit at 4.0).",
+      "fix": "Add one IC50-only scaffold run and report whether the coverage gap CI still contains zero."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Scaffold-split coverage gap on CHEMBL368 is +0.0055, 95% CI [-0.008815, 0.019898], n=1588, so the pre-registered decision rule is not met.",
+      "verified": true,
+      "note": "1,438/1,588 = 0.9055416 (n_missed 150). Wilson 95% coverage interval [0.89016, 0.91896] also puts the gap through zero. Random-split gap -0.0033 is 1,424/1,588 = 0.89673, CI [-0.020062, 0.013513], which contains zero. decision_met is false."
+    },
+    {
+      "claim": "High-similarity minus low-similarity coverage is +0.0205, 95% CI [-0.081629, 0.122655], and coverage does not rise monotonically with Tanimoto.",
+      "verified": true,
+      "note": "156/180 = 0.866667 and 55/65 = 0.846154; difference +0.020513. Bin coverages 0.846, 0.894, 0.921, 0.925, 0.922, 0.867 are not monotone, and each of the six bin intervals contains 0.90."
+    },
+    {
+      "claim": "At nominal 80%, scaffold coverage 0.8193 has gap +0.0193 with 95% CI [0.000377, 0.038162], establishing over-coverage.",
+      "verified": false,
+      "note": "The printed normal interval excludes zero. The Wilson interval for 1,301/1,588 does not: gap [-0.00042, +0.03742]. The exclusion is an artifact of the Wald-style SE."
+    },
+    {
+      "claim": "S1 does not hold under the pre-registered rule.",
+      "verified": false,
+      "note": "prereg S1 holds when the scaffold gap CI excludes 0 and the random gap CI contains 0. Their alpha=0.20 intervals do that (scaffold CI entirely positive; random CI [-0.038866, 0.006876]). holds is false only because analysis.py adds require_undercoverage."
+    },
+    {
+      "claim": "GBT test RMSE 0.8020 beats the training-mean constant 0.9634 on the same scaffold split, paired ΔRMSE -0.1615, 95% CI [-0.196620, -0.125113], while constant coverage stays near nominal (gap +0.0087, width 2.9698).",
+      "verified": true,
+      "note": "Matches provenance.gbt_vs_constant_rmse and constant_scaffold_run. Constant coverage is 1,443/1,588 = 0.908690. Replication reported no key-finding diffs."
+    },
+    {
+      "claim": "CHEMBL368 assays carry confidence_score 1, with 12,508 joined rows, 12,475 kept, and 7,938 molecules.",
+      "verified": true,
+      "note": "Cached activities_with_assay: n_unjoined 0, confidence counts {'1': 12508}, filter drops 28 standard_type and 5 missing SMILES, 7,938 molecules after fingerprints (0 failures, 47 acyclic pseudo-scaffolds)."
+    },
+    {
+      "claim": "Related work agrees that scaffold splits should be evaluated and extends neural uncertainty quantification by measuring split-conformal coverage.",
+      "verified": false,
+      "note": "DOIs resolve, but none of the five papers reports split-conformal coverage under a scaffold shift. 10.1021/acscatal.9b04321 is enzyme engineering, not small-molecule bioactivity."
+    },
+    {
+      "claim": "Cruzipain replication (gap -0.0048, n_test 5906) is 96.7% one document and is not assay-regime triangulation.",
+      "verified": true,
+      "note": "30,530/31,558 kept rows are document CHEMBL1201862. The further, unreported constraint is the label itself: median molecule pChEMBL 4.5 and 87.5% of molecules <= 5."
+    }
+  ],
+  "prereg_deviations": [
+    "S1's written holds rule is two-sided (scaffold gap CI excludes 0 and random gap CI contains 0). analysis.py sets require_undercoverage=True and the sensitivity what-text says 'scaffold under-coverage', so holds is false for a positive gap whose normal CI excludes zero.",
+    "The null model said the constant-mean predictor is not used for intervals. The revision reports constant coverage 0.9087, width 2.9698, and a paired RMSE contrast. The addition is what METHODS §3b requires; it is still a change to the written null model.",
+    "S2 said to repeat the calibration-fraction change for training rows on the random split as well. Only the scaffold split was re-run (gap -0.0020, CI [-0.016523, 0.012492], n_cal 3175). holds true means the scaffold exclusion status still matches the unmet primary rule, not that both arms of the decision were re-estimated.",
+    "The question says measured coverage falls as compounds move further from the calibration set. applicability_domain is called on the full training matrix (fit plus calibration), which matches the data plan and not that sentence.",
+    "A sixth sensitivity, 'Independent second database for conformal coverage', was not in planned_sensitivity and is holds false by construction. Counting it makes 'five of six did not hold' one failure larger than the five pre-registered checks."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.62,
+    "reviewer_confidence": 0.5,
+    "note": "The CHEMBL368 90% gap is a stable null for this largest-first split (Wilson agrees, constant coverage agrees, replication matched), so about 0.55 is fair for that one estimate. 0.62 is high for carrying the null beyond it: calibration was already 65.7% singletons, the alpha=0.20 exclusion does not survive a Wilson interval, cruzipain is a compressed single-document qHTS, and there is no non-ChEMBL conformal replicate."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T072139-review-conformal-coverage-under-shift.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

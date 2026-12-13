@@ -1,0 +1,117 @@
+{
+  "slug": "latam-results-posting-gap",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered industry contrast is a real registry difference and the under-posting hypothesis is falsified on that estimand: 1900/2341 (81.16%) versus 12143/28804 (42.16%), Newcombe risk difference +39.00 percentage points (95% CI 37.27 to 40.64). The same cached cohort shows the arm is a US-linked mixture (1568/1670 posted when a US site is also listed; 332/671, 49.48%, when it is not), and the secondary holds flags do not follow the registered rule: Brazil is reported as under-posting while Mexico, at similar n, posts more. Replication matches; the secondary geographic statements need to be recomputed before this is accepted.",
+  "strengths": [
+    "Confirmatory cells match a full cache replay and the study-level industry pull. Count API: 1900/2341 versus 12143/28804, risk difference +0.3900, Newcombe 95% CI 0.3727 to 0.4064, n=31145. studies() returned 31145 records with no truncation; the parsed Latin American arm is exactly 2341 trials and 1900 posted.",
+    "LeadSponsorClass tokens partition the window: INDUSTRY 31145, NIH 1085, FED 1166, OTHER_GOV 2742, INDIV 95, NETWORK 699, AMBIG 1, OTHER 89306, UNKNOWN 16, sum 126255, equal to the unstratified base. Structured AREA[LocationCountry] was used, and the nine-class scan was the pre-registered one.",
+    "The industry decision rule is applied in the right direction. The interval lies entirely above zero, so the brief marks the hypothesis falsified rather than supported. The pre-registered phase-3 slice stays positive (1232/1339 = 92.01% versus 3113/4535 = 68.64%, +23.37 pp, CI 21.30 to 25.27). A reviewer phase-1 slice, not in the brief, is also positive (70/166 versus 2504/10678, +18.72 pp, CI 11.42 to 26.37)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Brazil-only is an unplanned country cut marked holds true, and the rest of the single-country slice contradicts treating it as the country result. Brief and result.json: Brazil 33/133 (24.81%), risk difference -9.90 pp, 95% CI [-16.49, -1.89], holds true, with the note that it is not multiplicity-adjusted. In the same cached industry cohort, against the same single-country control (7574/21822), Mexico is 53/106 (50.00%), risk difference +15.29 pp, 95% CI [5.92, 24.66], entirely above zero, and Cuba is 0/13, risk difference -34.71 pp, 95% CI [-35.34, -11.89], entirely below zero. Argentina 6/31, Chile 10/34, Colombia 5/14 and the other n>=10 countries have intervals that cross zero. Only Brazil appears in sensitivity.",
+      "fix": "Drop country-level holds, or report every single-country Latin American stratum above a pre-set n with one multiplicity correction. Do not leave Mexico's opposite interval out of the brief."
+    },
+    {
+      "severity": "major",
+      "text": "holds is coded against the registered rule. task.md says holds is true only when the pre-registered industry interval lies entirely below zero. That interval is [37.27, 40.64], so every sensitivity row would be false. analysis.py sets holds from each row's own upper bound (ci_hi < 0). That flags LeadSponsorClass Other true (-10.62 pp, [-11.62, -9.5], 223/2744 versus 16224/86562) and the Brazil row true. The Method section redefines holds after the fact. Two of fifteen automated sensitivity_holds values are therefore true for a hypothesis the confirmatory interval falsified.",
+      "fix": "Set holds only from the pre-registered industry interval. Put any stratum-specific 'interval entirely below zero' flag in a different field, and keep Other and Brazil out of holds."
+    },
+    {
+      "severity": "major",
+      "text": "The composition story the brief uses to interpret +39.0 pp is not the contrast it estimates. Of 2341 industry Latin American-site trials, 1670 also list United States and 1568/1670 (93.89%) have results posted. The 671 with no US site post 332/671 (49.48%): risk difference versus the pre-registered complement is +7.32 pp (95% CI 3.51 to 11.14), while versus multi-country trials with no Latin American site (4039/5987) it is -17.98 pp (95% CI -21.93 to -14.02). The reported 'matched' multi-country row (1778/1945 versus 4039/5987, +23.95 pp) still contains those 1670 US-listed trials (85.9% of that arm). Figure 2 plots that row on the same axis as the confirmatory mixture, with one complement label for two different controls, and draws Individual (0/6) and Federal (9/10) at the same weight with no n.",
+      "fix": "Add Latin American-site with a US location, and Latin American-site without one, as explicit risk differences with a declared control. Split figure 2 so matched rows are not read as the confirmatory estimand, and print n on every row. Drop arms with n under a pre-set floor from the figure."
+    },
+    {
+      "severity": "major",
+      "text": "LeadSponsorClass Other is described as geographic under-posting on the same any-site mixture the brief rejects for industry. Other is 89306/126255 registrations in the window. The row is 223/2744 (8.13%) versus 16224/86562 (18.74%), risk difference -10.62 pp, 95% CI [-11.62, -9.50], and the Sensitivity section says this stratum 'under-posts'. No single-country, multi-country, or US-site split was run for Other, NIH, Federal, Network, or Other government, even though that split is what the brief says the industry +39.0 pp means.",
+      "fix": "Either decompose Other with the same protocol-size and US-site counts before using 'under-posts', or state in that sentence that the -10.62 pp row is the unadjusted any-site mixture and holds is not the registered decision."
+    },
+    {
+      "severity": "minor",
+      "text": "995 of 31145 industry trials have no LocationCountry (724 empty location lists, 271 with no contactsLocationsModule). They are all in the complement: 530/995 posted (53.3%), which is 995/28804 of the no-site arm. Removing them changes the complement from 12143/28804 (42.16%) to 11613/27809 (41.76%). The brief's phrase 'trials that list none' does not mention this missing-country block.",
+      "fix": "Report 995 and the complement proportion with those trials removed. The sign of the industry interval is unchanged; the omission is the problem."
+    },
+    {
+      "severity": "minor",
+      "text": "Puerto Rico is on the mandated LATAM_COUNTRIES list and is also a US FDAAA jurisdiction. 497/2341 (21.2%) of the industry Latin American-site arm list Puerto Rico, 485 of them together with United States; Puerto Rico alone is 5/9 posted. No sensitivity drops Puerto Rico.",
+      "fix": "Report the Puerto Rico share and repeat the primary risk difference with Puerto Rico removed from the country OR."
+    },
+    {
+      "severity": "minor",
+      "text": "The Europe PMC check does not triangulate the headline, and the DeVito citation overstates the benchmark. Industry Chagas plus Leishmaniasis is 8 deduplicated trials: registry posting 1/5 versus 1/3 (-13.33 pp) and bare-NCT hits 5/5 versus 1/3 (+66.67 pp), with EXT_ID at 0 for all 48 panel records. The data plan asked for a validated field token; the fallback uses check_fields=False. Related-work text says DeVito et al. 2020 found applicable trials posted at much higher rates than the 42% complement. That paper's primary result is 1722/4209 (40.9%, 95% CI 39.4 to 42.2) within the legal year, which sits on top of 42.16%; ever-submitted is 2686/4209 (63.8%).",
+      "fix": "Keep the eight-trial panel as a feasibility note and drop sign-agreement language. Cite DeVito's 63.8% ever-submitted figure and the 40.9% on-time figure separately, and keep the applicable-trial denominator caveat."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Industry Latin American-site posting 81.16% (Wilson [79.53, 82.69], n=2341) versus no-site 42.16% ([41.59, 42.73], n=28804); risk difference 39.0 pp ([37.27, 40.64], n=31145); hypothesis falsified.",
+      "verified": true,
+      "note": "Cache replay: 1900/2341 versus 12143/28804, rd=0.39004557, Newcombe CI 0.37273071 to 0.40639276. ci_hi > 0 and ci_lo > 0, so hypothesis_met is false and falsified is true."
+    },
+    {
+      "claim": "Matched single-country contrast: 122/396 (30.81%) versus 7574/21822 (34.71%), risk difference -3.9 pp, [-8.29, 0.86].",
+      "verified": true,
+      "note": "Same Newcombe function on the parsed cohort. Interval includes zero. 1945/2341 of the Latin American arm are multi-country, so this is not the confirmatory population."
+    },
+    {
+      "claim": "Matched multi-country contrast: 1778/1945 (91.41%) versus 4039/5987 (67.46%), risk difference 23.95 pp, [22.18, 25.62], and 83.1% of the Latin American-site arm is multi-country.",
+      "verified": true,
+      "note": "1945/2341 = 83.08%. The Latin American side of this row includes 1670 trials that also list the United States, so the control is matched on country count only."
+    },
+    {
+      "claim": "1670/2341 (71.3%) of industry Latin American-site trials also list United States, and posting is concentrated in those protocols.",
+      "verified": true,
+      "note": "1670/2341 = 71.34%. US-listed posting is 1568/1670 (93.89%). The unreported no-US remainder is 332/671 (49.48%), which is above the 42.16% complement and below the 67.46% multi-country no-Latin-American rate."
+    },
+    {
+      "claim": "LeadSponsorClass Other under-posts: risk difference -10.62 pp, [-11.62, -9.5], 223/2744 versus 16224/86562, holds true.",
+      "verified": false,
+      "note": "The cell counts and Newcombe interval are exact (unrounded CI -11.615 to -9.504). Calling this geographic under-posting, and setting holds true, is not supported: task.md ties holds to the industry interval, which is entirely above zero, and Other was not split by protocol size or US sites."
+    },
+    {
+      "claim": "Brazil-only single-country trials under-post relative to single-country trials with no Latin American site: 33/133 (24.81%), risk difference -9.9 pp, [-16.49, -1.89], holds true.",
+      "verified": false,
+      "note": "The Brazil arithmetic is correct. The claim is a selected country. Mexico 53/106 gives +15.29 pp [5.92, 24.66] on the same control; Cuba 0/13 gives -34.71 pp [-35.34, -11.89]. Neither is in result.json."
+    },
+    {
+      "claim": "Chagas plus Leishmaniasis industry triangulation: n_lat=5, n_comp=3, registry gap -13.33 pp, Europe PMC bare-NCT gap +66.67 pp, panel not estimative, EXT_ID 0.",
+      "verified": true,
+      "note": "Replay: 48 deduplicated trials, industry 8, posted 1/5 versus 1/3, Europe PMC hits 5/5 versus 1/3, EXT_ID 0 on all 48. Signs disagree with each other. This does not check the +39.0 pp industry result."
+    },
+    {
+      "claim": "DeVito et al. 2020 applicable trials posted at much higher rates than the pooled 42% no-Latin-American industry complement.",
+      "verified": false,
+      "note": "DeVito's headline compliance is 1722/4209 (40.9%, CI 39.4 to 42.2) within one year. Ever-submitted is 2686/4209 (63.8%). Only the second figure is higher than 42.16%, and it is a different denominator (FDAAA-applicable trials due to report)."
+    }
+  ],
+  "prereg_deviations": [
+    "task.md sets holds true only when the pre-registered industry Newcombe interval lies entirely below zero. The industry interval is [37.27, 40.64]. analysis.py instead sets holds from each row's own ci_hi < 0, which is true for LeadSponsorClass Other and for the Brazil-only row.",
+    "planned_sensitivity is non-industry sponsor classes, industry AREA[Phase]PHASE3, and the 2015-01-01 to 2019-12-31 window. Single-country matching, multi-country matching, Brazil-only, and the US-listing prevalence were added as exploratory sensitivities, and Brazil is marked holds true.",
+    "data_plan specifies EuropePMC.count per NCT with a validated field token. EXT_ID was checked and returned 0 for every panel id; counts then used a bare NCT string with check_fields=False."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.52,
+    "reviewer_confidence": 0.47,
+    "note": "About 0.75 is warranted for the pre-registered sign alone: the industry interval sits near +39 pp and the same sign remains inside phase 1 (+18.72 pp) and phase 3 (+23.37 pp). Confidence that Latin American site geography has been shown not to under-post is lower. The single-country interval still reaches -8.29 pp, Other is -10.62 pp on the unadjusted mixture, and Latin American-site trials with no US site versus other multi-country trials are -17.98 pp. Worker confidence 0.52 matches a mixture caveat and is too high for the holds-true secondary sentences."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T165717-review-latam-results-posting-gap.log",
+  "citations": {
+    "n": 3,
+    "n_verified": 3,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

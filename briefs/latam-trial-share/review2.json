@@ -1,0 +1,104 @@
+{
+  "slug": "latam-trial-share",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 2,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 8,
+  "verdict": "accept",
+  "summary": "The pre-registered headline holds on cached ClinicalTrials.gov data: 11,097 of 278,412 interventional registrations with start dates in 2015–2025 list a site in the 26-country set (3.986%, Wilson 3.914–4.059%; year-cluster 3.682–4.328%), both intervals excluding the World Bank 2022 population share of 8.152%. H2 and H3 meet their inclusion-rate decision rules, and a full re-run to `_review/` reproduced every key-finding value. Residual concerns are interpretive—especially how the list-length null and pooled industry rate are described—not arithmetic errors in the primary estimand.",
+  "strengths": [
+    "Structured `AREA[LocationCountry]` filter plus exact re-match on returned country strings; full paged pull equals the count endpoint (278,412) and the location-query numerator (11,097) with zero loose-match drops and zero NCT duplicates in a re-parse.",
+    "Pre-registration is intact (capsule hash matches); H1 is tested with both Wilson and year-cluster intervals; H2/H3 use Newcombe differences with year-cluster corroboration; eight of eleven sensitivity entries hold, including an honestly reported failed exploratory check (industry Phase 3 site share 6.187% vs 3×8.152%=24.456%, `holds: false`).",
+    "Record-bias controls are substantive: 2020–2025 window (3.657%), phased-only stratum (5.683%, n=110,024), Brazil-only / Brazil+Mexico-only numerator exclusions, 7.422% of registrations with no listed country, Europe PMC direction triangulation (4.984%, ratio 1.25× to registry inclusion), and explicit separation of trial inclusion from exploratory site-share and country-slot estimands (Figure 1).",
+    "Limitations and related work stay on estimand: five DOIs verified; citations are not stretched to support the phase or sponsor contrasts computed here."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "brief.md line 51 says the list-length null \"attributes +9.74 pp of the inclusion gap to longer country lists\" and that +3.29 pp \"remains.\" The stored null predicts Phase 3 inclusion 19.851% and Phase 1 10.116% (gap 9.735 pp), but observed rates are 15.048% and 2.021%—each phase is below its null (−4.803 pp and −8.095 pp). The +3.292 pp figure is 13.027 − 9.735, i.e. a smaller shortfall in Phase 3 than Phase 1, not residual regional over-inclusion after list length.",
+      "fix": "Rewrite the null paragraph to quote 19.851% vs 15.048% and 10.116% vs 2.021%, state both excesses are negative, and present +3.29 pp as the difference of those excesses. Lead with the single-country contrast (+3.013 pp; 4.206% vs 1.194%) as the list-length-robust H2 adjunct."
+    },
+    {
+      "severity": "major",
+      "text": "brief.md line 53 calls pooled industry inclusion 8.078% (n=58,527) \"compatible with\" the 8.152% population benchmark because the Wilson interval (7.860–8.302) spans it. That pooled rate mixes Phase 3 industry inclusion 25.667% (2,664/10,379) with a dominant Not applicable stratum where industry and non-industry inclusion are both ~2.9% (417/14,388 vs 4,423/154,000). The pre-registered H3 contrast (+5.182 pp) is valid crude; the benchmark-compat sentence is not stratum-stable.",
+      "fix": "Keep 8.078% labelled as a phase-mixed pooled rate; report industry Phase 3 inclusion beside population share; add NA-stratum rates or a phase-standardized industry−non-industry contrast next to the crude H3 gap."
+    },
+    {
+      "severity": "minor",
+      "text": "prereg.json planned dominant-country sensitivity as dropping Brazil, then Brazil and Mexico from the regional numerator. analysis.py drops registrations whose only regional countries are Brazil (or Brazil and Mexico), not every registration listing Brazil (5,780 listings; all-Brazil removal would leave ~1.910% per prior re-parse). Direction of H1 still holds under either rule.",
+      "fix": "Document the implemented \"only regional\" rule in prereg_deviations or add the all-Brazil-listing exclusion as an extra sensitivity row."
+    },
+    {
+      "severity": "minor",
+      "text": "Wilson and Newcombe intervals on 278,412 registrations treat the registry window as a binomial sample; the brief acknowledges this, but headline Wilson widths (e.g. 3.914–4.059% on H1) understate structural dependence across sponsors and therapeutic areas. Year-cluster intervals (11 start-years) are the appropriate uncertainty for the pooled rate but do not cluster sponsors.",
+      "fix": "In Results, lead with year-cluster intervals for the headline and label Wilson intervals as binomial reference only, or add one sponsor-cluster bootstrap for the primary metric as a robustness note."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure 3 omits year-cluster error bars when the lower bound is zero (e.g. Guyana, 2 trials; interval [0.0, 6.085] in result.json). The caption states the rule, but the chart overstates precision for the smallest counts.",
+      "fix": "Plot zero-bounded intervals or mark countries with n<20 as interval suppressed."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "11,097/278,412 = 3.986% regional trial inclusion; Wilson 3.914–4.059%; year-cluster 3.682–4.328%; population benchmark 8.152%; H1 decision_rule_met true.",
+      "verified": true,
+      "note": "Arithmetic and Wilson recomputed; `_review/` re-run matched all key-finding values; year-cluster excludes benchmark."
+    },
+    {
+      "claim": "Phase 3 inclusion 15.048% (3,298/21,916) minus Phase 1 2.021% (703/34,782) = +13.027 pp; H2 supported on pre-registered Newcombe interval.",
+      "verified": true,
+      "note": "Phase 3 site share 5.272% of 772,211 sites remains below 8.152%; inclusion and site-share estimands are correctly separated in result.json and Figure 1."
+    },
+    {
+      "claim": "Industry 8.078% vs non-industry 2.897%; H3 difference +5.182 pp (Newcombe 4.953–5.416); fold ratio 2.789.",
+      "verified": true,
+      "note": "Counts 4,728/58,527 and 6,369/219,885 from sponsor tables; pooled industry rate Wilson interval contains 8.152% but is phase-heterogeneous."
+    },
+    {
+      "claim": "List-length null attributes +9.74 pp of the Phase 3–Phase 1 gap; +3.29 pp residual regional excess.",
+      "verified": false,
+      "note": "9.735 pp is the null's predicted inclusion gap (19.851% − 10.116%), not a share of the observed 13.027 pp gap explained by list length; both phases fall below their null levels."
+    },
+    {
+      "claim": "Industry Phase 3 inclusion 25.667% is not three times the population share when site share is used (6.187% sites; sensitivity holds false).",
+      "verified": true,
+      "note": "3×8.152%=24.456%; site-share year-cluster 5.521–6.840% does not approach 24.456%. Independent-slot null inclusion 31.841%; observed minus null −6.174 pp."
+    },
+    {
+      "claim": "Europe PMC affiliation-string share 4.984% (6,361/127,630); ratio 1.250 to registry inclusion; direction check only.",
+      "verified": true,
+      "note": "Within pre-registered factor-of-two rule; affiliation matching is loose (New Mexico) and disclosed."
+    },
+    {
+      "claim": "brief.md headline numbers (3.99%, 8.15%, +13.03 pp, 5.27% Phase 3 site share, 94.14% top-six concentration) appear in result.json.",
+      "verified": true,
+      "note": "Rounded prose matches stored values; per-country registration tallies sum to 16,305 country mentions, not 11,097 distinct NCT IDs, and the brief states that."
+    }
+  ],
+  "prereg_deviations": [
+    "Post-registration exploratory work added in analysis.py and labelled in result.json: site share, country-slot share, k-country bins, independent-slot null, Puerto Rico-only exclusion, industry Phase 3 site-share vs 3× population, Theil–Sen trend, and single-country phase contrasts. Primary estimand remains trial inclusion.",
+    "data_plan listed OverallStatus among retrieved fields; FIELDS omits it and the brief discloses the omission.",
+    "Dominant-country sensitivity implemented as excluding Brazil-only (then Brazil-and-Mexico-only) regional listings rather than dropping every registration that lists those countries; H1 direction unchanged.",
+    "k-country list-length bins and the independent-slot null parameters were set after review, not in prereg.json; limitations state this."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.68,
+    "reviewer_confidence": 0.71,
+    "note": "0.68 is reasonable for a registry-only inclusion rate with unsigned national-registry bias and no enrolment geography. The below-population headline is stable across Wilson, year-cluster, 2020–2025, and site-share intervals. Reviewer confidence is capped by coverage gaps (ReBEC/RPCEC/REPEC), pseudo-binomial Wilson precision on a census, and two major prose misreadings of the null decomposition and pooled industry benchmark."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T100553-review2-latam-trial-share.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

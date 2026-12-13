@@ -1,0 +1,20 @@
+{
+  "slug": "cliff-rate-vs-noise-floor",
+  "hypothesis": "On whole-organism phenotypic Trypanosoma cruzi functional assays, the within-assay analogue cliff rate at Morgan Tanimoto >= 0.8 and absolute delta pChEMBL >= 1.0, after identical-fingerprint pairs are excluded, exceeds the within-assay same-compound false-cliff noise floor measured on the same activity rows. The contrast (cliff rate minus noise floor) has a 95% cluster-bootstrap interval that excludes zero. That phenotypic contrast differs from the same contrast on a pre-registered human single-protein target panel (thrombin CHEMBL204, factor X CHEMBL244, VEGFR2 CHEMBL279, mu opioid CHEMBL233, dopamine D2 CHEMBL217, hERG CHEMBL240).",
+  "primary_metric": "Trypanosoma cruzi within-assay contrast: cliff rate excluding identical fingerprints minus within-assay same-compound false-cliff rate, at Tanimoto 0.8 and a 1.0 log cut. The attributable fraction is the noise floor divided by that cliff rate, a set-level ratio, not a correction to any pair. The reported cut is the smallest value in {0.5, 1.0, 1.5, 2.0, 2.5, 3.0} at which the cliff-rate interval lies entirely above the noise-floor interval.",
+  "null_model": "The within-assay false-cliff rate: the fraction of same-parent, same-target, same-standard-type measurement pairs inside one assay whose absolute delta pChEMBL reaches the cut. Pairs are clustered on (parent molecule, target, standard type) for the floor and on the lexicographically smaller parent for analogue pairs. A contrast of zero means the analogue cliff rate is what experimental spread produces on the same assays.",
+  "decision_rule": "Primary: the 95% cluster-bootstrap interval for the Trypanosoma cruzi contrast excludes zero. Secondary, also pre-registered: the interval for (T. cruzi contrast minus human-panel contrast) excludes zero. If the within-assay replicate stratum has fewer than 10 molecule clusters, the contrast is not estimated and the brief is inconclusive. A sensitivity holds only when its own contrast or difference interval excludes zero.",
+  "planned_sensitivity": [
+    "Duplicate deposition kept",
+    "Phenotypic Potency endpoint included",
+    "Confidence score at least 8",
+    "Assay-clustered bootstrap",
+    "Leishmania donovani phenotypic arm",
+    "PubChem cross-AID potency spread",
+    "Human panel floor versus published six-target floor",
+    "Seeded subsample of oversized assay groups"
+  ],
+  "data_plan": "ChEMBL activities_for_assay_organism for Trypanosoma cruzi and Leishmania donovani with assay_type F (functional), no confidence_score filter on the primary phenotypic arm. Human arm: activities for CHEMBL204, CHEMBL244, CHEMBL279, CHEMBL233, CHEMBL217, CHEMBL240. Keep standard_relation '=', standard_units nM, parent molecule, drop assay variants. Primary phenotypic standard types are IC50 and EC50; human arm uses Ki, IC50, EC50, Kd, AC50, XC50 and Potency so the floor can be compared with the published six-target panel. drop_potential_duplicates true on the primary pull. Within each assay and standard type, one median pChEMBL per parent; analogue pairs only inside that assay group; groups above 350 parents are excluded from the primary cliff rate rather than silently truncated. Morgan radius 2, 2048 bits, Tanimoto >= 0.8. Identical fingerprints (Tanimoto >= 1) are counted and removed from the cliff rate. PubChem assay summaries for up to 6 resolved pref_names among compounds that have within-assay replicates supply an independent cross-AID potency spread. Report assay-type, confidence and target-organism histograms and any truncated batch.",
+  "written_at": "2026-10-17T10:55:00+00:00",
+  "worker_model": "cursor-grok-4.6"
+}

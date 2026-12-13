@@ -1,0 +1,185 @@
+{
+  "jobs": {
+    "pharmacogene_panel": {
+      "ok": true,
+      "duration_s": 1.5,
+      "at": "2026-10-17T17:46:45+00:00",
+      "result": {
+        "genes": {
+          "TPMT": {
+            "accession": "P51580",
+            "mean_plddt": 94.94,
+            "pdb_entries": 2
+          },
+          "CYP2D6": {
+            "accession": "P10635",
+            "mean_plddt": 94.44,
+            "pdb_entries": 14
+          },
+          "CYP2C19": {
+            "accession": "P33261",
+            "mean_plddt": 94.19,
+            "pdb_entries": 1
+          },
+          "CYP3A5": {
+            "accession": "P20815",
+            "mean_plddt": 93.44,
+            "pdb_entries": 6
+          },
+          "DPYD": {
+            "accession": "Q12882",
+            "mean_plddt": 96.12,
+            "pdb_entries": 0
+          },
+          "NUDT15": {
+            "accession": "Q9NV35",
+            "mean_plddt": 92.75,
+            "pdb_entries": 13
+          },
+          "G6PD": {
+            "accession": "P11413",
+            "mean_plddt": 94.38,
+            "pdb_entries": 25
+          },
+          "VKORC1": {
+            "accession": "Q9BQB6",
+            "mean_plddt": 91.56,
+            "pdb_entries": 6
+          },
+          "CYP2C9": {
+            "accession": "P11712",
+            "mean_plddt": 92.94,
+            "pdb_entries": 15
+          },
+          "SLCO1B1": {
+            "accession": "Q9Y6L6",
+            "mean_plddt": 80.25,
+            "pdb_entries": 9
+          },
+          "UGT1A1": {
+            "accession": "P22309",
+            "mean_plddt": 91.0,
+            "pdb_entries": 0
+          },
+          "NAT2": {
+            "accession": "P11245",
+            "mean_plddt": 96.44,
+            "pdb_entries": 1
+          },
+          "CYP2B6": {
+            "accession": "P20813",
+            "mean_plddt": 94.19,
+            "pdb_entries": 13
+          },
+          "ABCB1": {
+            "accession": "P08183",
+            "mean_plddt": 84.56,
+            "pdb_entries": 24
+          }
+        }
+      }
+    },
+    "chembl_parasites": {
+      "ok": true,
+      "duration_s": 1.4,
+      "at": "2026-10-17T17:46:23+00:00",
+      "result": {
+        "Trypanosoma cruzi": {
+          "targets": 20,
+          "activities": 2685
+        },
+        "Trypanosoma brucei": {
+          "targets": 17,
+          "activities": 538
+        },
+        "Leishmania major": {
+          "targets": 15,
+          "activities": 381
+        },
+        "Leishmania infantum": {
+          "targets": 5,
+          "activities": 943
+        },
+        "Schistosoma mansoni": {
+          "targets": 12,
+          "activities": 2234
+        }
+      }
+    },
+    "approved_drugs": {
+      "ok": true,
+      "duration_s": 0.3,
+      "at": "2026-10-17T17:46:23+00:00",
+      "result": {
+        "approved_molecules": 4225,
+        "truncated": false
+      }
+    },
+    "uniprot_proteomes": {
+      "ok": true,
+      "duration_s": 20.2,
+      "at": "2026-10-17T17:46:44+00:00",
+      "result": {
+        "Trypanosoma cruzi": 12000,
+        "Trypanosoma brucei": 8588,
+        "Leishmania major": 8039,
+        "Leishmania infantum": 8045,
+        "Schistosoma mansoni": 10771
+      }
+    },
+    "trials_latam": {
+      "ok": true,
+      "duration_s": 2.4,
+      "at": "2026-10-17T17:46:47+00:00",
+      "result": {
+        "Chagas Disease": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Chagas+Disease&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown param",
+        "Leishmaniasis": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Leishmaniasis&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown parame",
+        "Schistosomiasis": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Schistosomiasis&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown para",
+        "Dengue": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Dengue&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown parameter",
+        "Tuberculosis": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Tuberculosis&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown paramet",
+        "Malaria": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Malaria&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown parameter",
+        "Zika Virus Infection": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Zika+Virus+Infection&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown",
+        "Diabetes Mellitus": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Diabetes+Mellitus&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown pa",
+        "Breast Neoplasms": "error: RuntimeError: GET https://clinicaltrials.gov/api/v2/studies?condition=Breast+Neoplasms&countTotal=true&pageSize=1 -> HTTP 400: `condition` is unknown par"
+      }
+    },
+    "gnomad_pharmacogenes": {
+      "ok": true,
+      "duration_s": 0.5,
+      "at": "2026-10-17T17:46:48+00:00",
+      "result": {
+        "TPMT": 2,
+        "CYP2D6": 2,
+        "CYP2C19": 2,
+        "CYP3A5": 2,
+        "DPYD": 2,
+        "yielded": true
+      }
+    },
+    "esm_parasite_targets": {
+      "ok": true,
+      "duration_s": 1.1,
+      "at": "2026-10-17T17:16:45+00:00",
+      "result": {
+        "accessions": 61,
+        "sequences": 59,
+        "embedded_this_pass": 59,
+        "unmapped_or_skipped": 2
+      }
+    }
+  },
+  "last_sweep": {
+    "at": "2026-10-17T18:16:22+00:00",
+    "jobs": [
+      "chembl_parasites",
+      "approved_drugs",
+      "uniprot_proteomes",
+      "pharmacogene_panel",
+      "trials_latam",
+      "gnomad_pharmacogenes",
+      "esm_parasite_targets"
+    ],
+    "duration_s": 0.2,
+    "load_at_start": 8.17
+  }
+}

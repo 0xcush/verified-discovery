@@ -1,0 +1,29 @@
+{
+  "slug": "gnomad-call-set-confound",
+  "written_at": "2026-10-17T14:30:00Z",
+  "worker_model": "composer",
+  "hypothesis": "Pooling gnomAD v4 exome-preferred missense rows across CPIC pharmacogenes does not materially shift the panel mean amr–nfe allele-frequency contrast away from the contrast computed on exome call-set rows alone. Falsifiable form: let Δ = mean(d_pooled) − mean(d_exome), where d is AF_amr − AF_nfe on a variant with AN_amr > 0 and AN_nfe > 0 in the relevant call set; H0 is Δ = 0. The hypothesis is rejected if the 95% variant-clustered bootstrap interval of Δ excludes 0.",
+  "primary_metric": "Δ_pool_minus_exome = mean(d_pooled) − mean(d_exome) over canonical missense variants in the CPIC gene panel with per-call-set quality filters (AN_amr ≥ 1000 and AN_nfe ≥ 1000 in each call set used). d_pooled uses the missense_table rule (exome counts when present, otherwise genome). d_exome uses exome counts only. Units: allele-frequency points (proportion). Interval: percentile bootstrap with cluster = variant_id, n_boot = 2000, seed = 20261017.",
+  "secondary_metrics": [
+    "Δ_pool_minus_genome = mean(d_pooled) − mean(d_genome) on variants with valid genome counts",
+    "mean(d_pooled), mean(d_exome), and mean(d_genome) each with a 95% variant-clustered bootstrap interval",
+    "n_sign_flips among variants with both exome and genome contrasts defined, where sign(d_exome) ≠ sign(d_genome)",
+    "fraction of genes whose gene-level mean d_pooled and mean d_exome differ in sign"
+  ],
+  "null_model": "Δ = 0: the exome-preferred pooling rule does not change the panel mean ancestry contrast because almost all variants are exome-sourced and exome versus genome rows contribute similarly to amr–nfe differences. A non-zero Δ indicates the mixed call-set denominator shifts the aggregate contrast even when within-variant amr–nfe comparisons are valid.",
+  "decision_rule": "Primary: if the 95% variant-clustered bootstrap interval for Δ_pool_minus_exome excludes 0, conclude pooling shifts the panel mean contrast and report direction. If the interval includes 0, conclude the data are consistent with H0 at this resolution. Status is completed if at least 500 variants enter mean(d_pooled) across at least 10 genes; otherwise inconclusive. Sign-flip counts are descriptive and do not change status.",
+  "planned_sensitivity": [
+    "Drop genome-only rows (exome call set only for the pooled estimator): recompute Δ_pool_minus_exome restricting d_pooled to variants with exome data. Holds if the primary interval-exclusion conclusion (excludes 0 or not) matches the primary analysis.",
+    "Keep full pooled panel including genome-only variants (primary specification). Holds by definition when it is the primary estimand.",
+    "Stricter depth floor AN_amr ≥ 5000 and AN_nfe ≥ 5000 in each call set. Holds if the primary interval-exclusion conclusion matches.",
+    "Gene-clustered bootstrap (resample genes instead of variants) for Δ_pool_minus_exome. Holds if the interval-exclusion conclusion matches the variant-clustered primary.",
+    "Triangulation — non-pharmacogene panel: repeat Δ_pool_minus_exome on BRCA1, BRCA2, TP53, NF1, RB1, MEN1, VHL, SDHB. Holds if the point estimate lies inside the CPIC panel’s 95% variant-clustered interval for the same estimand, or if both intervals exclude 0 with the same sign."
+  ],
+  "data_plan": "Gene panel (CPIC pharmacogenes, fixed): TPMT, CYP2D6, CYP2C19, CYP3A5, DPYD, NUDT15, G6PD, VKORC1, CYP2C9, SLCO1B1, UGT1A1, NAT2, CYP2B6, ABCB1. Triangulation panel: BRCA1, BRCA2, TP53, NF1, RB1, MEN1, VHL, SDHB. gnomAD GraphQL (https://gnomad.broadinstitute.org/api), dataset gnomad_r4, GRCh38, via bio.genomics.GnomAD.gene_variants and missense_table metadata; parse canonical-transcript missense variants with bio.genomics.parse_hgvsp. For each variant extract exome and genome population AC/AN for genetic-ancestry groups amr and nfe only; AF = AC/AN when AN > 0 else missing. Report missense_table meta fields n_unparsed_hgvsp, n_dropped_non_canonical, n_exome, n_genome, an_median_exome, an_median_genome, an_median_ratio per gene. Related work via latam.openalex.search_works (≥3 DOIs). Seed 20261017. Cache under data/cache/.",
+  "exclusions": [
+    "gnomAD amr is an admixed-American sample set, not a Latin American population; no pharmacogenomic risk claim for any country.",
+    "Variants without parseable single-residue HGVS protein change or not on the canonical transcript.",
+    "Variants with AN_amr = 0 or AN_nfe = 0 in the call set being used (af is None, not zero).",
+    "This is a methodological artefact question about call-set mixing, not a biological ancestry finding."
+  ]
+}

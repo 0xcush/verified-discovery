@@ -1,0 +1,17 @@
+[Unit]
+Description=bio: scheduler tick (route → bounded rescue → plan → detach research)
+OnFailure=bio-alert@%n.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/bio
+Environment=PATH=%h/.local/bin:%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=%h
+Environment=BIO_MAX_AGENTS=5
+Environment=BIO_TORCH_THREADS=1
+Environment=PYTHONUNBUFFERED=1
+# 25-minute deadline inside a 40-minute timeout. The 4h timeout killed this unit on
+# every start from 2026-10-16 22:21 UTC, before the improvement tail could run.
+ExecStart=%h/bio/.venv/bin/python %h/bio/orchestrator/cycle.py --workers 4 --min-pending 10 --deadline-min 25
+TimeoutStartSec=40min
+KillMode=mixed

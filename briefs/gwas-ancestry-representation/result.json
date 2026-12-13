@@ -1,0 +1,358 @@
+{
+  "slug": "gwas-ancestry-representation",
+  "question": "What share of GWAS Catalog studies report any Hispanic or Latin American ancestry sample, what share of total participants do those samples represent, and has either share changed across 2010-2025?",
+  "status": "completed",
+  "preregistered": true,
+  "exploratory": false,
+  "key_findings": [
+    {
+      "claim": "Share of GWAS Catalog trait accessions (2010-2025) with any Hispanic/Latin American-classified ancestry (pre-registered study-inclusion metric A)",
+      "value": 7.046,
+      "unit": "percent",
+      "ci": "[6.934, 7.159] 95% Wilson",
+      "n": 199020,
+      "method": "One row per Catalog study accession; Wilson binomial CI"
+    },
+    {
+      "claim": "Share of attributed participants with one trait accession per publication (largest participant denominator per pubmedId; single-label latam numerator)",
+      "value": 1.047,
+      "unit": "percent",
+      "ci": "[0.775, 1.366] 95% paper-cluster bootstrap",
+      "n": 7199,
+      "method": "De-duplicated per PubMed ID; bootstrap resamples papers (8669407/827837698)"
+    },
+    {
+      "claim": "Theil-Sen slope of annual accession-level study inclusion share (pre-registered H2), 2010-2025",
+      "value": 0.176,
+      "unit": "percentage points per year",
+      "ci": "[-0.1266, 0.4720] 95% year-block bootstrap",
+      "n": 16,
+      "method": "Theil-Sen slope, block bootstrap over 16 x-units, 5000 resamples"
+    },
+    {
+      "claim": "Share of PubMed-indexed publications with any Hispanic/Latin American ancestry on at least one trait accession",
+      "value": 10.696,
+      "unit": "percent",
+      "ci": "[10.003, 11.431] 95% Wilson",
+      "n": 7199,
+      "method": "One row per pubmedId; inclusive if any accession carries a latam label"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "GWAS Catalog API v2",
+        "query": "GET /studies (all pages, size=1000)",
+        "n_records": 231865,
+        "retrieved_at": "2026-10-17T05:45:00+00:00"
+      },
+      {
+        "name": "gnomAD GraphQL API",
+        "query": "gene_variants(HFE, gnomad_r4) exome population AN",
+        "n_records": 1,
+        "retrieved_at": "2026-10-17T05:45:00+00:00"
+      }
+    ],
+    "n_records_analysed": 199020,
+    "n_papers_analysed": 7199,
+    "datasets": [
+      {
+        "key": "gwas_catalog",
+        "title": "NHGRI-EBI GWAS Catalog",
+        "url": "https://www.ebi.ac.uk/gwas/api/v2",
+        "doi_display": "10.1093/nar/gkae1070",
+        "n_records": 199020
+      },
+      {
+        "key": "gnomad",
+        "title": "gnomAD v4 (GraphQL)",
+        "url": "https://gnomad.broadinstitute.org/api",
+        "doi_display": "10.1038/s41586-024-07398-1",
+        "n_records": 1353062
+      }
+    ],
+    "provenance": {
+      "gwas": {
+        "base": "https://www.ebi.ac.uk/gwas/api/v2",
+        "n_calls_live": 0,
+        "n_calls_cached": 232,
+        "n_urls": 232,
+        "first_retrieved": "2026-10-17T02:37:36+00:00",
+        "last_retrieved": "2026-10-17T02:47:16+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=0&size=1000",
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=1&size=1000",
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=2&size=1000",
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=3&size=1000",
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=4&size=1000"
+        ]
+      },
+      "gnomad": {
+        "base": "https://gnomad.broadinstitute.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 1,
+        "n_urls": 1,
+        "first_retrieved": "2026-10-16T19:08:48+00:00",
+        "last_retrieved": "2026-10-16T19:08:48+00:00",
+        "sample_urls": [
+          "https://gnomad.broadinstitute.org/api"
+        ]
+      }
+    },
+    "accession_level": {
+      "n_trait_accessions": 199020,
+      "study_inclusion_percent": 7.046,
+      "study_inclusion_wilson": "[6.934, 7.159]",
+      "participant_percent": 1.431,
+      "participant_bootstrap": "[1.381, 1.482]",
+      "latam_participant_sum": 181309393,
+      "total_participant_sum": 12671444011
+    },
+    "paper_level": {
+      "study_inclusion_percent": 10.696,
+      "study_inclusion_wilson": "[10.003, 11.431]",
+      "summed_trait_accession_participant_percent": 1.431,
+      "summed_trait_bootstrap": "[0.222, 3.280]",
+      "latam_participant_sum_summed": 181309393,
+      "total_participant_sum_summed": 12671444011
+    },
+    "participant_leverage": {
+      "dominant_pubmed_id": "39024449",
+      "dominant_latam_sum": 145369796,
+      "dominant_total_sum": 1979787636,
+      "dominant_n_trait_accessions": 7537,
+      "dominant_latam_fraction_of_numerator": 0.8018,
+      "leave_one_out_participant_percent": 0.336,
+      "leave_one_out_bootstrap": "[0.193, 0.618]"
+    },
+    "multilabel_inclusive_participant_percent": 2.446,
+    "trend_paper_inclusion_slope_pp_per_year": 0.5497,
+    "trend_paper_inclusion_ci": "[0.0067, 0.8368]",
+    "ancestry_strings_total": 261092,
+    "ancestry_strings_unparsed": 0,
+    "multi_ancestry_ambiguous_entries": 19120,
+    "unclassified_label_instances": 0,
+    "top_unclassified_labels": [],
+    "gnomad_amr_reference": {
+      "gene": "HFE",
+      "dataset": "gnomad_r4",
+      "an_amr": 44570,
+      "an_total": 1353062,
+      "amr_share": 0.0305964124946981,
+      "median_amr_share": 0.0305964124946981,
+      "reference_variant_amr_share": 0.03294010178395373,
+      "amr_share_min": 0.029307750894956592,
+      "amr_share_max": 0.04032756460988708,
+      "n_variants_ge_min_an": 1387,
+      "populations": {
+        "remaining": 56684,
+        "amr": 44570,
+        "fin": 53180,
+        "mid": 4582,
+        "nfe": 1014120,
+        "sas": 84114,
+        "asj": 25412,
+        "eas": 39210,
+        "afr": 31190
+      },
+      "variant_id": "6-26087372-C-A"
+    },
+    "annual_n_papers": {
+      "2010": 330,
+      "2011": 394,
+      "2012": 393,
+      "2013": 394,
+      "2014": 352,
+      "2015": 365,
+      "2016": 355,
+      "2017": 444,
+      "2018": 555,
+      "2019": 568,
+      "2020": 540,
+      "2021": 687,
+      "2022": 621,
+      "2023": 561,
+      "2024": 386,
+      "2025": 254
+    },
+    "annual_n_trait_accessions": {
+      "2010": 389,
+      "2011": 443,
+      "2012": 465,
+      "2013": 561,
+      "2014": 1023,
+      "2015": 800,
+      "2016": 1102,
+      "2017": 2450,
+      "2018": 6269,
+      "2019": 2568,
+      "2020": 3597,
+      "2021": 29272,
+      "2022": 33229,
+      "2023": 21186,
+      "2024": 33359,
+      "2025": 62307
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Summed trait-accession participant share (repeats sample-size fields across traits; paper-cluster bootstrap)",
+      "result": "participant 1.431% bootstrap [0.222, 3.280]; sums 181309393/12671444011; n_papers=7199",
+      "holds": true
+    },
+    {
+      "what": "Leave-one-paper-out participant share excluding PubMed 39024449 (VA Million Veteran Program deposition)",
+      "result": "participant 0.336% bootstrap [0.193, 0.618]; excluded paper supplied 80.2% of latam numerator",
+      "holds": true
+    },
+    {
+      "what": "Multi-label-inclusive participant attribution (upper bound: full count when any label is latam)",
+      "result": "participant share 2.446% (no interval; distinct-count estimand)",
+      "holds": true
+    },
+    {
+      "what": "Paper-level annual inclusion trend (exploratory; not pre-registered H2 unit), 2010-2025",
+      "result": "Theil-Sen 0.5497 pp/yr [0.0067, 0.8368]",
+      "holds": true
+    },
+    {
+      "what": "Paper-level inclusion trend excluding publication year 2025",
+      "result": "Theil-Sen 0.5167 pp/yr [-0.1064, 0.8658]",
+      "holds": false
+    },
+    {
+      "what": "Paper-level inclusion trend 2010-2020 (pre-2021 deposition spike)",
+      "result": "Theil-Sen 0.8658 pp/yr [0.4890, 1.7599]",
+      "holds": true
+    },
+    {
+      "what": "Papers with >1000 total attributed participants (aggregated counts)",
+      "result": "paper inclusion 11.161% Wilson [10.403, 11.967]; participant share 1.431% bootstrap [0.220, 3.347]; n_papers=6236",
+      "holds": true
+    },
+    {
+      "what": "Discovery vs replication ancestry fields (accessions with non-empty field only; empty replication on remaining accessions reported separately)",
+      "result": "discovery accession inclusion 5.633% [5.533, 5.735] participant 1.396% [1.347, 1.445]; replication accession inclusion 22.412% [21.860, 22.973] participant 2.462% [2.014, 2.973]; empty replication field on 177460/199020 accessions (89.17%)",
+      "holds": true
+    },
+    {
+      "what": "Triangulation (pre-registered rule on primary participant share): one accession per paper vs median gnomAD v4 HFE exome AMR across 1387 variants with AN>=1e6",
+      "result": "GWAS 1.047% [0.775, 1.366] vs gnomAD median AMR 3.060% (range 2.931 to 4.033%)",
+      "holds": true
+    },
+    {
+      "what": "Triangulation using pre-registered reference variant 6-26087372-C-A AN_amr/AN_total (not median across locus)",
+      "result": "GWAS 1.047% [0.775, 1.366] vs gnomAD reference variant AMR 3.294%",
+      "holds": true
+    },
+    {
+      "what": "Trait accessions with associationCount > 0 (non-summary-statistic rows)",
+      "result": "accession inclusion 9.240% Wilson [9.029, 9.455]; participant share 1.840% bootstrap [1.748, 1.937]; n=71070",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "Counts are GWAS Catalog deposition records with publication dates 2010-2025, not all genotyping conducted in Latin America; absence from the Catalog is not evidence of absence.",
+    "Primary participant metric uses one trait accession per PubMed ID (7199 papers for 199020 trait accessions); summed accession fields still repeat cohort sizes \u2014 PubMed 39024449 alone contributes 80.2% of the summed latam numerator.",
+    "Ancestry strings are semi-structured: multi-ancestry entries with one leading count do not support latam attribution to the numerator, so only single-label rows enter the latam participant sum; all numeric entries including 19120 multi-label rows enter the denominator total.",
+    "0 of 261092 ancestry strings did not match the numeric-prefix parser; 0 single-label instances used labels outside the pre-registered known-non-LatAm vocabulary (reported in data.top_unclassified_labels).",
+    "gnomAD 'amr' (admixed American) is a reference-panel label, not a national Latin American population; triangulation is directional only."
+  ],
+  "confidence": 0.59,
+  "figures": [
+    {
+      "file": "figures/annual_study_share.png",
+      "caption": "Annual fraction of publications with any Hispanic/Latin American ancestry label (Wilson 95% CI)."
+    },
+    {
+      "file": "figures/annual_participant_share.png",
+      "caption": "Annual paper-level participant share with paper-cluster bootstrap 95% CI."
+    },
+    {
+      "file": "figures/gnomad_triangulation.png",
+      "caption": "Primary GWAS participant share (one accession per paper) vs median gnomAD v4 HFE exome AMR share (min\u2013max whiskers on gnomAD bar)."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CU",
+    "DO",
+    "HT",
+    "JM",
+    "PR",
+    "TT",
+    "CO",
+    "VE",
+    "GY",
+    "SR",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1186/s13059-018-1396-2",
+      "title": "A standardized framework for representation of ancestry data in genomics studies, with application to the NHGRI-EBI GWAS Catalog",
+      "year": 2018,
+      "authors": null,
+      "relevance": "Defines how ancestry should be reported in genomics studies; motivates measuring Catalog adherence."
+    },
+    {
+      "doi": "10.1093/nar/gkae1070",
+      "title": "The NHGRI-EBI GWAS Catalog: standards for reusability, sustainability and diversity",
+      "year": 2024,
+      "authors": null,
+      "relevance": "Cerezo et al. describe Catalog scope and diversity goals; our counts are trait accessions deposited in this knowledgebase."
+    },
+    {
+      "doi": "10.1038/ncomms10815",
+      "title": "A genome-wide association scan in admixed Latin Americans identifies loci influencing facial and scalp hair features",
+      "year": 2016,
+      "authors": null,
+      "relevance": "Example of GWAS conducted in admixed Latin American cohorts outside Catalog summary statistics alone."
+    },
+    {
+      "doi": "10.1093/nar/gkac1010",
+      "title": "The NHGRI-EBI GWAS Catalog: knowledgebase and deposition resource",
+      "year": 2022,
+      "authors": null,
+      "relevance": "Documents Catalog deposition practice; complements Cerezo et al. on how ancestry metadata enter the knowledgebase."
+    }
+  ],
+  "capability_gaps": [],
+  "runtime_s": 78.4,
+  "model": "composer-2.5",
+  "capsule": {
+    "git_commit": "f71650a",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T05:45:00+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "5dd86b6c469d02120051f3780959bfe8d49ad1f6b02e47c24c4bd72fd823e18f"
+  },
+  "decision": {
+    "h2_trend_detectable_study_share": false,
+    "h2_note": "Pre-registered H2 uses accession-level annual inclusion; CI includes zero \u2014 not falsified. Paper-level exploratory slope may exclude zero over 2010-2025 only.",
+    "gnomad_triangulation_holds": true
+  }
+}

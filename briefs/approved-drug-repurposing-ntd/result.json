@@ -1,0 +1,1019 @@
+{
+  "slug": "approved-drug-repurposing-ntd",
+  "question": "Which already-approved drugs have reported antiparasitic activity, and how many are in disease-specific trials?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Proportion of promiscuity-screened approved antiparasitic-active candidates with \u22651 interventional ClinicalTrials.gov registration for Chagas disease or leishmaniasis",
+      "value": 0.23809523809523808,
+      "unit": "proportion",
+      "ci": "[0.1063, 0.4509] 95%",
+      "n": 21,
+      "method": "Wilson score interval (primary)",
+      "k": 5,
+      "ci_lo": 0.10628013022636468,
+      "ci_hi": 0.4509117368295075,
+      "holds_below_half": true,
+      "holds_above_half": false
+    },
+    {
+      "claim": "Distinct approved (max_phase 4) parent compounds with antiparasitic pChEMBL \u2265 6 after promiscuity exclusion",
+      "value": 21.0,
+      "unit": "compounds",
+      "n": 21,
+      "method": "Exact count among analysed parent compounds (distinct-item count; no bootstrap interval)"
+    },
+    {
+      "claim": "Median of per-drug median antiparasitic pChEMBL across screened approved candidates",
+      "value": 6.7,
+      "unit": "pChEMBL",
+      "ci": "[6.3500, 7.0300] 95%",
+      "n": 21,
+      "method": "Cluster bootstrap on parent compounds (4000 resamples, seed 20261017)"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL activities",
+        "query": "target_organism in T.cruzi/Leishmania strings, pchembl>=6.0",
+        "n_records": 8036,
+        "retrieved_at": "2026-10-17T02:44:11+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov",
+        "query": "INTERVENTIONAL \u00d7 (Chagas Disease OR Leishmaniasis) \u00d7 intervention name",
+        "n_records": 21,
+        "retrieved_at": "2026-10-17T02:44:11+00:00"
+      }
+    ],
+    "n_records_analysed": 8036,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL (ChEMBL_37)",
+        "version": "ChEMBL_37",
+        "url": "https://www.ebi.ac.uk/chembl/",
+        "doi_display": "10.6019/CHEMBL",
+        "n_records": 8036
+      },
+      {
+        "key": "clinicaltrials",
+        "title": "ClinicalTrials.gov API v2",
+        "version": "v2",
+        "url": "https://clinicaltrials.gov/api/v2",
+        "n_records": 21
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC REST API",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_records": 2630
+      }
+    ],
+    "provenance": {
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 133,
+        "n_urls": 133,
+        "first_retrieved": "2026-10-16T18:29:31+00:00",
+        "last_retrieved": "2026-10-17T02:42:36+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/status.json",
+          "https://www.ebi.ac.uk/chembl/api/data/target/search.json?limit=1000&offset=0&q=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/target/search.json?limit=1000&offset=0&q=Leishmania",
+          "https://www.ebi.ac.uk/chembl/api/data/molecule.json?limit=1000&max_phase=4&offset=0&only=molecule_chembl_id%2Cmax_phase%2Cmolecule_hierarchy%2Cpref_name%2Cmolecule_synonyms",
+          "https://www.ebi.ac.uk/chembl/api/data/molecule.json?limit=1000&max_phase=4&offset=1000&only=molecule_chembl_id%2Cmax_phase%2Cmolecule_hierarchy%2Cpref_name%2Cmolecule_synonyms"
+        ]
+      },
+      "trials": {
+        "base": "https://clinicaltrials.gov/api/v2",
+        "n_calls_live": 0,
+        "n_calls_cached": 96,
+        "n_urls": 96,
+        "first_retrieved": "2026-10-17T02:42:36+00:00",
+        "last_retrieved": "2026-10-17T02:42:51+00:00",
+        "sample_urls": [
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL&pageSize=1&query.cond=Chagas+Disease&query.intr=PAROMOMYCIN",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL&pageSize=1&query.cond=Leishmaniasis&query.intr=PAROMOMYCIN",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL&pageSize=1&query.cond=Chagas+Disease&query.intr=ZOLEDRONIC+ACID+ANHYDROUS",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL&pageSize=1&query.cond=Leishmaniasis&query.intr=ZOLEDRONIC+ACID+ANHYDROUS",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL&pageSize=1&query.cond=Chagas+Disease&query.intr=DELAMANID"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 5,
+        "n_urls": 5,
+        "first_retrieved": "2026-10-17T02:43:09+00:00",
+        "last_retrieved": "2026-10-17T02:43:11+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22PAROMOMYCIN%22%29+AND+%28trypanosoma+OR+leishmania%29+AND+%28SRC%3AMED%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22ZOLEDRONIC+ACID+ANHYDROUS%22%29+AND+%28trypanosoma+OR+leishmania%29+AND+%28SRC%3AMED%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22DELAMANID%22%29+AND+%28trypanosoma+OR+leishmania%29+AND+%28SRC%3AMED%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22BIFONAZOLE%22%29+AND+%28trypanosoma+OR+leishmania%29+AND+%28SRC%3AMED%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22RISEDRONIC+ACID%22%29+AND+%28trypanosoma+OR+leishmania%29+AND+%28SRC%3AMED%29"
+        ]
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Potency threshold pChEMBL >= 7 instead of >= 6",
+      "result": "k=5/11 registered; Wilson 95% CI [0.2127, 0.7199] on proportion",
+      "holds": false
+    },
+    {
+      "what": "Functional assays only (assay_type F)",
+      "result": "k=5/16 registered; Wilson 95% CI [0.1416, 0.5560] on proportion",
+      "holds": false
+    },
+    {
+      "what": "Europe PMC publication counts for top five candidates by median pChEMBL",
+      "result": "4/5 top candidates have \u22651 MED-indexed paper mentioning the drug with trypanosoma or leishmania; median count 40",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "ChEMBL records published bioactivity only; absence of activity is not evidence of inactivity.",
+    "Promiscuity screen removed 23 compounds above 10 targets at pChEMBL \u2265 6.0; uncached promiscuity calls may miss rare frequent hitters.",
+    "Trial matching uses ChEMBL preferred names against ClinicalTrials.gov intervention free text; salts, brands and spelling variants are missed.",
+    "Target-organism filters include molecular targets and phenotypic formats; confidence_score was not used because whole-organism assays legitimately score 1.",
+    "Activity pull used 26 organism strings; assays annotated only at assay_organism without a matching target_organism are excluded."
+  ],
+  "confidence": 0.72,
+  "figures": [
+    {
+      "file": "figures/fig1_potency_top_candidates.png",
+      "caption": "Top approved candidates by median antiparasitic pChEMBL; colour indicates ClinicalTrials.gov registration."
+    },
+    {
+      "file": "figures/fig2_trial_gap.png",
+      "caption": "Count of screened candidates with versus without a matching interventional trial registration."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "EC",
+    "MX",
+    "PE",
+    "PY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1038/nrmicro.2016.193",
+      "title": "Anti-trypanosomatid drug discovery: an ongoing challenge and a continuing need",
+      "year": 2017,
+      "authors": null,
+      "relevance": "Reviews anti-trypanosomatid chemistry and the clinical translation gap repurposing could shorten."
+    },
+    {
+      "doi": "10.1016/j.ijpddr.2014.02.002",
+      "title": "Drug repurposing and human parasitic protozoan diseases",
+      "year": 2014,
+      "authors": [
+        "Katherine T. Andrews",
+        "Gillian M. Fisher",
+        "Tina S. Skinner\u2010Adams"
+      ],
+      "relevance": "Frames repurposing approved medicines for protozoan NTDs, the same opportunity this brief quantifies in ChEMBL."
+    },
+    {
+      "doi": "10.1371/journal.pone.0135556",
+      "title": "Antiprotozoal Activity Profiling of Approved Drugs: A Starting Point toward Drug Repositioning",
+      "year": 2015,
+      "authors": [
+        "Marcel Kaiser",
+        "Pascal M\u00e4ser",
+        "Leela Pavan Tadoori",
+        "Jean\u2010Robert Ioset"
+      ],
+      "relevance": "Screens approved drugs for antiprotozoal activity, directly parallel to the ChEMBL potency filter used here."
+    },
+    {
+      "doi": "10.1016/j.ijpddr.2019.05.002",
+      "title": "Novel chemical starting points for drug discovery in leishmaniasis and Chagas disease",
+      "year": 2019,
+      "authors": null,
+      "relevance": "Reports phenotypic antiparasitic starting points, the assay layer this brief mines in ChEMBL."
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "53ae27d",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T02:44:14+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "3536a45743dd470b424f36d81f39470fca3b66a7d98d45117228d8774f97c97e"
+  },
+  "runtime_s": 3.0,
+  "model": "composer",
+  "chembl_version": "ChEMBL_37",
+  "chembl_release_date": "2026-05-01",
+  "prereg_hypothesis": "Among ChEMBL max_phase 4 (approved) parent compounds with at least one reported activity at pChEMBL >= 6 against Trypanosoma cruzi or Leishmania target organisms, fewer than half are registered in ClinicalTrials.gov interventional studies for Chagas disease or leishmaniasis.",
+  "decision_rule": "Support the hypothesis when the two-sided Wilson 95% interval for the trial-registration proportion lies entirely below 0.5; falsify when it lies entirely above 0.5; otherwise inconclusive on the gap.",
+  "parameters": {
+    "pchembl_min": 6.0,
+    "pchembl_sensitivity": 7.0,
+    "promiscuity_targets": 10,
+    "seed": 20261017,
+    "n_bootstrap": 4000
+  },
+  "cohort": {
+    "n_organism_strings": 26,
+    "n_activity_rows": 8036,
+    "n_approved_before_promiscuity": 44,
+    "n_promiscuous_removed": 23,
+    "n_candidates": 21,
+    "organism_resolution": {
+      "tc": {
+        "query": "Trypanosoma cruzi",
+        "n_search_hits": 30,
+        "n_search_total": 30,
+        "n_dropped_other_organism": 10,
+        "organisms": {
+          "Trypanosoma cruzi": [
+            "CHEMBL1163130",
+            "CHEMBL1681621",
+            "CHEMBL3108659",
+            "CHEMBL3563",
+            "CHEMBL368",
+            "CHEMBL3988589",
+            "CHEMBL4105902",
+            "CHEMBL4151",
+            "CHEMBL4295536",
+            "CHEMBL4295611",
+            "CHEMBL4495551",
+            "CHEMBL4523319",
+            "CHEMBL4662930",
+            "CHEMBL4752",
+            "CHEMBL5126",
+            "CHEMBL5131",
+            "CHEMBL5833",
+            "CHEMBL5834",
+            "CHEMBL5926",
+            "CHEMBL6196084"
+          ]
+        },
+        "n_organism_strings": 1,
+        "n_targets": 20
+      },
+      "le": {
+        "query": "Leishmania",
+        "n_search_hits": 60,
+        "n_search_total": 60,
+        "n_dropped_other_organism": 0,
+        "organisms": {
+          "Leishmania": [
+            "CHEMBL2366686",
+            "CHEMBL4879388"
+          ],
+          "Leishmania aethiopica": [
+            "CHEMBL612651"
+          ],
+          "Leishmania amazonensis": [
+            "CHEMBL1944500",
+            "CHEMBL3108635",
+            "CHEMBL612877"
+          ],
+          "Leishmania aristidesi": [
+            "CHEMBL613211"
+          ],
+          "Leishmania braziliensis": [
+            "CHEMBL612878"
+          ],
+          "Leishmania chagasi": [
+            "CHEMBL612790"
+          ],
+          "Leishmania donovani": [
+            "CHEMBL2176840",
+            "CHEMBL3186",
+            "CHEMBL367",
+            "CHEMBL3693",
+            "CHEMBL4751",
+            "CHEMBL6192"
+          ],
+          "Leishmania donovani (strain BPK282A1)": [
+            "CHEMBL4105741",
+            "CHEMBL4296305",
+            "CHEMBL4296319",
+            "CHEMBL4662923"
+          ],
+          "Leishmania donovani donovani": [
+            "CHEMBL613212",
+            "CHEMBL6193"
+          ],
+          "Leishmania enriettii": [
+            "CHEMBL612792"
+          ],
+          "Leishmania garnhami": [
+            "CHEMBL613213"
+          ],
+          "Leishmania guyanensis": [
+            "CHEMBL612793"
+          ],
+          "Leishmania infantum": [
+            "CHEMBL1944501",
+            "CHEMBL2311240",
+            "CHEMBL4295531",
+            "CHEMBL4662927",
+            "CHEMBL612848"
+          ],
+          "Leishmania major": [
+            "CHEMBL1741202",
+            "CHEMBL1949483",
+            "CHEMBL2150832",
+            "CHEMBL2150834",
+            "CHEMBL2169723",
+            "CHEMBL2169733",
+            "CHEMBL2311227",
+            "CHEMBL4295561",
+            "CHEMBL4295583",
+            "CHEMBL4295843",
+            "CHEMBL4418",
+            "CHEMBL4614",
+            "CHEMBL5223",
+            "CHEMBL612879",
+            "CHEMBL6194"
+          ],
+          "Leishmania martiniquensis": [
+            "CHEMBL4630669"
+          ],
+          "Leishmania mexicana": [
+            "CHEMBL3431938",
+            "CHEMBL3821",
+            "CHEMBL4137",
+            "CHEMBL4509",
+            "CHEMBL5149",
+            "CHEMBL612880"
+          ],
+          "Leishmania mexicana mexicana": [
+            "CHEMBL613214"
+          ],
+          "Leishmania mexicana venezuelensis": [
+            "CHEMBL612913"
+          ],
+          "Leishmania orientalis": [
+            "CHEMBL4630671"
+          ],
+          "Leishmania panamensis": [
+            "CHEMBL612882"
+          ],
+          "Leishmania peruviana": [
+            "CHEMBL613215"
+          ],
+          "Leishmania pifanoi": [
+            "CHEMBL612914"
+          ],
+          "Leishmania sp.": [
+            "CHEMBL612241"
+          ],
+          "Leishmania tarentolae": [
+            "CHEMBL612915"
+          ],
+          "Leishmania tropica": [
+            "CHEMBL612881"
+          ]
+        },
+        "n_organism_strings": 25,
+        "n_targets": 60
+      }
+    },
+    "phase_meta": {
+      "n_molecules_returned": 4225,
+      "total_count": 4225,
+      "n_ids": 4225
+    }
+  },
+  "tables": {
+    "top_candidates": [
+      {
+        "chembl_id": "CHEMBL370143",
+        "name": "PAROMOMYCIN",
+        "median_pchembl": 8.225000000000001,
+        "n_activities": 2,
+        "n_documents": 1,
+        "in_trial": true
+      },
+      {
+        "chembl_id": "CHEMBL924",
+        "name": "ZOLEDRONIC ACID ANHYDROUS",
+        "median_pchembl": 7.96,
+        "n_activities": 3,
+        "n_documents": 3,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL218650",
+        "name": "DELAMANID",
+        "median_pchembl": 7.9399999999999995,
+        "n_activities": 4,
+        "n_documents": 3,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL277535",
+        "name": "BIFONAZOLE",
+        "median_pchembl": 7.605,
+        "n_activities": 2,
+        "n_documents": 2,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL923",
+        "name": "RISEDRONIC ACID",
+        "median_pchembl": 7.57,
+        "n_activities": 7,
+        "n_documents": 6,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL1200438",
+        "name": "TIOCONAZOLE",
+        "median_pchembl": 7.19,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL870",
+        "name": "ALENDRONIC ACID",
+        "median_pchembl": 7.029999999999999,
+        "n_activities": 2,
+        "n_documents": 2,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL638",
+        "name": "VORICONAZOLE",
+        "median_pchembl": 7.01,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": true
+      },
+      {
+        "chembl_id": "CHEMBL1366",
+        "name": "AURANOFIN",
+        "median_pchembl": 6.96,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL834",
+        "name": "PAMIDRONIC ACID",
+        "median_pchembl": 6.72,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL1256841",
+        "name": "NIALAMIDE",
+        "median_pchembl": 6.7,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL1103",
+        "name": "FURAZOLIDONE",
+        "median_pchembl": 6.47,
+        "n_activities": 5,
+        "n_documents": 3,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL1714574",
+        "name": "TERCONAZOLE",
+        "median_pchembl": 6.4,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL290960",
+        "name": "NIFURTIMOX",
+        "median_pchembl": 6.35,
+        "n_activities": 21,
+        "n_documents": 20,
+        "in_trial": true
+      },
+      {
+        "chembl_id": "CHEMBL125",
+        "name": "MILTEFOSINE",
+        "median_pchembl": 6.35,
+        "n_activities": 107,
+        "n_documents": 100,
+        "in_trial": true
+      },
+      {
+        "chembl_id": "CHEMBL110",
+        "name": "BENZNIDAZOLE",
+        "median_pchembl": 6.22,
+        "n_activities": 27,
+        "n_documents": 26,
+        "in_trial": true
+      },
+      {
+        "chembl_id": "CHEMBL311498",
+        "name": "CIANIDANOL",
+        "median_pchembl": 6.22,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL459",
+        "name": "METHYLDOPA",
+        "median_pchembl": 6.1,
+        "n_activities": 2,
+        "n_documents": 1,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL682",
+        "name": "AMODIAQUINE",
+        "median_pchembl": 6.02,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": false
+      },
+      {
+        "chembl_id": "CHEMBL1292",
+        "name": "CLOFAZIMINE",
+        "median_pchembl": 6.02,
+        "n_activities": 1,
+        "n_documents": 1,
+        "in_trial": false
+      }
+    ],
+    "epmc_top5": [
+      {
+        "name": "PAROMOMYCIN",
+        "n_papers": 2469
+      },
+      {
+        "name": "ZOLEDRONIC ACID ANHYDROUS",
+        "n_papers": 0
+      },
+      {
+        "name": "DELAMANID",
+        "n_papers": 102
+      },
+      {
+        "name": "BIFONAZOLE",
+        "n_papers": 40
+      },
+      {
+        "name": "RISEDRONIC ACID",
+        "n_papers": 19
+      }
+    ],
+    "trial_detail": [
+      {
+        "chembl_id": "CHEMBL370143",
+        "name": "PAROMOMYCIN",
+        "registered": true,
+        "n_chagas": 0,
+        "n_leish": 26,
+        "n_activities": 2,
+        "n_documents": 1,
+        "n_assays": 2,
+        "median_pchembl": 8.225000000000001,
+        "max_pchembl": 8.3,
+        "organisms": {
+          "Leishmania donovani": 2
+        },
+        "assay_types": {
+          "F": 2
+        }
+      },
+      {
+        "chembl_id": "CHEMBL924",
+        "name": "ZOLEDRONIC ACID ANHYDROUS",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 3,
+        "n_documents": 3,
+        "n_assays": 3,
+        "median_pchembl": 7.96,
+        "max_pchembl": 8.0,
+        "organisms": {
+          "Leishmania donovani": 2,
+          "Leishmania major": 1
+        },
+        "assay_types": {
+          "B": 3
+        }
+      },
+      {
+        "chembl_id": "CHEMBL218650",
+        "name": "DELAMANID",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 4,
+        "n_documents": 3,
+        "n_assays": 4,
+        "median_pchembl": 7.9399999999999995,
+        "max_pchembl": 9.92,
+        "organisms": {
+          "Trypanosoma cruzi": 1,
+          "Leishmania donovani": 3
+        },
+        "assay_types": {
+          "F": 4
+        }
+      },
+      {
+        "chembl_id": "CHEMBL277535",
+        "name": "BIFONAZOLE",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 2,
+        "n_documents": 2,
+        "n_assays": 2,
+        "median_pchembl": 7.605,
+        "max_pchembl": 8.52,
+        "organisms": {
+          "Trypanosoma cruzi": 2
+        },
+        "assay_types": {
+          "F": 2
+        }
+      },
+      {
+        "chembl_id": "CHEMBL923",
+        "name": "RISEDRONIC ACID",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 7,
+        "n_documents": 6,
+        "n_assays": 6,
+        "median_pchembl": 7.57,
+        "max_pchembl": 7.8,
+        "organisms": {
+          "Trypanosoma cruzi": 2,
+          "Leishmania donovani": 4,
+          "Leishmania major": 1
+        },
+        "assay_types": {
+          "B": 7
+        }
+      },
+      {
+        "chembl_id": "CHEMBL1200438",
+        "name": "TIOCONAZOLE",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 7.19,
+        "max_pchembl": 7.19,
+        "organisms": {
+          "Trypanosoma cruzi": 1
+        },
+        "assay_types": {
+          "F": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL870",
+        "name": "ALENDRONIC ACID",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 2,
+        "n_documents": 2,
+        "n_assays": 2,
+        "median_pchembl": 7.029999999999999,
+        "max_pchembl": 7.04,
+        "organisms": {
+          "Leishmania donovani": 1,
+          "Leishmania major": 1
+        },
+        "assay_types": {
+          "B": 2
+        }
+      },
+      {
+        "chembl_id": "CHEMBL638",
+        "name": "VORICONAZOLE",
+        "registered": true,
+        "n_chagas": 0,
+        "n_leish": 1,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 7.01,
+        "max_pchembl": 7.01,
+        "organisms": {
+          "Trypanosoma cruzi": 1
+        },
+        "assay_types": {
+          "F": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL1366",
+        "name": "AURANOFIN",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 6.96,
+        "max_pchembl": 6.96,
+        "organisms": {
+          "Leishmania donovani": 1
+        },
+        "assay_types": {
+          "F": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL834",
+        "name": "PAMIDRONIC ACID",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 6.72,
+        "max_pchembl": 6.72,
+        "organisms": {
+          "Leishmania donovani": 1
+        },
+        "assay_types": {
+          "B": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL1256841",
+        "name": "NIALAMIDE",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 6.7,
+        "max_pchembl": 6.7,
+        "organisms": {
+          "Trypanosoma cruzi": 1
+        },
+        "assay_types": {
+          "F": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL1103",
+        "name": "FURAZOLIDONE",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 5,
+        "n_documents": 3,
+        "n_assays": 5,
+        "median_pchembl": 6.47,
+        "max_pchembl": 6.55,
+        "organisms": {
+          "Trypanosoma cruzi": 1,
+          "Leishmania donovani": 2,
+          "Leishmania major": 2
+        },
+        "assay_types": {
+          "F": 5
+        }
+      },
+      {
+        "chembl_id": "CHEMBL1714574",
+        "name": "TERCONAZOLE",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 6.4,
+        "max_pchembl": 6.4,
+        "organisms": {
+          "Trypanosoma cruzi": 1
+        },
+        "assay_types": {
+          "F": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL290960",
+        "name": "NIFURTIMOX",
+        "registered": true,
+        "n_chagas": 8,
+        "n_leish": 0,
+        "n_activities": 21,
+        "n_documents": 20,
+        "n_assays": 21,
+        "median_pchembl": 6.35,
+        "max_pchembl": 8.4,
+        "organisms": {
+          "Trypanosoma cruzi": 17,
+          "Leishmania amazonensis": 1,
+          "Leishmania donovani": 3
+        },
+        "assay_types": {
+          "F": 21
+        }
+      },
+      {
+        "chembl_id": "CHEMBL125",
+        "name": "MILTEFOSINE",
+        "registered": true,
+        "n_chagas": 0,
+        "n_leish": 41,
+        "n_activities": 107,
+        "n_documents": 100,
+        "n_assays": 107,
+        "median_pchembl": 6.35,
+        "max_pchembl": 9.57,
+        "organisms": {
+          "Trypanosoma cruzi": 1,
+          "Leishmania amazonensis": 3,
+          "Leishmania braziliensis": 2,
+          "Leishmania donovani": 86,
+          "Leishmania infantum": 15
+        },
+        "assay_types": {
+          "F": 107
+        }
+      },
+      {
+        "chembl_id": "CHEMBL110",
+        "name": "BENZNIDAZOLE",
+        "registered": true,
+        "n_chagas": 19,
+        "n_leish": 0,
+        "n_activities": 27,
+        "n_documents": 26,
+        "n_assays": 27,
+        "median_pchembl": 6.22,
+        "max_pchembl": 10.4,
+        "organisms": {
+          "Trypanosoma cruzi": 27
+        },
+        "assay_types": {
+          "F": 27
+        }
+      },
+      {
+        "chembl_id": "CHEMBL311498",
+        "name": "CIANIDANOL",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 6.22,
+        "max_pchembl": 6.22,
+        "organisms": {
+          "Leishmania amazonensis": 1
+        },
+        "assay_types": {
+          "B": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL459",
+        "name": "METHYLDOPA",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 2,
+        "n_documents": 1,
+        "n_assays": 2,
+        "median_pchembl": 6.1,
+        "max_pchembl": 6.1,
+        "organisms": {
+          "Leishmania mexicana": 2
+        },
+        "assay_types": {
+          "F": 2
+        }
+      },
+      {
+        "chembl_id": "CHEMBL682",
+        "name": "AMODIAQUINE",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 6.02,
+        "max_pchembl": 6.02,
+        "organisms": {
+          "Leishmania amazonensis": 1
+        },
+        "assay_types": {
+          "F": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL1292",
+        "name": "CLOFAZIMINE",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 6.02,
+        "max_pchembl": 6.02,
+        "organisms": {
+          "Leishmania donovani": 1
+        },
+        "assay_types": {
+          "F": 1
+        }
+      },
+      {
+        "chembl_id": "CHEMBL1356238",
+        "name": "PYRITHIONE",
+        "registered": false,
+        "n_chagas": 0,
+        "n_leish": 0,
+        "n_activities": 1,
+        "n_documents": 1,
+        "n_assays": 1,
+        "median_pchembl": 6.0,
+        "max_pchembl": 6.0,
+        "organisms": {
+          "Trypanosoma cruzi": 1
+        },
+        "assay_types": {
+          "F": 1
+        }
+      }
+    ]
+  },
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": [],
+    "verified": [
+      {
+        "doi": "10.1038/nrmicro.2016.193",
+        "title": "Anti-trypanosomatid drug discovery: an ongoing challenge and a continuing need",
+        "year": 2017
+      },
+      {
+        "doi": "10.1016/j.ijpddr.2014.02.002",
+        "title": "Drug repurposing and human parasitic protozoan diseases",
+        "year": 2014
+      },
+      {
+        "doi": "10.1371/journal.pone.0135556",
+        "title": "Antiprotozoal Activity Profiling of Approved Drugs: A Starting Point toward Drug Repositioning",
+        "year": 2015
+      },
+      {
+        "doi": "10.1016/j.ijpddr.2019.05.002",
+        "title": "Novel chemical starting points for drug discovery in leishmaniasis and Chagas disease",
+        "year": 2019
+      }
+    ],
+    "unchecked": [],
+    "n_unchecked": 0
+  },
+  "primary_decision": {
+    "null": 0.5,
+    "supports_hypothesis": true,
+    "falsified": false
+  }
+}

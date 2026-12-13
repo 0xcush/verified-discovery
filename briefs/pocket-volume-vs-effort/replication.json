@@ -1,0 +1,12 @@
+{
+  "slug": "pocket-volume-vs-effort",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T08:26:09+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 5.32,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 370.0
+}

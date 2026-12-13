@@ -1,0 +1,82 @@
+{
+  "slug": "lionfish-caribbean-invasion",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The brief is transparent and reproducible, and the conservative `inconclusive` status is better calibrated than earlier overclaims. However, the pre-registered effort-null rate test is degenerate (null slope SD ~0), so the confirmatory decision rule for front advance is not valid as implemented. The post-hoc shift to exploratory level metrics is useful but does not fully rescue the primary pre-registered hypothesis test.",
+  "strengths": [
+    "Deterministic rerun reproduced the main analytical outputs (status, key findings, sensitivity outcomes, front series) in `_review`.",
+    "Record-bias handling improved materially: ABSENT records were explicitly excluded and a dataset-disjoint denominator was added.",
+    "Calibration is much better than typical: trend evidence is downgraded, exploratory claims are labeled, and limitations are extensive and specific."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The pre-registered null model used for the primary rate claim is structurally degenerate: `result.json.sensitivity` reports null slope SD = 0.0000 on both full and disjoint effort surfaces, while `decision_rules.front_advance_beyond_effort_formal_prereg` remains `true` (p=0.0000). This means the preregistered Monte-Carlo comparison no longer tests 'faster than effort' in a meaningful way.",
+      "fix": "Treat the pre-registered rate endpoint as failed/non-evaluable in confirmatory terms, and pre-register a boundary-robust effort-control statistic (e.g., occupancy/detection or effort-share trend) before rerunning the confirmatory test."
+    },
+    {
+      "severity": "major",
+      "text": "Trend direction is not robust to influential data sources: dropping the largest dataset flips slope sign to +0.129 deg/yr (CI crosses 0), and only 2/5 pre-registered sensitivity analyses hold. This makes the front-rate signal too fragile for even weak directional interpretation.",
+      "fix": "Move the rate question to explicitly exploratory status unless a redesigned model (using non-detections and source-robust estimands) yields consistent sign across planned sensitivities."
+    },
+    {
+      "severity": "minor",
+      "text": "Country first-detection outputs still contain known implausible pre-2008 dates (CO 2000, BZ 2004) and duplicate BZ 2004 entries; although flagged in text, these values remain in machine-readable first-detection outputs and can be misused downstream.",
+      "fix": "Add a curated/flagged first-detection field that excludes records failing chronology plausibility checks, while preserving raw values in a separate audit table."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Acceleration is not supported (dAIC 1.703; breakpoint 2014; post-pre slope CI includes 0).",
+      "verified": true,
+      "note": "Confirmed in rerun output and `result.json.key_findings[0]`."
+    },
+    {
+      "claim": "No robust southward trend is established despite a negative point estimate (-0.4404 deg/yr).",
+      "verified": true,
+      "note": "Supported by `result.json.key_findings[1]`, leave-one-out sign flip, and effort-adjusted CI crossing 0."
+    },
+    {
+      "claim": "The pre-registered front-advance decision rule is met.",
+      "verified": false,
+      "note": "Formally marked true in `decision_rules.front_advance_beyond_effort_formal_prereg`, but invalidated by the documented null degeneracy (SD ~0), so not a valid confirmatory pass."
+    },
+    {
+      "claim": "Exploratory level claim: median 2,188 reef-fish records/year south of the front on the dataset-disjoint surface.",
+      "verified": true,
+      "note": "Value and CI reproduce exactly in rerun and match `key_findings`/`effort_surfaces`."
+    },
+    {
+      "claim": "Brazil first GBIF detection year is 2014.",
+      "verified": true,
+      "note": "Matches `first_detection.BR.first_year` and related-work chronology."
+    }
+  ],
+  "prereg_deviations": [
+    "Primary decision rule (a) was pre-registered as a confirmatory Monte-Carlo null-slope test; after analysis the null was judged degenerate and replaced with an effort-share trend statistic.",
+    "Exploratory level endpoints (records south of front; years above null envelope) were promoted into key findings after preregistered rate tests were weak.",
+    "Status assignment was changed from what a literal prereg rule evaluation would imply (`formal_prereg=true`) to `inconclusive` based on post-hoc validity concerns."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.5,
+    "reviewer_confidence": 0.78,
+    "note": "Confidence is limited by invalid primary effort-null testing and sensitivity fragility, but increased by transparent reporting and deterministic rerun consistency."
+  },
+  "reproducible": true,
+  "reviewer_model": "gpt-5.3-codex-high",
+  "review_run": "runs/logs/20261016T175129-review-lionfish-caribbean-invasion.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

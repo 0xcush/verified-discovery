@@ -1,0 +1,109 @@
+{
+  "slug": "plm-variant-ancestry-bias",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 2,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 0
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "Re-running analysis.py to _review reproduced the headline depth-matched slope difference 0.0960 nats/decade, 95% CI [-0.0249, 0.2017] on 796 amr and 813 nfe exome rows across 16 genes, and every pre-registered sensitivity that shares the primary \"interval contains 0\" conclusion still holds. The ancestry comparison itself is honestly inconclusive at worker confidence 0.35, but brief.md misstates supporting facts (G6PD vs SOD1, exome-vs-genome depth, and strength of allele-frequency signal), and the published status rule diverges from prereg.json.",
+  "strengths": [
+    "Cached gnomAD v4 pull, hypergeometric depth matching, and gene-clustered paired bootstrap (seed 20261016, 1500 resamples) reproduce exactly: _review/result.json matches all seven key_findings values and CIs.",
+    "The design targets the real confounder (median nfe:amr AN ratio 24.87 on exome missense sites) and reports paired-variant (0.01959 on 242 variants), afr contrast, singleton exclusion, raw-AN sensitivity, and gnomAD v3 genome triangulation with intervals through zero.",
+    "Identifier hygiene is strong: 16/16 genes scored, 0/5378 wild-type rejections, 628 non-canonical rows dropped, NAT2 three-hit ambiguity logged with P11245 kept, and limitations clearly separate gnomAD amr from any Latin American population."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "brief.md line 100 names G6PD as \"opposite-signed at large magnitude\" for the per-gene panel. Recomputed per-gene depth-matched deltas (same Panel logic as analysis.py) give G6PD +0.048 on 57 amr variants (same sign as the pooled +0.096). The large opposite-signed outlier is SOD1 at -3.370 on 12 amr variants; NUDT15 is -0.762 on 21. Figure 3 is dominated by SOD1's variant-level error bar (y-axis roughly -20 to +2), so the pooled band is barely visible.",
+      "fix": "Replace the G6PD sentence with SOD1 (quote delta -3.370, n=12). Rescale fig3 or add an inset excluding SOD1 so readers can compare per-gene deltas to the pooled interval."
+    },
+    {
+      "severity": "major",
+      "text": "brief.md Method claims genome rows have \"~9.6-fold smaller ancestry-specific allele numbers\" than exome rows. On the analysed v4 missense sites, median AN_amr is 44698 (exome) vs 15274 (genome), ratio 2.93; median AN_nfe is 1,111,826 vs 68,026, ratio 16.3. The number 9.6 matches the v4 cohort size ratio (~730,947 exomes / ~76,215 genomes), not per-variant ancestry AN.",
+      "fix": "State the actual median AN ratios (or remove the 9.6 claim) and cite cohort-size mixing only as a separate reason to keep callsets separate."
+    },
+    {
+      "severity": "major",
+      "text": "Results claim that at 35M parameters the model carries \"almost no allele-frequency signal in either group\" while citing only the AC>=1 slopes and Spearman intervals that contain 0. That fit is singleton-dominated: 386/796 amr and 477/813 nfe depth-matched rows have AC=1. At the pre-registered AC>=2 cut the amr slope is 0.218 [-0.074, 0.494] (still through zero); at AC>=5 (exploratory) the amr slope is 0.474 [0.132, 0.902] with delta 0.081 [-0.147, 0.412] still through zero—so ancestry equivalence can stay inconclusive without denying frequency structure at higher AC.",
+      "fix": "Report singleton fractions beside the primary fit; qualify \"almost no signal\" to AC>=1/Spearman only; label AC>=5 as exploratory in prose if shown."
+    },
+    {
+      "severity": "minor",
+      "text": "prereg.json sets status to completed when the primary interval is computed on >=200 amr variants and >=10 genes, with an equivalence statement when the interval contains 0. The run meets those counts (796 amr, 16 genes, CI width 0.227) but status is inconclusive because analysis.py only marks completed when paired-variant and thinning-redraw intervals both exclude 0.",
+      "fix": "Either align status with prereg.json (completed + bounded equivalence) or amend prereg and disclose the stricter rule before claiming inconclusive."
+    },
+    {
+      "severity": "minor",
+      "text": "Triangulation sensitivity holds is coded as tri_paired_excl0 == paired_excl0 (agreement on whether intervals exclude zero). prereg.json asked for sign agreement plus overlap between v3 and v4 intervals; both are true here (disjoint deltas +0.096 and +0.167; overlapping CIs) but the implemented rule differs.",
+      "fix": "Implement the preregistered overlap+sign rule or document the substitution in sensitivity metadata."
+    },
+    {
+      "severity": "minor",
+      "text": "Within-group slope and Spearman key_findings use n=796/813 regression rows while intervals cluster on 16 genes; only the primary delta finding uses n=16. Sixteen clusters is below the usual comfort zone for percentile bootstrap intervals.",
+      "fix": "Set n=16 on all gene-clustered findings and keep row counts in the claim text only."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Depth-matched exome delta 0.0960 nats/decade, 95% CI [-0.0249, 0.2017], contains 0.",
+      "verified": true,
+      "note": "Independent re-run to _review; Panel primary estimate 0.096023."
+    },
+    {
+      "claim": "Median nfe:amr AN ratio 24.8742 at v4 exome missense sites.",
+      "verified": true,
+      "note": "Medians 1111826 / 44698 from cached pulls; amr is limiting on all 5026 exome rows so matched and raw amr slopes coincide (attenuation 0.0)."
+    },
+    {
+      "claim": "Paired-variant delta 0.01959 on 242 variants with CI through zero.",
+      "verified": true,
+      "note": "Matches result.json and _review."
+    },
+    {
+      "claim": "10/16 genes share the sign of the pooled estimate; G6PD is opposite-signed at large magnitude.",
+      "verified": false,
+      "note": "10/16 positive is correct. G6PD +0.048 (same sign). SOD1 -3.370 is the large opposite-signed gene."
+    },
+    {
+      "claim": "Genome rows have ~9.6-fold smaller ancestry-specific allele numbers than exome rows.",
+      "verified": false,
+      "note": "Per-site median AN_amr ratio exome/genome is 2.93; 9.6 is approximately the exome:genome sample-size ratio in gnomAD v4, not AN at variants."
+    },
+    {
+      "claim": "35M model carries almost no allele-frequency signal in either ancestry group.",
+      "verified": false,
+      "note": "True for AC>=1 Spearman and slope CIs through zero. False as a blanket statement: AC>=5 amr slope CI [0.132, 0.902] excludes 0 while amr-minus-nfe delta CI still contains 0."
+    },
+    {
+      "claim": "Wild-type rejection 0/5378; v3 paired delta 0.03468 on 141 variants with CI through zero.",
+      "verified": true,
+      "note": "From result.json; v4 panel recomputed, v3 bootstrap not re-fit in this review but values unchanged in _review."
+    }
+  ],
+  "prereg_deviations": [
+    "status inconclusive despite >=200 amr regression rows and 16 genes; code requires paired and thinning-redraw intervals to exclude 0 for completed.",
+    "primary estimand restricted to v4 exome rows (5026/5378) rather than all gnomAD r4 missense rows returned by the pre-registered pull—disclosed and appropriate.",
+    "variant admission uses AC>0 in amr, nfe, or afr; prereg text said amr or nfe only (326 exome rows have zero in both amr and nfe and do not enter slopes).",
+    "triangulation holds flag uses paired exclude-zero agreement, not preregistered sign plus CI overlap (both satisfied on these numbers).",
+    "exploratory downsampling-draw stability and genome-only stratum not in prereg.json."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.35,
+    "reviewer_confidence": 0.4,
+    "note": "0.40 is confidence that the pre-registered amr-minus-nfe slope difference is not detectable on this 16-gene, 35M, depth-matched panel—not that larger models or richer labels are ancestry-invariant. Worker 0.35 is reasonable for cluster count and model-size gap; brief prose overstates null signal and mislabels per-gene outliers, which drives calibration to 0."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T132422-review2-plm-variant-ancestry-bias.log",
+  "citations": {
+    "n": 7,
+    "n_verified": 7,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

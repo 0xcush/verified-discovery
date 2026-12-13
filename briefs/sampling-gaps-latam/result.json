@@ -1,0 +1,5616 @@
+{
+  "slug": "sampling-gaps-latam",
+  "question": "Which Latin American countries and first-level subdivisions have the lowest georeferenced GBIF occurrence density (records/km², all-time and 2015–2025), and has the best-to-worst country gap widened or narrowed since 2000?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Lowest all-time georeferenced density is Bolivia",
+      "value": 2.385,
+      "n": 2584004,
+      "unit": "records/km^2",
+      "ci": [
+        2.382,
+        2.388
+      ],
+      "method": "GBIF occurrence count with hasCoordinate=true divided by World Bank 2022 land area; 95% Garwood Poisson CI on the count, scaled by area",
+      "country": "BO"
+    },
+    {
+      "claim": "Location quotient of Bolivia (density divided by the area-weighted regional density)",
+      "value": 0.1763,
+      "n": 2584004,
+      "unit": "ratio",
+      "method": "Regional density is total georeferenced records divided by total land area of the 26 countries",
+      "country": "BO",
+      "regional_density": 13.53
+    },
+    {
+      "claim": "Second-lowest all-time georeferenced density is Paraguay",
+      "value": 3.964,
+      "n": 1575027,
+      "unit": "records/km^2",
+      "ci": [
+        3.958,
+        3.971
+      ],
+      "method": "Same density definition as the lowest country",
+      "country": "PY"
+    },
+    {
+      "claim": "Highest all-time georeferenced density is Costa Rica",
+      "value": 764.0,
+      "n": 39007495,
+      "unit": "records/km^2",
+      "ci": [
+        763.7,
+        764.2
+      ],
+      "method": "Same density definition as the lowest country",
+      "country": "CR"
+    },
+    {
+      "claim": "All-time ratio of highest to lowest country georeferenced density",
+      "value": 320.3,
+      "n": 26,
+      "unit": "ratio",
+      "ci": [
+        83.73,
+        320.3
+      ],
+      "method": "Percentile bootstrap of the 26 countries, 4000 resamples, seed 42"
+    },
+    {
+      "claim": "Lowest 2015–2025 georeferenced density is Bolivia",
+      "value": 1.227,
+      "n": 1328706,
+      "unit": "records/km^2",
+      "ci": [
+        1.224,
+        1.229
+      ],
+      "method": "Sum of year facet counts for 2015 through 2025 with hasCoordinate=true, divided by land area; undated records are excluded from this window",
+      "country": "BO"
+    },
+    {
+      "claim": "Highest 2015–2025 georeferenced density is Costa Rica",
+      "value": 589.9,
+      "n": 30119296,
+      "unit": "records/km^2",
+      "ci": [
+        589.7,
+        590.1
+      ],
+      "method": "Same 2015–2025 definition",
+      "country": "CR"
+    },
+    {
+      "claim": "Gini of country georeferenced densities in 2000–2004",
+      "value": 0.7573,
+      "n": 26,
+      "unit": "gini",
+      "ci": [
+        0.583,
+        0.7987
+      ],
+      "method": "Unweighted Gini across 26 countries; percentile bootstrap, 4000 resamples, seed 42"
+    },
+    {
+      "claim": "Gini of country georeferenced densities in 2020–2024",
+      "value": 0.7453,
+      "n": 26,
+      "unit": "gini",
+      "ci": [
+        0.5829,
+        0.7989
+      ],
+      "method": "Unweighted Gini across 26 countries; percentile bootstrap, 4000 resamples, seed 42"
+    },
+    {
+      "claim": "Change in unweighted Gini from 2000–2004 to 2020–2024 (positive means more unequal)",
+      "value": -0.0121,
+      "n": 26,
+      "unit": "gini points",
+      "ci": [
+        -0.0733,
+        0.0474
+      ],
+      "method": "Paired country bootstrap: the same resample is applied to both windows"
+    },
+    {
+      "claim": "log2 change in best-to-worst density ratio from 2000–2004 to 2020–2024 (positive means the gap widened)",
+      "value": -0.219,
+      "n": 26,
+      "unit": "log2 fold",
+      "ci": [
+        -1.415,
+        1.538
+      ],
+      "method": "Paired country bootstrap of log2(ratio_2020_2024 / ratio_2000_2004). Widening requires the 95% interval to lie entirely above 0",
+      "verdict": "indeterminate",
+      "bootstrap_share_widened": 0.365
+    },
+    {
+      "claim": "Best-to-worst density ratio in 2000–2004",
+      "value": 546.4,
+      "n": 26,
+      "unit": "ratio",
+      "ci": [
+        85.02,
+        546.4
+      ],
+      "method": "Max/min of records in 2000–2004 with coordinates, per km²",
+      "best": "CR",
+      "worst": "HT"
+    },
+    {
+      "claim": "Best-to-worst density ratio in 2020–2024",
+      "value": 469.3,
+      "n": 26,
+      "unit": "ratio",
+      "ci": [
+        96.24,
+        469.3
+      ],
+      "method": "Max/min of records in 2020–2024 with coordinates, per km²",
+      "best": "CR",
+      "worst": "BO"
+    },
+    {
+      "claim": "Lowest all-time georeferenced density among matched admin-1 units in BR, MX, CO, PE, AR is Piauí (BR)",
+      "value": 0.4607,
+      "n": 115996,
+      "unit": "records/km^2",
+      "ci": [
+        0.4581,
+        0.4634
+      ],
+      "method": "stateProvince strings matched to canonical admin-1 names; density uses Wikidata P2046 area. Units with zero matched records are excluded from this ranking and listed separately",
+      "country": "BR",
+      "area_km2": 251755.5
+    },
+    {
+      "claim": "Lowest all-time density among matched admin-1 units larger than 50,000 km² is Piauí (BR)",
+      "value": 0.4607,
+      "n": 115996,
+      "unit": "records/km^2",
+      "ci": [
+        0.4581,
+        0.4634
+      ],
+      "method": "Same admin-1 matching, restricted to units with area >= 50,000 km²",
+      "country": "BR",
+      "area_km2": 251755.5
+    },
+    {
+      "claim": "Lowest 2015–2025 density among matched admin-1 units is Piauí (BR)",
+      "value": 0.2501,
+      "n": 62971,
+      "unit": "records/km^2",
+      "ci": [
+        0.2482,
+        0.2521
+      ],
+      "method": "stateProvince facet for year=2015,2025 and hasCoordinate=true, same name match and areas",
+      "country": "BR",
+      "area_km2": 251755.5
+    },
+    {
+      "claim": "Lowest Plantae georeferenced density is Argentina",
+      "value": 0.2938,
+      "n": 804064,
+      "unit": "records/km^2",
+      "method": "Kingdom facet kingdomKey=6 (Plantae) among hasCoordinate=true records, divided by land area",
+      "country": "AR"
+    },
+    {
+      "claim": "Lowest Animalia georeferenced density is Bolivia",
+      "value": 1.588,
+      "n": 1720045,
+      "unit": "records/km^2",
+      "method": "Kingdom facet kingdomKey=1 (Animalia) among hasCoordinate=true records, divided by land area",
+      "country": "BO"
+    },
+    {
+      "claim": "Lowest all-time georeferenced density after removing eBird is Paraguay",
+      "value": 0.9435,
+      "n": 374837,
+      "unit": "records/km^2",
+      "method": "Subtract datasetKey 4fa7b334-ce0d-4e88-aaae-2e0c138d049e from hasCoordinate=true counts, then divide by land area",
+      "country": "PY",
+      "second_country": "BO",
+      "second_density": 1.078,
+      "best_country": "CR",
+      "best_density": 266.2
+    },
+    {
+      "claim": "Lowest 2015–2025 georeferenced density after removing eBird is Paraguay",
+      "value": 0.05667,
+      "n": 22515,
+      "unit": "records/km^2",
+      "method": "2015–2025 year-facet counts minus the eBird dataset (datasetKey 4fa7b334-ce0d-4e88-aaae-2e0c138d049e), divided by land area",
+      "country": "PY"
+    },
+    {
+      "claim": "Share of georeferenced records from the eBird Observation Dataset",
+      "value": 0.6551,
+      "n": 177530217,
+      "unit": "fraction",
+      "method": "datasetKey 4fa7b334-ce0d-4e88-aaae-2e0c138d049e with hasCoordinate=true, summed over 26 countries, divided by all georeferenced records"
+    },
+    {
+      "claim": "Share of 2015–2025 georeferenced records from the eBird Observation Dataset",
+      "value": 0.7913,
+      "n": 158608149,
+      "unit": "fraction",
+      "method": "Year-facet counts for 2015–2025 on the eBird dataset divided by all georeferenced year-facet counts in that window"
+    },
+    {
+      "claim": "Share of georeferenced records from the iNaturalist dataset",
+      "value": 0.04487,
+      "n": 12159938,
+      "unit": "fraction",
+      "method": "datasetKey 50c9509d-22c7-4a22-a47d-8c48425ef4a7 with hasCoordinate=true, summed over 26 countries, divided by all georeferenced records"
+    },
+    {
+      "claim": "Share of 2015–2025 georeferenced records from the iNaturalist dataset",
+      "value": 0.05039,
+      "n": 10100937,
+      "unit": "fraction",
+      "method": "Year-facet counts for 2015–2025 on the iNaturalist dataset divided by all georeferenced year-facet counts in that window"
+    },
+    {
+      "claim": "Regional georeferencing rate",
+      "value": 0.9242,
+      "n": 270987971,
+      "unit": "fraction",
+      "method": "Sum of hasCoordinate=true counts divided by all occurrence counts, 26 countries"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "GBIF occurrence search, georeferenced, year and kingdom facets, by country",
+        "query": "GET https://api.gbif.org/v1/occurrence/search?hasCoordinate=true&country={ISO2}&facet=year&facet=kingdomKey&facetLimit=1000&limit=0",
+        "n_records": 270987971,
+        "retrieved_at": "2026-10-16T16:48:34.908321+00:00",
+        "example_url": "https://api.gbif.org/v1/occurrence/search?country=MX&facet=year&facet=kingdomKey&facetLimit=1000&hasCoordinate=true&limit=0"
+      },
+      {
+        "name": "GBIF occurrence search, all records (georeferencing denominator), by country",
+        "query": "GET https://api.gbif.org/v1/occurrence/search?country={ISO2}&limit=0",
+        "n_records": 293199799,
+        "retrieved_at": "2026-10-16T16:11:32.182120+00:00",
+        "example_url": "https://api.gbif.org/v1/occurrence/search?country=MX&limit=0"
+      },
+      {
+        "name": "GBIF occurrence search, iNaturalist dataset, georeferenced, year facet, by country",
+        "query": "GET https://api.gbif.org/v1/occurrence/search?hasCoordinate=true&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&country={ISO2}&facet=year&facetLimit=1000&limit=0",
+        "n_records": 12159938,
+        "retrieved_at": "2026-10-16T16:48:35.207064+00:00",
+        "example_url": "https://api.gbif.org/v1/occurrence/search?country=MX&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=year&facetLimit=1000&hasCoordinate=true&limit=0"
+      },
+      {
+        "name": "GBIF occurrence search, eBird dataset, georeferenced, year facet, by country",
+        "query": "GET https://api.gbif.org/v1/occurrence/search?hasCoordinate=true&datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&country={ISO2}&facet=year&facetLimit=1000&limit=0",
+        "n_records": 177530217,
+        "retrieved_at": "2026-10-16T16:55:16.174799+00:00",
+        "example_url": "https://api.gbif.org/v1/occurrence/search?country=MX&datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&facet=year&facetLimit=1000&hasCoordinate=true&limit=0"
+      },
+      {
+        "name": "GBIF occurrence search, preserved specimens, georeferenced, year and kingdom facets, by country",
+        "query": "GET https://api.gbif.org/v1/occurrence/search?hasCoordinate=true&basisOfRecord=PRESERVED_SPECIMEN&country={ISO2}&facet=year&facet=kingdomKey&facetLimit=1000&limit=0",
+        "n_records": 32569230,
+        "retrieved_at": "2026-10-16T16:48:35.767986+00:00",
+        "example_url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&facet=year&facet=kingdomKey&facetLimit=1000&hasCoordinate=true&limit=0"
+      },
+      {
+        "name": "GBIF occurrence search, datasetKey facet (top 5), georeferenced, by country",
+        "query": "GET https://api.gbif.org/v1/occurrence/search?hasCoordinate=true&country={ISO2}&facet=datasetKey&facetLimit=5&limit=0",
+        "n_records": 270987971,
+        "retrieved_at": "2026-10-16T16:48:36.506138+00:00",
+        "example_url": "https://api.gbif.org/v1/occurrence/search?country=MX&facet=datasetKey&facetLimit=5&hasCoordinate=true&limit=0"
+      },
+      {
+        "name": "GBIF stateProvince facet for BR, MX, CO, PE, AR",
+        "query": "GET https://api.gbif.org/v1/occurrence/search?hasCoordinate=true&country={BR|MX|CO|PE|AR}&facet=stateProvince&facetLimit=5000&limit=0 and the same with year=2015,2025",
+        "n_records": 141866553,
+        "retrieved_at": "2026-10-16T16:22:41.816926+00:00",
+        "example_url": "https://api.gbif.org/v1/occurrence/search?country=BR&facet=stateProvince&facetLimit=5000&hasCoordinate=true&limit=0"
+      },
+      {
+        "name": "World Bank land area 2022 as shipped in lib/latam/regions.py AREA_KM2",
+        "query": "static table AREA_KM2 for 26 ISO2 codes; vintage year 2022, not a live request",
+        "n_records": 26,
+        "retrieved_at": "2022-12-31T00:00:00+00:00"
+      },
+      {
+        "name": "Wikidata first-level admin areas (P2046 via country P150), with two documented corrections",
+        "query": "SPARQL: country wdt:P297 {BR,MX,CO,PE,AR}; wdt:P150; wdt:P2046. Retrieved 2026-10-16. Tierra del Fuego set to 21571 km^2 (Isla Grande; Wikidata 987168 includes the Antarctic claim). CABA added at 203.3 km^2 (Q1486).",
+        "n_records": 141,
+        "retrieved_at": "2026-10-16T16:20:09+00:00"
+      }
+    ],
+    "provenance": {
+      "api": "https://api.gbif.org/v1",
+      "n_calls_live": 0,
+      "n_calls_cached": 212,
+      "n_urls": 212,
+      "first_retrieved": "2026-10-16T16:11:32.182120+00:00",
+      "last_retrieved": "2026-10-16T16:55:26.297522+00:00",
+      "sample_urls": [
+        "https://api.gbif.org/v1/occurrence/search?country=MX&facet=year&facet=kingdomKey&facetLimit=1000&hasCoordinate=true&limit=0",
+        "https://api.gbif.org/v1/occurrence/search?country=MX&limit=0",
+        "https://api.gbif.org/v1/occurrence/search?country=MX&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=year&facetLimit=1000&hasCoordinate=true&limit=0",
+        "https://api.gbif.org/v1/occurrence/search?country=MX&datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&facet=year&facetLimit=1000&hasCoordinate=true&limit=0",
+        "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&facet=year&facet=kingdomKey&facetLimit=1000&hasCoordinate=true&limit=0"
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Exclude the eBird Observation Dataset (datasetKey 4fa7b334-ce0d-4e88-aaae-2e0c138d049e), the largest dataset in every country, by subtracting its georeferenced counts.",
+      "result": "All-time excluding eBird: lowest density is Paraguay at 0.9435 records/km^2 among 26 countries; highest is Costa Rica at 266.2; max/min ratio 282.2. Second-lowest is Bolivia at 1.078 records/km^2. log2 change in best/worst ratio from 2000–2004 to 2020–2024 is 2.256 (95% bootstrap CI 0.7 to 4.041), verdict widening. Gini change 0.049 (CI 0.0046 to 0.1776)."
+    },
+    {
+      "what": "Exclude iNaturalist datasetKey 50c9509d-22c7-4a22-a47d-8c48425ef4a7 by subtracting that dataset's georeferenced counts from each country (records belong to one dataset).",
+      "result": "All-time: lowest density is Bolivia at 2.26 records/km^2 among 26 countries; highest is Costa Rica at 745.9; max/min ratio 330.0. 2015–2025 lowest remains a country-level question on dated records. log2 change in best/worst ratio from 2000–2004 to 2020–2024 is -0.245 (95% bootstrap CI -1.379 to 1.599), verdict indeterminate. Gini change -0.0099 (CI -0.0773 to 0.0606). Main-filter verdict was indeterminate."
+    },
+    {
+      "what": "Restrict to basisOfRecord=PRESERVED_SPECIMEN and hasCoordinate=true (museum specimens, not citizen-science observations).",
+      "result": "All-time preserved: lowest density is Uruguay at 0.2514 records/km^2 among 26 countries; highest is Costa Rica at 100.0; max/min ratio 397.8. log2 change in best/worst ratio is -3.576 (95% bootstrap CI -7.156 to 4.655), verdict indeterminate. Gini change 0.0008 (CI -0.2793 to 0.319)."
+    },
+    {
+      "what": "Drop the six Caribbean countries (CU, DO, HT, JM, PR, TT) and recompute the georeferenced best/worst gap on the remaining 20.",
+      "result": "2000–2004 ratio 205.5 (Uruguay to Costa Rica); 2020–2024 ratio 469.3 (Bolivia to Costa Rica). log2 change 1.191 (95% CI 0.098 to 2.351), verdict widening. Gini 0.7638 to 0.7661 (change 0.0023, CI -0.0488 to 0.133)."
+    },
+    {
+      "what": "Alternate windows: georeferenced density in 2000–2009 versus 2016–2025, same 26 countries.",
+      "result": "Ratio 267.9 (Haiti lowest, Costa Rica highest) versus 484.2 (Bolivia lowest, Costa Rica highest). log2 change 0.854 (95% CI -0.787 to 1.925), verdict indeterminate."
+    },
+    {
+      "what": "Kingdom split of all-time georeferenced records (kingdomKey facet): Plantae versus Animalia.",
+      "result": "Lowest Plantae density is Argentina at 0.2938 records/km^2; highest is Puerto Rico at 24.83. Lowest Animalia density is Bolivia at 1.588; highest is Costa Rica at 736.5. All-taxa lowest country is Bolivia."
+    }
+  ],
+  "limitations": [
+    "GBIF is a sampling-effort surface, not a survey. Records follow roads, cities, research stations, and protected areas, and citizen-science platforms dominate after 2015. Density per km² removes land area but not observer effort or species richness: an Amazonian state should hold more records than a desert if sampling were even per species, so a low density understates the biological shortfall there.",
+    "The land-area denominator (World Bank 2022 country areas; Wikidata admin-1 areas) does not include exclusive economic zones. Marine records filed to a country inflate coastal and island densities. Coordinate centroids and records with huge coordinate uncertainty still count as georeferenced because the query is only hasCoordinate=true.",
+    "All-time density includes undated records and 2026 (a partial year as of this run). Window and 2015–2025 densities use the year facet only, so they miss records with a null year. Publication lag means the newest years are incomplete.",
+    "The primary series is every georeferenced record. eBird is the largest dataset in every country; removing it changes which country is thinnest. iNaturalist is a much smaller share, so excluding it barely moves the ranking. Preserved specimens are the museum-effort control and are a different quantity, not a drop-in replacement for the primary series.",
+    "stateProvince is free text. Counts were aggregated with a deterministic alias list; ambiguous strings (two states, roads, municipalities) were left unmatched. Unmatched records are omitted, so admin-1 densities are slight undercounts. A unit with zero matched records is not declared empty. Admin-1 coverage was limited to Brazil, Mexico, Colombia, Peru, and Argentina. Tierra del Fuego uses 21571 km² (Isla Grande), not the Antarctic claim. Records with a null stateProvince are not assigned to any unit.",
+    "The country bootstrap of the best-to-worst ratio cannot exceed the full-sample ratio, because a resample cannot invent a country more extreme than the observed extremes. The upper end of that percentile interval therefore sits on the point estimate. It measures how far the ratio falls when extreme countries are omitted. The 26 countries are the whole region, so the point ratio is a census figure. Garwood intervals on one country's count are counting error only and are tiny at these sample sizes. The ratio itself is less stable than the Gini because it uses only two countries.",
+    "Minimum fraction of stateProvince facet records matched to a canonical admin-1 unit was 0.9979. Facet limit was 5000 names per country-period."
+  ],
+  "confidence": 0.55,
+  "figures": [
+    {
+      "file": "figures/country_density.png",
+      "caption": "Georeferenced GBIF records per km² for 26 Latin American countries, all years versus 2015–2025. Lowest all-time density is Bolivia at 2.385 records/km²; highest is Costa Rica at 764.0."
+    },
+    {
+      "file": "figures/coverage_gap.png",
+      "caption": "Best-to-worst density ratio and unweighted Gini by five-year window. The shaded band is the 95% country-bootstrap interval for all georeferenced records. log2 change in the ratio from 2000–2004 to 2020–2024 is -0.219 (CI -1.415 to 1.538), verdict indeterminate."
+    },
+    {
+      "file": "figures/admin1_lowest.png",
+      "caption": "Twelve lowest-density matched admin-1 units in Brazil, Mexico, Colombia, Peru, and Argentina. Lowest all-time is Piauí (BR) at 0.4607 records/km²."
+    },
+    {
+      "file": "figures/georef_rate.png",
+      "caption": "Share of GBIF occurrence records with coordinates, by country. The regional rate is 92.42% of 293199799 records."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CU",
+    "DO",
+    "HT",
+    "JM",
+    "PR",
+    "TT",
+    "CO",
+    "VE",
+    "GY",
+    "SR",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "runtime_s": 17.8,
+  "model": "grok-4.7",
+  "tables": {
+    "regional": {
+      "n_countries": 26,
+      "area_km2": 20023522.0,
+      "n_records": 293199799,
+      "n_georeferenced": 270987971,
+      "georef_rate": 0.9242,
+      "regional_density": 13.53,
+      "n_since_2015_2025": 200439751,
+      "density_since_regional": 10.01,
+      "n_inat": 12159938,
+      "inat_share": 0.04487,
+      "n_inat_since": 10100937,
+      "inat_share_since": 0.05039,
+      "n_ebird": 177530217,
+      "ebird_share": 0.6551,
+      "n_ebird_since": 158608149,
+      "ebird_share_since": 0.7913,
+      "exebird_worst": "PY",
+      "exebird_worst_density": 0.9435,
+      "exebird_second": "BO",
+      "exebird_second_density": 1.078,
+      "exebird_best": "CR",
+      "exebird_best_density": 266.2,
+      "exebird_ratio": 282.2,
+      "exebird_log2": 2.256,
+      "exebird_log2_ci": [
+        0.7,
+        4.041
+      ],
+      "exebird_gini_change": 0.049,
+      "exebird_gini_change_ci": [
+        0.0046,
+        0.1776
+      ],
+      "exebird_verdict": "widening",
+      "n_preserved": 32569230,
+      "preserved_share": 0.1202,
+      "year_facet_sum": 266548470,
+      "undated_georef_share": 0.01638,
+      "n_boot": 4000,
+      "seed": 42,
+      "min_admin_match_frac": 0.9979,
+      "n_admin_units": 141,
+      "n_admin_units_zero_matched": 0,
+      "zero_matched_units": [],
+      "loo_log2_ratio_change_min": -0.793,
+      "loo_log2_ratio_change_max": 1.191,
+      "area_weighted_gini_2000_2004": 0.5558,
+      "area_weighted_gini_2020_2024": 0.5895,
+      "area_weighted_gini_change": 0.0337,
+      "area_weighted_gini_change_ci": [
+        -0.0724,
+        0.1261
+      ],
+      "all_time_gini": 0.7373,
+      "all_time_gini_ci": [
+        0.5933,
+        0.7848
+      ],
+      "gap_abs_2000_2004": 21.85,
+      "gap_abs_2020_2024": 402.3,
+      "second_lowest_admin": {
+        "iso": "PE",
+        "slug": "huancavelica",
+        "display": "Huancavelica",
+        "area_km2": 22125.2,
+        "n_all": 13535,
+        "n_since_2015_2025": 10354,
+        "density_all": 0.6117,
+        "density_all_ci": [
+          0.6015,
+          0.6221
+        ],
+        "density_since": 0.468,
+        "density_since_ci": [
+          0.459,
+          0.4771
+        ]
+      },
+      "lowest_large_admin_since": {
+        "iso": "BR",
+        "slug": "piaui",
+        "display": "Piauí",
+        "area_km2": 251755.5,
+        "n_all": 115996,
+        "n_since_2015_2025": 62971,
+        "density_all": 0.4607,
+        "density_all_ci": [
+          0.4581,
+          0.4634
+        ],
+        "density_since": 0.2501,
+        "density_since_ci": [
+          0.2482,
+          0.2521
+        ]
+      },
+      "per_country_lowest_admin": {
+        "BR": {
+          "iso": "BR",
+          "slug": "piaui",
+          "display": "Piauí",
+          "area_km2": 251755.5,
+          "n_all": 115996,
+          "n_since_2015_2025": 62971,
+          "density_all": 0.4607,
+          "density_all_ci": [
+            0.4581,
+            0.4634
+          ],
+          "density_since": 0.2501,
+          "density_since_ci": [
+            0.2482,
+            0.2521
+          ]
+        },
+        "MX": {
+          "iso": "MX",
+          "slug": "zacatecas",
+          "display": "Zacatecas",
+          "area_km2": 75539.0,
+          "n_all": 136707,
+          "n_since_2015_2025": 37162,
+          "density_all": 1.81,
+          "density_all_ci": [
+            1.8,
+            1.819
+          ],
+          "density_since": 0.492,
+          "density_since_ci": [
+            0.487,
+            0.497
+          ]
+        },
+        "CO": {
+          "iso": "CO",
+          "slug": "vichada",
+          "display": "Vichada",
+          "area_km2": 100242.0,
+          "n_all": 172579,
+          "n_since_2015_2025": 134577,
+          "density_all": 1.722,
+          "density_all_ci": [
+            1.714,
+            1.73
+          ],
+          "density_since": 1.343,
+          "density_since_ci": [
+            1.335,
+            1.35
+          ]
+        },
+        "PE": {
+          "iso": "PE",
+          "slug": "huancavelica",
+          "display": "Huancavelica",
+          "area_km2": 22125.2,
+          "n_all": 13535,
+          "n_since_2015_2025": 10354,
+          "density_all": 0.6117,
+          "density_all_ci": [
+            0.6015,
+            0.6221
+          ],
+          "density_since": 0.468,
+          "density_since_ci": [
+            0.459,
+            0.4771
+          ]
+        },
+        "AR": {
+          "iso": "AR",
+          "slug": "la-rioja",
+          "display": "La Rioja",
+          "area_km2": 89680.0,
+          "n_all": 59511,
+          "n_since_2015_2025": 37260,
+          "density_all": 0.6636,
+          "density_all_ci": [
+            0.6583,
+            0.6689
+          ],
+          "density_since": 0.4155,
+          "density_since_ci": [
+            0.4113,
+            0.4197
+          ]
+        }
+      },
+      "exinat_worst": "BO",
+      "exinat_worst_density": 2.26,
+      "preserved_worst": "UY",
+      "preserved_worst_density": 0.2514,
+      "plantae_worst": "AR",
+      "plantae_worst_density": 0.2938,
+      "animalia_worst": "BO",
+      "animalia_worst_density": 1.588,
+      "plantae_best": "PR",
+      "plantae_best_density": 24.83,
+      "animalia_best": "CR",
+      "animalia_best_density": 736.5,
+      "cont_log2": 1.191,
+      "cont_log2_ci": [
+        0.098,
+        2.351
+      ],
+      "cont_verdict": "widening",
+      "decade_log2": 0.854,
+      "decade_log2_ci": [
+        -0.787,
+        1.925
+      ],
+      "decade_verdict": "indeterminate",
+      "main_verdict": "indeterminate"
+    },
+    "countries": [
+      {
+        "iso": "MX",
+        "name": "Mexico",
+        "subregion": "North America",
+        "area_km2": 1943950.0,
+        "n_all_records": 39850746,
+        "n_georeferenced": 36849664,
+        "georef_rate": 0.9247,
+        "n_since_2015_2025": 23122018,
+        "density_all": 18.96,
+        "density_all_ci": [
+          18.95,
+          18.96
+        ],
+        "density_since": 11.89,
+        "density_since_ci": [
+          11.89,
+          11.9
+        ],
+        "location_quotient": 1.401,
+        "n_inat": 4258958,
+        "inat_share": 0.1156,
+        "n_exinat": 32590706,
+        "density_exinat": 16.77,
+        "density_exinat_since": 10.0,
+        "n_ebird": 21452466,
+        "ebird_share": 0.5822,
+        "n_exebird": 15397198,
+        "n_exebird_since": 5030332,
+        "density_exebird": 7.921,
+        "density_exebird_since": 2.588,
+        "density_all_records": 20.5,
+        "n_preserved": 8251478,
+        "preserved_share": 0.2239,
+        "density_preserved": 4.245,
+        "density_preserved_since": 0.09466,
+        "n_animalia": 30398240,
+        "n_plantae": 5208358,
+        "density_animalia": 15.64,
+        "density_plantae": 2.679,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 21452466,
+        "top_dataset_share": 0.5822
+      },
+      {
+        "iso": "GT",
+        "name": "Guatemala",
+        "subregion": "Central America",
+        "area_km2": 107160.0,
+        "n_all_records": 5653190,
+        "n_georeferenced": 5362180,
+        "georef_rate": 0.9485,
+        "n_since_2015_2025": 4650750,
+        "density_all": 50.04,
+        "density_all_ci": [
+          50.0,
+          50.08
+        ],
+        "density_since": 43.4,
+        "density_since_ci": [
+          43.36,
+          43.44
+        ],
+        "location_quotient": 3.697,
+        "n_inat": 83208,
+        "inat_share": 0.01552,
+        "n_exinat": 5278972,
+        "density_exinat": 49.26,
+        "density_exinat_since": 42.79,
+        "n_ebird": 4811988,
+        "ebird_share": 0.8974,
+        "n_exebird": 550192,
+        "n_exebird_since": 147471,
+        "density_exebird": 5.134,
+        "density_exebird_since": 1.376,
+        "density_all_records": 52.75,
+        "n_preserved": 347246,
+        "preserved_share": 0.06476,
+        "density_preserved": 3.24,
+        "density_preserved_since": 0.3594,
+        "n_animalia": 5143298,
+        "n_plantae": 151477,
+        "density_animalia": 48.0,
+        "density_plantae": 1.414,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 4811988,
+        "top_dataset_share": 0.8974
+      },
+      {
+        "iso": "BZ",
+        "name": "Belize",
+        "subregion": "Central America",
+        "area_km2": 22810.0,
+        "n_all_records": 7908498,
+        "n_georeferenced": 7789518,
+        "georef_rate": 0.985,
+        "n_since_2015_2025": 6884027,
+        "density_all": 341.5,
+        "density_all_ci": [
+          341.3,
+          341.7
+        ],
+        "density_since": 301.8,
+        "density_since_ci": [
+          301.6,
+          302.0
+        ],
+        "location_quotient": 25.23,
+        "n_inat": 100087,
+        "inat_share": 0.01285,
+        "n_exinat": 7689431,
+        "density_exinat": 337.1,
+        "density_exinat_since": 298.5,
+        "n_ebird": 7320247,
+        "ebird_share": 0.9398,
+        "n_exebird": 469271,
+        "n_exebird_since": 251377,
+        "density_exebird": 20.57,
+        "density_exebird_since": 11.02,
+        "density_all_records": 346.7,
+        "n_preserved": 144038,
+        "preserved_share": 0.01849,
+        "density_preserved": 6.315,
+        "density_preserved_since": 0.1621,
+        "n_animalia": 7594365,
+        "n_plantae": 96708,
+        "density_animalia": 332.9,
+        "density_plantae": 4.24,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 7320247,
+        "top_dataset_share": 0.9398
+      },
+      {
+        "iso": "HN",
+        "name": "Honduras",
+        "subregion": "Central America",
+        "area_km2": 111890.0,
+        "n_all_records": 3986001,
+        "n_georeferenced": 3861823,
+        "georef_rate": 0.9688,
+        "n_since_2015_2025": 3236249,
+        "density_all": 34.51,
+        "density_all_ci": [
+          34.48,
+          34.55
+        ],
+        "density_since": 28.92,
+        "density_since_ci": [
+          28.89,
+          28.96
+        ],
+        "location_quotient": 2.55,
+        "n_inat": 159400,
+        "inat_share": 0.04128,
+        "n_exinat": 3702423,
+        "density_exinat": 33.09,
+        "density_exinat_since": 27.75,
+        "n_ebird": 3406510,
+        "ebird_share": 0.8821,
+        "n_exebird": 455313,
+        "n_exebird_since": 172216,
+        "density_exebird": 4.069,
+        "density_exebird_since": 1.539,
+        "density_all_records": 35.62,
+        "n_preserved": 212603,
+        "preserved_share": 0.05505,
+        "density_preserved": 1.9,
+        "density_preserved_since": 0.02018,
+        "n_animalia": 3744925,
+        "n_plantae": 109164,
+        "density_animalia": 33.47,
+        "density_plantae": 0.9756,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 3406510,
+        "top_dataset_share": 0.8821
+      },
+      {
+        "iso": "SV",
+        "name": "El Salvador",
+        "subregion": "Central America",
+        "area_km2": 20720.0,
+        "n_all_records": 1492666,
+        "n_georeferenced": 1436733,
+        "georef_rate": 0.9625,
+        "n_since_2015_2025": 1133804,
+        "density_all": 69.34,
+        "density_all_ci": [
+          69.23,
+          69.45
+        ],
+        "density_since": 54.72,
+        "density_since_ci": [
+          54.62,
+          54.82
+        ],
+        "location_quotient": 5.124,
+        "n_inat": 44121,
+        "inat_share": 0.03071,
+        "n_exinat": 1392612,
+        "density_exinat": 67.21,
+        "density_exinat_since": 52.95,
+        "n_ebird": 1213495,
+        "ebird_share": 0.8446,
+        "n_exebird": 223238,
+        "n_exebird_since": 56559,
+        "density_exebird": 10.77,
+        "density_exebird_since": 2.73,
+        "density_all_records": 72.04,
+        "n_preserved": 170107,
+        "preserved_share": 0.1184,
+        "density_preserved": 8.21,
+        "density_preserved_since": 0.8606,
+        "n_animalia": 1290481,
+        "n_plantae": 141072,
+        "density_animalia": 62.28,
+        "density_plantae": 6.808,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 1213495,
+        "top_dataset_share": 0.8446
+      },
+      {
+        "iso": "NI",
+        "name": "Nicaragua",
+        "subregion": "Central America",
+        "area_km2": 120340.0,
+        "n_all_records": 2434500,
+        "n_georeferenced": 2336023,
+        "georef_rate": 0.9595,
+        "n_since_2015_2025": 1628858,
+        "density_all": 19.41,
+        "density_all_ci": [
+          19.39,
+          19.44
+        ],
+        "density_since": 13.54,
+        "density_since_ci": [
+          13.51,
+          13.56
+        ],
+        "location_quotient": 1.434,
+        "n_inat": 73594,
+        "inat_share": 0.0315,
+        "n_exinat": 2262429,
+        "density_exinat": 18.8,
+        "density_exinat_since": 13.09,
+        "n_ebird": 1731052,
+        "ebird_share": 0.741,
+        "n_exebird": 604971,
+        "n_exebird_since": 82426,
+        "density_exebird": 5.027,
+        "density_exebird_since": 0.6849,
+        "density_all_records": 20.23,
+        "n_preserved": 484727,
+        "preserved_share": 0.2075,
+        "density_preserved": 4.028,
+        "density_preserved_since": 0.2123,
+        "n_animalia": 2011564,
+        "n_plantae": 286812,
+        "density_animalia": 16.72,
+        "density_plantae": 2.383,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 1731052,
+        "top_dataset_share": 0.741
+      },
+      {
+        "iso": "CR",
+        "name": "Costa Rica",
+        "subregion": "Central America",
+        "area_km2": 51060.0,
+        "n_all_records": 39681185,
+        "n_georeferenced": 39007495,
+        "georef_rate": 0.983,
+        "n_since_2015_2025": 30119296,
+        "density_all": 764.0,
+        "density_all_ci": [
+          763.7,
+          764.2
+        ],
+        "density_since": 589.9,
+        "density_since_ci": [
+          589.7,
+          590.1
+        ],
+        "location_quotient": 56.45,
+        "n_inat": 923452,
+        "inat_share": 0.02367,
+        "n_exinat": 38084043,
+        "density_exinat": 745.9,
+        "density_exinat_since": 575.8,
+        "n_ebird": 25414310,
+        "ebird_share": 0.6515,
+        "n_exebird": 13593185,
+        "n_exebird_since": 7287222,
+        "density_exebird": 266.2,
+        "density_exebird_since": 142.7,
+        "density_all_records": 777.1,
+        "n_preserved": 5105964,
+        "preserved_share": 0.1309,
+        "density_preserved": 100.0,
+        "density_preserved_since": 0.8595,
+        "n_animalia": 37607003,
+        "n_plantae": 1127160,
+        "density_animalia": 736.5,
+        "density_plantae": 22.08,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 25414310,
+        "top_dataset_share": 0.6515
+      },
+      {
+        "iso": "PA",
+        "name": "Panama",
+        "subregion": "Central America",
+        "area_km2": 74340.0,
+        "n_all_records": 10292248,
+        "n_georeferenced": 9790879,
+        "georef_rate": 0.9513,
+        "n_since_2015_2025": 7902869,
+        "density_all": 131.7,
+        "density_all_ci": [
+          131.6,
+          131.8
+        ],
+        "density_since": 106.3,
+        "density_since_ci": [
+          106.2,
+          106.4
+        ],
+        "location_quotient": 9.732,
+        "n_inat": 339158,
+        "inat_share": 0.03464,
+        "n_exinat": 9451721,
+        "density_exinat": 127.1,
+        "density_exinat_since": 102.6,
+        "n_ebird": 8329986,
+        "ebird_share": 0.8508,
+        "n_exebird": 1460893,
+        "n_exebird_since": 558556,
+        "density_exebird": 19.65,
+        "density_exebird_since": 7.514,
+        "density_all_records": 138.4,
+        "n_preserved": 655308,
+        "preserved_share": 0.06693,
+        "density_preserved": 8.815,
+        "density_preserved_since": 0.4056,
+        "n_animalia": 9195245,
+        "n_plantae": 338454,
+        "density_animalia": 123.7,
+        "density_plantae": 4.553,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 8329986,
+        "top_dataset_share": 0.8508
+      },
+      {
+        "iso": "CU",
+        "name": "Cuba",
+        "subregion": "Caribbean",
+        "area_km2": 103800.0,
+        "n_all_records": 2499744,
+        "n_georeferenced": 2145828,
+        "georef_rate": 0.8584,
+        "n_since_2015_2025": 1606812,
+        "density_all": 20.67,
+        "density_all_ci": [
+          20.65,
+          20.7
+        ],
+        "density_since": 15.48,
+        "density_since_ci": [
+          15.46,
+          15.5
+        ],
+        "location_quotient": 1.528,
+        "n_inat": 63124,
+        "inat_share": 0.02942,
+        "n_exinat": 2082704,
+        "density_exinat": 20.06,
+        "density_exinat_since": 14.95,
+        "n_ebird": 1695197,
+        "ebird_share": 0.79,
+        "n_exebird": 450631,
+        "n_exebird_since": 147633,
+        "density_exebird": 4.341,
+        "density_exebird_since": 1.422,
+        "density_all_records": 24.08,
+        "n_preserved": 177933,
+        "preserved_share": 0.08292,
+        "density_preserved": 1.714,
+        "density_preserved_since": 0.03651,
+        "n_animalia": 1922485,
+        "n_plantae": 131090,
+        "density_animalia": 18.52,
+        "density_plantae": 1.263,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 1695197,
+        "top_dataset_share": 0.79
+      },
+      {
+        "iso": "DO",
+        "name": "Dominican Republic",
+        "subregion": "Caribbean",
+        "area_km2": 48320.0,
+        "n_all_records": 1152206,
+        "n_georeferenced": 956969,
+        "georef_rate": 0.8306,
+        "n_since_2015_2025": 653755,
+        "density_all": 19.8,
+        "density_all_ci": [
+          19.77,
+          19.84
+        ],
+        "density_since": 13.53,
+        "density_since_ci": [
+          13.5,
+          13.56
+        ],
+        "location_quotient": 1.463,
+        "n_inat": 79633,
+        "inat_share": 0.08321,
+        "n_exinat": 877336,
+        "density_exinat": 18.16,
+        "density_exinat_since": 12.15,
+        "n_ebird": 671491,
+        "ebird_share": 0.7017,
+        "n_exebird": 285478,
+        "n_exebird_since": 89777,
+        "density_exebird": 5.908,
+        "density_exebird_since": 1.858,
+        "density_all_records": 23.85,
+        "n_preserved": 165775,
+        "preserved_share": 0.1732,
+        "density_preserved": 3.431,
+        "density_preserved_since": 0.2227,
+        "n_animalia": 855098,
+        "n_plantae": 89848,
+        "density_animalia": 17.7,
+        "density_plantae": 1.859,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 671491,
+        "top_dataset_share": 0.7017
+      },
+      {
+        "iso": "HT",
+        "name": "Haiti",
+        "subregion": "Caribbean",
+        "area_km2": 27560.0,
+        "n_all_records": 302188,
+        "n_georeferenced": 202765,
+        "georef_rate": 0.671,
+        "n_since_2015_2025": 90451,
+        "density_all": 7.357,
+        "density_all_ci": [
+          7.325,
+          7.389
+        ],
+        "density_since": 3.282,
+        "density_since_ci": [
+          3.261,
+          3.303
+        ],
+        "location_quotient": 0.5436,
+        "n_inat": 8974,
+        "inat_share": 0.04426,
+        "n_exinat": 193791,
+        "density_exinat": 7.032,
+        "density_exinat_since": 2.991,
+        "n_ebird": 98906,
+        "ebird_share": 0.4878,
+        "n_exebird": 103859,
+        "n_exebird_since": 9233,
+        "density_exebird": 3.768,
+        "density_exebird_since": 0.335,
+        "density_all_records": 10.96,
+        "n_preserved": 61858,
+        "preserved_share": 0.3051,
+        "density_preserved": 2.244,
+        "density_preserved_since": 0.02507,
+        "n_animalia": 175966,
+        "n_plantae": 17783,
+        "density_animalia": 6.385,
+        "density_plantae": 0.6452,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 98906,
+        "top_dataset_share": 0.4878
+      },
+      {
+        "iso": "JM",
+        "name": "Jamaica",
+        "subregion": "Caribbean",
+        "area_km2": 10830.0,
+        "n_all_records": 1087199,
+        "n_georeferenced": 812720,
+        "georef_rate": 0.7475,
+        "n_since_2015_2025": 488601,
+        "density_all": 75.04,
+        "density_all_ci": [
+          74.88,
+          75.21
+        ],
+        "density_since": 45.12,
+        "density_since_ci": [
+          44.99,
+          45.24
+        ],
+        "location_quotient": 5.545,
+        "n_inat": 37292,
+        "inat_share": 0.04589,
+        "n_exinat": 775428,
+        "density_exinat": 71.6,
+        "density_exinat_since": 42.26,
+        "n_ebird": 591213,
+        "ebird_share": 0.7274,
+        "n_exebird": 221507,
+        "n_exebird_since": 36088,
+        "density_exebird": 20.45,
+        "density_exebird_since": 3.332,
+        "density_all_records": 100.4,
+        "n_preserved": 154980,
+        "preserved_share": 0.1907,
+        "density_preserved": 14.31,
+        "density_preserved_since": 0.1558,
+        "n_animalia": 718605,
+        "n_plantae": 83607,
+        "density_animalia": 66.35,
+        "density_plantae": 7.72,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 591213,
+        "top_dataset_share": 0.7274
+      },
+      {
+        "iso": "PR",
+        "name": "Puerto Rico",
+        "subregion": "Caribbean",
+        "area_km2": 8870.0,
+        "n_all_records": 4894766,
+        "n_georeferenced": 4689338,
+        "georef_rate": 0.958,
+        "n_since_2015_2025": 3524220,
+        "density_all": 528.7,
+        "density_all_ci": [
+          528.2,
+          529.2
+        ],
+        "density_since": 397.3,
+        "density_since_ci": [
+          396.9,
+          397.7
+        ],
+        "location_quotient": 39.06,
+        "n_inat": 213643,
+        "inat_share": 0.04556,
+        "n_exinat": 4475695,
+        "density_exinat": 504.6,
+        "density_exinat_since": 378.5,
+        "n_ebird": 2518850,
+        "ebird_share": 0.5371,
+        "n_exebird": 2170488,
+        "n_exebird_since": 1485060,
+        "density_exebird": 244.7,
+        "density_exebird_since": 167.4,
+        "density_all_records": 551.8,
+        "n_preserved": 225618,
+        "preserved_share": 0.04811,
+        "density_preserved": 25.44,
+        "density_preserved_since": 4.317,
+        "n_animalia": 4219452,
+        "n_plantae": 220203,
+        "density_animalia": 475.7,
+        "density_plantae": 24.83,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 2518850,
+        "top_dataset_share": 0.5371
+      },
+      {
+        "iso": "TT",
+        "name": "Trinidad and Tobago",
+        "subregion": "Caribbean",
+        "area_km2": 5130.0,
+        "n_all_records": 1498845,
+        "n_georeferenced": 1374727,
+        "georef_rate": 0.9172,
+        "n_since_2015_2025": 925730,
+        "density_all": 268.0,
+        "density_all_ci": [
+          267.5,
+          268.4
+        ],
+        "density_since": 180.5,
+        "density_since_ci": [
+          180.1,
+          180.8
+        ],
+        "location_quotient": 19.8,
+        "n_inat": 82128,
+        "inat_share": 0.05974,
+        "n_exinat": 1292599,
+        "density_exinat": 252.0,
+        "density_exinat_since": 168.5,
+        "n_ebird": 1128512,
+        "ebird_share": 0.8209,
+        "n_exebird": 246215,
+        "n_exebird_since": 109809,
+        "density_exebird": 48.0,
+        "density_exebird_since": 21.41,
+        "density_all_records": 292.2,
+        "n_preserved": 102716,
+        "preserved_share": 0.07472,
+        "density_preserved": 20.02,
+        "density_preserved_since": 0.3943,
+        "n_animalia": 1328157,
+        "n_plantae": 35280,
+        "density_animalia": 258.9,
+        "density_plantae": 6.877,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 1128512,
+        "top_dataset_share": 0.8209
+      },
+      {
+        "iso": "CO",
+        "name": "Colombia",
+        "subregion": "South America",
+        "area_km2": 1109500.0,
+        "n_all_records": 40827455,
+        "n_georeferenced": 39396307,
+        "georef_rate": 0.9649,
+        "n_since_2015_2025": 32735705,
+        "density_all": 35.51,
+        "density_all_ci": [
+          35.5,
+          35.52
+        ],
+        "density_since": 29.5,
+        "density_since_ci": [
+          29.49,
+          29.52
+        ],
+        "location_quotient": 2.624,
+        "n_inat": 701174,
+        "inat_share": 0.0178,
+        "n_exinat": 38695133,
+        "density_exinat": 34.88,
+        "density_exinat_since": 28.97,
+        "n_ebird": 24153535,
+        "ebird_share": 0.6131,
+        "n_exebird": 15242772,
+        "n_exebird_since": 9574503,
+        "density_exebird": 13.74,
+        "density_exebird_since": 8.63,
+        "density_all_records": 36.8,
+        "n_preserved": 2261222,
+        "preserved_share": 0.0574,
+        "density_preserved": 2.038,
+        "density_preserved_since": 0.4153,
+        "n_animalia": 32773978,
+        "n_plantae": 5256778,
+        "density_animalia": 29.54,
+        "density_plantae": 4.738,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 24153535,
+        "top_dataset_share": 0.6131
+      },
+      {
+        "iso": "VE",
+        "name": "Venezuela",
+        "subregion": "South America",
+        "area_km2": 882050.0,
+        "n_all_records": 5792491,
+        "n_georeferenced": 5187641,
+        "georef_rate": 0.8956,
+        "n_since_2015_2025": 3570094,
+        "density_all": 5.881,
+        "density_all_ci": [
+          5.876,
+          5.886
+        ],
+        "density_since": 4.047,
+        "density_since_ci": [
+          4.043,
+          4.052
+        ],
+        "location_quotient": 0.4346,
+        "n_inat": 54264,
+        "inat_share": 0.01046,
+        "n_exinat": 5133377,
+        "density_exinat": 5.82,
+        "density_exinat_since": 4.004,
+        "n_ebird": 4229438,
+        "ebird_share": 0.8153,
+        "n_exebird": 958203,
+        "n_exebird_since": 58065,
+        "density_exebird": 1.086,
+        "density_exebird_since": 0.06583,
+        "density_all_records": 6.567,
+        "n_preserved": 694066,
+        "preserved_share": 0.1338,
+        "density_preserved": 0.7869,
+        "density_preserved_since": 0.01019,
+        "n_animalia": 4708375,
+        "n_plantae": 372716,
+        "density_animalia": 5.338,
+        "density_plantae": 0.4226,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 4229438,
+        "top_dataset_share": 0.8153
+      },
+      {
+        "iso": "GY",
+        "name": "Guyana",
+        "subregion": "South America",
+        "area_km2": 196850.0,
+        "n_all_records": 1186006,
+        "n_georeferenced": 992605,
+        "georef_rate": 0.8369,
+        "n_since_2015_2025": 567162,
+        "density_all": 5.042,
+        "density_all_ci": [
+          5.033,
+          5.052
+        ],
+        "density_since": 2.881,
+        "density_since_ci": [
+          2.874,
+          2.889
+        ],
+        "location_quotient": 0.3726,
+        "n_inat": 17116,
+        "inat_share": 0.01724,
+        "n_exinat": 975489,
+        "density_exinat": 4.955,
+        "density_exinat_since": 2.819,
+        "n_ebird": 641551,
+        "ebird_share": 0.6463,
+        "n_exebird": 351054,
+        "n_exebird_since": 16104,
+        "density_exebird": 1.783,
+        "density_exebird_since": 0.08181,
+        "density_all_records": 6.025,
+        "n_preserved": 285258,
+        "preserved_share": 0.2874,
+        "density_preserved": 1.449,
+        "density_preserved_since": 0.01498,
+        "n_animalia": 790712,
+        "n_plantae": 163223,
+        "density_animalia": 4.017,
+        "density_plantae": 0.8292,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 641551,
+        "top_dataset_share": 0.6463
+      },
+      {
+        "iso": "SR",
+        "name": "Suriname",
+        "subregion": "South America",
+        "area_km2": 156000.0,
+        "n_all_records": 847509,
+        "n_georeferenced": 636225,
+        "georef_rate": 0.7507,
+        "n_since_2015_2025": 405447,
+        "density_all": 4.078,
+        "density_all_ci": [
+          4.068,
+          4.088
+        ],
+        "density_since": 2.599,
+        "density_since_ci": [
+          2.591,
+          2.607
+        ],
+        "location_quotient": 0.3014,
+        "n_inat": 21681,
+        "inat_share": 0.03408,
+        "n_exinat": 614544,
+        "density_exinat": 3.939,
+        "density_exinat_since": 2.494,
+        "n_ebird": 224521,
+        "ebird_share": 0.3529,
+        "n_exebird": 411704,
+        "n_exebird_since": 225737,
+        "density_exebird": 2.639,
+        "density_exebird_since": 1.447,
+        "density_all_records": 5.433,
+        "n_preserved": 147622,
+        "preserved_share": 0.232,
+        "density_preserved": 0.9463,
+        "density_preserved_since": 0.1325,
+        "n_animalia": 548898,
+        "n_plantae": 68864,
+        "density_animalia": 3.519,
+        "density_plantae": 0.4414,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 224521,
+        "top_dataset_share": 0.3529
+      },
+      {
+        "iso": "EC",
+        "name": "Ecuador",
+        "subregion": "South America",
+        "area_km2": 248360.0,
+        "n_all_records": 15084138,
+        "n_georeferenced": 14328305,
+        "georef_rate": 0.9499,
+        "n_since_2015_2025": 10549988,
+        "density_all": 57.69,
+        "density_all_ci": [
+          57.66,
+          57.72
+        ],
+        "density_since": 42.48,
+        "density_since_ci": [
+          42.45,
+          42.5
+        ],
+        "location_quotient": 4.263,
+        "n_inat": 769094,
+        "inat_share": 0.05368,
+        "n_exinat": 13559211,
+        "density_exinat": 54.59,
+        "density_exinat_since": 39.97,
+        "n_ebird": 11202589,
+        "ebird_share": 0.7819,
+        "n_exebird": 3125716,
+        "n_exebird_since": 1220200,
+        "density_exebird": 12.59,
+        "density_exebird_since": 4.913,
+        "density_all_records": 60.73,
+        "n_preserved": 1418650,
+        "preserved_share": 0.09901,
+        "density_preserved": 5.712,
+        "density_preserved_since": 0.3664,
+        "n_animalia": 12901889,
+        "n_plantae": 1335694,
+        "density_animalia": 51.95,
+        "density_plantae": 5.378,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 11202589,
+        "top_dataset_share": 0.7819
+      },
+      {
+        "iso": "PE",
+        "name": "Peru",
+        "subregion": "South America",
+        "area_km2": 1280000.0,
+        "n_all_records": 12501174,
+        "n_georeferenced": 11616793,
+        "georef_rate": 0.9293,
+        "n_since_2015_2025": 7994259,
+        "density_all": 9.076,
+        "density_all_ci": [
+          9.07,
+          9.081
+        ],
+        "density_since": 6.246,
+        "density_since_ci": [
+          6.241,
+          6.25
+        ],
+        "location_quotient": 0.6706,
+        "n_inat": 344803,
+        "inat_share": 0.02968,
+        "n_exinat": 11271990,
+        "density_exinat": 8.806,
+        "density_exinat_since": 6.03,
+        "n_ebird": 8150543,
+        "ebird_share": 0.7016,
+        "n_exebird": 3466250,
+        "n_exebird_since": 1316742,
+        "density_exebird": 2.708,
+        "density_exebird_since": 1.029,
+        "density_all_records": 9.767,
+        "n_preserved": 1276059,
+        "preserved_share": 0.1098,
+        "density_preserved": 0.9969,
+        "density_preserved_since": 0.09757,
+        "n_animalia": 10126448,
+        "n_plantae": 1336810,
+        "density_animalia": 7.911,
+        "density_plantae": 1.044,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 8150543,
+        "top_dataset_share": 0.7016
+      },
+      {
+        "iso": "BO",
+        "name": "Bolivia",
+        "subregion": "South America",
+        "area_km2": 1083300.0,
+        "n_all_records": 3040048,
+        "n_georeferenced": 2584004,
+        "georef_rate": 0.85,
+        "n_since_2015_2025": 1328706,
+        "density_all": 2.385,
+        "density_all_ci": [
+          2.382,
+          2.388
+        ],
+        "density_since": 1.227,
+        "density_since_ci": [
+          1.224,
+          1.229
+        ],
+        "location_quotient": 0.1763,
+        "n_inat": 135597,
+        "inat_share": 0.05248,
+        "n_exinat": 2448407,
+        "density_exinat": 2.26,
+        "density_exinat_since": 1.126,
+        "n_ebird": 1415936,
+        "ebird_share": 0.548,
+        "n_exebird": 1168068,
+        "n_exebird_since": 181298,
+        "density_exebird": 1.078,
+        "density_exebird_since": 0.1674,
+        "density_all_records": 2.806,
+        "n_preserved": 854021,
+        "preserved_share": 0.3305,
+        "density_preserved": 0.7884,
+        "density_preserved_since": 0.02694,
+        "n_animalia": 1720045,
+        "n_plantae": 824826,
+        "density_animalia": 1.588,
+        "density_plantae": 0.7614,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 1415936,
+        "top_dataset_share": 0.548
+      },
+      {
+        "iso": "BR",
+        "name": "Brazil",
+        "subregion": "South America",
+        "area_km2": 8358140.0,
+        "n_all_records": 45794013,
+        "n_georeferenced": 36083490,
+        "georef_rate": 0.788,
+        "n_since_2015_2025": 25450574,
+        "density_all": 4.317,
+        "density_all_ci": [
+          4.316,
+          4.319
+        ],
+        "density_since": 3.045,
+        "density_since_ci": [
+          3.044,
+          3.046
+        ],
+        "location_quotient": 0.319,
+        "n_inat": 1587196,
+        "inat_share": 0.04399,
+        "n_exinat": 34496294,
+        "density_exinat": 4.127,
+        "density_exinat_since": 2.893,
+        "n_ebird": 22237485,
+        "ebird_share": 0.6163,
+        "n_exebird": 13846005,
+        "n_exebird_since": 4888174,
+        "density_exebird": 1.657,
+        "density_exebird_since": 0.5848,
+        "density_all_records": 5.479,
+        "n_preserved": 7655236,
+        "preserved_share": 0.2122,
+        "density_preserved": 0.9159,
+        "density_preserved_since": 0.1455,
+        "n_animalia": 28867013,
+        "n_plantae": 6153584,
+        "density_animalia": 3.454,
+        "density_plantae": 0.7362,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 22237485,
+        "top_dataset_share": 0.6163
+      },
+      {
+        "iso": "PY",
+        "name": "Paraguay",
+        "subregion": "South America",
+        "area_km2": 397300.0,
+        "n_all_records": 1853571,
+        "n_georeferenced": 1575027,
+        "georef_rate": 0.8497,
+        "n_since_2015_2025": 1047211,
+        "density_all": 3.964,
+        "density_all_ci": [
+          3.958,
+          3.971
+        ],
+        "density_since": 2.636,
+        "density_since_ci": [
+          2.631,
+          2.641
+        ],
+        "location_quotient": 0.2929,
+        "n_inat": 23617,
+        "inat_share": 0.01499,
+        "n_exinat": 1551410,
+        "density_exinat": 3.905,
+        "density_exinat_since": 2.593,
+        "n_ebird": 1200190,
+        "ebird_share": 0.762,
+        "n_exebird": 374837,
+        "n_exebird_since": 22515,
+        "density_exebird": 0.9435,
+        "density_exebird_since": 0.05667,
+        "density_all_records": 4.665,
+        "n_preserved": 310830,
+        "preserved_share": 0.1973,
+        "density_preserved": 0.7824,
+        "density_preserved_since": 0.003365,
+        "n_animalia": 1346300,
+        "n_plantae": 226129,
+        "density_animalia": 3.389,
+        "density_plantae": 0.5692,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 1200190,
+        "top_dataset_share": 0.762
+      },
+      {
+        "iso": "UY",
+        "name": "Uruguay",
+        "subregion": "South America",
+        "area_km2": 175020.0,
+        "n_all_records": 2219349,
+        "n_georeferenced": 2120963,
+        "georef_rate": 0.9557,
+        "n_since_2015_2025": 1956630,
+        "density_all": 12.12,
+        "density_all_ci": [
+          12.1,
+          12.13
+        ],
+        "density_since": 11.18,
+        "density_since_ci": [
+          11.16,
+          11.2
+        ],
+        "location_quotient": 0.8954,
+        "n_inat": 114081,
+        "inat_share": 0.05379,
+        "n_exinat": 2006882,
+        "density_exinat": 11.47,
+        "density_exinat_since": 10.61,
+        "n_ebird": 1855457,
+        "ebird_share": 0.8748,
+        "n_exebird": 265506,
+        "n_exebird_since": 168989,
+        "density_exebird": 1.517,
+        "density_exebird_since": 0.9655,
+        "density_all_records": 12.68,
+        "n_preserved": 44000,
+        "preserved_share": 0.02075,
+        "density_preserved": 0.2514,
+        "density_preserved_since": 0.02265,
+        "n_animalia": 1970388,
+        "n_plantae": 98532,
+        "density_animalia": 11.26,
+        "density_plantae": 0.563,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 1855457,
+        "top_dataset_share": 0.8748
+      },
+      {
+        "iso": "AR",
+        "name": "Argentina",
+        "subregion": "South America",
+        "area_km2": 2736690.0,
+        "n_all_records": 18901140,
+        "n_georeferenced": 17920299,
+        "georef_rate": 0.9481,
+        "n_since_2015_2025": 15115173,
+        "density_all": 6.548,
+        "density_all_ci": [
+          6.545,
+          6.551
+        ],
+        "density_since": 5.523,
+        "density_since_ci": [
+          5.52,
+          5.526
+        ],
+        "location_quotient": 0.4838,
+        "n_inat": 1377404,
+        "inat_share": 0.07686,
+        "n_exinat": 16542895,
+        "density_exinat": 6.045,
+        "density_exinat_since": 5.097,
+        "n_ebird": 14394318,
+        "ebird_share": 0.8032,
+        "n_exebird": 3525981,
+        "n_exebird_since": 1707719,
+        "density_exebird": 1.288,
+        "density_exebird_since": 0.624,
+        "density_all_records": 6.907,
+        "n_preserved": 906670,
+        "preserved_share": 0.05059,
+        "density_preserved": 0.3313,
+        "density_preserved_since": 0.005416,
+        "n_animalia": 16613184,
+        "n_plantae": 804064,
+        "density_animalia": 6.071,
+        "density_plantae": 0.2938,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 14394318,
+        "top_dataset_share": 0.8032
+      },
+      {
+        "iso": "CL",
+        "name": "Chile",
+        "subregion": "South America",
+        "area_km2": 743532.0,
+        "n_all_records": 22418923,
+        "n_georeferenced": 21929650,
+        "georef_rate": 0.9782,
+        "n_since_2015_2025": 13751362,
+        "density_all": 29.49,
+        "density_all_ci": [
+          29.48,
+          29.51
+        ],
+        "density_since": 18.49,
+        "density_since_ci": [
+          18.48,
+          18.5
+        ],
+        "location_quotient": 2.179,
+        "n_inat": 547139,
+        "inat_share": 0.02495,
+        "n_exinat": 21382511,
+        "density_exinat": 28.76,
+        "density_exinat_since": 17.89,
+        "n_ebird": 7440431,
+        "ebird_share": 0.3393,
+        "n_exebird": 14489219,
+        "n_exebird_since": 6987797,
+        "density_exebird": 19.49,
+        "density_exebird_since": 9.398,
+        "density_all_records": 30.15,
+        "n_preserved": 455245,
+        "preserved_share": 0.02076,
+        "density_preserved": 0.6123,
+        "density_preserved_since": 0.03804,
+        "n_animalia": 20731196,
+        "n_plantae": 622970,
+        "density_animalia": 27.88,
+        "density_plantae": 0.8379,
+        "inat_year_clipped_records": 0,
+        "ebird_year_clipped_records": 0,
+        "top_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+        "top_dataset_title": "EOD – eBird Observation Dataset",
+        "top_dataset_n": 7440431,
+        "top_dataset_share": 0.3393
+      }
+    ],
+    "windows_georeferenced": [
+      {
+        "window": "2000-2004",
+        "y0": 2000,
+        "y1": 2004,
+        "gini": 0.7573,
+        "gini_ci": [
+          0.583,
+          0.7987
+        ],
+        "gini_area_weighted": 0.5558,
+        "ratio": 546.4,
+        "ratio_ci": [
+          85.02,
+          546.4
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 21.89,
+        "worst": "HT",
+        "worst_name": "Haiti",
+        "worst_density": 0.04006,
+        "second_worst": "UY",
+        "second_worst_name": "Uruguay",
+        "second_worst_density": 0.1065,
+        "gap_abs": 21.85,
+        "gini_area_weighted_ci": [
+          0.3391,
+          0.6872
+        ]
+      },
+      {
+        "window": "2005-2009",
+        "y0": 2005,
+        "y1": 2009,
+        "gini": 0.7479,
+        "gini_ci": [
+          0.5642,
+          0.7885
+        ],
+        "gini_area_weighted": 0.5556,
+        "ratio": 215.7,
+        "ratio_ci": [
+          43.76,
+          215.7
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 27.71,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.1285,
+        "second_worst": "HT",
+        "second_worst_name": "Haiti",
+        "second_worst_density": 0.1314,
+        "gap_abs": 27.58,
+        "gini_area_weighted_ci": [
+          0.3471,
+          0.6701
+        ]
+      },
+      {
+        "window": "2010-2014",
+        "y0": 2010,
+        "y1": 2014,
+        "gini": 0.7296,
+        "gini_ci": [
+          0.5854,
+          0.7814
+        ],
+        "gini_area_weighted": 0.6042,
+        "ratio": 298.0,
+        "ratio_ci": [
+          97.07,
+          298.0
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 50.48,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.1694,
+        "second_worst": "BO",
+        "second_worst_name": "Bolivia",
+        "second_worst_density": 0.1864,
+        "gap_abs": 50.31,
+        "gini_area_weighted_ci": [
+          0.385,
+          0.7084
+        ]
+      },
+      {
+        "window": "2015-2019",
+        "y0": 2015,
+        "y1": 2019,
+        "gini": 0.7478,
+        "gini_ci": [
+          0.62,
+          0.7975
+        ],
+        "gini_area_weighted": 0.6373,
+        "ratio": 553.0,
+        "ratio_ci": [
+          138.3,
+          553.0
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 182.9,
+        "worst": "BO",
+        "worst_name": "Bolivia",
+        "worst_density": 0.3307,
+        "second_worst": "VE",
+        "second_worst_name": "Venezuela",
+        "second_worst_density": 0.6576,
+        "gap_abs": 182.5,
+        "gini_area_weighted_ci": [
+          0.4379,
+          0.7551
+        ]
+      },
+      {
+        "window": "2020-2024",
+        "y0": 2020,
+        "y1": 2024,
+        "gini": 0.7453,
+        "gini_ci": [
+          0.5829,
+          0.7989
+        ],
+        "gini_area_weighted": 0.5895,
+        "ratio": 469.3,
+        "ratio_ci": [
+          96.24,
+          469.3
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 403.2,
+        "worst": "BO",
+        "worst_name": "Bolivia",
+        "worst_density": 0.8591,
+        "second_worst": "SR",
+        "second_worst_name": "Suriname",
+        "second_worst_density": 1.279,
+        "gap_abs": 402.3,
+        "gini_area_weighted_ci": [
+          0.379,
+          0.7248
+        ]
+      }
+    ],
+    "windows_exinat": [
+      {
+        "window": "2000-2004",
+        "y0": 2000,
+        "y1": 2004,
+        "gini": 0.7576,
+        "gini_ci": [
+          0.588,
+          0.7971
+        ],
+        "gini_area_weighted": 0.5558,
+        "ratio": 580.0,
+        "ratio_ci": [
+          91.2,
+          580.0
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 21.82,
+        "worst": "HT",
+        "worst_name": "Haiti",
+        "worst_density": 0.03763,
+        "second_worst": "UY",
+        "second_worst_name": "Uruguay",
+        "second_worst_density": 0.1062,
+        "gap_abs": 21.79
+      },
+      {
+        "window": "2005-2009",
+        "y0": 2005,
+        "y1": 2009,
+        "gini": 0.7485,
+        "gini_ci": [
+          0.5629,
+          0.7891
+        ],
+        "gini_area_weighted": 0.5571,
+        "ratio": 216.1,
+        "ratio_ci": [
+          43.11,
+          216.1
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 27.6,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.1277,
+        "second_worst": "HT",
+        "second_worst_name": "Haiti",
+        "second_worst_density": 0.1288,
+        "gap_abs": 27.47
+      },
+      {
+        "window": "2010-2014",
+        "y0": 2010,
+        "y1": 2014,
+        "gini": 0.7302,
+        "gini_ci": [
+          0.5917,
+          0.7796
+        ],
+        "gini_area_weighted": 0.6068,
+        "ratio": 298.2,
+        "ratio_ci": [
+          92.7,
+          298.2
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 49.98,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.1676,
+        "second_worst": "BO",
+        "second_worst_name": "Bolivia",
+        "second_worst_density": 0.1827,
+        "gap_abs": 49.82
+      },
+      {
+        "window": "2015-2019",
+        "y0": 2015,
+        "y1": 2019,
+        "gini": 0.7492,
+        "gini_ci": [
+          0.6173,
+          0.7948
+        ],
+        "gini_area_weighted": 0.6391,
+        "ratio": 571.4,
+        "ratio_ci": [
+          136.5,
+          571.4
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 180.5,
+        "worst": "BO",
+        "worst_name": "Bolivia",
+        "worst_density": 0.316,
+        "second_worst": "VE",
+        "second_worst_name": "Venezuela",
+        "second_worst_density": 0.6534,
+        "gap_abs": 180.2
+      },
+      {
+        "window": "2020-2024",
+        "y0": 2020,
+        "y1": 2024,
+        "gini": 0.7477,
+        "gini_ci": [
+          0.5857,
+          0.7958
+        ],
+        "gini_area_weighted": 0.5932,
+        "ratio": 489.3,
+        "ratio_ci": [
+          104.0,
+          489.3
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 394.9,
+        "worst": "BO",
+        "worst_name": "Bolivia",
+        "worst_density": 0.807,
+        "second_worst": "SR",
+        "second_worst_name": "Suriname",
+        "second_worst_density": 1.236,
+        "gap_abs": 394.1
+      }
+    ],
+    "windows_preserved": [
+      {
+        "window": "2000-2004",
+        "y0": 2000,
+        "y1": 2004,
+        "gini": 0.8018,
+        "gini_ci": [
+          0.4793,
+          0.8543
+        ],
+        "gini_area_weighted": 0.5514,
+        "ratio": 29020.0,
+        "ratio_ci": [
+          57.18,
+          29020.0
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 14.74,
+        "worst": "HT",
+        "worst_name": "Haiti",
+        "worst_density": 0.000508,
+        "second_worst": "AR",
+        "second_worst_name": "Argentina",
+        "second_worst_density": 0.01468,
+        "gap_abs": 14.74
+      },
+      {
+        "window": "2005-2009",
+        "y0": 2005,
+        "y1": 2009,
+        "gini": 0.733,
+        "gini_ci": [
+          0.4501,
+          0.8071
+        ],
+        "gini_area_weighted": 0.461,
+        "ratio": 1159.0,
+        "ratio_ci": [
+          53.55,
+          1159.0
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 7.7,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.006642,
+        "second_worst": "AR",
+        "second_worst_name": "Argentina",
+        "second_worst_density": 0.01434,
+        "gap_abs": 7.693
+      },
+      {
+        "window": "2010-2014",
+        "y0": 2010,
+        "y1": 2014,
+        "gini": 0.6811,
+        "gini_ci": [
+          0.4131,
+          0.7688
+        ],
+        "gini_area_weighted": 0.411,
+        "ratio": 775.3,
+        "ratio_ci": [
+          42.96,
+          775.3
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 4.58,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.005907,
+        "second_worst": "UY",
+        "second_worst_name": "Uruguay",
+        "second_worst_density": 0.01466,
+        "gap_abs": 4.574
+      },
+      {
+        "window": "2015-2019",
+        "y0": 2015,
+        "y1": 2019,
+        "gini": 0.7033,
+        "gini_ci": [
+          0.5009,
+          0.788
+        ],
+        "gini_area_weighted": 0.4607,
+        "ratio": 884.2,
+        "ratio_ci": [
+          84.55,
+          884.2
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 2.301,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.002603,
+        "second_worst": "AR",
+        "second_worst_name": "Argentina",
+        "second_worst_density": 0.003741,
+        "gap_abs": 2.299
+      },
+      {
+        "window": "2020-2024",
+        "y0": 2020,
+        "y1": 2024,
+        "gini": 0.8026,
+        "gini_ci": [
+          0.5261,
+          0.857
+        ],
+        "gini_area_weighted": 0.4654,
+        "ratio": 2433.0,
+        "ratio_ci": [
+          148.9,
+          2433.0
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 1.843,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.0007576,
+        "second_worst": "HT",
+        "second_worst_name": "Haiti",
+        "second_worst_density": 0.0008345,
+        "gap_abs": 1.842
+      }
+    ],
+    "windows_exebird": [
+      {
+        "window": "2000-2004",
+        "y0": 2000,
+        "y1": 2004,
+        "gini": 0.7762,
+        "gini_ci": [
+          0.4796,
+          0.8149
+        ],
+        "gini_area_weighted": 0.5617,
+        "ratio": 610.5,
+        "ratio_ci": [
+          34.79,
+          610.5
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 15.99,
+        "worst": "HT",
+        "worst_name": "Haiti",
+        "worst_density": 0.0262,
+        "second_worst": "UY",
+        "second_worst_name": "Uruguay",
+        "second_worst_density": 0.05811,
+        "gap_abs": 15.97
+      },
+      {
+        "window": "2005-2009",
+        "y0": 2005,
+        "y1": 2009,
+        "gini": 0.7805,
+        "gini_ci": [
+          0.455,
+          0.8168
+        ],
+        "gini_area_weighted": 0.5689,
+        "ratio": 572.5,
+        "ratio_ci": [
+          33.22,
+          572.5
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 18.47,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.03227,
+        "second_worst": "AR",
+        "second_worst_name": "Argentina",
+        "second_worst_density": 0.05945,
+        "gap_abs": 18.44
+      },
+      {
+        "window": "2010-2014",
+        "y0": 2010,
+        "y1": 2014,
+        "gini": 0.7677,
+        "gini_ci": [
+          0.5148,
+          0.804
+        ],
+        "gini_area_weighted": 0.6205,
+        "ratio": 500.1,
+        "ratio_ci": [
+          63.42,
+          500.1
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 16.94,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.03388,
+        "second_worst": "UY",
+        "second_worst_name": "Uruguay",
+        "second_worst_density": 0.0666,
+        "gap_abs": 16.91
+      },
+      {
+        "window": "2015-2019",
+        "y0": 2015,
+        "y1": 2019,
+        "gini": 0.8738,
+        "gini_ci": [
+          0.5529,
+          0.8979
+        ],
+        "gini_area_weighted": 0.7365,
+        "ratio": 6616.0,
+        "ratio_ci": [
+          236.8,
+          6616.0
+        ],
+        "best": "PR",
+        "best_name": "Puerto Rico",
+        "best_density": 99.66,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.01506,
+        "second_worst": "VE",
+        "second_worst_name": "Venezuela",
+        "second_worst_density": 0.02103,
+        "gap_abs": 99.65
+      },
+      {
+        "window": "2020-2024",
+        "y0": 2020,
+        "y1": 2024,
+        "gini": 0.8253,
+        "gini_ci": [
+          0.5998,
+          0.8586
+        ],
+        "gini_area_weighted": 0.6857,
+        "ratio": 2915.0,
+        "ratio_ci": [
+          274.4,
+          2915.0
+        ],
+        "best": "CR",
+        "best_name": "Costa Rica",
+        "best_density": 76.71,
+        "worst": "PY",
+        "worst_name": "Paraguay",
+        "worst_density": 0.02631,
+        "second_worst": "GY",
+        "second_worst_name": "Guyana",
+        "second_worst_density": 0.03306,
+        "gap_abs": 76.69
+      }
+    ],
+    "changes": {
+      "geo": {
+        "log2_ratio_change": -0.219,
+        "log2_ratio_change_ci": [
+          -1.415,
+          1.538
+        ],
+        "gini_change": -0.0121,
+        "gini_change_ci": [
+          -0.0733,
+          0.0474
+        ],
+        "bootstrap_share_ratio_widened": 0.365,
+        "verdict": "indeterminate",
+        "n_boot": 4000
+      },
+      "exinat": {
+        "log2_ratio_change": -0.245,
+        "log2_ratio_change_ci": [
+          -1.379,
+          1.599
+        ],
+        "gini_change": -0.0099,
+        "gini_change_ci": [
+          -0.0773,
+          0.0606
+        ],
+        "bootstrap_share_ratio_widened": 0.37,
+        "verdict": "indeterminate",
+        "n_boot": 4000
+      },
+      "preserved": {
+        "log2_ratio_change": -3.576,
+        "log2_ratio_change_ci": [
+          -7.156,
+          4.655
+        ],
+        "gini_change": 0.0008,
+        "gini_change_ci": [
+          -0.2793,
+          0.319
+        ],
+        "bootstrap_share_ratio_widened": 0.305,
+        "verdict": "indeterminate",
+        "n_boot": 4000
+      },
+      "exebird": {
+        "log2_ratio_change": 2.256,
+        "log2_ratio_change_ci": [
+          0.7,
+          4.041
+        ],
+        "gini_change": 0.049,
+        "gini_change_ci": [
+          0.0046,
+          0.1776
+        ],
+        "bootstrap_share_ratio_widened": 0.988,
+        "verdict": "widening",
+        "n_boot": 4000
+      }
+    },
+    "admin1": [
+      {
+        "iso": "BR",
+        "slug": "acre",
+        "display": "Acre",
+        "area_km2": 152581.0,
+        "n_all": 230016,
+        "n_since_2015_2025": 133673,
+        "density_all": 1.508,
+        "density_all_ci": [
+          1.501,
+          1.514
+        ],
+        "density_since": 0.8761,
+        "density_since_ci": [
+          0.8714,
+          0.8808
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "alagoas",
+        "display": "Alagoas",
+        "area_km2": 27767.0,
+        "n_all": 233610,
+        "n_since_2015_2025": 130713,
+        "density_all": 8.413,
+        "density_all_ci": [
+          8.379,
+          8.447
+        ],
+        "density_since": 4.707,
+        "density_since_ci": [
+          4.682,
+          4.733
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "amapa",
+        "display": "Amapá",
+        "area_km2": 142814.6,
+        "n_all": 134908,
+        "n_since_2015_2025": 70821,
+        "density_all": 0.9446,
+        "density_all_ci": [
+          0.9396,
+          0.9497
+        ],
+        "density_since": 0.4959,
+        "density_since_ci": [
+          0.4922,
+          0.4996
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "amazonas",
+        "display": "Amazonas",
+        "area_km2": 1559167.9,
+        "n_all": 1466730,
+        "n_since_2015_2025": 840527,
+        "density_all": 0.9407,
+        "density_all_ci": [
+          0.9392,
+          0.9422
+        ],
+        "density_since": 0.5391,
+        "density_since_ci": [
+          0.5379,
+          0.5402
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "bahia",
+        "display": "Bahia",
+        "area_km2": 565733.0,
+        "n_all": 2164904,
+        "n_since_2015_2025": 1009934,
+        "density_all": 3.827,
+        "density_all_ci": [
+          3.822,
+          3.832
+        ],
+        "density_since": 1.785,
+        "density_since_ci": [
+          1.782,
+          1.789
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "ceara",
+        "display": "Ceará",
+        "area_km2": 146348.3,
+        "n_all": 568474,
+        "n_since_2015_2025": 474967,
+        "density_all": 3.884,
+        "density_all_ci": [
+          3.874,
+          3.895
+        ],
+        "density_since": 3.245,
+        "density_since_ci": [
+          3.236,
+          3.255
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "distrito-federal",
+        "display": "Distrito Federal",
+        "area_km2": 5760.8,
+        "n_all": 652571,
+        "n_since_2015_2025": 408129,
+        "density_all": 113.3,
+        "density_all_ci": [
+          113.0,
+          113.6
+        ],
+        "density_since": 70.85,
+        "density_since_ci": [
+          70.63,
+          71.06
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "espirito-santo",
+        "display": "Espírito Santo",
+        "area_km2": 46077.5,
+        "n_all": 978711,
+        "n_since_2015_2025": 687925,
+        "density_all": 21.24,
+        "density_all_ci": [
+          21.2,
+          21.28
+        ],
+        "density_since": 14.93,
+        "density_since_ci": [
+          14.89,
+          14.97
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "goias",
+        "display": "Goiás",
+        "area_km2": 340086.0,
+        "n_all": 960192,
+        "n_since_2015_2025": 604120,
+        "density_all": 2.823,
+        "density_all_ci": [
+          2.818,
+          2.829
+        ],
+        "density_since": 1.776,
+        "density_since_ci": [
+          1.772,
+          1.781
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "maranhao",
+        "display": "Maranhão",
+        "area_km2": 331983.2,
+        "n_all": 209446,
+        "n_since_2015_2025": 113367,
+        "density_all": 0.6309,
+        "density_all_ci": [
+          0.6282,
+          0.6336
+        ],
+        "density_since": 0.3415,
+        "density_since_ci": [
+          0.3395,
+          0.3435
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "mato-grosso",
+        "display": "Mato Grosso",
+        "area_km2": 903357.0,
+        "n_all": 2776513,
+        "n_since_2015_2025": 2138890,
+        "density_all": 3.074,
+        "density_all_ci": [
+          3.07,
+          3.077
+        ],
+        "density_since": 2.368,
+        "density_since_ci": [
+          2.365,
+          2.371
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "mato-grosso-do-sul",
+        "display": "Mato Grosso do Sul",
+        "area_km2": 357145.5,
+        "n_all": 1121195,
+        "n_since_2015_2025": 863810,
+        "density_all": 3.139,
+        "density_all_ci": [
+          3.134,
+          3.145
+        ],
+        "density_since": 2.419,
+        "density_since_ci": [
+          2.414,
+          2.424
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "minas-gerais",
+        "display": "Minas Gerais",
+        "area_km2": 586514.0,
+        "n_all": 2843896,
+        "n_since_2015_2025": 2119392,
+        "density_all": 4.849,
+        "density_all_ci": [
+          4.843,
+          4.854
+        ],
+        "density_since": 3.614,
+        "density_since_ci": [
+          3.609,
+          3.618
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "para",
+        "display": "Pará",
+        "area_km2": 1245870.7,
+        "n_all": 1176286,
+        "n_since_2015_2025": 681992,
+        "density_all": 0.9441,
+        "density_all_ci": [
+          0.9424,
+          0.9459
+        ],
+        "density_since": 0.5474,
+        "density_since_ci": [
+          0.5461,
+          0.5487
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "paraiba",
+        "display": "Paraíba",
+        "area_km2": 56584.6,
+        "n_all": 206279,
+        "n_since_2015_2025": 109554,
+        "density_all": 3.645,
+        "density_all_ci": [
+          3.63,
+          3.661
+        ],
+        "density_since": 1.936,
+        "density_since_ci": [
+          1.925,
+          1.948
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "parana",
+        "display": "Paraná",
+        "area_km2": 199314.9,
+        "n_all": 2030776,
+        "n_since_2015_2025": 1417473,
+        "density_all": 10.19,
+        "density_all_ci": [
+          10.17,
+          10.2
+        ],
+        "density_since": 7.112,
+        "density_since_ci": [
+          7.1,
+          7.123
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "pernambuco",
+        "display": "Pernambuco",
+        "area_km2": 98937.8,
+        "n_all": 411385,
+        "n_since_2015_2025": 239706,
+        "density_all": 4.158,
+        "density_all_ci": [
+          4.145,
+          4.171
+        ],
+        "density_since": 2.423,
+        "density_since_ci": [
+          2.413,
+          2.433
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "piaui",
+        "display": "Piauí",
+        "area_km2": 251755.5,
+        "n_all": 115996,
+        "n_since_2015_2025": 62971,
+        "density_all": 0.4607,
+        "density_all_ci": [
+          0.4581,
+          0.4634
+        ],
+        "density_since": 0.2501,
+        "density_since_ci": [
+          0.2482,
+          0.2521
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "rio-de-janeiro",
+        "display": "Rio de Janeiro",
+        "area_km2": 43696.1,
+        "n_all": 2518828,
+        "n_since_2015_2025": 1950551,
+        "density_all": 57.64,
+        "density_all_ci": [
+          57.57,
+          57.72
+        ],
+        "density_since": 44.64,
+        "density_since_ci": [
+          44.58,
+          44.7
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "rio-grande-do-norte",
+        "display": "Rio Grande do Norte",
+        "area_km2": 53306.8,
+        "n_all": 280662,
+        "n_since_2015_2025": 201551,
+        "density_all": 5.265,
+        "density_all_ci": [
+          5.246,
+          5.285
+        ],
+        "density_since": 3.781,
+        "density_since_ci": [
+          3.764,
+          3.798
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "rio-grande-do-sul",
+        "display": "Rio Grande do Sul",
+        "area_km2": 281707.1,
+        "n_all": 1772847,
+        "n_since_2015_2025": 1198996,
+        "density_all": 6.293,
+        "density_all_ci": [
+          6.284,
+          6.302
+        ],
+        "density_since": 4.256,
+        "density_since_ci": [
+          4.249,
+          4.264
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "rondonia",
+        "display": "Rondônia",
+        "area_km2": 237765.3,
+        "n_all": 363012,
+        "n_since_2015_2025": 181782,
+        "density_all": 1.527,
+        "density_all_ci": [
+          1.522,
+          1.532
+        ],
+        "density_since": 0.7645,
+        "density_since_ci": [
+          0.761,
+          0.7681
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "roraima",
+        "display": "Roraima",
+        "area_km2": 223644.5,
+        "n_all": 202211,
+        "n_since_2015_2025": 118948,
+        "density_all": 0.9042,
+        "density_all_ci": [
+          0.9002,
+          0.9081
+        ],
+        "density_since": 0.5319,
+        "density_since_ci": [
+          0.5288,
+          0.5349
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "santa-catarina",
+        "display": "Santa Catarina",
+        "area_km2": 95730.7,
+        "n_all": 1721241,
+        "n_since_2015_2025": 1334590,
+        "density_all": 17.98,
+        "density_all_ci": [
+          17.95,
+          18.01
+        ],
+        "density_since": 13.94,
+        "density_since_ci": [
+          13.92,
+          13.96
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "sao-paulo",
+        "display": "São Paulo",
+        "area_km2": 248209.4,
+        "n_all": 8205134,
+        "n_since_2015_2025": 6974116,
+        "density_all": 33.06,
+        "density_all_ci": [
+          33.03,
+          33.08
+        ],
+        "density_since": 28.1,
+        "density_since_ci": [
+          28.08,
+          28.12
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "sergipe",
+        "display": "Sergipe",
+        "area_km2": 22050.3,
+        "n_all": 117332,
+        "n_since_2015_2025": 32621,
+        "density_all": 5.321,
+        "density_all_ci": [
+          5.291,
+          5.352
+        ],
+        "density_since": 1.479,
+        "density_since_ci": [
+          1.463,
+          1.496
+        ]
+      },
+      {
+        "iso": "BR",
+        "slug": "tocantins",
+        "display": "Tocantins",
+        "area_km2": 278420.7,
+        "n_all": 379267,
+        "n_since_2015_2025": 281786,
+        "density_all": 1.362,
+        "density_all_ci": [
+          1.358,
+          1.367
+        ],
+        "density_since": 1.012,
+        "density_since_ci": [
+          1.008,
+          1.016
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "aguascalientes",
+        "display": "Aguascalientes",
+        "area_km2": 5617.8,
+        "n_all": 142500,
+        "n_since_2015_2025": 105518,
+        "density_all": 25.37,
+        "density_all_ci": [
+          25.23,
+          25.5
+        ],
+        "density_since": 18.78,
+        "density_since_ci": [
+          18.67,
+          18.9
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "baja-california",
+        "display": "Baja California",
+        "area_km2": 71450.0,
+        "n_all": 1615813,
+        "n_since_2015_2025": 922742,
+        "density_all": 22.61,
+        "density_all_ci": [
+          22.58,
+          22.65
+        ],
+        "density_since": 12.91,
+        "density_since_ci": [
+          12.89,
+          12.94
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "baja-california-sur",
+        "display": "Baja California Sur",
+        "area_km2": 73909.0,
+        "n_all": 1578747,
+        "n_since_2015_2025": 971894,
+        "density_all": 21.36,
+        "density_all_ci": [
+          21.33,
+          21.39
+        ],
+        "density_since": 13.15,
+        "density_since_ci": [
+          13.12,
+          13.18
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "campeche",
+        "display": "Campeche",
+        "area_km2": 57484.9,
+        "n_all": 787407,
+        "n_since_2015_2025": 482599,
+        "density_all": 13.7,
+        "density_all_ci": [
+          13.67,
+          13.73
+        ],
+        "density_since": 8.395,
+        "density_since_ci": [
+          8.372,
+          8.419
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "chiapas",
+        "display": "Chiapas",
+        "area_km2": 73311.0,
+        "n_all": 2574513,
+        "n_since_2015_2025": 1354140,
+        "density_all": 35.12,
+        "density_all_ci": [
+          35.07,
+          35.16
+        ],
+        "density_since": 18.47,
+        "density_since_ci": [
+          18.44,
+          18.5
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "chihuahua",
+        "display": "Chihuahua",
+        "area_km2": 247455.0,
+        "n_all": 589416,
+        "n_since_2015_2025": 310331,
+        "density_all": 2.382,
+        "density_all_ci": [
+          2.376,
+          2.388
+        ],
+        "density_since": 1.254,
+        "density_since_ci": [
+          1.25,
+          1.259
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "coahuila",
+        "display": "Coahuila",
+        "area_km2": 151595.0,
+        "n_all": 470667,
+        "n_since_2015_2025": 243588,
+        "density_all": 3.105,
+        "density_all_ci": [
+          3.096,
+          3.114
+        ],
+        "density_since": 1.607,
+        "density_since_ci": [
+          1.6,
+          1.613
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "colima",
+        "display": "Colima",
+        "area_km2": 5626.9,
+        "n_all": 375871,
+        "n_since_2015_2025": 225907,
+        "density_all": 66.8,
+        "density_all_ci": [
+          66.59,
+          67.01
+        ],
+        "density_since": 40.15,
+        "density_since_ci": [
+          39.98,
+          40.31
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "durango",
+        "display": "Durango",
+        "area_km2": 123317.0,
+        "n_all": 462103,
+        "n_since_2015_2025": 189226,
+        "density_all": 3.747,
+        "density_all_ci": [
+          3.736,
+          3.758
+        ],
+        "density_since": 1.534,
+        "density_since_ci": [
+          1.528,
+          1.541
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "guanajuato",
+        "display": "Guanajuato",
+        "area_km2": 30607.0,
+        "n_all": 478303,
+        "n_since_2015_2025": 321415,
+        "density_all": 15.63,
+        "density_all_ci": [
+          15.58,
+          15.67
+        ],
+        "density_since": 10.5,
+        "density_since_ci": [
+          10.47,
+          10.54
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "guerrero",
+        "display": "Guerrero",
+        "area_km2": 63596.0,
+        "n_all": 597330,
+        "n_since_2015_2025": 187104,
+        "density_all": 9.393,
+        "density_all_ci": [
+          9.369,
+          9.416
+        ],
+        "density_since": 2.942,
+        "density_since_ci": [
+          2.929,
+          2.955
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "hidalgo",
+        "display": "Hidalgo",
+        "area_km2": 20821.4,
+        "n_all": 280433,
+        "n_since_2015_2025": 107522,
+        "density_all": 13.47,
+        "density_all_ci": [
+          13.42,
+          13.52
+        ],
+        "density_since": 5.164,
+        "density_since_ci": [
+          5.133,
+          5.195
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "jalisco",
+        "display": "Jalisco",
+        "area_km2": 78588.0,
+        "n_all": 2176458,
+        "n_since_2015_2025": 1543231,
+        "density_all": 27.69,
+        "density_all_ci": [
+          27.66,
+          27.73
+        ],
+        "density_since": 19.64,
+        "density_since_ci": [
+          19.61,
+          19.67
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "cdmx",
+        "display": "Ciudad de México",
+        "area_km2": 1485.0,
+        "n_all": 1536771,
+        "n_since_2015_2025": 1285425,
+        "density_all": 1035.0,
+        "density_all_ci": [
+          1033.0,
+          1037.0
+        ],
+        "density_since": 865.6,
+        "density_since_ci": [
+          864.1,
+          867.1
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "michoacan",
+        "display": "Michoacán",
+        "area_km2": 58599.0,
+        "n_all": 971671,
+        "n_since_2015_2025": 433068,
+        "density_all": 16.58,
+        "density_all_ci": [
+          16.55,
+          16.61
+        ],
+        "density_since": 7.39,
+        "density_since_ci": [
+          7.368,
+          7.412
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "morelos",
+        "display": "Morelos",
+        "area_km2": 4879.0,
+        "n_all": 580935,
+        "n_since_2015_2025": 359519,
+        "density_all": 119.1,
+        "density_all_ci": [
+          118.8,
+          119.4
+        ],
+        "density_since": 73.69,
+        "density_since_ci": [
+          73.45,
+          73.93
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "nayarit",
+        "display": "Nayarit",
+        "area_km2": 27857.0,
+        "n_all": 1830338,
+        "n_since_2015_2025": 1362199,
+        "density_all": 65.7,
+        "density_all_ci": [
+          65.61,
+          65.8
+        ],
+        "density_since": 48.9,
+        "density_since_ci": [
+          48.82,
+          48.98
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "nuevo-leon",
+        "display": "Nuevo León",
+        "area_km2": 64156.0,
+        "n_all": 954624,
+        "n_since_2015_2025": 744746,
+        "density_all": 14.88,
+        "density_all_ci": [
+          14.85,
+          14.91
+        ],
+        "density_since": 11.61,
+        "density_since_ci": [
+          11.58,
+          11.63
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "oaxaca",
+        "display": "Oaxaca",
+        "area_km2": 93793.0,
+        "n_all": 2756638,
+        "n_since_2015_2025": 1756505,
+        "density_all": 29.39,
+        "density_all_ci": [
+          29.36,
+          29.43
+        ],
+        "density_since": 18.73,
+        "density_since_ci": [
+          18.7,
+          18.76
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "puebla",
+        "display": "Puebla",
+        "area_km2": 34306.0,
+        "n_all": 543540,
+        "n_since_2015_2025": 261377,
+        "density_all": 15.84,
+        "density_all_ci": [
+          15.8,
+          15.89
+        ],
+        "density_since": 7.619,
+        "density_since_ci": [
+          7.59,
+          7.648
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "queretaro",
+        "display": "Querétaro",
+        "area_km2": 11699.0,
+        "n_all": 394146,
+        "n_since_2015_2025": 242598,
+        "density_all": 33.69,
+        "density_all_ci": [
+          33.59,
+          33.8
+        ],
+        "density_since": 20.74,
+        "density_since_ci": [
+          20.65,
+          20.82
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "quintana-roo",
+        "display": "Quintana Roo",
+        "area_km2": 44705.0,
+        "n_all": 2490704,
+        "n_since_2015_2025": 1891055,
+        "density_all": 55.71,
+        "density_all_ci": [
+          55.65,
+          55.78
+        ],
+        "density_since": 42.3,
+        "density_since_ci": [
+          42.24,
+          42.36
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "san-luis-potosi",
+        "display": "San Luis Potosí",
+        "area_km2": 60983.0,
+        "n_all": 319175,
+        "n_since_2015_2025": 148920,
+        "density_all": 5.234,
+        "density_all_ci": [
+          5.216,
+          5.252
+        ],
+        "density_since": 2.442,
+        "density_since_ci": [
+          2.43,
+          2.454
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "sinaloa",
+        "display": "Sinaloa",
+        "area_km2": 57377.0,
+        "n_all": 921760,
+        "n_since_2015_2025": 633531,
+        "density_all": 16.06,
+        "density_all_ci": [
+          16.03,
+          16.1
+        ],
+        "density_since": 11.04,
+        "density_since_ci": [
+          11.01,
+          11.07
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "sonora",
+        "display": "Sonora",
+        "area_km2": 179503.0,
+        "n_all": 1364755,
+        "n_since_2015_2025": 797149,
+        "density_all": 7.603,
+        "density_all_ci": [
+          7.59,
+          7.616
+        ],
+        "density_since": 4.441,
+        "density_since_ci": [
+          4.431,
+          4.451
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "mexico",
+        "display": "Estado de México",
+        "area_km2": 22351.0,
+        "n_all": 999583,
+        "n_since_2015_2025": 705757,
+        "density_all": 44.72,
+        "density_all_ci": [
+          44.63,
+          44.81
+        ],
+        "density_since": 31.58,
+        "density_since_ci": [
+          31.5,
+          31.65
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "tabasco",
+        "display": "Tabasco",
+        "area_km2": 24738.0,
+        "n_all": 360055,
+        "n_since_2015_2025": 235385,
+        "density_all": 14.55,
+        "density_all_ci": [
+          14.51,
+          14.6
+        ],
+        "density_since": 9.515,
+        "density_since_ci": [
+          9.477,
+          9.554
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "tamaulipas",
+        "display": "Tamaulipas",
+        "area_km2": 80175.0,
+        "n_all": 537825,
+        "n_since_2015_2025": 264278,
+        "density_all": 6.708,
+        "density_all_ci": [
+          6.69,
+          6.726
+        ],
+        "density_since": 3.296,
+        "density_since_ci": [
+          3.284,
+          3.309
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "tlaxcala",
+        "display": "Tlaxcala",
+        "area_km2": 3991.0,
+        "n_all": 74574,
+        "n_since_2015_2025": 46161,
+        "density_all": 18.69,
+        "density_all_ci": [
+          18.55,
+          18.82
+        ],
+        "density_since": 11.57,
+        "density_since_ci": [
+          11.46,
+          11.67
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "veracruz",
+        "display": "Veracruz",
+        "area_km2": 71820.0,
+        "n_all": 3689001,
+        "n_since_2015_2025": 2275091,
+        "density_all": 51.36,
+        "density_all_ci": [
+          51.31,
+          51.42
+        ],
+        "density_since": 31.68,
+        "density_since_ci": [
+          31.64,
+          31.72
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "yucatan",
+        "display": "Yucatán",
+        "area_km2": 39612.0,
+        "n_all": 2083517,
+        "n_since_2015_2025": 1681451,
+        "density_all": 52.6,
+        "density_all_ci": [
+          52.53,
+          52.67
+        ],
+        "density_since": 42.45,
+        "density_since_ci": [
+          42.38,
+          42.51
+        ]
+      },
+      {
+        "iso": "MX",
+        "slug": "zacatecas",
+        "display": "Zacatecas",
+        "area_km2": 75539.0,
+        "n_all": 136707,
+        "n_since_2015_2025": 37162,
+        "density_all": 1.81,
+        "density_all_ci": [
+          1.8,
+          1.819
+        ],
+        "density_since": 0.492,
+        "density_since_ci": [
+          0.487,
+          0.497
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "amazonas",
+        "display": "Amazonas",
+        "area_km2": 109665.0,
+        "n_all": 484154,
+        "n_since_2015_2025": 321182,
+        "density_all": 4.415,
+        "density_all_ci": [
+          4.402,
+          4.427
+        ],
+        "density_since": 2.929,
+        "density_since_ci": [
+          2.919,
+          2.939
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "antioquia",
+        "display": "Antioquia",
+        "area_km2": 63612.0,
+        "n_all": 5859713,
+        "n_since_2015_2025": 5102153,
+        "density_all": 92.12,
+        "density_all_ci": [
+          92.04,
+          92.19
+        ],
+        "density_since": 80.21,
+        "density_since_ci": [
+          80.14,
+          80.28
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "arauca",
+        "display": "Arauca",
+        "area_km2": 23818.0,
+        "n_all": 160883,
+        "n_since_2015_2025": 127229,
+        "density_all": 6.755,
+        "density_all_ci": [
+          6.722,
+          6.788
+        ],
+        "density_since": 5.342,
+        "density_since_ci": [
+          5.312,
+          5.371
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "san-andres",
+        "display": "San Andrés y Providencia",
+        "area_km2": 52.5,
+        "n_all": 167624,
+        "n_since_2015_2025": 92983,
+        "density_all": 3193.0,
+        "density_all_ci": [
+          3178.0,
+          3208.0
+        ],
+        "density_since": 1771.0,
+        "density_since_ci": [
+          1760.0,
+          1783.0
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "atlantico",
+        "display": "Atlántico",
+        "area_km2": 3388.0,
+        "n_all": 198846,
+        "n_since_2015_2025": 178095,
+        "density_all": 58.69,
+        "density_all_ci": [
+          58.43,
+          58.95
+        ],
+        "density_since": 52.57,
+        "density_since_ci": [
+          52.32,
+          52.81
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "bogota",
+        "display": "Bogotá",
+        "area_km2": 1578.0,
+        "n_all": 859749,
+        "n_since_2015_2025": 797874,
+        "density_all": 544.8,
+        "density_all_ci": [
+          543.7,
+          546.0
+        ],
+        "density_since": 505.6,
+        "density_since_ci": [
+          504.5,
+          506.7
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "bolivar",
+        "display": "Bolívar",
+        "area_km2": 25978.0,
+        "n_all": 905992,
+        "n_since_2015_2025": 735454,
+        "density_all": 34.88,
+        "density_all_ci": [
+          34.8,
+          34.95
+        ],
+        "density_since": 28.31,
+        "density_since_ci": [
+          28.25,
+          28.38
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "boyaca",
+        "display": "Boyacá",
+        "area_km2": 23189.0,
+        "n_all": 836011,
+        "n_since_2015_2025": 693834,
+        "density_all": 36.05,
+        "density_all_ci": [
+          35.97,
+          36.13
+        ],
+        "density_since": 29.92,
+        "density_since_ci": [
+          29.85,
+          29.99
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "caldas",
+        "display": "Caldas",
+        "area_km2": 7888.0,
+        "n_all": 2811822,
+        "n_since_2015_2025": 2650824,
+        "density_all": 356.5,
+        "density_all_ci": [
+          356.1,
+          356.9
+        ],
+        "density_since": 336.1,
+        "density_since_ci": [
+          335.7,
+          336.5
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "caqueta",
+        "display": "Caquetá",
+        "area_km2": 88965.0,
+        "n_all": 444616,
+        "n_since_2015_2025": 350967,
+        "density_all": 4.998,
+        "density_all_ci": [
+          4.983,
+          5.012
+        ],
+        "density_since": 3.945,
+        "density_since_ci": [
+          3.932,
+          3.958
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "casanare",
+        "display": "Casanare",
+        "area_km2": 44995.0,
+        "n_all": 913195,
+        "n_since_2015_2025": 837125,
+        "density_all": 20.3,
+        "density_all_ci": [
+          20.25,
+          20.34
+        ],
+        "density_since": 18.6,
+        "density_since_ci": [
+          18.57,
+          18.64
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "cauca",
+        "display": "Cauca",
+        "area_km2": 29308.0,
+        "n_all": 687580,
+        "n_since_2015_2025": 558606,
+        "density_all": 23.46,
+        "density_all_ci": [
+          23.41,
+          23.52
+        ],
+        "density_since": 19.06,
+        "density_since_ci": [
+          19.01,
+          19.11
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "cesar",
+        "display": "Cesar",
+        "area_km2": 22905.0,
+        "n_all": 567697,
+        "n_since_2015_2025": 533428,
+        "density_all": 24.78,
+        "density_all_ci": [
+          24.72,
+          24.85
+        ],
+        "density_since": 23.29,
+        "density_since_ci": [
+          23.23,
+          23.35
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "choco",
+        "display": "Chocó",
+        "area_km2": 46530.0,
+        "n_all": 724285,
+        "n_since_2015_2025": 524159,
+        "density_all": 15.57,
+        "density_all_ci": [
+          15.53,
+          15.6
+        ],
+        "density_since": 11.26,
+        "density_since_ci": [
+          11.23,
+          11.3
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "cordoba",
+        "display": "Córdoba",
+        "area_km2": 25020.0,
+        "n_all": 392855,
+        "n_since_2015_2025": 339817,
+        "density_all": 15.7,
+        "density_all_ci": [
+          15.65,
+          15.75
+        ],
+        "density_since": 13.58,
+        "density_since_ci": [
+          13.54,
+          13.63
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "cundinamarca",
+        "display": "Cundinamarca",
+        "area_km2": 22623.0,
+        "n_all": 2476536,
+        "n_since_2015_2025": 2172991,
+        "density_all": 109.5,
+        "density_all_ci": [
+          109.3,
+          109.6
+        ],
+        "density_since": 96.05,
+        "density_since_ci": [
+          95.92,
+          96.18
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "guainia",
+        "display": "Guainía",
+        "area_km2": 72238.0,
+        "n_all": 282840,
+        "n_since_2015_2025": 248580,
+        "density_all": 3.915,
+        "density_all_ci": [
+          3.901,
+          3.93
+        ],
+        "density_since": 3.441,
+        "density_since_ci": [
+          3.428,
+          3.455
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "guaviare",
+        "display": "Guaviare",
+        "area_km2": 53460.0,
+        "n_all": 245828,
+        "n_since_2015_2025": 205097,
+        "density_all": 4.598,
+        "density_all_ci": [
+          4.58,
+          4.617
+        ],
+        "density_since": 3.836,
+        "density_since_ci": [
+          3.82,
+          3.853
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "huila",
+        "display": "Huila",
+        "area_km2": 19890.0,
+        "n_all": 698992,
+        "n_since_2015_2025": 644665,
+        "density_all": 35.14,
+        "density_all_ci": [
+          35.06,
+          35.23
+        ],
+        "density_since": 32.41,
+        "density_since_ci": [
+          32.33,
+          32.49
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "la-guajira",
+        "display": "La Guajira",
+        "area_km2": 20848.0,
+        "n_all": 906116,
+        "n_since_2015_2025": 711233,
+        "density_all": 43.46,
+        "density_all_ci": [
+          43.37,
+          43.55
+        ],
+        "density_since": 34.12,
+        "density_since_ci": [
+          34.04,
+          34.19
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "magdalena",
+        "display": "Magdalena",
+        "area_km2": 23188.0,
+        "n_all": 3785314,
+        "n_since_2015_2025": 2275990,
+        "density_all": 163.2,
+        "density_all_ci": [
+          163.1,
+          163.4
+        ],
+        "density_since": 98.15,
+        "density_since_ci": [
+          98.03,
+          98.28
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "meta",
+        "display": "Meta",
+        "area_km2": 85635.0,
+        "n_all": 2288648,
+        "n_since_2015_2025": 2126795,
+        "density_all": 26.73,
+        "density_all_ci": [
+          26.69,
+          26.76
+        ],
+        "density_since": 24.84,
+        "density_since_ci": [
+          24.8,
+          24.87
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "narino",
+        "display": "Nariño",
+        "area_km2": 33268.0,
+        "n_all": 1017100,
+        "n_since_2015_2025": 547087,
+        "density_all": 30.57,
+        "density_all_ci": [
+          30.51,
+          30.63
+        ],
+        "density_since": 16.44,
+        "density_since_ci": [
+          16.4,
+          16.49
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "norte-de-santander",
+        "display": "Norte de Santander",
+        "area_km2": 21658.0,
+        "n_all": 166185,
+        "n_since_2015_2025": 125924,
+        "density_all": 7.673,
+        "density_all_ci": [
+          7.636,
+          7.71
+        ],
+        "density_since": 5.814,
+        "density_since_ci": [
+          5.782,
+          5.846
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "putumayo",
+        "display": "Putumayo",
+        "area_km2": 24885.0,
+        "n_all": 621844,
+        "n_since_2015_2025": 583408,
+        "density_all": 24.99,
+        "density_all_ci": [
+          24.93,
+          25.05
+        ],
+        "density_since": 23.44,
+        "density_since_ci": [
+          23.38,
+          23.5
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "quindio",
+        "display": "Quindío",
+        "area_km2": 1845.0,
+        "n_all": 857610,
+        "n_since_2015_2025": 759455,
+        "density_all": 464.8,
+        "density_all_ci": [
+          463.8,
+          465.8
+        ],
+        "density_since": 411.6,
+        "density_since_ci": [
+          410.7,
+          412.6
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "risaralda",
+        "display": "Risaralda",
+        "area_km2": 3600.0,
+        "n_all": 1624823,
+        "n_since_2015_2025": 1503638,
+        "density_all": 451.3,
+        "density_all_ci": [
+          450.6,
+          452.0
+        ],
+        "density_since": 417.7,
+        "density_since_ci": [
+          417.0,
+          418.3
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "santander",
+        "display": "Santander",
+        "area_km2": 30537.0,
+        "n_all": 1799960,
+        "n_since_2015_2025": 1643137,
+        "density_all": 58.94,
+        "density_all_ci": [
+          58.86,
+          59.03
+        ],
+        "density_since": 53.81,
+        "density_since_ci": [
+          53.73,
+          53.89
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "sucre",
+        "display": "Sucre",
+        "area_km2": 10917.0,
+        "n_all": 277864,
+        "n_since_2015_2025": 198827,
+        "density_all": 25.45,
+        "density_all_ci": [
+          25.36,
+          25.55
+        ],
+        "density_since": 18.21,
+        "density_since_ci": [
+          18.13,
+          18.29
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "tolima",
+        "display": "Tolima",
+        "area_km2": 23562.0,
+        "n_all": 1412204,
+        "n_since_2015_2025": 1186155,
+        "density_all": 59.94,
+        "density_all_ci": [
+          59.84,
+          60.03
+        ],
+        "density_since": 50.34,
+        "density_since_ci": [
+          50.25,
+          50.43
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "valle-del-cauca",
+        "display": "Valle del Cauca",
+        "area_km2": 22140.0,
+        "n_all": 3400660,
+        "n_since_2015_2025": 3048807,
+        "density_all": 153.6,
+        "density_all_ci": [
+          153.4,
+          153.8
+        ],
+        "density_since": 137.7,
+        "density_since_ci": [
+          137.6,
+          137.9
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "vaupes",
+        "display": "Vaupés",
+        "area_km2": 54135.0,
+        "n_all": 293164,
+        "n_since_2015_2025": 240248,
+        "density_all": 5.415,
+        "density_all_ci": [
+          5.396,
+          5.435
+        ],
+        "density_since": 4.438,
+        "density_since_ci": [
+          4.42,
+          4.456
+        ]
+      },
+      {
+        "iso": "CO",
+        "slug": "vichada",
+        "display": "Vichada",
+        "area_km2": 100242.0,
+        "n_all": 172579,
+        "n_since_2015_2025": 134577,
+        "density_all": 1.722,
+        "density_all_ci": [
+          1.714,
+          1.73
+        ],
+        "density_since": 1.343,
+        "density_since_ci": [
+          1.335,
+          1.35
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "amazonas",
+        "display": "Amazonas",
+        "area_km2": 39249.1,
+        "n_all": 445949,
+        "n_since_2015_2025": 281418,
+        "density_all": 11.36,
+        "density_all_ci": [
+          11.33,
+          11.4
+        ],
+        "density_since": 7.17,
+        "density_since_ci": [
+          7.144,
+          7.197
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "apurimac",
+        "display": "Apurímac",
+        "area_km2": 20895.8,
+        "n_all": 38659,
+        "n_since_2015_2025": 27119,
+        "density_all": 1.85,
+        "density_all_ci": [
+          1.832,
+          1.869
+        ],
+        "density_since": 1.298,
+        "density_since_ci": [
+          1.282,
+          1.313
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "arequipa",
+        "display": "Arequipa",
+        "area_km2": 63345.4,
+        "n_all": 221788,
+        "n_since_2015_2025": 182553,
+        "density_all": 3.501,
+        "density_all_ci": [
+          3.487,
+          3.516
+        ],
+        "density_since": 2.882,
+        "density_since_ci": [
+          2.869,
+          2.895
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "ayacucho",
+        "display": "Ayacucho",
+        "area_km2": 43821.1,
+        "n_all": 39494,
+        "n_since_2015_2025": 26185,
+        "density_all": 0.9013,
+        "density_all_ci": [
+          0.8924,
+          0.9102
+        ],
+        "density_since": 0.5975,
+        "density_since_ci": [
+          0.5903,
+          0.6048
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "cajamarca",
+        "display": "Cajamarca",
+        "area_km2": 33304.3,
+        "n_all": 267100,
+        "n_since_2015_2025": 164877,
+        "density_all": 8.02,
+        "density_all_ci": [
+          7.99,
+          8.05
+        ],
+        "density_since": 4.951,
+        "density_since_ci": [
+          4.927,
+          4.975
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "callao",
+        "display": "Callao",
+        "area_km2": 145.9,
+        "n_all": 71492,
+        "n_since_2015_2025": 55644,
+        "density_all": 490.0,
+        "density_all_ci": [
+          486.4,
+          493.6
+        ],
+        "density_since": 381.4,
+        "density_since_ci": [
+          378.2,
+          384.6
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "cusco",
+        "display": "Cusco",
+        "area_km2": 71986.5,
+        "n_all": 2527014,
+        "n_since_2015_2025": 2092473,
+        "density_all": 35.1,
+        "density_all_ci": [
+          35.06,
+          35.15
+        ],
+        "density_since": 29.07,
+        "density_since_ci": [
+          29.03,
+          29.11
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "huancavelica",
+        "display": "Huancavelica",
+        "area_km2": 22125.2,
+        "n_all": 13535,
+        "n_since_2015_2025": 10354,
+        "density_all": 0.6117,
+        "density_all_ci": [
+          0.6015,
+          0.6221
+        ],
+        "density_since": 0.468,
+        "density_since_ci": [
+          0.459,
+          0.4771
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "huanuco",
+        "display": "Huánuco",
+        "area_km2": 37265.8,
+        "n_all": 188927,
+        "n_since_2015_2025": 115961,
+        "density_all": 5.07,
+        "density_all_ci": [
+          5.047,
+          5.093
+        ],
+        "density_since": 3.112,
+        "density_since_ci": [
+          3.094,
+          3.13
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "ica",
+        "display": "Ica",
+        "area_km2": 21327.8,
+        "n_all": 132317,
+        "n_since_2015_2025": 98926,
+        "density_all": 6.204,
+        "density_all_ci": [
+          6.171,
+          6.237
+        ],
+        "density_since": 4.638,
+        "density_since_ci": [
+          4.609,
+          4.667
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "junin",
+        "display": "Junín",
+        "area_km2": 44328.8,
+        "n_all": 222942,
+        "n_since_2015_2025": 153011,
+        "density_all": 5.029,
+        "density_all_ci": [
+          5.008,
+          5.05
+        ],
+        "density_since": 3.452,
+        "density_since_ci": [
+          3.434,
+          3.469
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "la-libertad",
+        "display": "La Libertad",
+        "area_km2": 25499.9,
+        "n_all": 88240,
+        "n_since_2015_2025": 64562,
+        "density_all": 3.46,
+        "density_all_ci": [
+          3.438,
+          3.483
+        ],
+        "density_since": 2.532,
+        "density_since_ci": [
+          2.512,
+          2.551
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "lambayeque",
+        "display": "Lambayeque",
+        "area_km2": 14231.0,
+        "n_all": 332744,
+        "n_since_2015_2025": 278943,
+        "density_all": 23.38,
+        "density_all_ci": [
+          23.3,
+          23.46
+        ],
+        "density_since": 19.6,
+        "density_since_ci": [
+          19.53,
+          19.67
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "lima",
+        "display": "Lima",
+        "area_km2": 34828.1,
+        "n_all": 1019494,
+        "n_since_2015_2025": 890270,
+        "density_all": 29.27,
+        "density_all_ci": [
+          29.22,
+          29.33
+        ],
+        "density_since": 25.56,
+        "density_since_ci": [
+          25.51,
+          25.61
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "loreto",
+        "display": "Loreto",
+        "area_km2": 368773.2,
+        "n_all": 1465344,
+        "n_since_2015_2025": 869790,
+        "density_all": 3.974,
+        "density_all_ci": [
+          3.967,
+          3.98
+        ],
+        "density_since": 2.359,
+        "density_since_ci": [
+          2.354,
+          2.364
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "madre-de-dios",
+        "display": "Madre de Dios",
+        "area_km2": 85300.5,
+        "n_all": 1987960,
+        "n_since_2015_2025": 1388525,
+        "density_all": 23.31,
+        "density_all_ci": [
+          23.27,
+          23.34
+        ],
+        "density_since": 16.28,
+        "density_since_ci": [
+          16.25,
+          16.31
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "moquegua",
+        "display": "Moquegua",
+        "area_km2": 15734.0,
+        "n_all": 16596,
+        "n_since_2015_2025": 12465,
+        "density_all": 1.055,
+        "density_all_ci": [
+          1.039,
+          1.071
+        ],
+        "density_since": 0.7922,
+        "density_since_ci": [
+          0.7784,
+          0.8063
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "pasco",
+        "display": "Pasco",
+        "area_km2": 25025.8,
+        "n_all": 389505,
+        "n_since_2015_2025": 156936,
+        "density_all": 15.56,
+        "density_all_ci": [
+          15.52,
+          15.61
+        ],
+        "density_since": 6.271,
+        "density_since_ci": [
+          6.24,
+          6.302
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "piura",
+        "display": "Piura",
+        "area_km2": 35657.5,
+        "n_all": 195676,
+        "n_since_2015_2025": 149760,
+        "density_all": 5.488,
+        "density_all_ci": [
+          5.463,
+          5.512
+        ],
+        "density_since": 4.2,
+        "density_since_ci": [
+          4.179,
+          4.221
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "puno",
+        "display": "Puno",
+        "area_km2": 71999.0,
+        "n_all": 97833,
+        "n_since_2015_2025": 64914,
+        "density_all": 1.359,
+        "density_all_ci": [
+          1.35,
+          1.367
+        ],
+        "density_since": 0.9016,
+        "density_since_ci": [
+          0.8947,
+          0.9086
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "san-martin",
+        "display": "San Martín",
+        "area_km2": 51288.1,
+        "n_all": 731934,
+        "n_since_2015_2025": 608431,
+        "density_all": 14.27,
+        "density_all_ci": [
+          14.24,
+          14.3
+        ],
+        "density_since": 11.86,
+        "density_since_ci": [
+          11.83,
+          11.89
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "tacna",
+        "display": "Tacna",
+        "area_km2": 16075.9,
+        "n_all": 27269,
+        "n_since_2015_2025": 20201,
+        "density_all": 1.696,
+        "density_all_ci": [
+          1.676,
+          1.717
+        ],
+        "density_since": 1.257,
+        "density_since_ci": [
+          1.239,
+          1.274
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "tumbes",
+        "display": "Tumbes",
+        "area_km2": 4669.2,
+        "n_all": 87161,
+        "n_since_2015_2025": 64076,
+        "density_all": 18.67,
+        "density_all_ci": [
+          18.54,
+          18.79
+        ],
+        "density_since": 13.72,
+        "density_since_ci": [
+          13.62,
+          13.83
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "ucayali",
+        "display": "Ucayali",
+        "area_km2": 102199.3,
+        "n_all": 107789,
+        "n_since_2015_2025": 67192,
+        "density_all": 1.055,
+        "density_all_ci": [
+          1.048,
+          1.061
+        ],
+        "density_since": 0.6575,
+        "density_since_ci": [
+          0.6525,
+          0.6625
+        ]
+      },
+      {
+        "iso": "PE",
+        "slug": "ancash",
+        "display": "Áncash",
+        "area_km2": 35889.9,
+        "n_all": 97370,
+        "n_since_2015_2025": 60061,
+        "density_all": 2.713,
+        "density_all_ci": [
+          2.696,
+          2.73
+        ],
+        "density_since": 1.673,
+        "density_since_ci": [
+          1.66,
+          1.687
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "buenos-aires",
+        "display": "Buenos Aires",
+        "area_km2": 307571.0,
+        "n_all": 2903121,
+        "n_since_2015_2025": 2557896,
+        "density_all": 9.439,
+        "density_all_ci": [
+          9.428,
+          9.45
+        ],
+        "density_since": 8.316,
+        "density_since_ci": [
+          8.306,
+          8.327
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "catamarca",
+        "display": "Catamarca",
+        "area_km2": 102602.0,
+        "n_all": 152365,
+        "n_since_2015_2025": 115594,
+        "density_all": 1.485,
+        "density_all_ci": [
+          1.478,
+          1.492
+        ],
+        "density_since": 1.127,
+        "density_since_ci": [
+          1.12,
+          1.133
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "chaco",
+        "display": "Chaco",
+        "area_km2": 99633.0,
+        "n_all": 353605,
+        "n_since_2015_2025": 319924,
+        "density_all": 3.549,
+        "density_all_ci": [
+          3.537,
+          3.561
+        ],
+        "density_since": 3.211,
+        "density_since_ci": [
+          3.2,
+          3.222
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "chubut",
+        "display": "Chubut",
+        "area_km2": 224686.0,
+        "n_all": 371029,
+        "n_since_2015_2025": 288756,
+        "density_all": 1.651,
+        "density_all_ci": [
+          1.646,
+          1.657
+        ],
+        "density_since": 1.285,
+        "density_since_ci": [
+          1.28,
+          1.29
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "cordoba",
+        "display": "Córdoba",
+        "area_km2": 165321.0,
+        "n_all": 1853258,
+        "n_since_2015_2025": 1697035,
+        "density_all": 11.21,
+        "density_all_ci": [
+          11.19,
+          11.23
+        ],
+        "density_since": 10.27,
+        "density_since_ci": [
+          10.25,
+          10.28
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "corrientes",
+        "display": "Corrientes",
+        "area_km2": 88199.0,
+        "n_all": 874987,
+        "n_since_2015_2025": 749665,
+        "density_all": 9.921,
+        "density_all_ci": [
+          9.9,
+          9.941
+        ],
+        "density_since": 8.5,
+        "density_since_ci": [
+          8.48,
+          8.519
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "entre-rios",
+        "display": "Entre Ríos",
+        "area_km2": 78781.0,
+        "n_all": 1102163,
+        "n_since_2015_2025": 992556,
+        "density_all": 13.99,
+        "density_all_ci": [
+          13.96,
+          14.02
+        ],
+        "density_since": 12.6,
+        "density_since_ci": [
+          12.57,
+          12.62
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "formosa",
+        "display": "Formosa",
+        "area_km2": 72066.0,
+        "n_all": 348032,
+        "n_since_2015_2025": 283905,
+        "density_all": 4.829,
+        "density_all_ci": [
+          4.813,
+          4.845
+        ],
+        "density_since": 3.94,
+        "density_since_ci": [
+          3.925,
+          3.954
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "jujuy",
+        "display": "Jujuy",
+        "area_km2": 53219.0,
+        "n_all": 722133,
+        "n_since_2015_2025": 619691,
+        "density_all": 13.57,
+        "density_all_ci": [
+          13.54,
+          13.6
+        ],
+        "density_since": 11.64,
+        "density_since_ci": [
+          11.62,
+          11.67
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "la-pampa",
+        "display": "La Pampa",
+        "area_km2": 143440.0,
+        "n_all": 289377,
+        "n_since_2015_2025": 263453,
+        "density_all": 2.017,
+        "density_all_ci": [
+          2.01,
+          2.025
+        ],
+        "density_since": 1.837,
+        "density_since_ci": [
+          1.83,
+          1.844
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "la-rioja",
+        "display": "La Rioja",
+        "area_km2": 89680.0,
+        "n_all": 59511,
+        "n_since_2015_2025": 37260,
+        "density_all": 0.6636,
+        "density_all_ci": [
+          0.6583,
+          0.6689
+        ],
+        "density_since": 0.4155,
+        "density_since_ci": [
+          0.4113,
+          0.4197
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "mendoza",
+        "display": "Mendoza",
+        "area_km2": 148827.0,
+        "n_all": 311990,
+        "n_since_2015_2025": 256248,
+        "density_all": 2.096,
+        "density_all_ci": [
+          2.089,
+          2.104
+        ],
+        "density_since": 1.722,
+        "density_since_ci": [
+          1.715,
+          1.728
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "misiones",
+        "display": "Misiones",
+        "area_km2": 29801.0,
+        "n_all": 1479691,
+        "n_since_2015_2025": 1161976,
+        "density_all": 49.65,
+        "density_all_ci": [
+          49.57,
+          49.73
+        ],
+        "density_since": 38.99,
+        "density_since_ci": [
+          38.92,
+          39.06
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "neuquen",
+        "display": "Neuquén",
+        "area_km2": 94078.0,
+        "n_all": 541486,
+        "n_since_2015_2025": 457667,
+        "density_all": 5.756,
+        "density_all_ci": [
+          5.74,
+          5.771
+        ],
+        "density_since": 4.865,
+        "density_since_ci": [
+          4.851,
+          4.879
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "rio-negro",
+        "display": "Río Negro",
+        "area_km2": 203013.0,
+        "n_all": 527239,
+        "n_since_2015_2025": 444764,
+        "density_all": 2.597,
+        "density_all_ci": [
+          2.59,
+          2.604
+        ],
+        "density_since": 2.191,
+        "density_since_ci": [
+          2.184,
+          2.197
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "salta",
+        "display": "Salta",
+        "area_km2": 155488.0,
+        "n_all": 850567,
+        "n_since_2015_2025": 745219,
+        "density_all": 5.47,
+        "density_all_ci": [
+          5.459,
+          5.482
+        ],
+        "density_since": 4.793,
+        "density_since_ci": [
+          4.782,
+          4.804
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "san-juan",
+        "display": "San Juan",
+        "area_km2": 89651.0,
+        "n_all": 59850,
+        "n_since_2015_2025": 38792,
+        "density_all": 0.6676,
+        "density_all_ci": [
+          0.6623,
+          0.673
+        ],
+        "density_since": 0.4327,
+        "density_since_ci": [
+          0.4284,
+          0.437
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "san-luis",
+        "display": "San Luis",
+        "area_km2": 76748.0,
+        "n_all": 222176,
+        "n_since_2015_2025": 200211,
+        "density_all": 2.895,
+        "density_all_ci": [
+          2.883,
+          2.907
+        ],
+        "density_since": 2.609,
+        "density_since_ci": [
+          2.597,
+          2.62
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "santa-cruz",
+        "display": "Santa Cruz",
+        "area_km2": 243943.0,
+        "n_all": 651179,
+        "n_since_2015_2025": 562553,
+        "density_all": 2.669,
+        "density_all_ci": [
+          2.663,
+          2.676
+        ],
+        "density_since": 2.306,
+        "density_since_ci": [
+          2.3,
+          2.312
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "santa-fe",
+        "display": "Santa Fe",
+        "area_km2": 133007.0,
+        "n_all": 931327,
+        "n_since_2015_2025": 862678,
+        "density_all": 7.002,
+        "density_all_ci": [
+          6.988,
+          7.016
+        ],
+        "density_since": 6.486,
+        "density_since_ci": [
+          6.472,
+          6.5
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "santiago-del-estero",
+        "display": "Santiago del Estero",
+        "area_km2": 136351.0,
+        "n_all": 239949,
+        "n_since_2015_2025": 224238,
+        "density_all": 1.76,
+        "density_all_ci": [
+          1.753,
+          1.767
+        ],
+        "density_since": 1.645,
+        "density_since_ci": [
+          1.638,
+          1.651
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "tierra-del-fuego",
+        "display": "Tierra del Fuego",
+        "area_km2": 21571.0,
+        "n_all": 464802,
+        "n_since_2015_2025": 392046,
+        "density_all": 21.55,
+        "density_all_ci": [
+          21.49,
+          21.61
+        ],
+        "density_since": 18.17,
+        "density_since_ci": [
+          18.12,
+          18.23
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "tucuman",
+        "display": "Tucumán",
+        "area_km2": 22524.0,
+        "n_all": 197589,
+        "n_since_2015_2025": 154068,
+        "density_all": 8.772,
+        "density_all_ci": [
+          8.734,
+          8.811
+        ],
+        "density_since": 6.84,
+        "density_since_ci": [
+          6.806,
+          6.874
+        ]
+      },
+      {
+        "iso": "AR",
+        "slug": "caba",
+        "display": "Ciudad Autónoma de Buenos Aires",
+        "area_km2": 203.3,
+        "n_all": 1394658,
+        "n_since_2015_2025": 1255677,
+        "density_all": 6860.0,
+        "density_all_ci": [
+          6849.0,
+          6871.0
+        ],
+        "density_since": 6176.0,
+        "density_since_ci": [
+          6166.0,
+          6187.0
+        ]
+      }
+    ],
+    "admin1_match": {
+      "BR": {
+        "all": {
+          "facet_rows": 1783,
+          "facet_sum": 33887812,
+          "matched": 33842422,
+          "match_frac_of_facet": 0.9987,
+          "truncated": false,
+          "null_state_records": 2195678,
+          "unmatched_top": [
+            {
+              "name": "Southeast Region",
+              "count": 3657
+            },
+            {
+              "name": "Central-West Region",
+              "count": 3275
+            },
+            {
+              "name": "RondÙnia",
+              "count": 2828
+            },
+            {
+              "name": "Par·",
+              "count": 2635
+            },
+            {
+              "name": "Guanabara",
+              "count": 2606
+            },
+            {
+              "name": "Misiones",
+              "count": 2499
+            },
+            {
+              "name": "South Region",
+              "count": 1856
+            },
+            {
+              "name": "Gois",
+              "count": 1531
+            },
+            {
+              "name": "Paran",
+              "count": 1100
+            },
+            {
+              "name": "So Paulo",
+              "count": 1032
+            },
+            {
+              "name": "Tocantis",
+              "count": 1009
+            },
+            {
+              "name": "Mato Gros",
+              "count": 881
+            }
+          ]
+        },
+        "since_2015_2025": {
+          "facet_rows": 374,
+          "facet_sum": 24392128,
+          "matched": 24382905,
+          "match_frac_of_facet": 0.9996,
+          "truncated": false,
+          "null_state_records": 1058446,
+          "unmatched_top": [
+            {
+              "name": "Central-West Region",
+              "count": 1970
+            },
+            {
+              "name": "Misiones",
+              "count": 1906
+            },
+            {
+              "name": "Southeast Region",
+              "count": 1471
+            },
+            {
+              "name": "RondÃ#?#nia",
+              "count": 777
+            },
+            {
+              "name": "Tocantis",
+              "count": 741
+            },
+            {
+              "name": "South Region",
+              "count": 585
+            },
+            {
+              "name": "Northeast Region",
+              "count": 379
+            },
+            {
+              "name": "Araioses",
+              "count": 203
+            },
+            {
+              "name": "Ilha da Trindade",
+              "count": 139
+            },
+            {
+              "name": "North Region",
+              "count": 119
+            },
+            {
+              "name": "Uruçuca",
+              "count": 60
+            },
+            {
+              "name": "Maranh„o",
+              "count": 54
+            }
+          ]
+        }
+      },
+      "MX": {
+        "all": {
+          "facet_rows": 2651,
+          "facet_sum": 34746837,
+          "matched": 34675880,
+          "match_frac_of_facet": 0.998,
+          "truncated": false,
+          "null_state_records": 2102827,
+          "unmatched_top": [
+            {
+              "name": "Quintana Roo (QR)",
+              "count": 9155
+            },
+            {
+              "name": "Ver",
+              "count": 7853
+            },
+            {
+              "name": "Yucatan (YU)",
+              "count": 7516
+            },
+            {
+              "name": "Hid",
+              "count": 7405
+            },
+            {
+              "name": "Oaxaca (OA)",
+              "count": 2001
+            },
+            {
+              "name": "Veracruz de Ignacio de la Llave (VE)",
+              "count": 1842
+            },
+            {
+              "name": "Guadalupe Island",
+              "count": 1812
+            },
+            {
+              "name": "Campeche (CM)",
+              "count": 1630
+            },
+            {
+              "name": "Chiapas (CS)",
+              "count": 1458
+            },
+            {
+              "name": "Nay",
+              "count": 1390
+            },
+            {
+              "name": "Jal",
+              "count": 1290
+            },
+            {
+              "name": "Distrito Federal (use Ciudad de México)",
+              "count": 1129
+            }
+          ]
+        },
+        "since_2015_2025": {
+          "facet_rows": 225,
+          "facet_sum": 22142125,
+          "matched": 22126594,
+          "match_frac_of_facet": 0.9993,
+          "truncated": false,
+          "null_state_records": 979893,
+          "unmatched_top": [
+            {
+              "name": "Quintana Roo (QR)",
+              "count": 4888
+            },
+            {
+              "name": "Yucatan (YU)",
+              "count": 2605
+            },
+            {
+              "name": "Veracruz de Ignacio de la Llave (VE)",
+              "count": 1650
+            },
+            {
+              "name": "Oaxaca (OA)",
+              "count": 1594
+            },
+            {
+              "name": "Campeche (CM)",
+              "count": 1230
+            },
+            {
+              "name": "Jalisco (JA)",
+              "count": 723
+            },
+            {
+              "name": "Chiapas (CS)",
+              "count": 679
+            },
+            {
+              "name": "Morelos (MO)",
+              "count": 177
+            },
+            {
+              "name": "Baja California Sur (BS)",
+              "count": 172
+            },
+            {
+              "name": "Revillagigedo Islands",
+              "count": 172
+            },
+            {
+              "name": "San Luis Potosí (SL)",
+              "count": 146
+            },
+            {
+              "name": "Nayarit (NA)",
+              "count": 136
+            }
+          ]
+        }
+      },
+      "CO": {
+        "all": {
+          "facet_rows": 1207,
+          "facet_sum": 38403391,
+          "matched": 38343289,
+          "match_frac_of_facet": 0.9984,
+          "truncated": false,
+          "null_state_records": 992916,
+          "unmatched_top": [
+            {
+              "name": "Guainia/Vichada",
+              "count": 30432
+            },
+            {
+              "name": "Choc�/Alto Putumayo",
+              "count": 14908
+            },
+            {
+              "name": "Isla de Providencia",
+              "count": 1737
+            },
+            {
+              "name": "Departamento Archipiélago de San Andrés, Providencia y Santa Catalina",
+              "count": 1434
+            },
+            {
+              "name": "Archipiélago de San Andrés, Providencia y Santa Ca",
+              "count": 661
+            },
+            {
+              "name": "Archipélago de San Andrés, Providencia y Santa Catalina",
+              "count": 566
+            },
+            {
+              "name": "Choco Dept. (Pacific coast)",
+              "count": 409
+            },
+            {
+              "name": "Ant",
+              "count": 355
+            },
+            {
+              "name": "Caribbean",
+              "count": 345
+            },
+            {
+              "name": "Santa Marta Dept.",
+              "count": 334
+            },
+            {
+              "name": "Amazonas Dept. (CO)",
+              "count": 316
+            },
+            {
+              "name": "Boyac�",
+              "count": 258
+            }
+          ]
+        },
+        "since_2015_2025": {
+          "facet_rows": 153,
+          "facet_sum": 32203314,
+          "matched": 32200344,
+          "match_frac_of_facet": 0.9999,
+          "truncated": false,
+          "null_state_records": 532391,
+          "unmatched_top": [
+            {
+              "name": "Departamento Archipiélago de San Andrés, Providencia y Santa Catalina",
+              "count": 1434
+            },
+            {
+              "name": "Archipélago de San Andrés, Providencia y Santa Catalina",
+              "count": 566
+            },
+            {
+              "name": "Caribbean",
+              "count": 345
+            },
+            {
+              "name": "Bolivar, Cartagena de Indias, Islas del Rosario, Isla Grande",
+              "count": 139
+            },
+            {
+              "name": "(blank)",
+              "count": 111
+            },
+            {
+              "name": "Putumayo and Caquetá",
+              "count": 92
+            },
+            {
+              "name": "Atlántico - Magdalena",
+              "count": 66
+            },
+            {
+              "name": "Antioqioa",
+              "count": 40
+            },
+            {
+              "name": "Loreto",
+              "count": 24
+            },
+            {
+              "name": "Département de Cundinamarca",
+              "count": 14
+            },
+            {
+              "name": "North Dakota",
+              "count": 14
+            },
+            {
+              "name": "Other",
+              "count": 10
+            }
+          ]
+        }
+      },
+      "PE": {
+        "all": {
+          "facet_rows": 1518,
+          "facet_sum": 10837207,
+          "matched": 10814132,
+          "match_frac_of_facet": 0.9979,
+          "truncated": false,
+          "null_state_records": 779586,
+          "unmatched_top": [
+            {
+              "name": "Dept. Loreto",
+              "count": 3473
+            },
+            {
+              "name": "Provincia de Azángaro",
+              "count": 1167
+            },
+            {
+              "name": "Región Arica y Parinacota",
+              "count": 939
+            },
+            {
+              "name": "Islay",
+              "count": 847
+            },
+            {
+              "name": "Requena",
+              "count": 758
+            },
+            {
+              "name": "Maynas",
+              "count": 672
+            },
+            {
+              "name": "Libertad",
+              "count": 588
+            },
+            {
+              "name": "Talara",
+              "count": 493
+            },
+            {
+              "name": "Virú",
+              "count": 484
+            },
+            {
+              "name": "Huarmey",
+              "count": 439
+            },
+            {
+              "name": "[Not Stated]",
+              "count": 400
+            },
+            {
+              "name": "Tambopata",
+              "count": 393
+            }
+          ]
+        },
+        "since_2015_2025": {
+          "facet_rows": 196,
+          "facet_sum": 7909327,
+          "matched": 7904647,
+          "match_frac_of_facet": 0.9994,
+          "truncated": false,
+          "null_state_records": 84932,
+          "unmatched_top": [
+            {
+              "name": "Requena",
+              "count": 716
+            },
+            {
+              "name": "Región Arica y Parinacota",
+              "count": 583
+            },
+            {
+              "name": "Virú",
+              "count": 482
+            },
+            {
+              "name": "Huarmey",
+              "count": 439
+            },
+            {
+              "name": "Islay",
+              "count": 398
+            },
+            {
+              "name": "Maynas",
+              "count": 346
+            },
+            {
+              "name": "Región de Arica y Parinacota",
+              "count": 274
+            },
+            {
+              "name": "Casma",
+              "count": 229
+            },
+            {
+              "name": "Santa",
+              "count": 152
+            },
+            {
+              "name": "Barranca",
+              "count": 123
+            },
+            {
+              "name": "Desconocido",
+              "count": 101
+            },
+            {
+              "name": "Bolívar",
+              "count": 81
+            }
+          ]
+        }
+      },
+      "AR": {
+        "all": {
+          "facet_rows": 1856,
+          "facet_sum": 16917817,
+          "matched": 16902084,
+          "match_frac_of_facet": 0.9991,
+          "truncated": false,
+          "null_state_records": 1002482,
+          "unmatched_top": [
+            {
+              "name": "Neuquén / Río Negro",
+              "count": 2029
+            },
+            {
+              "name": "U",
+              "count": 1251
+            },
+            {
+              "name": "Distrito Federal",
+              "count": 1027
+            },
+            {
+              "name": "Provincia de Tierra del Fuego Antártida e Islas del Atlántico S",
+              "count": 583
+            },
+            {
+              "name": "X",
+              "count": 485
+            },
+            {
+              "name": "Southern Atlantic Ocean",
+              "count": 447
+            },
+            {
+              "name": "Santa Cruz Province, Argentina",
+              "count": 430
+            },
+            {
+              "name": "Golfo San Matías",
+              "count": 418
+            },
+            {
+              "name": "Tucumn",
+              "count": 366
+            },
+            {
+              "name": "Other",
+              "count": 338
+            },
+            {
+              "name": "Paraná",
+              "count": 322
+            },
+            {
+              "name": "Magallanes y Antártica Chilena",
+              "count": 310
+            }
+          ]
+        },
+        "since_2015_2025": {
+          "facet_rows": 128,
+          "facet_sum": 14684046,
+          "matched": 14681872,
+          "match_frac_of_facet": 0.9999,
+          "truncated": false,
+          "null_state_records": 431127,
+          "unmatched_top": [
+            {
+              "name": "Southern Atlantic Ocean",
+              "count": 357
+            },
+            {
+              "name": "Other",
+              "count": 319
+            },
+            {
+              "name": "Santa Cruz Province, Argentina",
+              "count": 310
+            },
+            {
+              "name": "Magallanes y Antártica Chilena",
+              "count": 263
+            },
+            {
+              "name": "Paraná",
+              "count": 247
+            },
+            {
+              "name": "Región de Magallanes y la Antártica Chilena",
+              "count": 210
+            },
+            {
+              "name": "Bariloche",
+              "count": 90
+            },
+            {
+              "name": "Mar Argentino",
+              "count": 66
+            },
+            {
+              "name": "Rio Grande do Sul",
+              "count": 60
+            },
+            {
+              "name": "Terra do Fogo",
+              "count": 52
+            },
+            {
+              "name": "Artigas",
+              "count": 36
+            },
+            {
+              "name": "Concepcion",
+              "count": 29
+            }
+          ]
+        }
+      }
+    }
+  }
+}

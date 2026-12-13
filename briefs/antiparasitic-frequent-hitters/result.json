@@ -1,0 +1,804 @@
+{
+  "slug": "antiparasitic-frequent-hitters",
+  "question": "Among compounds reported active at pChEMBL >= 6 against Trypanosoma cruzi or Leishmania, what fraction are promiscuous (at least 10 unrelated target families), and is that fraction higher than for human cyclic-nucleotide phosphodiesterases?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Difference in the promiscuity proportion between antiparasitic molecules and human cyclic-nucleotide phosphodiesterase molecules at a threshold of 10 unrelated target families",
+      "value": 0.75,
+      "unit": "percentage points",
+      "ci": "[-0.2691, 1.9418] 95%",
+      "n": 800,
+      "n_antiparasitic": 400,
+      "n_phosphodiesterase": 400,
+      "effect_size": 0.100293,
+      "method": "document-clustered percentile bootstrap, 4000 resamples, seed 7; difference of sample proportions in percentage points"
+    },
+    {
+      "claim": "Antiparasitic promiscuity proportion at a threshold of 10 unrelated target families",
+      "value": 1.0,
+      "unit": "percent",
+      "ci": "[0.2183, 2.0513] 95%",
+      "n": 400,
+      "method": "document-clustered percentile bootstrap, 4000 resamples, seed 7"
+    },
+    {
+      "claim": "Phosphodiesterase promiscuity proportion at a threshold of 10 unrelated target families",
+      "value": 0.25,
+      "unit": "percent",
+      "ci": "[0.0000, 0.8523] 95%",
+      "n": 400,
+      "method": "document-clustered percentile bootstrap, 4000 resamples, seed 7"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL activity, antiparasitic organisms",
+        "query": "activity.json target_organism in the pre-registered parasite list, pchembl_value__gte=6",
+        "n_records": 8002,
+        "retrieved_at": "2026-10-17T00:04:44+00:00"
+      },
+      {
+        "name": "ChEMBL target, human phosphodiesterase name filter",
+        "query": "target.json organism=Homo sapiens, target_type=SINGLE PROTEIN, pref_name__icontains=phosphodiesterase",
+        "n_records": 40,
+        "retrieved_at": "2026-10-17T00:04:44+00:00"
+      },
+      {
+        "name": "ChEMBL activity, cyclic-nucleotide phosphodiesterase targets",
+        "query": "activity.json target_chembl_id for each kept cyclic-nucleotide phosphodiesterase, pchembl_value__gte=6",
+        "n_records": 26088,
+        "retrieved_at": "2026-10-17T00:04:44+00:00"
+      },
+      {
+        "name": "ChEMBL activity, molecule promiscuity profiles",
+        "query": "activity.json molecule_chembl_id__in for the analysis sample, pchembl_value__gte=6",
+        "n_records": 2329,
+        "retrieved_at": "2026-10-17T00:04:44+00:00"
+      },
+      {
+        "name": "ChEMBL assay metadata",
+        "query": "assay.json assay_chembl_id__in for assays on the pulled activities",
+        "n_records": 2765,
+        "retrieved_at": "2026-10-17T00:04:44+00:00"
+      },
+      {
+        "name": "Europe PMC search",
+        "query": "(\"Trypanosoma cruzi\" OR Leishmania) AND SRC:MED ; phosphodiesterase AND SRC:MED ; artefact-term variants",
+        "n_records": 223772,
+        "retrieved_at": "2026-10-17T11:26:13+00:00"
+      }
+    ],
+    "n_records_analysed": 800,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL bioactivity database",
+        "version": "ChEMBL_37 (2026-05-01)",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_records": 34090,
+        "doi_display": null
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC RESTful search, MEDLINE subset (SRC:MED)",
+        "version": "live",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_records": 223772,
+        "doi_display": null
+      },
+      {
+        "key": "rdkit-pains",
+        "title": "RDKit FilterCatalog PAINS",
+        "version": "RDKit FilterCatalogs.PAINS",
+        "url": "https://www.rdkit.org",
+        "n_records": 400,
+        "doi_display": null
+      }
+    ],
+    "provenance": {
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 183,
+        "n_urls": 183,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:55:50+00:00",
+        "last_retrieved": "2026-10-17T00:04:44+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/status.json",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=0&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=1000&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=2000&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=3000&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 49,
+        "n_urls": 49,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T23:02:59+00:00",
+        "last_retrieved": "2026-10-17T11:26:13+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/fields?format=json",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22Trypanosoma+cruzi%22+OR+Leishmania%29+AND+SRC%3AMED",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=phosphodiesterase+AND+SRC%3AMED",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22Trypanosoma+cruzi%22+OR+Leishmania%29+AND+%28PAINS+OR+%22frequent+hitter%22+OR+%22frequent+hitters%22+OR+%22pan-assay%22+OR+aggregator+OR+%22redox+cycling%22+OR+%22redox+cycler%22%29+AND+SRC%3AMED",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=phosphodiesterase+AND+%28PAINS+OR+%22frequent+hitter%22+OR+%22frequent+hitters%22+OR+%22pan-assay%22+OR+aggregator+OR+%22redox+cycling%22+OR+%22redox+cycler%22%29+AND+SRC%3AMED"
+        ]
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Threshold 5 unrelated target families",
+      "estimable": true,
+      "holds": true,
+      "n_a": 400,
+      "n_b": 400,
+      "k_a": 12,
+      "k_b": 1,
+      "n_clusters_a": 179,
+      "n_clusters_b": 195,
+      "reason": null,
+      "fallback": null,
+      "estimate": 2.75,
+      "ci_low": 1.116069,
+      "ci_high": 4.794562,
+      "ci": "[1.1161, 4.7946] 95%",
+      "result": "Difference 2.7500 percentage points, 95% CI [1.1161, 4.7946] 95%, n_left=400, n_right=400, document clusters 179 and 195. The interval lies entirely above 0."
+    },
+    {
+      "what": "Distinct target_chembl_id without pref_name collapse at threshold 10",
+      "estimable": true,
+      "holds": false,
+      "n_a": 400,
+      "n_b": 400,
+      "k_a": 4,
+      "k_b": 1,
+      "n_clusters_a": 179,
+      "n_clusters_b": 195,
+      "reason": null,
+      "fallback": null,
+      "estimate": 0.75,
+      "ci_low": -0.269113,
+      "ci_high": 1.9418,
+      "ci": "[-0.2691, 1.9418] 95%",
+      "result": "Difference 0.7500 percentage points, 95% CI [-0.2691, 1.9418] 95%, n_left=400, n_right=400, document clusters 179 and 195. The interval does not lie entirely above 0."
+    },
+    {
+      "what": "Cohort entry restricted to assay_type F",
+      "estimable": false,
+      "holds": false,
+      "n_a": 360,
+      "n_b": 0,
+      "k_a": 4,
+      "k_b": 0,
+      "n_clusters_a": 152,
+      "n_clusters_b": 0,
+      "reason": "empty arm (n_antiparasitic=360, n_phosphodiesterase=0)",
+      "fallback": null,
+      "result": "Not estimable: empty arm (n_antiparasitic=360, n_phosphodiesterase=0). n_left=360, n_right=0. The check did not meet the decision rule."
+    },
+    {
+      "what": "Cohort entry restricted to assay_type B",
+      "estimable": true,
+      "holds": false,
+      "n_a": 48,
+      "n_b": 395,
+      "k_a": 0,
+      "k_b": 1,
+      "n_clusters_a": 32,
+      "n_clusters_b": 192,
+      "reason": null,
+      "fallback": null,
+      "estimate": -0.253165,
+      "ci_low": -0.847458,
+      "ci_high": 0.0,
+      "ci": "[-0.8475, 0.0000] 95%",
+      "result": "Difference -0.2532 percentage points, 95% CI [-0.8475, 0.0000] 95%, n_left=48, n_right=395, document clusters 32 and 192. The interval does not lie entirely above 0."
+    },
+    {
+      "what": "IC50 and EC50 only",
+      "estimable": true,
+      "holds": false,
+      "n_a": 349,
+      "n_b": 311,
+      "k_a": 3,
+      "k_b": 0,
+      "n_clusters_a": 165,
+      "n_clusters_b": 170,
+      "reason": null,
+      "fallback": null,
+      "estimate": 0.859599,
+      "ci_low": 0.0,
+      "ci_high": 2.076486,
+      "ci": "[0.0000, 2.0765] 95%",
+      "result": "Difference 0.8596 percentage points, 95% CI [0.0000, 2.0765] 95%, n_left=349, n_right=311, document clusters 165 and 170. The interval does not lie entirely above 0."
+    },
+    {
+      "what": "Drop activities with a non-null data_validity_comment",
+      "estimable": true,
+      "holds": false,
+      "n_a": 400,
+      "n_b": 400,
+      "k_a": 4,
+      "k_b": 1,
+      "n_clusters_a": 179,
+      "n_clusters_b": 195,
+      "reason": null,
+      "fallback": null,
+      "estimate": 0.75,
+      "ci_low": -0.269113,
+      "ci_high": 1.9418,
+      "ci": "[-0.2691, 1.9418] 95%",
+      "result": "Difference 0.7500 percentage points, 95% CI [-0.2691, 1.9418] 95%, n_left=400, n_right=400, document clusters 179 and 195. The interval does not lie entirely above 0."
+    },
+    {
+      "what": "Drop activities flagged potential_duplicate",
+      "estimable": true,
+      "holds": false,
+      "n_a": 400,
+      "n_b": 400,
+      "k_a": 4,
+      "k_b": 1,
+      "n_clusters_a": 179,
+      "n_clusters_b": 196,
+      "reason": null,
+      "fallback": null,
+      "estimate": 0.75,
+      "ci_low": -0.252063,
+      "ci_high": 1.933721,
+      "ci": "[-0.2521, 1.9337] 95%",
+      "result": "Difference 0.7500 percentage points, 95% CI [-0.2521, 1.9337] 95%, n_left=400, n_right=400, document clusters 179 and 196. The interval does not lie entirely above 0."
+    },
+    {
+      "what": "Strict across-organisms tally of 10 distinct target organisms",
+      "estimable": true,
+      "holds": false,
+      "n_a": 400,
+      "n_b": 400,
+      "k_a": 1,
+      "k_b": 0,
+      "n_clusters_a": 179,
+      "n_clusters_b": 195,
+      "reason": null,
+      "fallback": null,
+      "estimate": 0.25,
+      "ci_low": 0.0,
+      "ci_high": 0.894871,
+      "ci": "[0.0000, 0.8949] 95%",
+      "result": "Difference 0.2500 percentage points, 95% CI [0.0000, 0.8949] 95%, n_left=400, n_right=400, document clusters 179 and 195. The interval does not lie entirely above 0."
+    },
+    {
+      "what": "Drop the largest document cluster in each cohort",
+      "estimable": true,
+      "holds": false,
+      "n_a": 352,
+      "n_b": 381,
+      "k_a": 4,
+      "k_b": 1,
+      "n_clusters_a": 178,
+      "n_clusters_b": 194,
+      "reason": null,
+      "fallback": null,
+      "estimate": 0.873896,
+      "ci_low": -0.247872,
+      "ci_high": 2.099828,
+      "ci": "[-0.2479, 2.0998] 95%",
+      "result": "Difference 0.8739 percentage points, 95% CI [-0.2479, 2.0998] 95%, n_left=352, n_right=381, document clusters 178 and 194. The interval does not lie entirely above 0."
+    },
+    {
+      "what": "Remove molecules present in both cohorts",
+      "estimable": true,
+      "holds": false,
+      "n_a": 399,
+      "n_b": 400,
+      "k_a": 4,
+      "k_b": 1,
+      "n_clusters_a": 178,
+      "n_clusters_b": 195,
+      "reason": null,
+      "fallback": null,
+      "estimate": 0.752506,
+      "ci_low": -0.256738,
+      "ci_high": 1.91095,
+      "ci": "[-0.2567, 1.9109] 95%",
+      "result": "Difference 0.7525 percentage points, 95% CI [-0.2567, 1.9109] 95%, n_left=399, n_right=400, document clusters 178 and 195. The interval does not lie entirely above 0."
+    },
+    {
+      "what": "PAINS alert rate within the antiparasitic sample",
+      "estimable": false,
+      "holds": false,
+      "n_a": 4,
+      "n_b": 396,
+      "k_a": 1,
+      "k_b": 24,
+      "n_clusters_a": 179,
+      "n_clusters_b": 179,
+      "reason": "n_promiscuous=4, n_other=396, document clusters=179; need at least 40 in each arm and 10 clusters",
+      "fallback": null,
+      "rate_promiscuous": 25.0,
+      "rate_other": 6.060606,
+      "n_no_smiles": 0,
+      "n_parse_fail": 0,
+      "arm_left": "n_promiscuous",
+      "arm_right": "n_other",
+      "result": "Not estimable: n_promiscuous=4, n_other=396, document clusters=179; need at least 40 in each arm and 10 clusters. n_promiscuous=4, n_other=396. The check did not meet the decision rule."
+    },
+    {
+      "what": "Europe PMC artefact-mention share",
+      "estimable": true,
+      "holds": true,
+      "n_a": 100209,
+      "n_b": 123566,
+      "k_a": 949,
+      "k_b": 839,
+      "n_clusters_a": 11,
+      "n_clusters_b": 11,
+      "reason": null,
+      "fallback": null,
+      "estimate": 0.268031,
+      "ci_low": 0.125905,
+      "ci_high": 0.424166,
+      "ci": "[0.1259, 0.4242] 95%",
+      "arm_left": "n_dated_parasite_papers",
+      "arm_right": "n_dated_phosphodiesterase_papers",
+      "on_forest": false,
+      "interval_label": "year-block 95% CI",
+      "cluster_phrase": "11 paired publication-year blocks",
+      "holds_rule": "year_block_and_coverage",
+      "partition_ok": true,
+      "coverage_ok": true,
+      "coverage_parasite_percent": 100.001996,
+      "coverage_pde_percent": 100.000809,
+      "coverage_floor_percent": 80.0,
+      "n_excess_parasite": 2,
+      "n_excess_pde": 1,
+      "year_sum_slack": 25,
+      "n_base_a": 100207,
+      "n_base_b": 123565,
+      "k_base_a": 949,
+      "k_base_b": 839,
+      "newcombe_estimate": 0.268045,
+      "newcombe_ci_low": 0.193084,
+      "newcombe_ci_high": 0.344133,
+      "year_blocks": [
+        {
+          "start": 1900,
+          "end": 1975,
+          "n_parasite": 2123,
+          "k_parasite": 46,
+          "n_phosphodiesterase": 2256,
+          "k_phosphodiesterase": 3
+        },
+        {
+          "start": 1976,
+          "end": 1980,
+          "n_parasite": 1279,
+          "k_parasite": 2,
+          "n_phosphodiesterase": 3157,
+          "k_phosphodiesterase": 5
+        },
+        {
+          "start": 1981,
+          "end": 1985,
+          "n_parasite": 2404,
+          "k_parasite": 8,
+          "n_phosphodiesterase": 4171,
+          "k_phosphodiesterase": 5
+        },
+        {
+          "start": 1986,
+          "end": 1990,
+          "n_parasite": 3552,
+          "k_parasite": 13,
+          "n_phosphodiesterase": 4791,
+          "k_phosphodiesterase": 4
+        },
+        {
+          "start": 1991,
+          "end": 1995,
+          "n_parasite": 5009,
+          "k_parasite": 16,
+          "n_phosphodiesterase": 5104,
+          "k_phosphodiesterase": 11
+        },
+        {
+          "start": 1996,
+          "end": 2000,
+          "n_parasite": 5719,
+          "k_parasite": 13,
+          "n_phosphodiesterase": 6332,
+          "k_phosphodiesterase": 12
+        },
+        {
+          "start": 2001,
+          "end": 2005,
+          "n_parasite": 7016,
+          "k_parasite": 28,
+          "n_phosphodiesterase": 7701,
+          "k_phosphodiesterase": 16
+        },
+        {
+          "start": 2006,
+          "end": 2010,
+          "n_parasite": 10610,
+          "k_parasite": 62,
+          "n_phosphodiesterase": 12589,
+          "k_phosphodiesterase": 57
+        },
+        {
+          "start": 2011,
+          "end": 2015,
+          "n_parasite": 15925,
+          "k_parasite": 126,
+          "n_phosphodiesterase": 18860,
+          "k_phosphodiesterase": 137
+        },
+        {
+          "start": 2016,
+          "end": 2020,
+          "n_parasite": 19313,
+          "k_parasite": 204,
+          "n_phosphodiesterase": 23106,
+          "k_phosphodiesterase": 199
+        },
+        {
+          "start": 2021,
+          "end": 2026,
+          "n_parasite": 27259,
+          "k_parasite": 431,
+          "n_phosphodiesterase": 35499,
+          "k_phosphodiesterase": 390
+        }
+      ],
+      "result": "Difference 0.2680 percentage points, 95% CI [0.1259, 0.4242] 95%, n_dated_parasite_papers=100209, n_dated_phosphodiesterase_papers=123566, 11 paired publication-year blocks. Pre-registered Newcombe interval 0.2680 percentage points, 95% CI [0.1931, 0.3441] 95%, on unpartitioned hit counts. That interval treats each hit as an independent trial and is not the decision interval. Block sums minus unpartitioned base counts: 2 and 1 records (slack 25). The interval lies entirely above 0.",
+      "newcombe_ci": "[0.1931, 0.3441] 95%"
+    }
+  ],
+  "limitations": [
+    "ChEMBL stores published actives. A molecule tested in a single parasite assay cannot accumulate unrelated targets, so a low tally is not evidence of selectivity. The phosphodiesterase series are optimized ligands and are profiled differently from phenotypic hit lists; that difference in testing breadth is confounded with assay artefact.",
+    "Antiparasitic assays are mostly whole-organism. Of 1330 joined assays, 1158 have confidence_score 1, which means ChEMBL assigned no molecular target. Unjoined assays: 0. The primary analysis does not filter on confidence_score, because that filter would delete the phenotypic set. Phosphodiesterase joined assays: 1435, of which 1156 have confidence_score 9. Unjoined: 0.",
+    "The family key is a normalized target_pref_name, not a ChEMBL protein class or a Pfam family. Two unrelated proteins that share a name collapse, and a parasite protein and a human protein with the same name collapse into one cohort-defining family. Orthologs with different pref_names can count as unrelated.",
+    "The analysis scores a simple random sample of at most 400 molecules per cohort (antiparasitic population 5088, phosphodiesterase population 14341). The interval resamples documents inside that sample. It is not a census of every published active.",
+    "pChEMBL pools standard types (IC50, EC50, Ki, Kd, Potency and others). The primary follows the pre-registered pChEMBL threshold and does not restrict the type. The IC50/EC50 sensitivity is the comparable-potency check.",
+    "The unit is molecule_chembl_id. The scored antiparasitic sample has 400 parent molecules among 400 molecule ids, and the phosphodiesterase sample has 400 parents among 400 molecule ids. In this sample every molecule id is its own parent, so salt splitting does not add rows.",
+    "Europe PMC artefact-mention shares count MEDLINE papers, not molecules, and do not measure the unrelated-target tally. The decision interval resamples paired FIRST_PDATE year blocks. The pre-registered Newcombe interval treats each hit as an independent trial and is stored, not used to mark the sensitivity as held. No second compound-level source was available. Confidence is capped for that reason.",
+    "The assay_type F sensitivity asks for cohort entry on a functional assay. The phosphodiesterase class is binding assays, so an empty comparator arm is the class having no functional entry in the sample. An empty arm is not a measured difference of zero.",
+    "The comparator is the human cyclic-nucleotide phosphodiesterase class because that class is small enough to pull completely. It is not a random sample of human targets, and kinases were not used because several single kinases already exceed five thousand binding actives.",
+    "A majority of the pre-registered sensitivity analyses did not hold, so the primary contrast is not robust.",
+    "The pre-registered decision rule was not met. The interval for the primary difference does not lie entirely above 0, so this brief does not claim that antiparasitic actives are more promiscuous than phosphodiesterase actives."
+  ],
+  "confidence": 0.25,
+  "figures": [
+    {
+      "file": "figures/fig1_promiscuity_proportions.png",
+      "caption": "Promiscuous-molecule percentage at a threshold of 10 unrelated target families, with document-clustered 95% intervals. Antiparasitic 1.00% (n=400); phosphodiesterase 0.25% (n=400)."
+    },
+    {
+      "file": "figures/fig2_tally_ecdf.png",
+      "caption": "Cumulative proportion of scored molecules by unrelated-family tally. Bands are document-clustered 95% intervals from 1000 resamples."
+    },
+    {
+      "file": "figures/fig3_sensitivity_difference.png",
+      "caption": "Antiparasitic minus phosphodiesterase promiscuity, in percentage points, for the primary contrast and each estimable compound-level sensitivity, with 95% intervals. The vertical line is the null difference of 0. The Europe PMC literature share is a different estimand and is not on this axis."
+    },
+    {
+      "file": "figures/fig4_pains_rates.png",
+      "caption": "PAINS-alert percentage inside the antiparasitic analysis sample. Promiscuous molecules 25.00% (n=4); other antiparasitic molecules 6.06% (n=396). Error bars are iid Wilson intervals for each rate. The decision interval for the difference is the document-clustered bootstrap, not these bars."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "GT",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PY",
+    "SV",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1021/acs.jcim.6b00465",
+      "doi_display": "10.1021/acs.jcim.6b00465",
+      "title": "Phantom PAINS: Problems with the Utility of Alerts for P an- A ssay IN terference Compound S",
+      "year": 2017,
+      "authors": [
+        "Stephen J. Capuzzi",
+        "Eugene N. Muratov",
+        "Alexander Tropsha"
+      ],
+      "relevance": "Peer-reviewed context for frequent-hitter and assay-interference filters in screening collections. Cited as motivation, not as a numerical benchmark.",
+      "cited_by": 260
+    },
+    {
+      "doi": "10.1038/srep08771",
+      "doi_display": "10.1038/srep08771",
+      "title": "New Compound Sets Identified from High Throughput Phenotypic Screening Against Three Kinetoplastid Parasites: An Open Resource",
+      "year": 2015,
+      "authors": [
+        "Imanol Pe\u00f1a",
+        "M. Pilar Manzano",
+        "Juan Cantizani",
+        "Albane Kessler"
+      ],
+      "relevance": "Peer-reviewed context for frequent-hitter and assay-interference filters in screening collections. Cited as motivation, not as a numerical benchmark.",
+      "cited_by": 260
+    },
+    {
+      "doi": "10.1371/journal.pntd.0000384",
+      "doi_display": "10.1371/journal.pntd.0000384",
+      "title": "Identification of Three Classes of Heteroaromatic Compounds with Activity against Intracellular Trypanosoma cruzi by Chemical Library Screening",
+      "year": 2009,
+      "authors": [
+        "Esther Bettiol",
+        "Marie I. Samanovic",
+        "Andrew S. Murkin",
+        "Jayne Raper"
+      ],
+      "relevance": "Peer-reviewed context for frequent-hitter and assay-interference filters in screening collections. Cited as motivation, not as a numerical benchmark.",
+      "cited_by": 89
+    },
+    {
+      "doi": "10.1371/journal.pntd.0003259",
+      "doi_display": "10.1371/journal.pntd.0003259",
+      "title": "High Throughput Screening for Anti\u2013Trypanosoma cruzi Drug Discovery",
+      "year": 2014,
+      "authors": [
+        "Julio Alonso-Padilla",
+        "Ana Rodr\u0131\u0301guez"
+      ],
+      "relevance": "Peer-reviewed context for frequent-hitter and assay-interference filters in screening collections. Cited as motivation, not as a numerical benchmark.",
+      "cited_by": 46
+    },
+    {
+      "doi": "10.1021/acs.jcim.7b00313",
+      "doi_display": "10.1021/acs.jcim.7b00313",
+      "title": "Comment on The Ecstasy and Agony of Assay Interference Compounds",
+      "year": 2017,
+      "authors": [
+        "Peter W. Kenny"
+      ],
+      "relevance": "Peer-reviewed context for frequent-hitter and assay-interference filters in screening collections. Cited as motivation, not as a numerical benchmark.",
+      "cited_by": 43
+    }
+  ],
+  "capability_gaps": [
+    "No database of assay-negative results, so the unrelated-target tally cannot be conditioned on how many targets each molecule was tested against",
+    "ChEMBL protein-classification identifiers are not on activity rows, so unrelated targets are collapsed by normalized pref_name rather than by a formal protein family"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "descriptives": {
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "n_parasite_activities": 8002,
+    "n_parasite_molecules": 5088,
+    "n_parasite_documents": 691,
+    "n_parasite_assays": 1330,
+    "n_parasite_organisms_with_rows": 16,
+    "activities_by_organism": {
+      "Trypanosoma cruzi": 4931,
+      "Leishmania donovani": 1461,
+      "Leishmania infantum": 543,
+      "Leishmania major": 472,
+      "Leishmania mexicana": 238,
+      "Leishmania amazonensis": 237,
+      "Leishmania braziliensis": 46,
+      "Leishmania tropica": 41,
+      "Leishmania chagasi": 12,
+      "Leishmania aethiopica": 7,
+      "Leishmania panamensis": 5,
+      "Leishmania pifanoi": 3,
+      "Leishmania peruviana": 3,
+      "Leishmania guyanensis": 1,
+      "Leishmania sp.": 1,
+      "Leishmania": 1
+    },
+    "parasite_assay_type": {
+      "B": 981,
+      "F": 7021
+    },
+    "parasite_standard_type": {
+      "IC50": 5902,
+      "Ki": 375,
+      "EC50": 1184,
+      "ED50": 1,
+      "Potency": 519,
+      "AC50": 10,
+      "Kd": 11
+    },
+    "parasite_standard_relation": {
+      "=": 8002
+    },
+    "n_pde_targets_kept": 22,
+    "n_pde_targets_excluded": 18,
+    "n_pde_activities": 26088,
+    "n_pde_molecules": 14341,
+    "n_pde_documents": 644,
+    "n_pde_assays": 1435,
+    "n_overlap_population": 2,
+    "sample_cap": 400,
+    "parasite_sampled": true,
+    "pde_sampled": true,
+    "n_antiparasitic_scored": 400,
+    "n_pde_scored": 400,
+    "k_antiparasitic": 4,
+    "k_pde": 1,
+    "n_clusters_antiparasitic": 179,
+    "n_clusters_pde": 195,
+    "parasite_percent": 1.0,
+    "pde_percent": 0.25,
+    "parasite_ci_low": 0.218293,
+    "parasite_ci_high": 2.05132,
+    "pde_ci_low": 0.0,
+    "pde_ci_high": 0.852333,
+    "parasite_ci_widened": false,
+    "pde_ci_widened": false,
+    "primary_diff": 0.75,
+    "primary_ci_low": -0.269113,
+    "primary_ci_high": 1.9418,
+    "primary_fallback": null,
+    "decision_met": false,
+    "estimable": true,
+    "wilson_parasite_low": 0.389548,
+    "wilson_parasite_high": 2.542656,
+    "wilson_pde_low": 0.044145,
+    "wilson_pde_high": 1.402329,
+    "cohens_h": 0.100293,
+    "cohens_h_magnitude": "negligible",
+    "median_tally_parasite": 0.0,
+    "median_tally_pde": 0.0,
+    "profile_n_rows": 2329,
+    "profile_n_below": 0,
+    "profile_n_calls": 50,
+    "n_profiles_truncated": 0,
+    "parasite_trunc_excluded": 0,
+    "pde_trunc_excluded": 0,
+    "parasite_trunc_kept": 0,
+    "pde_trunc_kept": 0,
+    "parasite_fetch_miss": 0,
+    "pde_fetch_miss": 0,
+    "n_parasite_parents": 400,
+    "n_pde_parents": 400,
+    "parasite_confidence": {
+      "1": 1158,
+      "8": 14,
+      "9": 158
+    },
+    "pde_confidence": {
+      "8": 279,
+      "9": 1156
+    },
+    "parasite_confidence_1": 1158,
+    "pde_confidence_9": 1156,
+    "parasite_assays_joined": 1330,
+    "pde_assays_joined": 1435,
+    "parasite_assays_unjoined": 0,
+    "pde_assays_unjoined": 0,
+    "parasite_assay_meta_type": {
+      "F": 1169,
+      "B": 161
+    },
+    "pde_assay_meta_type": {
+      "B": 1362,
+      "F": 50,
+      "A": 20,
+      "T": 3
+    },
+    "n_boot": 4000,
+    "seed": 7,
+    "threshold": 10,
+    "alt_threshold": 5,
+    "min_primary_n": 80,
+    "min_primary_clusters": 15,
+    "min_sens_n": 40,
+    "min_sens_clusters": 10,
+    "confidence_cap": 0.6,
+    "largest_document_antiparasitic": "CHEMBL1862790",
+    "largest_document_phosphodiesterase": "CHEMBL5726589",
+    "epmc_parasite_papers": 100207,
+    "epmc_parasite_artefact_papers": 949,
+    "epmc_pde_papers": 123565,
+    "epmc_pde_artefact_papers": 839,
+    "pains_rate_promiscuous": 25.0,
+    "pains_rate_other": 6.060606,
+    "pains_n_promiscuous": 4,
+    "pains_n_other": 396,
+    "pains_k_promiscuous": 1,
+    "pains_k_other": 24,
+    "pains_n_no_smiles": 0,
+    "pains_n_parse_fail": 0,
+    "majority_fail": true,
+    "n_sensitivity_failed": 10,
+    "pains_wilson_promiscuous": [
+      4.558726,
+      69.935816
+    ],
+    "pains_wilson_other": [
+      4.106196,
+      8.859307
+    ],
+    "pde_targets_excluded_names": [
+      "Sphingomyelin phosphodiesterase 2",
+      "1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase delta-1",
+      "Sphingomyelin phosphodiesterase",
+      "1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase gamma-1",
+      "1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase gamma-2",
+      "1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase beta-3",
+      "1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase beta-1",
+      "Ectonucleotide pyrophosphatase/phosphodiesterase family member 3",
+      "Ectonucleotide pyrophosphatase/phosphodiesterase family member 1",
+      "Glycerophosphocholine cholinephosphodiesterase ENPP6",
+      "Ectonucleotide pyrophosphatase/phosphodiesterase family member 7",
+      "Tyrosyl-DNA phosphodiesterase 1",
+      "Tyrosyl-DNA phosphodiesterase 2",
+      "2',5'-phosphodiesterase 12",
+      "Sphingomyelin phosphodiesterase 3",
+      "Sphingomyelin phosphodiesterase 4",
+      "2',3'-cyclic-nucleotide 3'-phosphodiesterase",
+      "1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase zeta-1"
+    ],
+    "pde_activity_by_target": {
+      "CHEMBL1827": 1933,
+      "CHEMBL241": 533,
+      "CHEMBL254": 925,
+      "CHEMBL4716": 394,
+      "CHEMBL3421": 1986,
+      "CHEMBL4425": 2280,
+      "CHEMBL2652": 3256,
+      "CHEMBL275": 2202,
+      "CHEMBL3860": 197,
+      "CHEMBL4619": 1986,
+      "CHEMBL288": 1313,
+      "CHEMBL3977": 40,
+      "CHEMBL290": 422,
+      "CHEMBL291": 291,
+      "CHEMBL3878": 50,
+      "CHEMBL3012": 501,
+      "CHEMBL2717": 165,
+      "CHEMBL3535": 1236,
+      "CHEMBL4640": 28,
+      "CHEMBL4408": 120,
+      "CHEMBL4409": 6227,
+      "CHEMBL4523374": 3
+    }
+  },
+  "decision_rule_met": false,
+  "runtime_s": 13.3,
+  "model": "grok-4.7",
+  "capsule": {
+    "git_commit": "9ad88d6",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T11:29:14+00:00",
+    "prereg_sha256": "8383e7503de0f5977f399b93afaa4495076bdfd2f36118cbc1ccb8e439270404",
+    "analysis_sha256": "1b307adda07b2d2b1cd846907038f3345c5bff16f46b6f4c5ad9bc29393201a9",
+    "analysis_path": "briefs/antiparasitic-frequent-hitters/analysis.py"
+  }
+}

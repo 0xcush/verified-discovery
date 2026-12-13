@@ -1,0 +1,15 @@
+{
+  "slug": "latam-results-posting-gap",
+  "hypothesis": "Among industry-led interventional ClinicalTrials.gov registrations with primary completion 2015-01-01 through 2023-10-17 and overall status completed, the proportion with a results first-post date is lower for trials listing at least one Latin American LocationCountry than for trials listing none.",
+  "primary_metric": "Risk difference (Latin American arm posting proportion minus complement posting proportion) with a Newcombe 95% interval; decision on whether the interval lies entirely below zero.",
+  "null_model": "Equal results-posting probability in the Latin American-site and no-Latin-American-site arms within industry sponsor class, holding primary-completion window and completed status fixed (at least ~2 years lag before the analysis cut).",
+  "decision_rule": "Hypothesis supported if the Newcombe 95% risk-difference interval lies entirely below zero; falsified if it lies entirely above zero; otherwise inconclusive on the pre-registered directional claim.",
+  "planned_sensitivity": [
+    "Each non-industry LeadSponsorClass stratum separately (not pooled): same risk difference and Newcombe interval as primary.",
+    "Restrict to AREA[Phase]PHASE3 within the primary completion window and industry stratum.",
+    "Narrow primary-completion window to 2015-01-01 through 2019-12-31 (industry stratum)."
+  ],
+  "data_plan": "ClinicalTrials.gov API v2 via bio.trials.Trials.count with filter.advanced: BASE = AREA[StudyType]INTERVENTIONAL AND AREA[PrimaryCompletionDate]RANGE[2015-01-01,2023-10-17] AND AREA[OverallStatus]COMPLETED; POSTED = AND AREA[ResultsFirstPostDate]NOT MISSING; INDUSTRY = AND AREA[LeadSponsorClass]INDUSTRY; LATAM = AND AREA[LocationCountry](OR of all bio.trials.LATAM_COUNTRIES). Latin American arm counts use BASE+stratum+LATAM; complement denominators are stratum totals minus Latin American totals (assert non-negative). Posted numerators add POSTED. Probe each AREA token with a count before interpreting zeros. Triangulation: bio.trials.Trials.studies for query.cond Chagas Disease and Leishmaniasis with the same completion window and fields NCTId, LocationCountry, LeadSponsorClass, ResultsFirstPostDate; dedupe NCT ids; EuropePMC.count per NCT with a validated field token; compare sign of industry LATAM-minus-complement posting gap with sign of industry LATAM-minus-complement Europe PMC hit fraction.",
+  "written_at": "2026-10-17T14:30:00Z",
+  "worker_model": "composer-2.5"
+}

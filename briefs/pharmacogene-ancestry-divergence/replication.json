@@ -1,0 +1,12 @@
+{
+  "slug": "pharmacogene-ancestry-divergence",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T05:33:40+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 3.52,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 9.8
+}

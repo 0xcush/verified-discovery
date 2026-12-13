@@ -1,0 +1,12 @@
+{
+  "slug": "latam-results-posting-gap",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T16:57:13+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 3.79,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 4.0
+}

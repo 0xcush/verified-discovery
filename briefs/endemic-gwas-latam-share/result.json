@@ -1,0 +1,250 @@
+{
+  "slug": "endemic-gwas-latam-share",
+  "question": "In GWAS Catalog studies published 2010-2025, does the discovery-participant share labelled Hispanic or Latin American for tuberculosis, dengue, Chagas disease, leishmaniasis and leprosy differ from the share in type 2 diabetes studies matched to the same publication-year distribution?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Primary: endemic minus year-matched type 2 diabetes discovery-participant share (Hispanic or Latin American controlled label only), percentage points on 0-1 scale",
+      "value": 0.35464452032878696,
+      "unit": "percentage points",
+      "ci": "[-1.4323, 3.4431]",
+      "n": 55,
+      "method": "study bootstrap 5000 draws, seed 20261017, year rematch each draw",
+      "effect_size": 0.0035464452032878697
+    },
+    {
+      "claim": "Endemic infection panel pooled Hispanic/Latin American discovery-participant share",
+      "value": 1.5857349252849273,
+      "unit": "percent",
+      "ci": null,
+      "n": 4128685,
+      "method": "sum of labelled counts / sum of single-label discovery counts"
+    },
+    {
+      "claim": "Year-matched type 2 diabetes pooled Hispanic/Latin American discovery-participant share",
+      "value": 1.2310904049561402,
+      "unit": "percent",
+      "ci": null,
+      "n": 12536691,
+      "method": "same parser; diabetes matched to endemic year multiset"
+    },
+    {
+      "claim": "gnomAD v4 exome missense rows for CYP2C9: median amr allele-number share (admixed American, separate estimand)",
+      "value": 3.0577619848692867,
+      "unit": "percent",
+      "ci": null,
+      "n": 821,
+      "method": "median of amr AN / total AN per exome missense row"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "GWAS Catalog v2",
+        "query": "reportedTrait in ['tuberculosis', 'dengue', 'Chagas disease', 'leishmaniasis', 'leprosy', 'type 2 diabetes']",
+        "n_records": 1082,
+        "retrieved_at": "2026-10-17T18:37:00.786764+00:00"
+      },
+      {
+        "name": "Europe PMC",
+        "query": "EXT_ID:{pmid} per included PubMed ID",
+        "n_records": 230,
+        "retrieved_at": "2026-10-17T18:37:00.786764+00:00"
+      },
+      {
+        "name": "OpenAlex",
+        "query": "works/https://doi.org/{doi} for authorship country_code",
+        "n_records": 110,
+        "retrieved_at": "2026-10-17T18:37:00.786764+00:00"
+      },
+      {
+        "name": "gnomAD v4",
+        "query": "missense_table(CYP2C9, gnomad_r4, exome rows)",
+        "n_records": 821,
+        "retrieved_at": "2026-10-17T18:37:00.786764+00:00"
+      }
+    ],
+    "n_records_analysed": 110,
+    "datasets": [
+      {
+        "key": "gwas_catalog",
+        "title": "NHGRI-EBI GWAS Catalog",
+        "doi": "10.1093/nar/gkae1070",
+        "n_records": 1082
+      },
+      {
+        "key": "gnomad_r4",
+        "title": "gnomAD v4",
+        "n_records": 821
+      }
+    ],
+    "provenance": {
+      "gwas": {
+        "base": "https://www.ebi.ac.uk/gwas/api/v2",
+        "n_calls_live": 0,
+        "n_calls_cached": 7,
+        "n_urls": 7,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T18:29:54+00:00",
+        "last_retrieved": "2026-10-17T18:31:29+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=0&reportedTrait=tuberculosis&size=1000",
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=0&reportedTrait=dengue&size=1000",
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=0&reportedTrait=Chagas+disease&size=1000",
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=0&reportedTrait=leishmaniasis&size=1000",
+          "https://www.ebi.ac.uk/gwas/api/v2/studies?page=0&reportedTrait=leprosy&size=1000"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 231,
+        "n_urls": 231,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T07:53:21+00:00",
+        "last_retrieved": "2026-10-17T18:36:48+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/fields?format=json",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?cursorMark=%2A&format=json&pageSize=100&query=EXT_ID%3A20174558",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?cursorMark=%2A&format=json&pageSize=100&query=EXT_ID%3A20418489",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?cursorMark=%2A&format=json&pageSize=100&query=EXT_ID%3A20581827",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?cursorMark=%2A&format=json&pageSize=100&query=EXT_ID%3A20664687"
+        ]
+      },
+      "gnomad": {
+        "base": "https://gnomad.broadinstitute.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 1,
+        "n_urls": 1,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T19:08:26+00:00",
+        "last_retrieved": "2026-10-16T19:08:26+00:00",
+        "sample_urls": [
+          "https://gnomad.broadinstitute.org/api"
+        ]
+      },
+      "year_match_shortfall_studies": 0,
+      "year_match_shortfall_by_year": {}
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Expanded ancestry labels (countries, Brazilian, Mexican, admixed American, Native American)",
+      "result": "Difference 0.3455 pp, 95% CI [-1.5066, 3.5891], n_endemic=55",
+      "holds": false
+    },
+    {
+      "what": "Discovery participant sum > 1000 per study",
+      "result": "Difference 1.0394 pp, 95% CI [-1.5648, 3.5185], n_endemic=36, n_diabetes_pool=156",
+      "holds": false
+    },
+    {
+      "what": "Exclude tuberculosis from endemic panel",
+      "result": "Difference 0.9420 pp, 95% CI [-1.3984, 4.2312], n_endemic=37",
+      "holds": false
+    },
+    {
+      "what": "Triangulation: OpenAlex authorship with institution country_code in LATAM ISO2",
+      "result": "Endemic authorship share 9.09% (5/55), matched diabetes 9.09% (5/55); difference 0.0000 pp, 95% CI [-9.2929, 9.0909]",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "GWAS Catalog ancestry strings are semi-structured depositor text; the primary analysis counts only the controlled label Hispanic or Latin American on single-label rows.",
+    "Participant totals sum reported discovery sample sizes and omit multi-label ancestry rows from the numerator, so shares are lower bounds when cohorts are described as admixed without the controlled token.",
+    "Year matching cannot replace diabetes studies in years with zero Catalog entries; shortfall counts are recorded in provenance.",
+    "OpenAlex authorship country codes reflect institutional affiliation, not participant ancestry, and Europe PMC linkage failed for some PMIDs.",
+    "gnomAD amr is an admixed-American reference panel, not a national Latin American census; it is reported as a separate estimand only."
+  ],
+  "confidence": 0.58,
+  "figures": [
+    {
+      "file": "figures/fig1_shares.png",
+      "caption": "Pooled discovery-participant share with the controlled label Hispanic or Latin American: endemic infection GWAS versus year-matched type 2 diabetes studies (2010\u20132025)."
+    },
+    {
+      "file": "figures/fig2_trait_counts.png",
+      "caption": "Number of GWAS Catalog studies per endemic reportedTrait after restricting to publication years 2010\u20132025 and deduplicating on PubMed ID."
+    },
+    {
+      "file": "figures/fig3_years.png",
+      "caption": "Publication-year counts for the endemic panel and the year-matched type 2 diabetes comparator."
+    }
+  ],
+  "countries": [
+    "all LATAM"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1093/nar/gkae1070",
+      "title": "The NHGRI-EBI GWAS Catalog: standards for reusability, sustainability and diversity",
+      "year": 2024,
+      "authors": null,
+      "relevance": "Catalog diversity standards; endemic vs comparator framing follows their ancestry metadata model."
+    },
+    {
+      "doi": "10.1186/s13059-018-1396-2",
+      "title": "A standardized framework for representation of ancestry data in genomics studies, with application to the NHGRI-EBI GWAS Catalog",
+      "year": 2018,
+      "authors": null,
+      "relevance": "Ancestry reporting framework underlying Catalog controlled vocabulary."
+    },
+    {
+      "doi": "10.1038/ncomms10815",
+      "title": "A genome-wide association scan in admixed Latin Americans identifies loci influencing facial and scalp hair features",
+      "year": 2016,
+      "authors": null,
+      "relevance": "Example GWAS conducted in admixed Latin American cohorts."
+    },
+    {
+      "doi": "10.1007/s40142-018-0151-z",
+      "title": "Admixture, Genetics and Complex Diseases in Latin Americans and US Hispanics",
+      "year": 2018,
+      "authors": [
+        "Giordano B. Soares\u2010Souza",
+        "V\u00edctor Borda",
+        "Fernanda S. G. Kehdy",
+        "Eduardo Tarazona\u2010Santos"
+      ],
+      "relevance": "OpenAlex search for GWAS ancestry in infectious disease context."
+    },
+    {
+      "doi": "10.1038/s41467-018-07748-z",
+      "title": "Latin Americans show wide-spread Converso ancestry and imprint of local Native ancestry on physical appearance",
+      "year": 2018,
+      "authors": [
+        "Juan Camilo Chac\u00f3n-Duque",
+        "Kaustubh Adhikari",
+        "Macarena Fuentes\u2010Guajardo",
+        "Javier Mendoza\u2010Revilla"
+      ],
+      "relevance": "OpenAlex search for GWAS ancestry in infectious disease context."
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "c3417ba",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T18:38:23+00:00",
+    "prereg_sha256": "e1c83eadab0cfd9a6d7a229d0a5d70d11339a50bb49b167174dd0e379422e738",
+    "analysis_sha256": "b09707b65d89dbe0dbe9754b19775f2bbcb1c222ab01be7c8b05dff8bced5f17",
+    "analysis_path": "briefs/endemic-gwas-latam-share/analysis.py"
+  },
+  "runtime_s": 83.05,
+  "model": "composer-2.5"
+}

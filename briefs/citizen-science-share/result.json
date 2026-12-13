@@ -1,0 +1,4183 @@
+{
+  "slug": "citizen-science-share",
+  "question": "For each Latin American and Caribbean country, what share of GBIF occurrence records with event years 2015-2025 comes from iNaturalist research-grade observations versus preserved specimens and other sources, and which classes are over- or under-represented in iNaturalist relative to preserved specimens?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "id": "inat_share",
+      "claim": "Record-weighted share of 2015-2025 GBIF occurrences in the 26 Latin American and Caribbean countries that are iNaturalist research-grade observations",
+      "value": 5.021,
+      "unit": "percent",
+      "ci": [
+        5.018,
+        5.025
+      ],
+      "n": 201154513,
+      "method": "Wilson score 95% CI; records treated as iid"
+    },
+    {
+      "id": "preserved_share",
+      "claim": "Record-weighted share of 2015-2025 GBIF occurrences in the same countries that are preserved specimens",
+      "value": 1.404,
+      "unit": "percent",
+      "ci": [
+        1.402,
+        1.406
+      ],
+      "n": 201154513,
+      "method": "Wilson score 95% CI; records treated as iid"
+    },
+    {
+      "id": "ebird_share",
+      "claim": "Record-weighted share of 2015-2025 GBIF occurrences in the same countries from the eBird Observation Dataset",
+      "value": 78.849,
+      "unit": "percent",
+      "ci": [
+        78.843,
+        78.855
+      ],
+      "n": 201154513,
+      "method": "Wilson score 95% CI; records treated as iid"
+    },
+    {
+      "id": "other_share",
+      "claim": "Record-weighted share of 2015-2025 GBIF occurrences that are neither iNaturalist, nor preserved specimens, nor eBird",
+      "value": 14.726,
+      "unit": "percent",
+      "ci": [
+        14.721,
+        14.731
+      ],
+      "n": 201154513,
+      "method": "Wilson score 95% CI; records treated as iid"
+    },
+    {
+      "id": "inat_minus_preserved",
+      "claim": "iNaturalist share minus preserved-specimen share, 2015-2025, in percentage points",
+      "value": 3.618,
+      "unit": "percentage points",
+      "ci": [
+        3.614,
+        3.621
+      ],
+      "n": 201154513,
+      "method": "Multinomial normal approximation 95% CI for a difference of proportions"
+    },
+    {
+      "id": "median_country_inat_share",
+      "claim": "Unweighted median across the 26 countries of the iNaturalist share of 2015-2025 GBIF occurrences",
+      "value": 3.764,
+      "unit": "percent",
+      "ci": [
+        3.252,
+        5.409
+      ],
+      "n": 26,
+      "method": "Percentile bootstrap of countries, 5000 resamples, seed 42"
+    },
+    {
+      "id": "highest_country_inat_share",
+      "claim": "Highest country iNaturalist share of 2015-2025 GBIF occurrences (Mexico)",
+      "claim_country": "Mexico",
+      "value": 15.898,
+      "unit": "percent",
+      "ci": [
+        15.883,
+        15.913
+      ],
+      "n": 23163349,
+      "method": "Wilson score 95% CI; records treated as iid"
+    },
+    {
+      "id": "lowest_country_inat_share",
+      "claim": "Lowest country iNaturalist share of 2015-2025 GBIF occurrences (Venezuela)",
+      "claim_country": "Venezuela",
+      "value": 1.072,
+      "unit": "percent",
+      "ci": [
+        1.061,
+        1.082
+      ],
+      "n": 3575475,
+      "method": "Wilson score 95% CI; records treated as iid"
+    },
+    {
+      "id": "countries_inat_exceeds_preserved",
+      "claim": "Percent of the 26 countries in which the 2015-2025 iNaturalist count exceeds the preserved-specimen count",
+      "value": 92.308,
+      "unit": "percent",
+      "ci": [
+        75.858,
+        97.864
+      ],
+      "n": 26,
+      "k": 24,
+      "method": "Wilson score 95% CI treating countries as iid trials"
+    },
+    {
+      "id": "aves_log2fc",
+      "claim": "Aves log2 fold-change of class share in iNaturalist versus preserved specimens, event years 2015-2025",
+      "value": 5.351,
+      "unit": "log2 fold-change",
+      "ci": [
+        5.333,
+        5.369
+      ],
+      "n": 12580940,
+      "n_inat": 3801348,
+      "n_preserved": 24785,
+      "method": "Katz 95% CI; proportions among class-assigned records; both class counts >= 1000"
+    },
+    {
+      "id": "most_overrepresented_class",
+      "claim": "Largest positive class log2 fold-change meeting the twofold rule (Aves)",
+      "claim_class": "Aves",
+      "value": 5.351,
+      "unit": "log2 fold-change",
+      "ci": [
+        5.333,
+        5.369
+      ],
+      "n": 12580940,
+      "n_inat": 3801348,
+      "n_preserved": 24785,
+      "method": "Katz 95% CI; class with maximum log2 fold-change among those >= 1 with CI above 0"
+    },
+    {
+      "id": "most_underrepresented_class",
+      "claim": "Largest negative class log2 fold-change meeting the twofold rule (Bryopsida)",
+      "claim_class": "Bryopsida",
+      "value": -5.776,
+      "unit": "log2 fold-change",
+      "ci": [
+        -5.857,
+        -5.695
+      ],
+      "n": 12580940,
+      "n_inat": 1299,
+      "n_preserved": 18948,
+      "method": "Katz 95% CI; class with minimum log2 fold-change among those <= -1 with CI below 0"
+    },
+    {
+      "id": "insecta_log2fc",
+      "claim": "Insecta log2 fold-change of class share in iNaturalist versus preserved specimens, event years 2015-2025",
+      "value": -0.149,
+      "unit": "log2 fold-change",
+      "ci": [
+        -0.153,
+        -0.145
+      ],
+      "n": 12580940,
+      "n_inat": 1921432,
+      "n_preserved": 566908,
+      "method": "Katz 95% CI; proportions among class-assigned records"
+    },
+    {
+      "id": "n_classes_over",
+      "claim": "Number of classes over-represented in iNaturalist at a twofold rule (log2 fold-change >= 1 and 95% CI above 0)",
+      "value": 5,
+      "unit": "classes",
+      "ci": [
+        5,
+        5
+      ],
+      "n": 34,
+      "method": "Count of classes passing a pre-specified effect size and Katz CI filter; CI is degenerate because the count is a census of tested classes"
+    },
+    {
+      "id": "n_classes_under",
+      "claim": "Number of classes under-represented in iNaturalist at a twofold rule (log2 fold-change <= -1 and 95% CI below 0)",
+      "value": 16,
+      "unit": "classes",
+      "ci": [
+        16,
+        16
+      ],
+      "n": 34,
+      "method": "Count of classes passing a pre-specified effect size and Katz CI filter; CI is degenerate because the count is a census of tested classes"
+    },
+    {
+      "id": "inat_share_2019_2025",
+      "claim": "Record-weighted iNaturalist share of GBIF occurrences with event years 2019-2025 in the same 26 countries",
+      "value": 5.728,
+      "unit": "percent",
+      "ci": [
+        5.724,
+        5.731
+      ],
+      "n": 157095484,
+      "method": "Wilson score 95% CI; sensitivity window"
+    },
+    {
+      "id": "inat_share_non_aves",
+      "claim": "Record-weighted iNaturalist share of 2015-2025 GBIF occurrences after excluding Aves (taxonKey 212)",
+      "value": 17.322,
+      "unit": "percent",
+      "ci": [
+        17.309,
+        17.334
+      ],
+      "n": 36368003,
+      "method": "Wilson score 95% CI; Aves removed from numerator and denominator"
+    },
+    {
+      "id": "inat_share_excluding_ebird",
+      "claim": "Record-weighted iNaturalist share of 2015-2025 GBIF occurrences after excluding the eBird Observation Dataset",
+      "value": 23.741,
+      "unit": "percent",
+      "ci": [
+        23.728,
+        23.754
+      ],
+      "n": 42546364,
+      "method": "Wilson score 95% CI; dominant dataset removed from the denominator only"
+    },
+    {
+      "id": "inat_share_2015_2024",
+      "claim": "Record-weighted iNaturalist share of GBIF occurrences with event years 2015-2024, dropping 2025 because that index year has zero eBird records",
+      "value": 4.086,
+      "unit": "percent",
+      "ci": [
+        4.083,
+        4.089
+      ],
+      "n": 198563090,
+      "method": "Wilson score 95% CI on the sum of the 2015-2024 year-facet counts"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "GBIF occurrences, LATAM countries, event years 2015-2025, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "n_records": 201154513,
+        "retrieved_at": "2026-10-16T16:16:05.534112+00:00"
+      },
+      {
+        "name": "iNaturalist research-grade occurrences, same countries and years, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "n_records": 10100937,
+        "retrieved_at": "2026-10-16T16:16:14.746900+00:00"
+      },
+      {
+        "name": "Preserved specimens, same countries and years, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "n_records": 2824066,
+        "retrieved_at": "2026-10-16T16:16:15.341542+00:00"
+      },
+      {
+        "name": "eBird Observation Dataset, same countries and years, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "n_records": 158608149,
+        "retrieved_at": "2026-10-16T16:32:06.635036+00:00"
+      },
+      {
+        "name": "iNaturalist AND preserved specimen, same countries and years",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "n_records": 0,
+        "retrieved_at": "2026-10-16T16:16:15.541958+00:00"
+      },
+      {
+        "name": "eBird AND preserved specimen, same countries and years",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "n_records": 0,
+        "retrieved_at": "2026-10-16T16:32:06.843631+00:00"
+      },
+      {
+        "name": "Aves (taxonKey 212), same countries and years, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=country&facetLimit=50&limit=0&taxonKey=212&year=2015%2C2025",
+        "n_records": 164786510,
+        "retrieved_at": "2026-10-16T16:32:07.418548+00:00"
+      },
+      {
+        "name": "Aves within iNaturalist, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=country&facetLimit=50&limit=0&taxonKey=212&year=2015%2C2025",
+        "n_records": 3801348,
+        "retrieved_at": "2026-10-16T16:32:07.668964+00:00"
+      },
+      {
+        "name": "Aves within preserved specimens, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=country&facetLimit=50&limit=0&taxonKey=212&year=2015%2C2025",
+        "n_records": 24785,
+        "retrieved_at": "2026-10-16T16:32:07.886380+00:00"
+      },
+      {
+        "name": "iNaturalist classKey facet, event years 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=classKey&facetLimit=500&limit=0&year=2015%2C2025",
+        "n_records": 10100937,
+        "retrieved_at": "2026-10-16T16:32:08.369363+00:00"
+      },
+      {
+        "name": "Preserved-specimen classKey facet, event years 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=classKey&facetLimit=500&limit=0&year=2015%2C2025",
+        "n_records": 2824066,
+        "retrieved_at": "2026-10-16T16:32:08.708060+00:00"
+      },
+      {
+        "name": "Event-year facet, LATAM, 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=year&facetLimit=20&limit=0&year=2015%2C2025",
+        "n_records": 201154513,
+        "retrieved_at": "2026-10-16T16:32:09.279427+00:00"
+      },
+      {
+        "name": "Event-year facet, iNaturalist, 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=year&facetLimit=20&limit=0&year=2015%2C2025",
+        "n_records": 10100937,
+        "retrieved_at": "2026-10-16T16:32:09.883659+00:00"
+      },
+      {
+        "name": "Event-year facet, preserved specimens, 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=year&facetLimit=20&limit=0&year=2015%2C2025",
+        "n_records": 2824066,
+        "retrieved_at": "2026-10-16T16:32:10.258202+00:00"
+      },
+      {
+        "name": "Event-year facet, eBird, 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&facet=year&facetLimit=20&limit=0&year=2015%2C2025",
+        "n_records": 158608149,
+        "retrieved_at": "2026-10-16T16:32:10.696098+00:00"
+      },
+      {
+        "name": "iNaturalist kingdomKey facet, 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=kingdomKey&facetLimit=30&limit=0&year=2015%2C2025",
+        "n_records": 10100937,
+        "retrieved_at": "2026-10-16T16:32:11.037878+00:00"
+      },
+      {
+        "name": "Preserved-specimen kingdomKey facet, 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=kingdomKey&facetLimit=30&limit=0&year=2015%2C2025",
+        "n_records": 2824066,
+        "retrieved_at": "2026-10-16T16:32:11.610157+00:00"
+      },
+      {
+        "name": "datasetKey facet, LATAM, event years 2015-2025 (top datasets)",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=datasetKey&facetLimit=12&limit=0&year=2015%2C2025",
+        "n_records": 201154513,
+        "retrieved_at": "2026-10-16T16:32:12.087093+00:00"
+      },
+      {
+        "name": "GBIF occurrences, LATAM, event years 2019-2025, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=country&facetLimit=50&limit=0&year=2019%2C2025",
+        "n_records": 157095484,
+        "retrieved_at": "2026-10-16T16:32:12.565606+00:00"
+      },
+      {
+        "name": "iNaturalist, event years 2019-2025, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=country&facetLimit=50&limit=0&year=2019%2C2025",
+        "n_records": 8998139,
+        "retrieved_at": "2026-10-16T16:32:12.879944+00:00"
+      },
+      {
+        "name": "Preserved specimens, event years 2019-2025, facet country",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=country&facetLimit=50&limit=0&year=2019%2C2025",
+        "n_records": 1225815,
+        "retrieved_at": "2026-10-16T16:32:13.143121+00:00"
+      },
+      {
+        "name": "iNaturalist classKey facet, event years 2019-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=classKey&facetLimit=500&limit=0&year=2019%2C2025",
+        "n_records": 8998139,
+        "retrieved_at": "2026-10-16T16:32:13.758129+00:00"
+      },
+      {
+        "name": "Preserved-specimen classKey facet, event years 2019-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=classKey&facetLimit=500&limit=0&year=2019%2C2025",
+        "n_records": 1225815,
+        "retrieved_at": "2026-10-16T16:32:14.040047+00:00"
+      },
+      {
+        "name": "eBird classKey facet, event years 2015-2025",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&facet=classKey&facetLimit=20&limit=0&year=2015%2C2025",
+        "n_records": 158608149,
+        "retrieved_at": "2026-10-16T16:32:32.088211+00:00"
+      }
+    ],
+    "provenance": {
+      "api": "https://api.gbif.org/v1",
+      "n_calls_live": 0,
+      "n_calls_cached": 108,
+      "n_urls": 108,
+      "first_retrieved": "2026-10-16T16:16:05.534112+00:00",
+      "last_retrieved": "2026-10-16T16:32:32.088211+00:00",
+      "sample_urls": [
+        "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "https://api.gbif.org/v1/occurrence/search?country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&facet=country&facetLimit=50&limit=0&year=2015%2C2025",
+        "https://api.gbif.org/v1/occurrence/search?basisOfRecord=PRESERVED_SPECIMEN&country=MX&country=GT&country=BZ&country=HN&country=SV&country=NI&country=CR&country=PA&country=CU&country=DO&country=HT&country=JM&country=PR&country=TT&country=CO&country=VE&country=GY&country=SR&country=EC&country=PE&country=BO&country=BR&country=PY&country=UY&country=AR&country=CL&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=country&facetLimit=50&limit=0&year=2015%2C2025"
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Event years 2019-2025 instead of 2015-2025",
+      "result": "iNaturalist share 5.728% (Wilson 95% CI 5.724–5.731, n=157095484); preserved-specimen share 0.78% (CI 0.779–0.782); difference 4.948 percentage points (CI 4.944–4.951). 14 of 21 twofold class calls keep the same direction."
+    },
+    {
+      "what": "Exclude Aves (taxonKey 212) from shares and from class proportions",
+      "result": "iNaturalist share of non-Aves records 17.322% (Wilson 95% CI 17.309–17.334, n=36368003); preserved-specimen share 7.697% (CI 7.688–7.706). Magnoliopsida log2 fold-change moves from -1.22 to -0.538. 15 of 20 non-Aves twofold calls still hold."
+    },
+    {
+      "what": "Exclude the dominant dataset (eBird Observation Dataset) from the denominator",
+      "result": "iNaturalist share of non-eBird records 23.741% (Wilson 95% CI 23.728–23.754, n=42546364); preserved-specimen share 6.638% (CI 6.63–6.645). iNaturalist remains a minority of the non-eBird index."
+    },
+    {
+      "what": "Class proportions using all records instead of class-assigned records as the denominator",
+      "result": "Every log2 fold-change shifts by 0.071. 21 of 21 twofold calls are unchanged. Unclassified records: iNaturalist 164504, preserved specimens 179559."
+    },
+    {
+      "what": "Drop event year 2025, which has zero eBird records in this GBIF snapshot",
+      "result": "iNaturalist share for 2015-2024 is 4.086% (Wilson 95% CI 4.083–4.089, n=198563090); eBird share 79.878% (CI 79.872–79.884); preserved-specimen share 1.379% (CI 1.378–1.381). Event year 2025 has 2591423 records, eBird count 0, and iNaturalist share 76.685%. It contains 19.674% of iNaturalist records in the full window."
+    }
+  ],
+  "limitations": [
+    "GBIF occurrence records are spatially and taxonomically biased (roads, cities, protected areas, and the post-2015 growth of iNaturalist and eBird). Shares are not effort-corrected.",
+    "eBird contributes one GBIF row per species per checklist, so its share of records overstates its share of sites or species relative to specimen lots and to iNaturalist observations.",
+    "The preserved-specimen baseline is restricted to event years 2015-2025 and is itself biased toward groups museums digitise (especially plants and insects); it is not an estimate of true regional composition.",
+    "Wilson and Katz intervals treat records as independent. Clustering by observer, checklist, and dataset makes those intervals much narrower than uncertainty about any effort-weighted estimand.",
+    "iNaturalist coverage here is the research-grade GBIF dataset only. Casual grades, undated records, coordinate-less records, and cultivated or captive observations were not given separate filters except where noted.",
+    "GBIF class concepts split flowering plants into Magnoliopsida and Liliopsida and treat Squamata as a class. Fold-changes inherit that backbone.",
+    "Event year 2025 is an incomplete index year in this snapshot: eBird contributes 0 records and the annual total is 2591423 against 34216455 in 2024. The 2015-2025 iNaturalist share (5.021%) is higher than the 2015-2024 share (4.086%) because of that gap.",
+    "Classes with fewer than 1000 records on either side were not fold-change tested. Crocodylia has 22242 iNaturalist records and 212 preserved specimens; Bacillariophyceae has 97 and 15120.",
+    "Non-Aves iNaturalist shares for a few countries rest on a small corpus. Haiti has 8726 non-Aves records and an iNaturalist share of 83.75%."
+  ],
+  "confidence": 0.72,
+  "figures": [
+    {
+      "file": "figures/source_share_by_country.png",
+      "caption": "Share of 2015–2025 GBIF occurrences by country from iNaturalist, preserved specimens, eBird, and all remaining sources."
+    },
+    {
+      "file": "figures/class_log2_fold_change.png",
+      "caption": "log2 fold-change of each class's share of class-assigned iNaturalist records versus preserved specimens, 2015–2025, with Katz 95% CIs; dashed lines mark a twofold difference."
+    },
+    {
+      "file": "figures/inat_share_exclude_aves.png",
+      "caption": "Country iNaturalist share of 2015–2025 records with all taxa versus with Aves removed, Wilson 95% CIs. The smallest non-Aves corpus is Haiti (n=8726)."
+    },
+    {
+      "file": "figures/annual_source_mix.png",
+      "caption": "Annual share of GBIF occurrences by source for event years 2015–2024, when eBird is present in the index. Event year 2025 is omitted from the figure: 2591423 records, eBird count 0, iNaturalist share 76.685%."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CU",
+    "DO",
+    "HT",
+    "JM",
+    "PR",
+    "TT",
+    "CO",
+    "VE",
+    "GY",
+    "SR",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "runtime_s": 3.461,
+  "model": "grok-4.7",
+  "parameters": {
+    "year_min": 2015,
+    "year_max": 2025,
+    "year_main": "2015,2025",
+    "sensitivity_year_min": 2019,
+    "n_countries": 26,
+    "class_min_count": 1000,
+    "log2_effect_threshold": 1.0,
+    "majority_percent": 50,
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 42,
+    "ci_level": 95,
+    "inat_dataset_key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+    "ebird_dataset_key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+    "aves_taxon_key": 212,
+    "fold_change_reference": 2
+  },
+  "counts": {
+    "total": 201154513,
+    "inat": 10100937,
+    "preserved": 2824066,
+    "ebird": 158608149,
+    "other": 29621361,
+    "inat_and_preserved": 0,
+    "ebird_and_preserved": 0,
+    "aves": 164786510,
+    "inat_aves": 3801348,
+    "preserved_aves": 24785,
+    "ebird_aves": 158608149,
+    "countries_inat_majority": 0,
+    "countries_inat_exceeds_preserved": 24
+  },
+  "by_country": [
+    {
+      "iso2": "MX",
+      "iso3": "MEX",
+      "name": "Mexico",
+      "subregion": "North America",
+      "n": 23163349,
+      "n_inat": 3682552,
+      "n_preserved": 192452,
+      "n_ebird": 18091686,
+      "n_other": 1196659,
+      "inat_percent": 15.898,
+      "inat_ci": [
+        15.883,
+        15.913
+      ],
+      "preserved_percent": 0.831,
+      "preserved_ci": [
+        0.827,
+        0.835
+      ],
+      "ebird_percent": 78.105,
+      "ebird_ci": [
+        78.088,
+        78.122
+      ],
+      "other_percent": 5.166,
+      "other_ci": [
+        5.157,
+        5.175
+      ],
+      "n_non_aves": 3609283,
+      "n_inat_non_aves": 2294649,
+      "inat_percent_non_aves": 63.576,
+      "inat_ci_non_aves": [
+        63.527,
+        63.626
+      ],
+      "preserved_percent_non_aves": 5.322,
+      "preserved_ci_non_aves": [
+        5.299,
+        5.345
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "GT",
+      "iso3": "GTM",
+      "name": "Guatemala",
+      "subregion": "Central America",
+      "n": 4653681,
+      "n_inat": 65908,
+      "n_preserved": 40066,
+      "n_ebird": 4503279,
+      "n_other": 44428,
+      "inat_percent": 1.416,
+      "inat_ci": [
+        1.406,
+        1.427
+      ],
+      "preserved_percent": 0.861,
+      "preserved_ci": [
+        0.853,
+        0.869
+      ],
+      "ebird_percent": 96.768,
+      "ebird_ci": [
+        96.752,
+        96.784
+      ],
+      "other_percent": 0.955,
+      "other_ci": [
+        0.946,
+        0.964
+      ],
+      "n_non_aves": 106581,
+      "n_inat_non_aves": 40270,
+      "inat_percent_non_aves": 37.783,
+      "inat_ci_non_aves": [
+        37.493,
+        38.075
+      ],
+      "preserved_percent_non_aves": 37.519,
+      "preserved_ci_non_aves": [
+        37.229,
+        37.81
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "BZ",
+      "iso3": "BLZ",
+      "name": "Belize",
+      "subregion": "Central America",
+      "n": 6885879,
+      "n_inat": 75477,
+      "n_preserved": 4185,
+      "n_ebird": 6632650,
+      "n_other": 173567,
+      "inat_percent": 1.096,
+      "inat_ci": [
+        1.088,
+        1.104
+      ],
+      "preserved_percent": 0.061,
+      "preserved_ci": [
+        0.059,
+        0.063
+      ],
+      "ebird_percent": 96.322,
+      "ebird_ci": [
+        96.308,
+        96.337
+      ],
+      "other_percent": 2.521,
+      "other_ci": [
+        2.509,
+        2.532
+      ],
+      "n_non_aves": 213119,
+      "n_inat_non_aves": 45318,
+      "inat_percent_non_aves": 21.264,
+      "inat_ci_non_aves": [
+        21.091,
+        21.438
+      ],
+      "preserved_percent_non_aves": 1.961,
+      "preserved_ci_non_aves": [
+        1.903,
+        2.021
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "HN",
+      "iso3": "HND",
+      "name": "Honduras",
+      "subregion": "Central America",
+      "n": 3237713,
+      "n_inat": 131691,
+      "n_preserved": 3102,
+      "n_ebird": 3064033,
+      "n_other": 38887,
+      "inat_percent": 4.067,
+      "inat_ci": [
+        4.046,
+        4.089
+      ],
+      "preserved_percent": 0.096,
+      "preserved_ci": [
+        0.092,
+        0.099
+      ],
+      "ebird_percent": 94.636,
+      "ebird_ci": [
+        94.611,
+        94.66
+      ],
+      "other_percent": 1.201,
+      "other_ci": [
+        1.189,
+        1.213
+      ],
+      "n_non_aves": 128720,
+      "n_inat_non_aves": 89392,
+      "inat_percent_non_aves": 69.447,
+      "inat_ci_non_aves": [
+        69.195,
+        69.698
+      ],
+      "preserved_percent_non_aves": 2.408,
+      "preserved_ci_non_aves": [
+        2.326,
+        2.494
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "SV",
+      "iso3": "SLV",
+      "name": "El Salvador",
+      "subregion": "Central America",
+      "n": 1134554,
+      "n_inat": 36719,
+      "n_preserved": 18377,
+      "n_ebird": 1077245,
+      "n_other": 2213,
+      "inat_percent": 3.236,
+      "inat_ci": [
+        3.204,
+        3.269
+      ],
+      "preserved_percent": 1.62,
+      "preserved_ci": [
+        1.597,
+        1.643
+      ],
+      "ebird_percent": 94.949,
+      "ebird_ci": [
+        94.908,
+        94.989
+      ],
+      "other_percent": 0.195,
+      "other_ci": [
+        0.187,
+        0.203
+      ],
+      "n_non_aves": 34385,
+      "n_inat_non_aves": 14305,
+      "inat_percent_non_aves": 41.602,
+      "inat_ci_non_aves": [
+        41.082,
+        42.124
+      ],
+      "preserved_percent_non_aves": 53.442,
+      "preserved_ci_non_aves": [
+        52.914,
+        53.969
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "NI",
+      "iso3": "NIC",
+      "name": "Nicaragua",
+      "subregion": "Central America",
+      "n": 1629496,
+      "n_inat": 53237,
+      "n_preserved": 25898,
+      "n_ebird": 1546432,
+      "n_other": 3929,
+      "inat_percent": 3.267,
+      "inat_ci": [
+        3.24,
+        3.294
+      ],
+      "preserved_percent": 1.589,
+      "preserved_ci": [
+        1.57,
+        1.609
+      ],
+      "ebird_percent": 94.902,
+      "ebird_ci": [
+        94.869,
+        94.936
+      ],
+      "other_percent": 0.241,
+      "other_ci": [
+        0.234,
+        0.249
+      ],
+      "n_non_aves": 55639,
+      "n_inat_non_aves": 27988,
+      "inat_percent_non_aves": 50.303,
+      "inat_ci_non_aves": [
+        49.887,
+        50.718
+      ],
+      "preserved_percent_non_aves": 45.101,
+      "preserved_ci_non_aves": [
+        44.688,
+        45.515
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "CR",
+      "iso3": "CRI",
+      "name": "Costa Rica",
+      "subregion": "Central America",
+      "n": 30127967,
+      "n_inat": 716518,
+      "n_preserved": 47333,
+      "n_ebird": 22832074,
+      "n_other": 6532042,
+      "inat_percent": 2.378,
+      "inat_ci": [
+        2.373,
+        2.384
+      ],
+      "preserved_percent": 0.157,
+      "preserved_ci": [
+        0.156,
+        0.159
+      ],
+      "ebird_percent": 75.784,
+      "ebird_ci": [
+        75.768,
+        75.799
+      ],
+      "other_percent": 21.681,
+      "other_ci": [
+        21.666,
+        21.696
+      ],
+      "n_non_aves": 6853049,
+      "n_inat_non_aves": 449745,
+      "inat_percent_non_aves": 6.563,
+      "inat_ci_non_aves": [
+        6.544,
+        6.581
+      ],
+      "preserved_percent_non_aves": 0.691,
+      "preserved_ci_non_aves": [
+        0.684,
+        0.697
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "PA",
+      "iso3": "PAN",
+      "name": "Panama",
+      "subregion": "Central America",
+      "n": 7910107,
+      "n_inat": 278300,
+      "n_preserved": 32984,
+      "n_ebird": 7344313,
+      "n_other": 254510,
+      "inat_percent": 3.518,
+      "inat_ci": [
+        3.505,
+        3.531
+      ],
+      "preserved_percent": 0.417,
+      "preserved_ci": [
+        0.413,
+        0.422
+      ],
+      "ebird_percent": 92.847,
+      "ebird_ci": [
+        92.829,
+        92.865
+      ],
+      "other_percent": 3.218,
+      "other_ci": [
+        3.205,
+        3.23
+      ],
+      "n_non_aves": 430977,
+      "n_inat_non_aves": 161147,
+      "inat_percent_non_aves": 37.391,
+      "inat_ci_non_aves": [
+        37.247,
+        37.536
+      ],
+      "preserved_percent_non_aves": 7.648,
+      "preserved_ci_non_aves": [
+        7.569,
+        7.728
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "CU",
+      "iso3": "CUB",
+      "name": "Cuba",
+      "subregion": "Caribbean",
+      "n": 1608425,
+      "n_inat": 54656,
+      "n_preserved": 4503,
+      "n_ebird": 1459179,
+      "n_other": 90087,
+      "inat_percent": 3.398,
+      "inat_ci": [
+        3.37,
+        3.426
+      ],
+      "preserved_percent": 0.28,
+      "preserved_ci": [
+        0.272,
+        0.288
+      ],
+      "ebird_percent": 90.721,
+      "ebird_ci": [
+        90.676,
+        90.766
+      ],
+      "other_percent": 5.601,
+      "other_ci": [
+        5.566,
+        5.637
+      ],
+      "n_non_aves": 123467,
+      "n_inat_non_aves": 37039,
+      "inat_percent_non_aves": 29.999,
+      "inat_ci_non_aves": [
+        29.744,
+        30.255
+      ],
+      "preserved_percent_non_aves": 3.647,
+      "preserved_ci_non_aves": [
+        3.544,
+        3.753
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "DO",
+      "iso3": "DOM",
+      "name": "Dominican Republic",
+      "subregion": "Caribbean",
+      "n": 656013,
+      "n_inat": 66638,
+      "n_preserved": 12408,
+      "n_ebird": 563978,
+      "n_other": 12989,
+      "inat_percent": 10.158,
+      "inat_ci": [
+        10.085,
+        10.231
+      ],
+      "preserved_percent": 1.891,
+      "preserved_ci": [
+        1.859,
+        1.925
+      ],
+      "ebird_percent": 85.971,
+      "ebird_ci": [
+        85.886,
+        86.054
+      ],
+      "other_percent": 1.98,
+      "other_ci": [
+        1.947,
+        2.014
+      ],
+      "n_non_aves": 72719,
+      "n_inat_non_aves": 51189,
+      "inat_percent_non_aves": 70.393,
+      "inat_ci_non_aves": [
+        70.06,
+        70.724
+      ],
+      "preserved_percent_non_aves": 16.956,
+      "preserved_ci_non_aves": [
+        16.685,
+        17.23
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "HT",
+      "iso3": "HTI",
+      "name": "Haiti",
+      "subregion": "Caribbean",
+      "n": 90691,
+      "n_inat": 8011,
+      "n_preserved": 755,
+      "n_ebird": 81218,
+      "n_other": 707,
+      "inat_percent": 8.833,
+      "inat_ci": [
+        8.65,
+        9.02
+      ],
+      "preserved_percent": 0.832,
+      "preserved_ci": [
+        0.775,
+        0.894
+      ],
+      "ebird_percent": 89.555,
+      "ebird_ci": [
+        89.354,
+        89.752
+      ],
+      "other_percent": 0.78,
+      "other_ci": [
+        0.724,
+        0.839
+      ],
+      "n_non_aves": 8726,
+      "n_inat_non_aves": 7308,
+      "inat_percent_non_aves": 83.75,
+      "inat_ci_non_aves": [
+        82.961,
+        84.509
+      ],
+      "preserved_percent_non_aves": 8.652,
+      "preserved_ci_non_aves": [
+        8.08,
+        9.261
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "JM",
+      "iso3": "JAM",
+      "name": "Jamaica",
+      "subregion": "Caribbean",
+      "n": 492131,
+      "n_inat": 30890,
+      "n_preserved": 4544,
+      "n_ebird": 452513,
+      "n_other": 4184,
+      "inat_percent": 6.277,
+      "inat_ci": [
+        6.209,
+        6.345
+      ],
+      "preserved_percent": 0.923,
+      "preserved_ci": [
+        0.897,
+        0.95
+      ],
+      "ebird_percent": 91.95,
+      "ebird_ci": [
+        91.873,
+        92.025
+      ],
+      "other_percent": 0.85,
+      "other_ci": [
+        0.825,
+        0.876
+      ],
+      "n_non_aves": 31193,
+      "n_inat_non_aves": 23565,
+      "inat_percent_non_aves": 75.546,
+      "inat_ci_non_aves": [
+        75.066,
+        76.02
+      ],
+      "preserved_percent_non_aves": 14.567,
+      "preserved_ci_non_aves": [
+        14.18,
+        14.963
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "PR",
+      "iso3": "PRI",
+      "name": "Puerto Rico",
+      "subregion": "Caribbean",
+      "n": 3526995,
+      "n_inat": 167180,
+      "n_preserved": 39043,
+      "n_ebird": 2039160,
+      "n_other": 1281612,
+      "inat_percent": 4.74,
+      "inat_ci": [
+        4.718,
+        4.762
+      ],
+      "preserved_percent": 1.107,
+      "preserved_ci": [
+        1.096,
+        1.118
+      ],
+      "ebird_percent": 57.816,
+      "ebird_ci": [
+        57.764,
+        57.867
+      ],
+      "other_percent": 36.337,
+      "other_ci": [
+        36.287,
+        36.387
+      ],
+      "n_non_aves": 1415604,
+      "n_inat_non_aves": 140043,
+      "inat_percent_non_aves": 9.893,
+      "inat_ci_non_aves": [
+        9.844,
+        9.942
+      ],
+      "preserved_percent_non_aves": 2.758,
+      "preserved_ci_non_aves": [
+        2.731,
+        2.785
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "TT",
+      "iso3": "TTO",
+      "name": "Trinidad and Tobago",
+      "subregion": "Caribbean",
+      "n": 926612,
+      "n_inat": 61552,
+      "n_preserved": 2262,
+      "n_ebird": 815921,
+      "n_other": 46877,
+      "inat_percent": 6.643,
+      "inat_ci": [
+        6.592,
+        6.694
+      ],
+      "preserved_percent": 0.244,
+      "preserved_ci": [
+        0.234,
+        0.254
+      ],
+      "ebird_percent": 88.054,
+      "ebird_ci": [
+        87.988,
+        88.12
+      ],
+      "other_percent": 5.059,
+      "other_ci": [
+        5.015,
+        5.104
+      ],
+      "n_non_aves": 96151,
+      "n_inat_non_aves": 47958,
+      "inat_percent_non_aves": 49.878,
+      "inat_ci_non_aves": [
+        49.562,
+        50.194
+      ],
+      "preserved_percent_non_aves": 2.348,
+      "preserved_ci_non_aves": [
+        2.255,
+        2.446
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "CO",
+      "iso3": "COL",
+      "name": "Colombia",
+      "subregion": "South America",
+      "n": 32871399,
+      "n_inat": 590338,
+      "n_preserved": 479168,
+      "n_ebird": 23161202,
+      "n_other": 8640691,
+      "inat_percent": 1.796,
+      "inat_ci": [
+        1.791,
+        1.8
+      ],
+      "preserved_percent": 1.458,
+      "preserved_ci": [
+        1.454,
+        1.462
+      ],
+      "ebird_percent": 70.46,
+      "ebird_ci": [
+        70.444,
+        70.476
+      ],
+      "other_percent": 26.286,
+      "other_ci": [
+        26.271,
+        26.301
+      ],
+      "n_non_aves": 8168403,
+      "n_inat_non_aves": 335964,
+      "inat_percent_non_aves": 4.113,
+      "inat_ci_non_aves": [
+        4.099,
+        4.127
+      ],
+      "preserved_percent_non_aves": 5.714,
+      "preserved_ci_non_aves": [
+        5.698,
+        5.73
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "VE",
+      "iso3": "VEN",
+      "name": "Venezuela",
+      "subregion": "South America",
+      "n": 3575475,
+      "n_inat": 38316,
+      "n_preserved": 13309,
+      "n_ebird": 3512029,
+      "n_other": 11821,
+      "inat_percent": 1.072,
+      "inat_ci": [
+        1.061,
+        1.082
+      ],
+      "preserved_percent": 0.372,
+      "preserved_ci": [
+        0.366,
+        0.379
+      ],
+      "ebird_percent": 98.226,
+      "ebird_ci": [
+        98.212,
+        98.239
+      ],
+      "other_percent": 0.331,
+      "other_ci": [
+        0.325,
+        0.337
+      ],
+      "n_non_aves": 44278,
+      "n_inat_non_aves": 21205,
+      "inat_percent_non_aves": 47.891,
+      "inat_ci_non_aves": [
+        47.425,
+        48.356
+      ],
+      "preserved_percent_non_aves": 30.051,
+      "preserved_ci_non_aves": [
+        29.626,
+        30.48
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "GY",
+      "iso3": "GUY",
+      "name": "Guyana",
+      "subregion": "South America",
+      "n": 568299,
+      "n_inat": 12220,
+      "n_preserved": 3396,
+      "n_ebird": 551058,
+      "n_other": 1625,
+      "inat_percent": 2.15,
+      "inat_ci": [
+        2.113,
+        2.188
+      ],
+      "preserved_percent": 0.598,
+      "preserved_ci": [
+        0.578,
+        0.618
+      ],
+      "ebird_percent": 96.966,
+      "ebird_ci": [
+        96.921,
+        97.01
+      ],
+      "other_percent": 0.286,
+      "other_ci": [
+        0.272,
+        0.3
+      ],
+      "n_non_aves": 9585,
+      "n_inat_non_aves": 5634,
+      "inat_percent_non_aves": 58.779,
+      "inat_ci_non_aves": [
+        57.791,
+        59.761
+      ],
+      "preserved_percent_non_aves": 31.132,
+      "preserved_ci_non_aves": [
+        30.213,
+        32.066
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "SR",
+      "iso3": "SUR",
+      "name": "Suriname",
+      "subregion": "South America",
+      "n": 408218,
+      "n_inat": 16367,
+      "n_preserved": 21349,
+      "n_ebird": 179710,
+      "n_other": 190792,
+      "inat_percent": 4.009,
+      "inat_ci": [
+        3.95,
+        4.07
+      ],
+      "preserved_percent": 5.23,
+      "preserved_ci": [
+        5.162,
+        5.299
+      ],
+      "ebird_percent": 44.023,
+      "ebird_ci": [
+        43.871,
+        44.175
+      ],
+      "other_percent": 46.738,
+      "other_ci": [
+        46.585,
+        46.891
+      ],
+      "n_non_aves": 158733,
+      "n_inat_non_aves": 12260,
+      "inat_percent_non_aves": 7.724,
+      "inat_ci_non_aves": [
+        7.593,
+        7.856
+      ],
+      "preserved_percent_non_aves": 13.449,
+      "preserved_ci_non_aves": [
+        13.282,
+        13.618
+      ],
+      "preserved_exceeds_inat": true
+    },
+    {
+      "iso2": "EC",
+      "iso3": "ECU",
+      "name": "Ecuador",
+      "subregion": "South America",
+      "n": 10573291,
+      "n_inat": 623349,
+      "n_preserved": 99578,
+      "n_ebird": 9329788,
+      "n_other": 520576,
+      "inat_percent": 5.896,
+      "inat_ci": [
+        5.881,
+        5.91
+      ],
+      "preserved_percent": 0.942,
+      "preserved_ci": [
+        0.936,
+        0.948
+      ],
+      "ebird_percent": 88.239,
+      "ebird_ci": [
+        88.22,
+        88.259
+      ],
+      "other_percent": 4.924,
+      "other_ci": [
+        4.91,
+        4.937
+      ],
+      "n_non_aves": 955804,
+      "n_inat_non_aves": 419548,
+      "inat_percent_non_aves": 43.895,
+      "inat_ci_non_aves": [
+        43.795,
+        43.994
+      ],
+      "preserved_percent_non_aves": 10.272,
+      "preserved_ci_non_aves": [
+        10.211,
+        10.333
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "PE",
+      "iso3": "PER",
+      "name": "Peru",
+      "subregion": "South America",
+      "n": 8014374,
+      "n_inat": 275609,
+      "n_preserved": 136202,
+      "n_ebird": 6677517,
+      "n_other": 925046,
+      "inat_percent": 3.439,
+      "inat_ci": [
+        3.426,
+        3.452
+      ],
+      "preserved_percent": 1.699,
+      "preserved_ci": [
+        1.691,
+        1.708
+      ],
+      "ebird_percent": 83.319,
+      "ebird_ci": [
+        83.293,
+        83.345
+      ],
+      "other_percent": 11.542,
+      "other_ci": [
+        11.52,
+        11.564
+      ],
+      "n_non_aves": 1175349,
+      "n_inat_non_aves": 163886,
+      "inat_percent_non_aves": 13.944,
+      "inat_ci_non_aves": [
+        13.881,
+        14.006
+      ],
+      "preserved_percent_non_aves": 11.406,
+      "preserved_ci_non_aves": [
+        11.349,
+        11.464
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "BO",
+      "iso3": "BOL",
+      "name": "Bolivia",
+      "subregion": "South America",
+      "n": 1330285,
+      "n_inat": 109038,
+      "n_preserved": 30265,
+      "n_ebird": 1147408,
+      "n_other": 43574,
+      "inat_percent": 8.197,
+      "inat_ci": [
+        8.15,
+        8.243
+      ],
+      "preserved_percent": 2.275,
+      "preserved_ci": [
+        2.25,
+        2.301
+      ],
+      "ebird_percent": 86.253,
+      "ebird_ci": [
+        86.194,
+        86.311
+      ],
+      "other_percent": 3.276,
+      "other_ci": [
+        3.245,
+        3.306
+      ],
+      "n_non_aves": 136966,
+      "n_inat_non_aves": 71467,
+      "inat_percent_non_aves": 52.179,
+      "inat_ci_non_aves": [
+        51.914,
+        52.443
+      ],
+      "preserved_percent_non_aves": 22.096,
+      "preserved_ci_non_aves": [
+        21.877,
+        22.316
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "BR",
+      "iso3": "BRA",
+      "name": "Brazil",
+      "subregion": "South America",
+      "n": 25844189,
+      "n_inat": 1271681,
+      "n_preserved": 1552458,
+      "n_ebird": 20562400,
+      "n_other": 2457650,
+      "inat_percent": 4.921,
+      "inat_ci": [
+        4.912,
+        4.929
+      ],
+      "preserved_percent": 6.007,
+      "preserved_ci": [
+        5.998,
+        6.016
+      ],
+      "ebird_percent": 79.563,
+      "ebird_ci": [
+        79.547,
+        79.578
+      ],
+      "other_percent": 9.509,
+      "other_ci": [
+        9.498,
+        9.521
+      ],
+      "n_non_aves": 4548631,
+      "n_inat_non_aves": 806853,
+      "inat_percent_non_aves": 17.738,
+      "inat_ci_non_aves": [
+        17.703,
+        17.774
+      ],
+      "preserved_percent_non_aves": 34.008,
+      "preserved_ci_non_aves": [
+        33.964,
+        34.051
+      ],
+      "preserved_exceeds_inat": true
+    },
+    {
+      "iso2": "PY",
+      "iso3": "PRY",
+      "name": "Paraguay",
+      "subregion": "South America",
+      "n": 1048271,
+      "n_inat": 16878,
+      "n_preserved": 1889,
+      "n_ebird": 1024696,
+      "n_other": 4808,
+      "inat_percent": 1.61,
+      "inat_ci": [
+        1.586,
+        1.634
+      ],
+      "preserved_percent": 0.18,
+      "preserved_ci": [
+        0.172,
+        0.189
+      ],
+      "ebird_percent": 97.751,
+      "ebird_ci": [
+        97.722,
+        97.779
+      ],
+      "other_percent": 0.459,
+      "other_ci": [
+        0.446,
+        0.472
+      ],
+      "n_non_aves": 16013,
+      "n_inat_non_aves": 10997,
+      "inat_percent_non_aves": 68.675,
+      "inat_ci_non_aves": [
+        67.953,
+        69.389
+      ],
+      "preserved_percent_non_aves": 11.797,
+      "preserved_ci_non_aves": [
+        11.306,
+        12.305
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "UY",
+      "iso3": "URY",
+      "name": "Uruguay",
+      "subregion": "South America",
+      "n": 1962785,
+      "n_inat": 99230,
+      "n_preserved": 4456,
+      "n_ebird": 1787641,
+      "n_other": 71458,
+      "inat_percent": 5.056,
+      "inat_ci": [
+        5.025,
+        5.086
+      ],
+      "preserved_percent": 0.227,
+      "preserved_ci": [
+        0.22,
+        0.234
+      ],
+      "ebird_percent": 91.077,
+      "ebird_ci": [
+        91.037,
+        91.117
+      ],
+      "other_percent": 3.641,
+      "other_ci": [
+        3.615,
+        3.667
+      ],
+      "n_non_aves": 139629,
+      "n_inat_non_aves": 68535,
+      "inat_percent_non_aves": 49.084,
+      "inat_ci_non_aves": [
+        48.821,
+        49.346
+      ],
+      "preserved_percent_non_aves": 2.466,
+      "preserved_ci_non_aves": [
+        2.386,
+        2.548
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "AR",
+      "iso3": "ARG",
+      "name": "Argentina",
+      "subregion": "South America",
+      "n": 15131794,
+      "n_inat": 1166707,
+      "n_preserved": 18847,
+      "n_ebird": 13407454,
+      "n_other": 538786,
+      "inat_percent": 7.71,
+      "inat_ci": [
+        7.697,
+        7.724
+      ],
+      "preserved_percent": 0.125,
+      "preserved_ci": [
+        0.123,
+        0.126
+      ],
+      "ebird_percent": 88.605,
+      "ebird_ci": [
+        88.589,
+        88.621
+      ],
+      "other_percent": 3.561,
+      "other_ci": [
+        3.551,
+        3.57
+      ],
+      "n_non_aves": 1145246,
+      "n_inat_non_aves": 616086,
+      "inat_percent_non_aves": 53.795,
+      "inat_ci_non_aves": [
+        53.704,
+        53.886
+      ],
+      "preserved_percent_non_aves": 1.637,
+      "preserved_ci_non_aves": [
+        1.614,
+        1.661
+      ],
+      "preserved_exceeds_inat": false
+    },
+    {
+      "iso2": "CL",
+      "iso3": "CHL",
+      "name": "Chile",
+      "subregion": "South America",
+      "n": 13782520,
+      "n_inat": 451875,
+      "n_preserved": 35237,
+      "n_ebird": 6763565,
+      "n_other": 6531843,
+      "inat_percent": 3.279,
+      "inat_ci": [
+        3.269,
+        3.288
+      ],
+      "preserved_percent": 0.256,
+      "preserved_ci": [
+        0.253,
+        0.258
+      ],
+      "ebird_percent": 49.074,
+      "ebird_ci": [
+        49.047,
+        49.1
+      ],
+      "other_percent": 47.392,
+      "other_ci": [
+        47.366,
+        47.419
+      ],
+      "n_non_aves": 6689753,
+      "n_inat_non_aves": 337238,
+      "inat_percent_non_aves": 5.041,
+      "inat_ci_non_aves": [
+        5.025,
+        5.058
+      ],
+      "preserved_percent_non_aves": 0.522,
+      "preserved_ci_non_aves": [
+        0.516,
+        0.527
+      ],
+      "preserved_exceeds_inat": false
+    }
+  ],
+  "by_class": [
+    {
+      "class_key": 327,
+      "name": "Bryopsida",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 1299,
+      "n_preserved": 18948,
+      "log2_fold_change": -5.776,
+      "ci": [
+        -5.857,
+        -5.695
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000131,
+      "p_preserved": 0.007165
+    },
+    {
+      "class_key": 256,
+      "name": "Polychaeta",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 2483,
+      "n_preserved": 17081,
+      "log2_fold_change": -4.692,
+      "ci": [
+        -4.753,
+        -4.631
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.00025,
+      "p_preserved": 0.006459
+    },
+    {
+      "class_key": 342,
+      "name": "Florideophyceae",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 1005,
+      "n_preserved": 5752,
+      "log2_fold_change": -4.427,
+      "ci": [
+        -4.523,
+        -4.33
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000101,
+      "p_preserved": 0.002175
+    },
+    {
+      "class_key": 180,
+      "name": "Lecanoromycetes",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 5317,
+      "n_preserved": 19700,
+      "log2_fold_change": -3.799,
+      "ci": [
+        -3.843,
+        -3.756
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000535,
+      "p_preserved": 0.007449
+    },
+    {
+      "class_key": 350,
+      "name": "Ophiuroidea",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 1198,
+      "n_preserved": 3570,
+      "log2_fold_change": -3.485,
+      "ci": [
+        -3.579,
+        -3.391
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000121,
+      "p_preserved": 0.00135
+    },
+    {
+      "class_key": 195,
+      "name": "Ulvophyceae",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 1627,
+      "n_preserved": 3357,
+      "log2_fold_change": -2.955,
+      "ci": [
+        -3.04,
+        -2.869
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000164,
+      "p_preserved": 0.001269
+    },
+    {
+      "class_key": 245,
+      "name": "Lycopodiopsida",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 4262,
+      "n_preserved": 8771,
+      "log2_fold_change": -2.951,
+      "ci": [
+        -3.004,
+        -2.898
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000429,
+      "p_preserved": 0.003317
+    },
+    {
+      "class_key": 7228684,
+      "name": "Polypodiopsida",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 47812,
+      "n_preserved": 84028,
+      "log2_fold_change": -2.723,
+      "ci": [
+        -2.739,
+        -2.707
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.004812,
+      "p_preserved": 0.031775
+    },
+    {
+      "class_key": 149,
+      "name": "Tremellomycetes",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 1188,
+      "n_preserved": 1597,
+      "log2_fold_change": -2.337,
+      "ci": [
+        -2.445,
+        -2.228
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.00012,
+      "p_preserved": 0.000604
+    },
+    {
+      "class_key": 320,
+      "name": "Sordariomycetes",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 3279,
+      "n_preserved": 4245,
+      "log2_fold_change": -2.282,
+      "ci": [
+        -2.348,
+        -2.217
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.00033,
+      "p_preserved": 0.001605
+    },
+    {
+      "class_key": 356,
+      "name": "Ascidiacea",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 1055,
+      "n_preserved": 1327,
+      "log2_fold_change": -2.241,
+      "ci": [
+        -2.357,
+        -2.124
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000106,
+      "p_preserved": 0.000502
+    },
+    {
+      "class_key": 313,
+      "name": "Arthoniomycetes",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 2560,
+      "n_preserved": 2148,
+      "log2_fold_change": -1.657,
+      "ci": [
+        -1.739,
+        -1.574
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000258,
+      "p_preserved": 0.000812
+    },
+    {
+      "class_key": 205,
+      "name": "Hydrozoa",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 2953,
+      "n_preserved": 2343,
+      "log2_fold_change": -1.576,
+      "ci": [
+        -1.654,
+        -1.498
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000297,
+      "p_preserved": 0.000886
+    },
+    {
+      "class_key": 7073593,
+      "name": "Phaeophyceae",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 2955,
+      "n_preserved": 2080,
+      "log2_fold_change": -1.403,
+      "ci": [
+        -1.484,
+        -1.322
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.000297,
+      "p_preserved": 0.000787
+    },
+    {
+      "class_key": 220,
+      "name": "Magnoliopsida",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 2075613,
+      "n_preserved": 1286632,
+      "log2_fold_change": -1.22,
+      "ci": [
+        -1.222,
+        -1.217
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.208889,
+      "p_preserved": 0.48653
+    },
+    {
+      "class_key": 196,
+      "name": "Liliopsida",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 437136,
+      "n_preserved": 255187,
+      "log2_fold_change": -1.133,
+      "ci": [
+        -1.14,
+        -1.126
+      ],
+      "direction": "under_represented_in_inat",
+      "p_inat": 0.043993,
+      "p_preserved": 0.096497
+    },
+    {
+      "class_key": 137,
+      "name": "Bivalvia",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 17093,
+      "n_preserved": 8278,
+      "log2_fold_change": -0.864,
+      "ci": [
+        -0.901,
+        -0.826
+      ],
+      "direction": "slightly_higher_in_specimens",
+      "p_inat": 0.00172,
+      "p_preserved": 0.00313
+    },
+    {
+      "class_key": 229,
+      "name": "Malacostraca",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 67099,
+      "n_preserved": 25111,
+      "log2_fold_change": -0.492,
+      "ci": [
+        -0.513,
+        -0.471
+      ],
+      "direction": "slightly_higher_in_specimens",
+      "p_inat": 0.006753,
+      "p_preserved": 0.009496
+    },
+    {
+      "class_key": 131,
+      "name": "Amphibia",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 194757,
+      "n_preserved": 58924,
+      "log2_fold_change": -0.185,
+      "ci": [
+        -0.198,
+        -0.172
+      ],
+      "direction": "slightly_higher_in_specimens",
+      "p_inat": 0.0196,
+      "p_preserved": 0.022282
+    },
+    {
+      "class_key": 216,
+      "name": "Insecta",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 1921432,
+      "n_preserved": 566908,
+      "log2_fold_change": -0.149,
+      "ci": [
+        -0.153,
+        -0.145
+      ],
+      "direction": "slightly_higher_in_specimens",
+      "p_inat": 0.193372,
+      "p_preserved": 0.214372
+    },
+    {
+      "class_key": 186,
+      "name": "Agaricomycetes",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 89211,
+      "n_preserved": 23797,
+      "log2_fold_change": -0.003,
+      "ci": [
+        -0.024,
+        0.017
+      ],
+      "direction": "indistinguishable",
+      "p_inat": 0.008978,
+      "p_preserved": 0.008999
+    },
+    {
+      "class_key": 346,
+      "name": "Polyplacophora",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 4437,
+      "n_preserved": 1151,
+      "log2_fold_change": 0.037,
+      "ci": [
+        -0.057,
+        0.13
+      ],
+      "direction": "indistinguishable",
+      "p_inat": 0.000447,
+      "p_preserved": 0.000435
+    },
+    {
+      "class_key": 206,
+      "name": "Anthozoa",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 18020,
+      "n_preserved": 4293,
+      "log2_fold_change": 0.16,
+      "ci": [
+        0.112,
+        0.208
+      ],
+      "direction": "slightly_higher_in_inat",
+      "p_inat": 0.001814,
+      "p_preserved": 0.001623
+    },
+    {
+      "class_key": 199,
+      "name": "Demospongiae",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 7512,
+      "n_preserved": 1598,
+      "log2_fold_change": 0.323,
+      "ci": [
+        0.245,
+        0.401
+      ],
+      "direction": "slightly_higher_in_inat",
+      "p_inat": 0.000756,
+      "p_preserved": 0.000604
+    },
+    {
+      "class_key": 361,
+      "name": "Diplopoda",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 5276,
+      "n_preserved": 1087,
+      "log2_fold_change": 0.369,
+      "ci": [
+        0.275,
+        0.464
+      ],
+      "direction": "slightly_higher_in_inat",
+      "p_inat": 0.000531,
+      "p_preserved": 0.000411
+    },
+    {
+      "class_key": 225,
+      "name": "Gastropoda",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 77366,
+      "n_preserved": 15063,
+      "log2_fold_change": 0.451,
+      "ci": [
+        0.426,
+        0.476
+      ],
+      "direction": "slightly_higher_in_inat",
+      "p_inat": 0.007786,
+      "p_preserved": 0.005696
+    },
+    {
+      "class_key": 221,
+      "name": "Echinoidea",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 9286,
+      "n_preserved": 1687,
+      "log2_fold_change": 0.551,
+      "ci": [
+        0.476,
+        0.626
+      ],
+      "direction": "slightly_higher_in_inat",
+      "p_inat": 0.000935,
+      "p_preserved": 0.000638
+    },
+    {
+      "class_key": 367,
+      "name": "Arachnida",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 256918,
+      "n_preserved": 44352,
+      "log2_fold_change": 0.625,
+      "ci": [
+        0.61,
+        0.639
+      ],
+      "direction": "slightly_higher_in_inat",
+      "p_inat": 0.025856,
+      "p_preserved": 0.016771
+    },
+    {
+      "class_key": 194,
+      "name": "Pinopsida",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 20135,
+      "n_preserved": 3389,
+      "log2_fold_change": 0.661,
+      "ci": [
+        0.609,
+        0.714
+      ],
+      "direction": "slightly_higher_in_inat",
+      "p_inat": 0.002026,
+      "p_preserved": 0.001282
+    },
+    {
+      "class_key": 121,
+      "name": "Elasmobranchii",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 12309,
+      "n_preserved": 1329,
+      "log2_fold_change": 1.302,
+      "ci": [
+        1.22,
+        1.383
+      ],
+      "direction": "over_represented_in_inat",
+      "p_inat": 0.001239,
+      "p_preserved": 0.000503
+    },
+    {
+      "class_key": 359,
+      "name": "Mammalia",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 324577,
+      "n_preserved": 26326,
+      "log2_fold_change": 1.714,
+      "ci": [
+        1.696,
+        1.732
+      ],
+      "direction": "over_represented_in_inat",
+      "p_inat": 0.032665,
+      "p_preserved": 0.009955
+    },
+    {
+      "class_key": 11592253,
+      "name": "Squamata",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 415376,
+      "n_preserved": 27846,
+      "log2_fold_change": 1.989,
+      "ci": [
+        1.972,
+        2.007
+      ],
+      "direction": "over_represented_in_inat",
+      "p_inat": 0.041803,
+      "p_preserved": 0.01053
+    },
+    {
+      "class_key": 11418114,
+      "name": "Testudines",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 37296,
+      "n_preserved": 1350,
+      "log2_fold_change": 2.878,
+      "ci": [
+        2.8,
+        2.957
+      ],
+      "direction": "over_represented_in_inat",
+      "p_inat": 0.003753,
+      "p_preserved": 0.00051
+    },
+    {
+      "class_key": 212,
+      "name": "Aves",
+      "taxonomic_status": "ACCEPTED",
+      "n_inat": 3801348,
+      "n_preserved": 24785,
+      "log2_fold_change": 5.351,
+      "ci": [
+        5.333,
+        5.369
+      ],
+      "direction": "over_represented_in_inat",
+      "p_inat": 0.382567,
+      "p_preserved": 0.009372
+    }
+  ],
+  "by_year": [
+    {
+      "year": 2015,
+      "n": 7437026,
+      "n_inat": 162349,
+      "n_preserved": 469623,
+      "n_ebird": 4568862,
+      "n_other": 2236192,
+      "inat_percent": 2.183,
+      "inat_ci": [
+        2.173,
+        2.194
+      ],
+      "preserved_percent": 6.315,
+      "preserved_ci": [
+        6.297,
+        6.332
+      ],
+      "ebird_percent": 61.434,
+      "ebird_ci": [
+        61.399,
+        61.469
+      ],
+      "other_percent": 30.068,
+      "other_ci": [
+        30.035,
+        30.101
+      ]
+    },
+    {
+      "year": 2016,
+      "n": 9081085,
+      "n_inat": 213247,
+      "n_preserved": 397523,
+      "n_ebird": 6228218,
+      "n_other": 2242097,
+      "inat_percent": 2.348,
+      "inat_ci": [
+        2.338,
+        2.358
+      ],
+      "preserved_percent": 4.377,
+      "preserved_ci": [
+        4.364,
+        4.391
+      ],
+      "ebird_percent": 68.585,
+      "ebird_ci": [
+        68.554,
+        68.615
+      ],
+      "other_percent": 24.69,
+      "other_ci": [
+        24.662,
+        24.718
+      ]
+    },
+    {
+      "year": 2017,
+      "n": 11613391,
+      "n_inat": 311577,
+      "n_preserved": 366041,
+      "n_ebird": 8384398,
+      "n_other": 2551375,
+      "inat_percent": 2.683,
+      "inat_ci": [
+        2.674,
+        2.692
+      ],
+      "preserved_percent": 3.152,
+      "preserved_ci": [
+        3.142,
+        3.162
+      ],
+      "ebird_percent": 72.196,
+      "ebird_ci": [
+        72.17,
+        72.222
+      ],
+      "other_percent": 21.969,
+      "other_ci": [
+        21.945,
+        21.993
+      ]
+    },
+    {
+      "year": 2018,
+      "n": 15927527,
+      "n_inat": 415625,
+      "n_preserved": 365064,
+      "n_ebird": 11602398,
+      "n_other": 3544440,
+      "inat_percent": 2.609,
+      "inat_ci": [
+        2.602,
+        2.617
+      ],
+      "preserved_percent": 2.292,
+      "preserved_ci": [
+        2.285,
+        2.299
+      ],
+      "ebird_percent": 72.845,
+      "ebird_ci": [
+        72.823,
+        72.867
+      ],
+      "other_percent": 22.254,
+      "other_ci": [
+        22.233,
+        22.274
+      ]
+    },
+    {
+      "year": 2019,
+      "n": 21062837,
+      "n_inat": 654598,
+      "n_preserved": 281714,
+      "n_ebird": 15117437,
+      "n_other": 5009088,
+      "inat_percent": 3.108,
+      "inat_ci": [
+        3.1,
+        3.115
+      ],
+      "preserved_percent": 1.337,
+      "preserved_ci": [
+        1.333,
+        1.342
+      ],
+      "ebird_percent": 71.773,
+      "ebird_ci": [
+        71.754,
+        71.792
+      ],
+      "other_percent": 23.782,
+      "other_ci": [
+        23.763,
+        23.8
+      ]
+    },
+    {
+      "year": 2020,
+      "n": 17782658,
+      "n_inat": 721800,
+      "n_preserved": 123751,
+      "n_ebird": 13793014,
+      "n_other": 3144093,
+      "inat_percent": 4.059,
+      "inat_ci": [
+        4.05,
+        4.068
+      ],
+      "preserved_percent": 0.696,
+      "preserved_ci": [
+        0.692,
+        0.7
+      ],
+      "ebird_percent": 77.564,
+      "ebird_ci": [
+        77.545,
+        77.584
+      ],
+      "other_percent": 17.681,
+      "other_ci": [
+        17.663,
+        17.698
+      ]
+    },
+    {
+      "year": 2021,
+      "n": 22018796,
+      "n_inat": 1020853,
+      "n_preserved": 233570,
+      "n_ebird": 17271840,
+      "n_other": 3492533,
+      "inat_percent": 4.636,
+      "inat_ci": [
+        4.628,
+        4.645
+      ],
+      "preserved_percent": 1.061,
+      "preserved_ci": [
+        1.057,
+        1.065
+      ],
+      "ebird_percent": 78.441,
+      "ebird_ci": [
+        78.424,
+        78.459
+      ],
+      "other_percent": 15.862,
+      "other_ci": [
+        15.846,
+        15.877
+      ]
+    },
+    {
+      "year": 2022,
+      "n": 27823215,
+      "n_inat": 1300992,
+      "n_preserved": 217472,
+      "n_ebird": 23247077,
+      "n_other": 3057674,
+      "inat_percent": 4.676,
+      "inat_ci": [
+        4.668,
+        4.684
+      ],
+      "preserved_percent": 0.782,
+      "preserved_ci": [
+        0.778,
+        0.785
+      ],
+      "ebird_percent": 83.553,
+      "ebird_ci": [
+        83.539,
+        83.567
+      ],
+      "other_percent": 10.99,
+      "other_ci": [
+        10.978,
+        11.001
+      ]
+    },
+    {
+      "year": 2023,
+      "n": 31600100,
+      "n_inat": 1572843,
+      "n_preserved": 157074,
+      "n_ebird": 27258489,
+      "n_other": 2611694,
+      "inat_percent": 4.977,
+      "inat_ci": [
+        4.97,
+        4.985
+      ],
+      "preserved_percent": 0.497,
+      "preserved_ci": [
+        0.495,
+        0.5
+      ],
+      "ebird_percent": 86.261,
+      "ebird_ci": [
+        86.249,
+        86.273
+      ],
+      "other_percent": 8.265,
+      "other_ci": [
+        8.255,
+        8.274
+      ]
+    },
+    {
+      "year": 2024,
+      "n": 34216455,
+      "n_inat": 1739820,
+      "n_preserved": 127252,
+      "n_ebird": 31136416,
+      "n_other": 1212967,
+      "inat_percent": 5.085,
+      "inat_ci": [
+        5.077,
+        5.092
+      ],
+      "preserved_percent": 0.372,
+      "preserved_ci": [
+        0.37,
+        0.374
+      ],
+      "ebird_percent": 90.998,
+      "ebird_ci": [
+        90.989,
+        91.008
+      ],
+      "other_percent": 3.545,
+      "other_ci": [
+        3.539,
+        3.551
+      ]
+    },
+    {
+      "year": 2025,
+      "n": 2591423,
+      "n_inat": 1987233,
+      "n_preserved": 84982,
+      "n_ebird": 0,
+      "n_other": 519208,
+      "inat_percent": 76.685,
+      "inat_ci": [
+        76.633,
+        76.736
+      ],
+      "preserved_percent": 3.279,
+      "preserved_ci": [
+        3.258,
+        3.301
+      ],
+      "ebird_percent": 0.0,
+      "ebird_ci": [
+        0.0,
+        0.0001
+      ],
+      "other_percent": 20.036,
+      "other_ci": [
+        19.987,
+        20.084
+      ]
+    }
+  ],
+  "class_main": {
+    "n_inat_classified": 9936433,
+    "n_preserved_classified": 2644507,
+    "aves_share_of_inat_classified_percent": 38.257,
+    "aves_share_of_preserved_classified_percent": 0.937,
+    "sparse_classes": [
+      {
+        "class_key": 11493978,
+        "name": "Crocodylia",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 22242,
+        "n_preserved": 212
+      },
+      {
+        "class_key": 7947184,
+        "name": "Bacillariophyceae",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 97,
+        "n_preserved": 15120
+      },
+      {
+        "class_key": 126,
+        "name": "Jungermanniopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 165,
+        "n_preserved": 14619
+      },
+      {
+        "class_key": 10713444,
+        "name": "Collembola",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 76,
+        "n_preserved": 10225
+      },
+      {
+        "class_key": 214,
+        "name": "Asteroidea",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 8467,
+        "n_preserved": 746
+      },
+      {
+        "class_key": 316,
+        "name": "Pezizomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 5920,
+        "n_preserved": 976
+      },
+      {
+        "class_key": 134,
+        "name": "Eutardigrada",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2,
+        "n_preserved": 6415
+      },
+      {
+        "class_key": 11545536,
+        "name": "Copepoda",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 40,
+        "n_preserved": 5545
+      },
+      {
+        "class_key": 360,
+        "name": "Chilopoda",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2735,
+        "n_preserved": 634
+      },
+      {
+        "class_key": 203,
+        "name": "Maxillopoda",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2535,
+        "n_preserved": 711
+      },
+      {
+        "class_key": 247,
+        "name": "Heterotardigrada",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 0,
+        "n_preserved": 3086
+      },
+      {
+        "class_key": 179,
+        "name": "Leotiomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2225,
+        "n_preserved": 851
+      },
+      {
+        "class_key": 125,
+        "name": "Marchantiopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2072,
+        "n_preserved": 608
+      },
+      {
+        "class_key": 222,
+        "name": "Holothuroidea",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2154,
+        "n_preserved": 468
+      },
+      {
+        "class_key": 319,
+        "name": "Myxomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1644,
+        "n_preserved": 714
+      },
+      {
+        "class_key": 183,
+        "name": "Dothideomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 97,
+        "n_preserved": 2218
+      },
+      {
+        "class_key": 282,
+        "name": "Gnetopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1994,
+        "n_preserved": 261
+      },
+      {
+        "class_key": 7434778,
+        "name": "Globothalamea",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 67,
+        "n_preserved": 2106
+      },
+      {
+        "class_key": 136,
+        "name": "Cephalopoda",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1769,
+        "n_preserved": 298
+      },
+      {
+        "class_key": 273,
+        "name": "Dacrymycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1766,
+        "n_preserved": 168
+      },
+      {
+        "class_key": 255,
+        "name": "Clitellata",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 211,
+        "n_preserved": 1708
+      },
+      {
+        "class_key": 9049014,
+        "name": "Dinophyceae",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 62,
+        "n_preserved": 1850
+      },
+      {
+        "class_key": 10774316,
+        "name": "Cyanobacteriia",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 616,
+        "n_preserved": 1076
+      },
+      {
+        "class_key": 11133537,
+        "name": "Chromadorea",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 37,
+        "n_preserved": 1619
+      },
+      {
+        "class_key": 228,
+        "name": "Cycadopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1149,
+        "n_preserved": 423
+      },
+      {
+        "class_key": 178,
+        "name": "Eurotiomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 256,
+        "n_preserved": 1131
+      },
+      {
+        "class_key": 352,
+        "name": "Scyphozoa",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1116,
+        "n_preserved": 87
+      }
+    ]
+  },
+  "top_datasets": [
+    {
+      "key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+      "title": "EOD – eBird Observation Dataset",
+      "type": "OCCURRENCE",
+      "n_records": 158608149,
+      "retrieved_at": "2026-10-16T16:17:31.084456+00:00"
+    },
+    {
+      "key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "title": "iNaturalist Research-grade Observations",
+      "type": "OCCURRENCE",
+      "n_records": 10100937,
+      "retrieved_at": "2026-10-16T16:17:31.307402+00:00"
+    },
+    {
+      "key": "040c5662-da76-4782-a48e-cdea1892d14c",
+      "title": "International Barcode of Life project (iBOL)",
+      "type": "OCCURRENCE",
+      "n_records": 7670922,
+      "retrieved_at": "2026-10-16T16:17:31.462607+00:00"
+    },
+    {
+      "key": "a7305f85-1edc-4fcb-9508-4f85bd180813",
+      "title": "Biodiversidad asociada a principales pesquerias de recursos demersales del Programa Asesoría Integral para la Toma de Decisiones en Pesca y Acuicultura, Subsecretaria de Pesca y Acuicultura",
+      "type": "SAMPLING_EVENT",
+      "n_records": 2273017,
+      "retrieved_at": "2026-10-16T16:17:31.962377+00:00"
+    },
+    {
+      "key": "3033cce4-a74a-48dd-b7f4-4dc0f016ba22",
+      "title": "Biodiversidad asociada a principales pesquerías de recursos pelágicos del Programa Asesoría Integral para la Toma de Decisiones en Pesca y Acuicultura, Subsecretaria de Pesca y Acuicultura",
+      "type": "SAMPLING_EVENT",
+      "n_records": 1900865,
+      "retrieved_at": "2026-10-16T16:17:32.224240+00:00"
+    },
+    {
+      "key": "6d504df4-2037-45b0-a61b-1e74dcafa4eb",
+      "title": "Microbial Community Database (MiCoDa). A curated global 16S rRNA gene amplicon dataset from all environments",
+      "type": "OCCURRENCE",
+      "n_records": 900436,
+      "retrieved_at": "2026-10-16T16:17:32.411485+00:00"
+    },
+    {
+      "key": "010fcd64-caa7-47dd-b1b1-c8be5a2144b6",
+      "title": "Pesquería Artesanal de la Ciénaga Grande de Santa Marta - SIPEIN",
+      "type": "OCCURRENCE",
+      "n_records": 787342,
+      "retrieved_at": "2026-10-16T16:17:32.630864+00:00"
+    },
+    {
+      "key": "9f0e1ca6-fb08-4c72-9a4a-1e3b7a528c10",
+      "title": "Global soil organisms",
+      "type": "OCCURRENCE",
+      "n_records": 726390,
+      "retrieved_at": "2026-10-16T16:17:32.808222+00:00"
+    },
+    {
+      "key": "1fcfeecb-3899-4d59-8c3a-881ffec9d725",
+      "title": "Rescate y reubicación de Epífitas en el área del vaso del embalse del Proyecto Hidroeléctrico Ituango",
+      "type": "OCCURRENCE",
+      "n_records": 682694,
+      "retrieved_at": "2026-10-16T16:32:23.506263+00:00"
+    },
+    {
+      "key": "b3b7d5c4-f73a-475b-a203-c6a1ddd040cd",
+      "title": "Puerto Rico Long-Term Coral Reef Monitoring Program Database Compilation",
+      "type": "SAMPLING_EVENT",
+      "n_records": 680437,
+      "retrieved_at": "2026-10-16T16:32:23.698955+00:00"
+    },
+    {
+      "key": "ffe38a37-d659-4b1a-a935-5a5264e3cc0a",
+      "title": "ICMBio | Dados de ocorrência de espécies do Sistema de Autorização e Informações de Biodiversidade (SISBio) do ICMBio",
+      "type": "OCCURRENCE",
+      "n_records": 660017,
+      "retrieved_at": "2026-10-16T16:27:43.724077+00:00"
+    },
+    {
+      "key": "9f7ed5a4-f73a-4d74-b0be-cef5bd700a37",
+      "title": "Programa de fotomonitoreo de objetos de conservación y amenazas en el Sistema Nacional de Áreas Protegidas (SNAP)",
+      "type": "OCCURRENCE",
+      "n_records": 612187,
+      "retrieved_at": "2026-10-16T16:32:23.913636+00:00"
+    }
+  ],
+  "ebird_title": "EOD – eBird Observation Dataset",
+  "inat_title": "iNaturalist Research-grade Observations",
+  "sensitivity_detail": {
+    "n_classes_tested": 34,
+    "bonferroni_z": 3.18,
+    "n_bonferroni_effect_fail": 0,
+    "preserved_2019_percent": 0.78,
+    "preserved_2019_ci": [
+      0.779,
+      0.782
+    ],
+    "preserved_2019_n": 157095484,
+    "diff_2019_percentage_points": 4.948,
+    "diff_2019_ci": [
+      4.944,
+      4.951
+    ],
+    "n_classes_sign_agree_2019": 22,
+    "n_effect_classes_main": 21,
+    "n_effect_classes_hold_2019": 14,
+    "preserved_non_aves_percent": 7.697,
+    "preserved_non_aves_ci": [
+      7.688,
+      7.706
+    ],
+    "preserved_non_aves_n": 36368003,
+    "non_aves_n_inat_classified": 6135085,
+    "non_aves_n_preserved_classified": 2619722,
+    "n_non_aves_effect_classes_main": 20,
+    "n_effect_classes_hold_non_aves": 15,
+    "magnoliopsida_main": -1.22,
+    "magnoliopsida_non_aves": -0.538,
+    "magnoliopsida_non_aves_ci": [
+      -0.54,
+      -0.535
+    ],
+    "liliopsida_non_aves": -0.451,
+    "liliopsida_non_aves_ci": [
+      -0.458,
+      -0.444
+    ],
+    "polypodiopsida_non_aves": -2.041,
+    "polypodiopsida_non_aves_ci": [
+      -2.057,
+      -2.025
+    ],
+    "insecta_non_aves": 0.533,
+    "insecta_non_aves_ci": [
+      0.53,
+      0.537
+    ],
+    "classes_losing_twofold_excluding_aves": "Arthoniomycetes, Hydrozoa, Phaeophyceae, Magnoliopsida, Liliopsida",
+    "plantae_excluding_aves": {
+      "log2_fold_change": -0.565,
+      "ci": [
+        -0.567,
+        -0.563
+      ],
+      "n_inat": 2595150,
+      "n_preserved": 1693709,
+      "n_inat_denominator": 6299589,
+      "n_preserved_denominator": 2779733
+    },
+    "n_classes_in_both_year_windows": 23,
+    "sign_flips": [
+      {
+        "name": "Agaricomycetes",
+        "main": -0.003,
+        "later": 0.389
+      }
+    ],
+    "n_effect_classes_dropped_2019": 7,
+    "haiti_non_aves_percent": 83.75,
+    "haiti_non_aves_n": 8726,
+    "comparable_year_min": 2015,
+    "comparable_year_max": 2024,
+    "inat_percent_first_comparable_year": 2.183,
+    "inat_percent_last_comparable_year": 5.085,
+    "ebird_percent_first_comparable_year": 61.434,
+    "ebird_percent_last_comparable_year": 90.998,
+    "preserved_percent_first_comparable_year": 6.315,
+    "preserved_percent_last_comparable_year": 0.372,
+    "year_2025": {
+      "year": 2025,
+      "n": 2591423,
+      "n_inat": 1987233,
+      "n_preserved": 84982,
+      "n_ebird": 0,
+      "n_other": 519208,
+      "inat_percent": 76.685,
+      "inat_ci": [
+        76.633,
+        76.736
+      ],
+      "preserved_percent": 3.279,
+      "preserved_ci": [
+        3.258,
+        3.301
+      ],
+      "ebird_percent": 0.0,
+      "ebird_ci": [
+        0.0,
+        0.0001
+      ],
+      "other_percent": 20.036,
+      "other_ci": [
+        19.987,
+        20.084
+      ]
+    },
+    "inat_percent_of_inat_records_in_2025": 19.674,
+    "inat_2025_fraction_ci": [
+      19.649,
+      19.698
+    ],
+    "inat_2025_fraction_n": 10100937,
+    "n_last_comparable_year": 34216455,
+    "crocodylia_n_inat": 22242,
+    "crocodylia_n_preserved": 212,
+    "bacillariophyceae_n_inat": 97,
+    "bacillariophyceae_n_preserved": 15120,
+    "ebird_2015_2024_percent": 79.878,
+    "ebird_2015_2024_ci": [
+      79.872,
+      79.884
+    ],
+    "preserved_2015_2024_percent": 1.379,
+    "preserved_2015_2024_ci": [
+      1.378,
+      1.381
+    ],
+    "n_2015_2024": 198563090,
+    "preserved_excluding_ebird_percent": 6.638,
+    "preserved_excluding_ebird_ci": [
+      6.63,
+      6.645
+    ],
+    "preserved_excluding_ebird_n": 42546364,
+    "denominator_shift_log2": 0.071,
+    "n_effect_classes_hold_denominator": 21,
+    "inat_unclassified": 164504,
+    "preserved_unclassified": 179559,
+    "ebird_year_min_percent": 0.0,
+    "ebird_year_max_percent": 90.998,
+    "preserved_year_min_percent": 0.372,
+    "preserved_year_max_percent": 6.315,
+    "kingdom_plantae": {
+      "kingdom_key": 6,
+      "name": "Plantae",
+      "n_inat": 2595150,
+      "n_preserved": 1693709,
+      "n_inat_classified": 10100937,
+      "n_preserved_classified": 2804518,
+      "log2_fold_change": -1.233,
+      "ci": [
+        -1.235,
+        -1.231
+      ]
+    },
+    "kingdom_animalia": {
+      "kingdom_key": 1,
+      "name": "Animalia",
+      "n_inat": 7385651,
+      "n_preserved": 1021896,
+      "n_inat_classified": 10100937,
+      "n_preserved_classified": 2804518,
+      "log2_fold_change": 1.005,
+      "ci": [
+        1.003,
+        1.007
+      ]
+    },
+    "kingdom_fungi": {
+      "kingdom_key": 5,
+      "name": "Fungi",
+      "n_inat": 113491,
+      "n_preserved": 59880,
+      "n_inat_classified": 10100937,
+      "n_preserved_classified": 2804518,
+      "log2_fold_change": -0.926,
+      "ci": [
+        -0.94,
+        -0.912
+      ]
+    },
+    "kingdoms": [
+      {
+        "kingdom_key": 1,
+        "name": "Animalia",
+        "n_inat": 7385651,
+        "n_preserved": 1021896,
+        "n_inat_classified": 10100937,
+        "n_preserved_classified": 2804518,
+        "log2_fold_change": 1.005,
+        "ci": [
+          1.003,
+          1.007
+        ]
+      },
+      {
+        "kingdom_key": 4,
+        "name": "Chromista",
+        "n_inat": 3345,
+        "n_preserved": 23635,
+        "n_inat_classified": 10100937,
+        "n_preserved_classified": 2804518,
+        "log2_fold_change": -4.67,
+        "ci": [
+          -4.722,
+          -4.617
+        ]
+      },
+      {
+        "kingdom_key": 5,
+        "name": "Fungi",
+        "n_inat": 113491,
+        "n_preserved": 59880,
+        "n_inat_classified": 10100937,
+        "n_preserved_classified": 2804518,
+        "log2_fold_change": -0.926,
+        "ci": [
+          -0.94,
+          -0.912
+        ]
+      },
+      {
+        "kingdom_key": 6,
+        "name": "Plantae",
+        "n_inat": 2595150,
+        "n_preserved": 1693709,
+        "n_inat_classified": 10100937,
+        "n_preserved_classified": 2804518,
+        "log2_fold_change": -1.233,
+        "ci": [
+          -1.235,
+          -1.231
+        ]
+      },
+      {
+        "kingdom_key": 7,
+        "name": "Protozoa",
+        "n_inat": 2470,
+        "n_preserved": 1819,
+        "n_inat_classified": 10100937,
+        "n_preserved_classified": 2804518,
+        "log2_fold_change": -1.407,
+        "ci": [
+          -1.495,
+          -1.32
+        ]
+      }
+    ],
+    "classes_2019_2025": [
+      {
+        "class_key": 327,
+        "name": "Bryopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1205,
+        "n_preserved": 9647,
+        "log2_fold_change": -5.935,
+        "ci": [
+          -6.022,
+          -5.849
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000136,
+        "p_preserved": 0.00833
+      },
+      {
+        "class_key": 256,
+        "name": "Polychaeta",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2234,
+        "n_preserved": 10437,
+        "log2_fold_change": -5.158,
+        "ci": [
+          -5.224,
+          -5.092
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000252,
+        "p_preserved": 0.009012
+      },
+      {
+        "class_key": 180,
+        "name": "Lecanoromycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 4241,
+        "n_preserved": 10058,
+        "log2_fold_change": -4.18,
+        "ci": [
+          -4.232,
+          -4.128
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000479,
+        "p_preserved": 0.008684
+      },
+      {
+        "class_key": 350,
+        "name": "Ophiuroidea",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1043,
+        "n_preserved": 1151,
+        "log2_fold_change": -3.076,
+        "ci": [
+          -3.197,
+          -2.956
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000118,
+        "p_preserved": 0.000994
+      },
+      {
+        "class_key": 245,
+        "name": "Lycopodiopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 3713,
+        "n_preserved": 3743,
+        "log2_fold_change": -2.946,
+        "ci": [
+          -3.011,
+          -2.88
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000419,
+        "p_preserved": 0.003232
+      },
+      {
+        "class_key": 7228684,
+        "name": "Polypodiopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 43401,
+        "n_preserved": 40294,
+        "log2_fold_change": -2.827,
+        "ci": [
+          -2.846,
+          -2.808
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.004903,
+        "p_preserved": 0.034791
+      },
+      {
+        "class_key": 195,
+        "name": "Ulvophyceae",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1442,
+        "n_preserved": 1238,
+        "log2_fold_change": -2.714,
+        "ci": [
+          -2.824,
+          -2.605
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000163,
+        "p_preserved": 0.001069
+      },
+      {
+        "class_key": 320,
+        "name": "Sordariomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 3017,
+        "n_preserved": 2114,
+        "log2_fold_change": -2.421,
+        "ci": [
+          -2.501,
+          -2.341
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000341,
+        "p_preserved": 0.001825
+      },
+      {
+        "class_key": 313,
+        "name": "Arthoniomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2408,
+        "n_preserved": 1078,
+        "log2_fold_change": -1.775,
+        "ci": [
+          -1.878,
+          -1.671
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000272,
+        "p_preserved": 0.000931
+      },
+      {
+        "class_key": 220,
+        "name": "Magnoliopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1894107,
+        "n_preserved": 593277,
+        "log2_fold_change": -1.26,
+        "ci": [
+          -1.263,
+          -1.256
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.213959,
+        "p_preserved": 0.512257
+      },
+      {
+        "class_key": 196,
+        "name": "Liliopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 395749,
+        "n_preserved": 118606,
+        "log2_fold_change": -1.196,
+        "ci": [
+          -1.205,
+          -1.187
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.044704,
+        "p_preserved": 0.102409
+      },
+      {
+        "class_key": 137,
+        "name": "Bivalvia",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 15766,
+        "n_preserved": 3563,
+        "log2_fold_change": -0.789,
+        "ci": [
+          -0.841,
+          -0.736
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.001781,
+        "p_preserved": 0.003076
+      },
+      {
+        "class_key": 229,
+        "name": "Malacostraca",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 60838,
+        "n_preserved": 9896,
+        "log2_fold_change": -0.314,
+        "ci": [
+          -0.345,
+          -0.284
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.006872,
+        "p_preserved": 0.008545
+      },
+      {
+        "class_key": 131,
+        "name": "Amphibia",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 171800,
+        "n_preserved": 23401,
+        "log2_fold_change": -0.058,
+        "ci": [
+          -0.078,
+          -0.039
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.019407,
+        "p_preserved": 0.020205
+      },
+      {
+        "class_key": 216,
+        "name": "Insecta",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1734216,
+        "n_preserved": 228423,
+        "log2_fold_change": -0.01,
+        "ci": [
+          -0.015,
+          -0.004
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.195898,
+        "p_preserved": 0.197229
+      },
+      {
+        "class_key": 206,
+        "name": "Anthozoa",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 15420,
+        "n_preserved": 1766,
+        "log2_fold_change": 0.192,
+        "ci": [
+          0.121,
+          0.263
+        ],
+        "direction": "slightly_higher_in_inat",
+        "p_inat": 0.001742,
+        "p_preserved": 0.001525
+      },
+      {
+        "class_key": 186,
+        "name": "Agaricomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 80301,
+        "n_preserved": 8023,
+        "log2_fold_change": 0.389,
+        "ci": [
+          0.356,
+          0.422
+        ],
+        "direction": "slightly_higher_in_inat",
+        "p_inat": 0.009071,
+        "p_preserved": 0.006927
+      },
+      {
+        "class_key": 194,
+        "name": "Pinopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 17430,
+        "n_preserved": 1071,
+        "log2_fold_change": 1.09,
+        "ci": [
+          1.001,
+          1.179
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.001969,
+        "p_preserved": 0.000925
+      },
+      {
+        "class_key": 367,
+        "name": "Arachnida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 237038,
+        "n_preserved": 12843,
+        "log2_fold_change": 1.272,
+        "ci": [
+          1.246,
+          1.297
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.026776,
+        "p_preserved": 0.011089
+      },
+      {
+        "class_key": 225,
+        "name": "Gastropoda",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 71301,
+        "n_preserved": 3795,
+        "log2_fold_change": 1.297,
+        "ci": [
+          1.25,
+          1.344
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.008054,
+        "p_preserved": 0.003277
+      },
+      {
+        "class_key": 359,
+        "name": "Mammalia",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 279818,
+        "n_preserved": 11364,
+        "log2_fold_change": 1.688,
+        "ci": [
+          1.661,
+          1.715
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.031608,
+        "p_preserved": 0.009812
+      },
+      {
+        "class_key": 11592253,
+        "name": "Squamata",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 360458,
+        "n_preserved": 13950,
+        "log2_fold_change": 1.757,
+        "ci": [
+          1.733,
+          1.781
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.040717,
+        "p_preserved": 0.012045
+      },
+      {
+        "class_key": 212,
+        "name": "Aves",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 3324431,
+        "n_preserved": 9591,
+        "log2_fold_change": 5.503,
+        "ci": [
+          5.474,
+          5.532
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.375529,
+        "p_preserved": 0.008281
+      }
+    ],
+    "classes_non_aves": [
+      {
+        "class_key": 327,
+        "name": "Bryopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1299,
+        "n_preserved": 18948,
+        "log2_fold_change": -5.094,
+        "ci": [
+          -5.175,
+          -5.013
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000212,
+        "p_preserved": 0.007233
+      },
+      {
+        "class_key": 256,
+        "name": "Polychaeta",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2483,
+        "n_preserved": 17081,
+        "log2_fold_change": -4.01,
+        "ci": [
+          -4.071,
+          -3.949
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000405,
+        "p_preserved": 0.00652
+      },
+      {
+        "class_key": 342,
+        "name": "Florideophyceae",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1005,
+        "n_preserved": 5752,
+        "log2_fold_change": -3.745,
+        "ci": [
+          -3.841,
+          -3.648
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000164,
+        "p_preserved": 0.002196
+      },
+      {
+        "class_key": 180,
+        "name": "Lecanoromycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 5317,
+        "n_preserved": 19700,
+        "log2_fold_change": -3.117,
+        "ci": [
+          -3.161,
+          -3.074
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000867,
+        "p_preserved": 0.00752
+      },
+      {
+        "class_key": 350,
+        "name": "Ophiuroidea",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1198,
+        "n_preserved": 3570,
+        "log2_fold_change": -2.803,
+        "ci": [
+          -2.897,
+          -2.709
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000195,
+        "p_preserved": 0.001363
+      },
+      {
+        "class_key": 195,
+        "name": "Ulvophyceae",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1627,
+        "n_preserved": 3357,
+        "log2_fold_change": -2.273,
+        "ci": [
+          -2.358,
+          -2.187
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000265,
+        "p_preserved": 0.001281
+      },
+      {
+        "class_key": 245,
+        "name": "Lycopodiopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 4262,
+        "n_preserved": 8771,
+        "log2_fold_change": -2.269,
+        "ci": [
+          -2.322,
+          -2.216
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000695,
+        "p_preserved": 0.003348
+      },
+      {
+        "class_key": 7228684,
+        "name": "Polypodiopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 47812,
+        "n_preserved": 84028,
+        "log2_fold_change": -2.041,
+        "ci": [
+          -2.057,
+          -2.025
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.007793,
+        "p_preserved": 0.032075
+      },
+      {
+        "class_key": 149,
+        "name": "Tremellomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1188,
+        "n_preserved": 1597,
+        "log2_fold_change": -1.654,
+        "ci": [
+          -1.763,
+          -1.546
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000194,
+        "p_preserved": 0.00061
+      },
+      {
+        "class_key": 320,
+        "name": "Sordariomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 3279,
+        "n_preserved": 4245,
+        "log2_fold_change": -1.6,
+        "ci": [
+          -1.666,
+          -1.534
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000534,
+        "p_preserved": 0.00162
+      },
+      {
+        "class_key": 356,
+        "name": "Ascidiacea",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1055,
+        "n_preserved": 1327,
+        "log2_fold_change": -1.559,
+        "ci": [
+          -1.675,
+          -1.442
+        ],
+        "direction": "under_represented_in_inat",
+        "p_inat": 0.000172,
+        "p_preserved": 0.000507
+      },
+      {
+        "class_key": 313,
+        "name": "Arthoniomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2560,
+        "n_preserved": 2148,
+        "log2_fold_change": -0.975,
+        "ci": [
+          -1.057,
+          -0.892
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.000417,
+        "p_preserved": 0.00082
+      },
+      {
+        "class_key": 205,
+        "name": "Hydrozoa",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2953,
+        "n_preserved": 2343,
+        "log2_fold_change": -0.894,
+        "ci": [
+          -0.972,
+          -0.816
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.000481,
+        "p_preserved": 0.000894
+      },
+      {
+        "class_key": 7073593,
+        "name": "Phaeophyceae",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2955,
+        "n_preserved": 2080,
+        "log2_fold_change": -0.721,
+        "ci": [
+          -0.802,
+          -0.64
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.000482,
+        "p_preserved": 0.000794
+      },
+      {
+        "class_key": 220,
+        "name": "Magnoliopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 2075613,
+        "n_preserved": 1286632,
+        "log2_fold_change": -0.538,
+        "ci": [
+          -0.54,
+          -0.535
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.338319,
+        "p_preserved": 0.491133
+      },
+      {
+        "class_key": 196,
+        "name": "Liliopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 437136,
+        "n_preserved": 255187,
+        "log2_fold_change": -0.451,
+        "ci": [
+          -0.458,
+          -0.444
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.071252,
+        "p_preserved": 0.09741
+      },
+      {
+        "class_key": 137,
+        "name": "Bivalvia",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 17093,
+        "n_preserved": 8278,
+        "log2_fold_change": -0.182,
+        "ci": [
+          -0.219,
+          -0.144
+        ],
+        "direction": "slightly_higher_in_specimens",
+        "p_inat": 0.002786,
+        "p_preserved": 0.00316
+      },
+      {
+        "class_key": 229,
+        "name": "Malacostraca",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 67099,
+        "n_preserved": 25111,
+        "log2_fold_change": 0.19,
+        "ci": [
+          0.169,
+          0.211
+        ],
+        "direction": "slightly_higher_in_inat",
+        "p_inat": 0.010937,
+        "p_preserved": 0.009585
+      },
+      {
+        "class_key": 131,
+        "name": "Amphibia",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 194757,
+        "n_preserved": 58924,
+        "log2_fold_change": 0.497,
+        "ci": [
+          0.484,
+          0.51
+        ],
+        "direction": "slightly_higher_in_inat",
+        "p_inat": 0.031745,
+        "p_preserved": 0.022492
+      },
+      {
+        "class_key": 216,
+        "name": "Insecta",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 1921432,
+        "n_preserved": 566908,
+        "log2_fold_change": 0.533,
+        "ci": [
+          0.53,
+          0.537
+        ],
+        "direction": "slightly_higher_in_inat",
+        "p_inat": 0.313188,
+        "p_preserved": 0.2164
+      },
+      {
+        "class_key": 186,
+        "name": "Agaricomycetes",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 89211,
+        "n_preserved": 23797,
+        "log2_fold_change": 0.679,
+        "ci": [
+          0.658,
+          0.699
+        ],
+        "direction": "slightly_higher_in_inat",
+        "p_inat": 0.014541,
+        "p_preserved": 0.009084
+      },
+      {
+        "class_key": 346,
+        "name": "Polyplacophora",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 4437,
+        "n_preserved": 1151,
+        "log2_fold_change": 0.719,
+        "ci": [
+          0.626,
+          0.813
+        ],
+        "direction": "slightly_higher_in_inat",
+        "p_inat": 0.000723,
+        "p_preserved": 0.000439
+      },
+      {
+        "class_key": 206,
+        "name": "Anthozoa",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 18020,
+        "n_preserved": 4293,
+        "log2_fold_change": 0.842,
+        "ci": [
+          0.794,
+          0.89
+        ],
+        "direction": "slightly_higher_in_inat",
+        "p_inat": 0.002937,
+        "p_preserved": 0.001639
+      },
+      {
+        "class_key": 199,
+        "name": "Demospongiae",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 7512,
+        "n_preserved": 1598,
+        "log2_fold_change": 1.005,
+        "ci": [
+          0.927,
+          1.083
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.001224,
+        "p_preserved": 0.00061
+      },
+      {
+        "class_key": 361,
+        "name": "Diplopoda",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 5276,
+        "n_preserved": 1087,
+        "log2_fold_change": 1.051,
+        "ci": [
+          0.957,
+          1.146
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.00086,
+        "p_preserved": 0.000415
+      },
+      {
+        "class_key": 225,
+        "name": "Gastropoda",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 77366,
+        "n_preserved": 15063,
+        "log2_fold_change": 1.133,
+        "ci": [
+          1.108,
+          1.158
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.01261,
+        "p_preserved": 0.00575
+      },
+      {
+        "class_key": 221,
+        "name": "Echinoidea",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 9286,
+        "n_preserved": 1687,
+        "log2_fold_change": 1.233,
+        "ci": [
+          1.158,
+          1.308
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.001514,
+        "p_preserved": 0.000644
+      },
+      {
+        "class_key": 367,
+        "name": "Arachnida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 256918,
+        "n_preserved": 44352,
+        "log2_fold_change": 1.307,
+        "ci": [
+          1.292,
+          1.321
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.041877,
+        "p_preserved": 0.01693
+      },
+      {
+        "class_key": 194,
+        "name": "Pinopsida",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 20135,
+        "n_preserved": 3389,
+        "log2_fold_change": 1.343,
+        "ci": [
+          1.291,
+          1.396
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.003282,
+        "p_preserved": 0.001294
+      },
+      {
+        "class_key": 121,
+        "name": "Elasmobranchii",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 12309,
+        "n_preserved": 1329,
+        "log2_fold_change": 1.984,
+        "ci": [
+          1.902,
+          2.065
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.002006,
+        "p_preserved": 0.000507
+      },
+      {
+        "class_key": 359,
+        "name": "Mammalia",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 324577,
+        "n_preserved": 26326,
+        "log2_fold_change": 2.396,
+        "ci": [
+          2.378,
+          2.414
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.052905,
+        "p_preserved": 0.010049
+      },
+      {
+        "class_key": 11592253,
+        "name": "Squamata",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 415376,
+        "n_preserved": 27846,
+        "log2_fold_change": 2.671,
+        "ci": [
+          2.654,
+          2.689
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.067705,
+        "p_preserved": 0.010629
+      },
+      {
+        "class_key": 11418114,
+        "name": "Testudines",
+        "taxonomic_status": "ACCEPTED",
+        "n_inat": 37296,
+        "n_preserved": 1350,
+        "log2_fold_change": 3.56,
+        "ci": [
+          3.482,
+          3.639
+        ],
+        "direction": "over_represented_in_inat",
+        "p_inat": 0.006079,
+        "p_preserved": 0.000515
+      }
+    ]
+  },
+  "years": [
+    {
+      "year": 2015,
+      "n": 7437026,
+      "n_inat": 162349,
+      "n_preserved": 469623,
+      "n_ebird": 4568862,
+      "n_other": 2236192,
+      "inat_percent": 2.183,
+      "inat_ci": [
+        2.173,
+        2.194
+      ],
+      "preserved_percent": 6.315,
+      "preserved_ci": [
+        6.297,
+        6.332
+      ],
+      "ebird_percent": 61.434,
+      "ebird_ci": [
+        61.399,
+        61.469
+      ],
+      "other_percent": 30.068,
+      "other_ci": [
+        30.035,
+        30.101
+      ]
+    },
+    {
+      "year": 2016,
+      "n": 9081085,
+      "n_inat": 213247,
+      "n_preserved": 397523,
+      "n_ebird": 6228218,
+      "n_other": 2242097,
+      "inat_percent": 2.348,
+      "inat_ci": [
+        2.338,
+        2.358
+      ],
+      "preserved_percent": 4.377,
+      "preserved_ci": [
+        4.364,
+        4.391
+      ],
+      "ebird_percent": 68.585,
+      "ebird_ci": [
+        68.554,
+        68.615
+      ],
+      "other_percent": 24.69,
+      "other_ci": [
+        24.662,
+        24.718
+      ]
+    },
+    {
+      "year": 2017,
+      "n": 11613391,
+      "n_inat": 311577,
+      "n_preserved": 366041,
+      "n_ebird": 8384398,
+      "n_other": 2551375,
+      "inat_percent": 2.683,
+      "inat_ci": [
+        2.674,
+        2.692
+      ],
+      "preserved_percent": 3.152,
+      "preserved_ci": [
+        3.142,
+        3.162
+      ],
+      "ebird_percent": 72.196,
+      "ebird_ci": [
+        72.17,
+        72.222
+      ],
+      "other_percent": 21.969,
+      "other_ci": [
+        21.945,
+        21.993
+      ]
+    },
+    {
+      "year": 2018,
+      "n": 15927527,
+      "n_inat": 415625,
+      "n_preserved": 365064,
+      "n_ebird": 11602398,
+      "n_other": 3544440,
+      "inat_percent": 2.609,
+      "inat_ci": [
+        2.602,
+        2.617
+      ],
+      "preserved_percent": 2.292,
+      "preserved_ci": [
+        2.285,
+        2.299
+      ],
+      "ebird_percent": 72.845,
+      "ebird_ci": [
+        72.823,
+        72.867
+      ],
+      "other_percent": 22.254,
+      "other_ci": [
+        22.233,
+        22.274
+      ]
+    },
+    {
+      "year": 2019,
+      "n": 21062837,
+      "n_inat": 654598,
+      "n_preserved": 281714,
+      "n_ebird": 15117437,
+      "n_other": 5009088,
+      "inat_percent": 3.108,
+      "inat_ci": [
+        3.1,
+        3.115
+      ],
+      "preserved_percent": 1.337,
+      "preserved_ci": [
+        1.333,
+        1.342
+      ],
+      "ebird_percent": 71.773,
+      "ebird_ci": [
+        71.754,
+        71.792
+      ],
+      "other_percent": 23.782,
+      "other_ci": [
+        23.763,
+        23.8
+      ]
+    },
+    {
+      "year": 2020,
+      "n": 17782658,
+      "n_inat": 721800,
+      "n_preserved": 123751,
+      "n_ebird": 13793014,
+      "n_other": 3144093,
+      "inat_percent": 4.059,
+      "inat_ci": [
+        4.05,
+        4.068
+      ],
+      "preserved_percent": 0.696,
+      "preserved_ci": [
+        0.692,
+        0.7
+      ],
+      "ebird_percent": 77.564,
+      "ebird_ci": [
+        77.545,
+        77.584
+      ],
+      "other_percent": 17.681,
+      "other_ci": [
+        17.663,
+        17.698
+      ]
+    },
+    {
+      "year": 2021,
+      "n": 22018796,
+      "n_inat": 1020853,
+      "n_preserved": 233570,
+      "n_ebird": 17271840,
+      "n_other": 3492533,
+      "inat_percent": 4.636,
+      "inat_ci": [
+        4.628,
+        4.645
+      ],
+      "preserved_percent": 1.061,
+      "preserved_ci": [
+        1.057,
+        1.065
+      ],
+      "ebird_percent": 78.441,
+      "ebird_ci": [
+        78.424,
+        78.459
+      ],
+      "other_percent": 15.862,
+      "other_ci": [
+        15.846,
+        15.877
+      ]
+    },
+    {
+      "year": 2022,
+      "n": 27823215,
+      "n_inat": 1300992,
+      "n_preserved": 217472,
+      "n_ebird": 23247077,
+      "n_other": 3057674,
+      "inat_percent": 4.676,
+      "inat_ci": [
+        4.668,
+        4.684
+      ],
+      "preserved_percent": 0.782,
+      "preserved_ci": [
+        0.778,
+        0.785
+      ],
+      "ebird_percent": 83.553,
+      "ebird_ci": [
+        83.539,
+        83.567
+      ],
+      "other_percent": 10.99,
+      "other_ci": [
+        10.978,
+        11.001
+      ]
+    },
+    {
+      "year": 2023,
+      "n": 31600100,
+      "n_inat": 1572843,
+      "n_preserved": 157074,
+      "n_ebird": 27258489,
+      "n_other": 2611694,
+      "inat_percent": 4.977,
+      "inat_ci": [
+        4.97,
+        4.985
+      ],
+      "preserved_percent": 0.497,
+      "preserved_ci": [
+        0.495,
+        0.5
+      ],
+      "ebird_percent": 86.261,
+      "ebird_ci": [
+        86.249,
+        86.273
+      ],
+      "other_percent": 8.265,
+      "other_ci": [
+        8.255,
+        8.274
+      ]
+    },
+    {
+      "year": 2024,
+      "n": 34216455,
+      "n_inat": 1739820,
+      "n_preserved": 127252,
+      "n_ebird": 31136416,
+      "n_other": 1212967,
+      "inat_percent": 5.085,
+      "inat_ci": [
+        5.077,
+        5.092
+      ],
+      "preserved_percent": 0.372,
+      "preserved_ci": [
+        0.37,
+        0.374
+      ],
+      "ebird_percent": 90.998,
+      "ebird_ci": [
+        90.989,
+        91.008
+      ],
+      "other_percent": 3.545,
+      "other_ci": [
+        3.539,
+        3.551
+      ]
+    },
+    {
+      "year": 2025,
+      "n": 2591423,
+      "n_inat": 1987233,
+      "n_preserved": 84982,
+      "n_ebird": 0,
+      "n_other": 519208,
+      "inat_percent": 76.685,
+      "inat_ci": [
+        76.633,
+        76.736
+      ],
+      "preserved_percent": 3.279,
+      "preserved_ci": [
+        3.258,
+        3.301
+      ],
+      "ebird_percent": 0.0,
+      "ebird_ci": [
+        0.0,
+        0.0001
+      ],
+      "other_percent": 20.036,
+      "other_ci": [
+        19.987,
+        20.084
+      ]
+    }
+  ]
+}

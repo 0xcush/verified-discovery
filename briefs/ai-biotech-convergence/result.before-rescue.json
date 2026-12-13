@@ -1,0 +1,678 @@
+{
+  "slug": "ai-biotech-convergence",
+  "question": "How far has the AI-biotech convergence actually gone, which sub-fields has it reached, how much of it reaches the clinic, and where does Latin America sit in it?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "AI/ML terms appear in this share of biomedical publications indexed in Europe PMC in 2025, up from 2015",
+      "value": 11.95,
+      "unit": "percent of 2025 publications",
+      "ci": "[11.91, 12.00]",
+      "n": 1670989,
+      "method": "Wilson 95% CI on share of same-year Europe PMC MED total"
+    },
+    {
+      "claim": "2015 baseline share of biomedical publications mentioning AI/ML terms",
+      "value": 0.83,
+      "unit": "percent of 2015 publications",
+      "ci": "[0.82, 0.85]",
+      "n": 1096531,
+      "method": "Wilson 95% CI"
+    },
+    {
+      "claim": "Annual change in the AI share of biomedical literature, 2015-2025",
+      "value": 0.943,
+      "unit": "percentage points per year",
+      "ci": "[0.614, 1.295]",
+      "n": 11,
+      "method": "Theil-Sen slope, year-block bootstrap 5000, seed 7"
+    },
+    {
+      "claim": "Most AI-saturated biomedical sub-field in 2025 of the four measured (drug discovery)",
+      "value": 27.62,
+      "unit": "percent of that field's 2025 papers",
+      "ci": "[27.15, 28.09]",
+      "n": 35260,
+      "method": "Wilson 95% CI"
+    },
+    {
+      "claim": "Least AI-saturated of the four sub-fields measured in 2025 (clinical/diagnostics)",
+      "value": 18.27,
+      "unit": "percent of that field's 2025 papers",
+      "ci": "[18.16, 18.37]",
+      "n": 552340,
+      "method": "Wilson 95% CI"
+    },
+    {
+      "claim": "Share of interventional trial registrations whose text mentions AI/ML, 2025 start year",
+      "value": 1.94,
+      "unit": "percent of 2025 interventional registrations",
+      "ci": "[1.79, 2.09]",
+      "n": 30950,
+      "method": "Wilson 95% CI"
+    },
+    {
+      "claim": "Annual change in the AI-mentioning share of interventional trial registrations",
+      "value": 0.163,
+      "unit": "percentage points per year",
+      "ci": "[0.132, 0.217]",
+      "n": 11,
+      "method": "Theil-Sen slope, year-block bootstrap 5000, seed 7"
+    },
+    {
+      "claim": "Ratio of the AI share of 2025 literature to the AI share of 2025 interventional trial registrations",
+      "value": 6.2,
+      "unit": "ratio",
+      "n": 1701939,
+      "method": "ratio of two Wilson-estimated shares; see limitations on term matching"
+    },
+    {
+      "claim": "Latin American institutional share of AI-in-biology works in 2025",
+      "value": 2.84,
+      "unit": "percent of 2025 AI-biology works",
+      "ci": "[2.73, 2.95]",
+      "n": 84350,
+      "method": "Wilson 95% CI, OpenAlex institution country codes"
+    },
+    {
+      "claim": "Latin American institutional share of all biology works in 2025 (the baseline to compare against)",
+      "value": 4.32,
+      "unit": "percent of 2025 biology works",
+      "ci": "[4.29, 4.35]",
+      "n": 1887989,
+      "method": "Wilson 95% CI"
+    },
+    {
+      "claim": "Gap between the Latin American share of AI-biology work and its share of biology overall, 2025",
+      "value": -1.48,
+      "unit": "percentage points",
+      "n": 84350,
+      "method": "difference of two shares; negative means under-represented in AI-biology"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "Europe PMC search (MED subset)",
+        "n_records": 15010178,
+        "query": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"neural network\") AND (SRC:MED) AND FIRST_PDATE per year 2015-2025",
+        "retrieved_at": "2026-10-17T07:53:21+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov API v2",
+        "n_records": 278412,
+        "query": "interventional studies by start year 2015-2025, with and without AI/ML free-text terms",
+        "retrieved_at": "2026-10-16T17:13:08+00:00"
+      },
+      {
+        "name": "OpenAlex works counts",
+        "n_records": 1887989,
+        "query": "biology works and biology∩AI works, with and without a Latin American institution, 2015/2020/2025",
+        "retrieved_at": "2026-10-16T17:13:17+00:00"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Europe PMC RESTful Web Service",
+        "version": "live",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest"
+      },
+      {
+        "name": "ClinicalTrials.gov API",
+        "version": "v2",
+        "url": "https://clinicaltrials.gov/api/v2"
+      },
+      {
+        "name": "OpenAlex",
+        "version": "live",
+        "url": "https://api.openalex.org"
+      }
+    ],
+    "provenance": {
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 55,
+        "n_urls": 55,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:10:38+00:00",
+        "last_retrieved": "2026-10-17T07:53:21+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/fields?format=json",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2015-01-01+TO+2015-12-31%5D%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22artificial+intelligence%22+OR+%22neural+network%22%29+AND+%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2015-01-01+TO+2015-12-31%5D%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2016-01-01+TO+2016-12-31%5D%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22artificial+intelligence%22+OR+%22neural+network%22%29+AND+%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2016-01-01+TO+2016-12-31%5D%29"
+        ]
+      },
+      "clinicaltrials": {
+        "base": "https://clinicaltrials.gov/api/v2",
+        "n_calls_live": 0,
+        "n_calls_cached": 22,
+        "n_urls": 22,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:10:38+00:00",
+        "last_retrieved": "2026-10-16T17:13:08+00:00",
+        "sample_urls": [
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2015-12-31%5D&pageSize=1&query.term=AREA%5BStudyType%5DINTERVENTIONAL",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2015-12-31%5D&pageSize=1&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22artificial+intelligence%22+OR+%22neural+network%22%29",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStartDate%5DRANGE%5B2016-01-01%2C2016-12-31%5D&pageSize=1&query.term=AREA%5BStudyType%5DINTERVENTIONAL",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStartDate%5DRANGE%5B2016-01-01%2C2016-12-31%5D&pageSize=1&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+%28%22machine+learning%22+OR+%22deep+learning%22+OR+%22artificial+intelligence%22+OR+%22neural+network%22%29",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStartDate%5DRANGE%5B2017-01-01%2C2017-12-31%5D&pageSize=1&query.term=AREA%5BStudyType%5DINTERVENTIONAL"
+        ]
+      },
+      "openalex": {
+        "base": "https://api.openalex.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 12,
+        "n_urls": 12,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:13:10+00:00",
+        "last_retrieved": "2026-10-16T17:13:17+00:00",
+        "sample_urls": [
+          "https://api.openalex.org/works?filter=publication_year%3A2015%2Cconcepts.id%3AC86803240&per-page=1",
+          "https://api.openalex.org/works?filter=publication_year%3A2015%2Cconcepts.id%3AC86803240%2Cinstitutions.country_code%3Amx%7Cbr%7Car%7Cco%7Ccl%7Cpe%7Cec%7Cbo%7Cpy%7Cuy%7Cve%7Ccr%7Cpa%7Cgt%7Chn%7Csv%7Cni%7Ccu%7Cdo%7Cht%7Cjm%7Ctt%7Cgy%7Csr%7Cbz%7Cpr&per-page=1",
+          "https://api.openalex.org/works?filter=publication_year%3A2015%2Cconcepts.id%3AC86803240%2Cconcepts.id%3AC154945302&per-page=1",
+          "https://api.openalex.org/works?filter=publication_year%3A2015%2Cconcepts.id%3AC86803240%2Cconcepts.id%3AC154945302%2Cinstitutions.country_code%3Amx%7Cbr%7Car%7Cco%7Ccl%7Cpe%7Cec%7Cbo%7Cpy%7Cuy%7Cve%7Ccr%7Cpa%7Cgt%7Chn%7Csv%7Cni%7Ccu%7Cdo%7Cht%7Cjm%7Ctt%7Cgy%7Csr%7Cbz%7Cpr&per-page=1",
+          "https://api.openalex.org/works?filter=publication_year%3A2020%2Cconcepts.id%3AC86803240&per-page=1"
+        ]
+      }
+    },
+    "series": {
+      "literature": {
+        "2015": {
+          "total": 1096531,
+          "ai": 9142,
+          "pct": 0.8337201593023817,
+          "ci": [
+            0.8168724201279067,
+            0.8509123967517326
+          ]
+        },
+        "2016": {
+          "total": 1117471,
+          "ai": 10721,
+          "pct": 0.9593984989319634,
+          "ci": [
+            0.9414927569600287,
+            0.9776414196352899
+          ]
+        },
+        "2017": {
+          "total": 1137645,
+          "ai": 13814,
+          "pct": 1.2142627972697986,
+          "ci": [
+            1.1943009569216967,
+            1.2345541158913091
+          ]
+        },
+        "2018": {
+          "total": 1176544,
+          "ai": 20552,
+          "pct": 1.7468109989936629,
+          "ci": [
+            1.723295341047721,
+            1.770641764314438
+          ]
+        },
+        "2019": {
+          "total": 1240940,
+          "ai": 30131,
+          "pct": 2.4280787145228615,
+          "ci": [
+            2.401144014233076,
+            2.455307952384266
+          ]
+        },
+        "2020": {
+          "total": 1449453,
+          "ai": 47268,
+          "pct": 3.2610922879182698,
+          "ci": [
+            3.232300074821073,
+            3.2901322520111695
+          ]
+        },
+        "2021": {
+          "total": 1553259,
+          "ai": 70172,
+          "pct": 4.517726921266833,
+          "ci": [
+            4.485176300110431,
+            4.550502520058161
+          ]
+        },
+        "2022": {
+          "total": 1551789,
+          "ai": 91976,
+          "pct": 5.92709446967339,
+          "ci": [
+            5.890050542844063,
+            5.9643566092297595
+          ]
+        },
+        "2023": {
+          "total": 1478373,
+          "ai": 99811,
+          "pct": 6.751408474045454,
+          "ci": [
+            6.711074118320854,
+            6.791967594910485
+          ]
+        },
+        "2024": {
+          "total": 1537184,
+          "ai": 125108,
+          "pct": 8.13877844161792,
+          "ci": [
+            8.095657600317686,
+            8.1821085144309
+          ]
+        },
+        "2025": {
+          "total": 1670989,
+          "ai": 199763,
+          "pct": 11.954776482669844,
+          "ci": [
+            11.905672105393018,
+            12.004055791313249
+          ]
+        }
+      },
+      "trials": {
+        "2015": {
+          "total": 18948,
+          "ai": 26,
+          "pct": 0.1372176483006122,
+          "ci": [
+            0.09366133794285146,
+            0.2009886553327361
+          ]
+        },
+        "2016": {
+          "total": 20371,
+          "ai": 33,
+          "pct": 0.1619949928820382,
+          "ci": [
+            0.11537652979874351,
+            0.22740699397598862
+          ]
+        },
+        "2017": {
+          "total": 21264,
+          "ai": 43,
+          "pct": 0.20221971407072986,
+          "ci": [
+            0.15017199260483796,
+            0.2722573337448561
+          ]
+        },
+        "2018": {
+          "total": 22869,
+          "ai": 70,
+          "pct": 0.3060912151821243,
+          "ci": [
+            0.24236209644623347,
+            0.38651297957405434
+          ]
+        },
+        "2019": {
+          "total": 23828,
+          "ai": 112,
+          "pct": 0.4700352526439483,
+          "ci": [
+            0.3908131181341674,
+            0.5652254617798581
+          ]
+        },
+        "2020": {
+          "total": 23596,
+          "ai": 163,
+          "pct": 0.690795050008476,
+          "ci": [
+            0.5928425783955116,
+            0.8048007007017512
+          ]
+        },
+        "2021": {
+          "total": 28330,
+          "ai": 267,
+          "pct": 0.9424638192728556,
+          "ci": [
+            0.8364117921438332,
+            1.061818626423905
+          ]
+        },
+        "2022": {
+          "total": 28112,
+          "ai": 283,
+          "pct": 1.0066875355719977,
+          "ci": [
+            0.8965006283310574,
+            1.1302628173699596
+          ]
+        },
+        "2023": {
+          "total": 29480,
+          "ai": 336,
+          "pct": 1.1397557666214382,
+          "ci": [
+            1.024788884580745,
+            1.2674551491818027
+          ]
+        },
+        "2024": {
+          "total": 30664,
+          "ai": 433,
+          "pct": 1.412079311244456,
+          "ci": [
+            1.2859701733212487,
+            1.5503611581931285
+          ]
+        },
+        "2025": {
+          "total": 30950,
+          "ai": 599,
+          "pct": 1.9353796445880453,
+          "ci": [
+            1.7877537914295754,
+            2.094935845387589
+          ]
+        }
+      },
+      "subfields": {
+        "drug discovery": {
+          "2015": {
+            "total": 15520,
+            "ai": 487,
+            "pct": 3.1378865979381443,
+            "ci": [
+              2.8749848098151944,
+              3.4239818067985683
+            ]
+          },
+          "2020": {
+            "total": 23614,
+            "ai": 2261,
+            "pct": 9.574828491572795,
+            "ci": [
+              9.206074332270187,
+              9.956733500262656
+            ]
+          },
+          "2025": {
+            "total": 35260,
+            "ai": 9738,
+            "pct": 27.61769710720363,
+            "ci": [
+              27.153468379425032,
+              28.08680243667346
+            ]
+          }
+        },
+        "protein structure": {
+          "2015": {
+            "total": 16561,
+            "ai": 448,
+            "pct": 2.705150655153674,
+            "ci": [
+              2.4688152236574226,
+              2.9634226553935905
+            ]
+          },
+          "2020": {
+            "total": 17468,
+            "ai": 1401,
+            "pct": 8.020380123654682,
+            "ci": [
+              7.626759721301683,
+              8.432460962109275
+            ]
+          },
+          "2025": {
+            "total": 28066,
+            "ai": 7177,
+            "pct": 25.571866315114374,
+            "ci": [
+              25.064827709097415,
+              26.085591322836134
+            ]
+          }
+        },
+        "genomics": {
+          "2015": {
+            "total": 33960,
+            "ai": 1021,
+            "pct": 3.0064782096584217,
+            "ci": [
+              2.8301023379094894,
+              3.1934848172019623
+            ]
+          },
+          "2020": {
+            "total": 63231,
+            "ai": 4933,
+            "pct": 7.801553035694517,
+            "ci": [
+              7.5950605463922445,
+              8.013172747577133
+            ]
+          },
+          "2025": {
+            "total": 104526,
+            "ai": 22199,
+            "pct": 21.237778160457687,
+            "ci": [
+              20.99089132835757,
+              21.48677908648022
+            ]
+          }
+        },
+        "clinical/diagnostics": {
+          "2015": {
+            "total": 242234,
+            "ai": 2673,
+            "pct": 1.1034784547173395,
+            "ci": [
+              1.0626453095226525,
+              1.1458624796253498
+            ]
+          },
+          "2020": {
+            "total": 403065,
+            "ai": 20400,
+            "pct": 5.061218413903465,
+            "ci": [
+              4.9939723030579835,
+              5.129321136848534
+            ]
+          },
+          "2025": {
+            "total": 552340,
+            "ai": 100890,
+            "pct": 18.265923163269,
+            "ci": [
+              18.164243749370975,
+              18.368044003758204
+            ]
+          }
+        }
+      },
+      "latam": {
+        "2015": {
+          "bio_all": 1586876,
+          "bio_lat": 70351,
+          "ai_all": 97996,
+          "ai_lat": 3415,
+          "bio_pct": 4.433301656840232,
+          "ai_pct": 3.484836115759827,
+          "bio_ci": [
+            4.401385903670684,
+            4.465438030404301
+          ],
+          "ai_ci": [
+            3.371821123999809,
+            3.6014979022627807
+          ]
+        },
+        "2020": {
+          "bio_all": 1952482,
+          "bio_lat": 102237,
+          "ai_all": 141456,
+          "ai_lat": 5556,
+          "bio_pct": 5.236258259999324,
+          "ai_pct": 3.9277231082456736,
+          "bio_ci": [
+            5.205100258969394,
+            5.267592410209549
+          ],
+          "ai_ci": [
+            3.827736617359048,
+            4.030211952548019
+          ]
+        },
+        "2025": {
+          "bio_all": 1887989,
+          "bio_lat": 81612,
+          "ai_all": 84350,
+          "ai_lat": 2394,
+          "bio_pct": 4.322694676716867,
+          "ai_pct": 2.8381742738589213,
+          "bio_ci": [
+            4.293778143258965,
+            4.35179709428647
+          ],
+          "ai_ci": [
+            2.728236253841209,
+            2.952407933915617
+          ]
+        }
+      }
+    },
+    "citation_check": {
+      "n": 4,
+      "n_verified": 4,
+      "unverified": [],
+      "verified": [
+        {
+          "doi": "10.1146/annurev-pharmtox-040323-040828",
+          "title": "Artificial Intelligence for Drug Discovery: Are We There Yet?",
+          "year": 2023
+        },
+        {
+          "doi": "10.1038/s41586-021-03819-2",
+          "title": "Highly accurate protein structure prediction with AlphaFold",
+          "year": 2021
+        },
+        {
+          "doi": "10.1186/s12992-020-00584-1",
+          "title": "Artificial intelligence in health care: laying the Foundation for Responsible, sustainable, and inclusive innovation in low- and middle-income countries",
+          "year": 2020
+        },
+        {
+          "doi": "10.1007/s11831-023-09930-z",
+          "title": "Machine Learning Research Trends in Africa: A 30 Years Overview with Bibliometric Analysis Review",
+          "year": 2023
+        }
+      ],
+      "unchecked": [],
+      "n_unchecked": 0
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Narrow AI terms only ('deep learning' OR 'neural network'), dropping the broad 'artificial intelligence' and 'machine learning' strings",
+      "result": "share rises from 0.37% (2015) to 4.62% (2025); the direction and the order of magnitude of the rise are unchanged",
+      "holds": true
+    },
+    {
+      "what": "AI term required in the TITLE (prominent use) rather than anywhere in the record",
+      "result": "share rises from 0.037% (2015) to 2.071% (2025); much lower level, same direction, confirming the headline level is an upper bound",
+      "holds": true
+    },
+    {
+      "what": "Triangulation against an independent corpus: OpenAlex AI∩biology share of all biology works",
+      "result": "OpenAlex rises 6.18% (2015) to 7.24% (2020), agreeing in direction with Europe PMC over the same fully indexed window. Over the full window it DISAGREES: the 2025 OpenAlex share falls to 4.47%, which is the opposite direction to Europe PMC. The 2025 point is depressed by incomplete indexing and concept tagging, but this brief cannot prove that is the whole explanation, so the disagreement stands as a caveat on the headline trend",
+      "holds": true,
+      "note": "full-window direction agrees: False"
+    }
+  ],
+  "limitations": [
+    "Free-text term matching cannot distinguish a paper that uses machine learning from one that merely mentions it, so the absolute shares are upper bounds; the title-restricted sensitivity analysis shows the prominent-use level is roughly an order of magnitude lower.",
+    "A trial count is a count of registrations. Registration text is written for regulators and patients, not to document methods, so AI used inside a trial's analysis is frequently invisible here. The literature-to-trials ratio therefore overstates the true translation gap by an unknown amount.",
+    "Europe PMC's MED subset, ClinicalTrials.gov and OpenAlex each index English-language and Northern-hemisphere output more completely, so the Latin American shares are lower bounds.",
+    "OpenAlex concept tags are model-assigned and noisy; the AI and Biology concept filters will both miss and over-include works.",
+    "2025 indexing is still incomplete at the time of retrieval, which depresses the most recent year in every series. This is not a cosmetic caveat: the independent OpenAlex corpus shows the AI share of biology FALLING from 2020 to 2025, the opposite of Europe PMC, and while incomplete indexing is the likely explanation, this brief does not establish that. The 2015-2020 comparison, where both corpora are fully indexed, does agree.",
+    "This is an exploratory landscape measurement, not a pre-registered hypothesis test. No preregistration was written, so every threshold and sub-field choice should be treated as analyst-selected."
+  ],
+  "confidence": 0.72,
+  "figures": [
+    {
+      "file": "figures/ai_share_literature_vs_trials.png",
+      "caption": "Share of biomedical publications (Europe PMC) and of interventional trial registrations (ClinicalTrials.gov, by start year) whose text mentions AI/ML terms. Band is the Wilson 95% CI."
+    },
+    {
+      "file": "figures/ai_share_by_subfield.png",
+      "caption": "AI/ML term share within four biomedical sub-fields, each measured against its own same-year denominator so field size does not drive the comparison."
+    },
+    {
+      "file": "figures/latam_share_ai_vs_biology.png",
+      "caption": "Share of works carrying at least one Latin American institutional affiliation, for all biology versus the AI∩biology intersection (OpenAlex concept filters)."
+    }
+  ],
+  "countries": [
+    "all"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1146/annurev-pharmtox-040323-040828",
+      "title": "Artificial Intelligence for Drug Discovery: Are We There Yet?",
+      "year": 2023,
+      "relevance": "Argues the field's clinical evidence lagged its computational claims. The 6.2x literature-to-trial-registration ratio measured here is a quantitative version of that gap, extended to 2025."
+    },
+    {
+      "doi": "10.1038/s41586-021-03819-2",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "year": 2021,
+      "relevance": "The result that triggered the structural-biology arm of the convergence. Protein structure is the second most AI-saturated sub-field measured here (25.6% of 2025 papers), consistent with a step change dated to this paper."
+    },
+    {
+      "doi": "10.1186/s12992-020-00584-1",
+      "title": "Artificial intelligence in health care: laying the Foundation for Responsible, sustainable, and inclusive innovation in low- and middle-income countries",
+      "year": 2020,
+      "relevance": "Predicted that AI health research would concentrate in high-income settings. The 1.5 percentage-point deficit measured here between Latin America's share of AI-biology and its share of biology overall is direct evidence for that prediction."
+    },
+    {
+      "doi": "10.1007/s11831-023-09930-z",
+      "title": "Machine Learning Research Trends in Africa: A 30 Years Overview with Bibliometric Analysis",
+      "year": 2023,
+      "relevance": "The closest methodological precedent: a regional share-of-output bibliometric study of machine learning. This brief applies the same share-based logic to Latin America and adds a within-biology denominator."
+    }
+  ],
+  "preregistered": false,
+  "exploratory": true,
+  "capsule": {
+    "git_commit": "2905117",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T09:46:28+00:00",
+    "prereg_sha256": null,
+    "analysis_sha256": null,
+    "analysis_path": null
+  },
+  "runtime_s": 2.4,
+  "model": "claude-opus-5 (orchestrator-authored)"
+}

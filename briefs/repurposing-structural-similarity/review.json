@@ -1,0 +1,110 @@
+{
+  "slug": "repurposing-structural-similarity",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered test was run as specified and does not meet its rule: ROC AUC minus one half is -0.0395 (95% interval [-0.159342, 0.086626]) on 962 approved molecules with 29 recorded positives, so no novel candidate is reported. That interval is not a test of known anti-Chagas drugs. Benznidazole, nifurtimox and the CYP51 azoles are unscored, and 7 of the 29 positives exist only as Potency rows in PubChem cruzain qHTS assays whose descriptions name promiscuous and artifact inhibitors. The Kraus 2009 note then misstates that paper as human–parasite farnesyltransferase similarity and claims the null AUC conflicts with it.",
+  "strengths": [
+    "Decision-rule integrity: hypothesis_supported is false, novel_candidates is empty, and the brief says the target-cluster interval does not lie entirely above zero before listing any high rank.",
+    "Assay semantics match the methods standard: the label does not filter confidence_score, while the single-protein bank requires confidence_score >= 8. The stored histogram {8: 174, 9: 1060} sums to the 1234 qualifying bank rows, so that filter dropped nothing and the brief says so.",
+    "The ranking claim has a constant-score null (AUC 0.5000), a target-cluster percentile bootstrap (326 clusters, seed 20261016, 2000 resamples), and a paired cluster comparison of embedding versus sequence identity (delta -0.0506, 95% interval [-0.230767, 0.116302]).",
+    "Label composition is reported rather than hidden: 16 of 29 positives sit entirely in two documents, 7 are Potency-only, only 4 reach pChEMBL >= 6, and the azole and nitroheterocycle gaps are named. Dropping Potency (+0.0225, [-0.105022, 0.154794], 22 positives) and dropping those two documents (+0.1043, [-0.081203, 0.265311], 13 positives) still include zero.",
+    "replication.json reports no key-finding diffs. Figures show the embedding ROC on the null diagonal, every plotted sensitivity interval crossing zero, and the mean cosine of recorded actives (0.8979) below the unlabelled mean (0.9103)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The 29 positives are the wrong population for the question of recovering known anti-T. cruzi drugs. Of 43 kept rows, 22 are on the organism target CHEMBL368 (assay confidence 1) and 21 are single-protein; 15 of 29 parents are organism-only, 21 of 29 have max pChEMBL < 5.5, and 21 of 29 are a single row. Seven parents are positive only via standard_type Potency in document CHEMBL1201862, assays CHEMBL1613769 and CHEMBL1614195. CHEMBL1613769 is described as a qHTS for promiscuous and specific inhibitors of cruzain without detergent and cites PubChem assay 2249, 'Promiscuous Inhibitors (Artifacts) of Cruzain'. The highest-ranked recorded active is ATORVASTATIN (CHEMBL1487, rank 43, cosine 0.9673), whose only kept row is Potency 5.15 on that no-detergent assay. The colloid sensitivity removes CHEMBL1155470 (cruzain IC50s 'in absence of Triton X-100', 2 parents) and leaves this larger artifact qHTS in the primary label. BENZNIDAZOLE (CHEMBL110, max pChEMBL 10.4) and NIFURTIMOX (CHEMBL290960) have zero human single-protein mechanisms, and 12 phase-4 parents at pChEMBL >= 6 are unscored because their mechanism is a non-human sterol 14-demethylase. The AUC of 0.4605 recovers this ChEMBL slice, not the clinical or CYP51 set. On the same organism target, benznidazole's maximum is EC50 0.04 nM (pChEMBL 10.4, assay CHEMBL4194173), which is not a credible benznidazole potency, and methotrexate's 8.96 comes from assay CHEMBL5738780 described as 'TBD: TBD' (a second row, 110 nM, is a real DHFR-TS assay).",
+      "fix": "Make the primary positive class IC50, Ki or EC50 from assays that are not the no-detergent or artifact cruzain qHTS, and put the current pChEMBL >= 5 Potency-inclusive label in a sensitivity. State in the question sentence that benznidazole, nifurtimox and the fungal-CYP51 azoles are outside the scored set. Flag implausible organism-target pChEMBL extremes before treating the scale as potency. Keep status completed only if that cleaned label still has at least 12 positives; otherwise mark the clinical question inconclusive."
+    },
+    {
+      "severity": "major",
+      "text": "Related work misstates DOI 10.1021/jm801313t and then claims a conflict. The brief says Kraus and colleagues 'modified a human cancer drug for T. cruzi using similarity between the human and parasite farnesyltransferase targets' and that the null AUC 'conflicts with using that kind of human-to-parasite target similarity as a ranking device'. The OpenAlex abstract says tipifarnib, a human protein-farnesyltransferase inhibitor, kills T. cruzi by blocking sterol 14α-demethylase, and that the analogues were made to reduce human PFT affinity while increasing parasite 14DM affinity. Those are different proteins, not orthologous farnesyltransferases, and this brief does not repeat that redesign. The other four papers are Chagas chemotherapy, a CYP51-inhibitor review, a VNI animal study, and Candida CYP51 resistance. Calling the null ROC a conflict with them attaches the result to claims those papers do not make.",
+      "fix": "Rewrite each relevance from the abstract: Kraus is a CYP51-versus-human-PFT selectivity redesign, not an embedding rank, so this result neither repeats it nor refutes it. Use the other four as disease and CYP51 context, and say the brief does not agree, extend, or conflict with a computational claim they do not contain."
+    },
+    {
+      "severity": "major",
+      "text": "The only sensitivity with holds true is not the pre-registered estimand and is not an independent source. 'Europe PMC corroboration of ChEMBL positive labels' reports difference 0.48275862068965514, which is exactly 14/29, with 95% interval [0.256839, 0.695341] on n=58. The two arm rates are not stored. MEDLINE co-mention of the preferred name and 'Trypanosoma cruzi' counts the same papers ChEMBL extracted; it does not show that a Potency row in the cruzain artifact qHTS is a true active, and it does not test ROC AUC minus one half. The results sentence '14 of 15 sensitivities did not place their interval entirely above the null' treats this row as the one success under 'the rule'.",
+      "fix": "Set holds false for any row whose null is not ROC AUC minus one half, or move the co-mention contrast out of sensitivity. Store the positive and negative hit counts. Say explicitly that Europe PMC was not an independent check of the ranking."
+    },
+    {
+      "severity": "minor",
+      "text": "key_findings[2] publishes precision at 10 as 0.0000 with 95% interval [0.000000, 0.258866] from a one-sided Clopper-Pearson bound on 0/10. The pre-registered interval was the target-cluster percentile bootstrap, which the census records as [0, 0] on 2000 resamples, with 0 resamples placing a recorded active in the top 10. The ten places are tied target clusters (three bank proteins, scores 0.9834 to 0.9873), not iid Bernoulli trials, so 0.258866 is not the uncertainty of the rank statistic.",
+      "fix": "Keep the point estimate 0 and the bootstrap width 0 in the key finding. If a binomial upper bound is shown, label it as a bound on ten non-independent slots and do not put it in the ci field the decision reader treats as the cluster interval."
+    },
+    {
+      "severity": "minor",
+      "text": "figures/roc_recovery.png labels the x-axis 'False positive rate among unlabelled drugs'. The method section says the label is positive-unlabelled and that an unlabelled molecule is not a known inactive. LEVOKETOCONAZOLE (CHEMBL295698) is rank 2, unlabelled, cosine 0.9873 to Q7Z1V1, while KETOCONAZOLE (CHEMBL157101, pChEMBL 9.52) is unscored. The axis calls that point a false positive.",
+      "fix": "Label the axis as the rate among unlabelled drugs, matching the positive-unlabelled caveat already in the limitations."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "ROC AUC minus one half is -0.0395 (95% interval [-0.159342, 0.086626]) on 962 molecules, 29 positives, 326 target clusters, and the decision rule is not met.",
+      "verified": true,
+      "note": "0.46047233617917727 - 0.5 = -0.03952766382082273, matching key_findings[0]. The interval contains the estimate. replication.json reports diffs []. Embeddings were not recomputed in this review."
+    },
+    {
+      "claim": "16 of 29 evaluable positives have every kept row inside CHEMBL1201862 and CHEMBL1629460, 7 are Potency-only, and only 4 reach pChEMBL >= 6.",
+      "verified": true,
+      "note": "Counted from label_audit.parents. The 7 Potency-only parents are candesartan cilexetil, olmesartan medoxomil, atorvastatin, trandolapril, hydroxyzine, famotidine and disulfiram, all document CHEMBL1201862. A cache re-read of the 43 kept rows puts those Potency values on assays CHEMBL1613769 and CHEMBL1614195."
+    },
+    {
+      "claim": "Precision at 10 is 0, and the highest-scoring recorded active is atorvastatin at rank 43.",
+      "verified": true,
+      "note": "All ten ranking_head rows have y=0. Atorvastatin's only kept row is cruzain Potency 5.15, confidence 9, on the no-detergent promiscuous-inhibitor qHTS. The published CI is a Clopper-Pearson bound, not the degenerate cluster bootstrap."
+    },
+    {
+      "claim": "Paired embedding AUC minus identity AUC is -0.0506 (95% interval [-0.230767, 0.116302]), with identity AUC 0.5111.",
+      "verified": true,
+      "note": "0.46047233617917727 - 0.511050744724101 = -0.05057840854492373. analysis.py calls ml.compare(y, identity, embedding), and compare defines delta as metric(b) - metric(a)."
+    },
+    {
+      "claim": "Benznidazole and nifurtimox are recorded positives but not evaluable, and 12 potent phase-4 azoles are unscored because the mechanism is a non-human demethylase.",
+      "verified": true,
+      "note": "clinical_drugs shows CHEMBL110 and CHEMBL290960 with evaluable false and n_human_targets 0. potent_coverage.n_unscored_demethylase is 12, matching the named azole list. Nifurtimox CHEMBL1486475 is a separate non-phase-4 record and is correctly not the phase-4 parent."
+    },
+    {
+      "claim": "Kraus et al. 2009 ranked or redesigned a cancer drug using similarity between human and parasite farnesyltransferase, and the null AUC conflicts with that result.",
+      "verified": false,
+      "note": "OpenAlex abstract for 10.1021/jm801313t: tipifarnib kills T. cruzi by blocking sterol 14α-demethylase; analogues were developed to reduce affinity for human protein farnesyltransferase and increase affinity for parasite 14DM. The brief's conflict sentence does not follow from that paper or from this ROC."
+    },
+    {
+      "claim": "Europe PMC co-mention is a second source and the one sensitivity whose interval lies entirely above the null.",
+      "verified": false,
+      "note": "The stored difference equals 14/29 exactly, so the arithmetic is a 14-count gap on two arms of 29, but the rates are not in result.json. holds true uses a co-mention null of 0, not ROC AUC minus one half, and the counts are the same literature ChEMBL curated. The brief itself says the row does not test the ranking."
+    },
+    {
+      "claim": "The non-approved-molecule bank rule removed 0 of 14 proteins, and the confidence >= 8 filter dropped 0 bank rows.",
+      "verified": true,
+      "note": "n_tool_bank_removed is 0 and every bank entry has in_tool_bank true. Confidence counts 174 + 1060 = 1234 = n_qualifying. The row does not test ligand leakage, which the brief now states."
+    }
+  ],
+  "prereg_deviations": [
+    "Precision at 10 was pre-registered as the same target-cluster percentile bootstrap used for the AUC. The published interval is a one-sided Clopper-Pearson bound on 10 slots because that bootstrap had width 0. Both numbers are stored.",
+    "Seven sensitivities are not in planned_sensitivity: document-block bootstrap, drop the two documents that cover the most positives, drop standard_type Potency, drop colloid-titled documents, restrict the bank to proteins with at least two qualifying parents, score non-human sterol 14-demethylase mechanisms, and transfer a label onto an unscored stereoisomer. The primary estimand, seed, and 2000 resamples are unchanged. The additions are labelled as sensitivities.",
+    "The identity baseline is a global alignment on the N-terminal window of 1022 residues for the 58 truncated sequences, not on the full sequence. The brief states this.",
+    "Europe PMC was pre-registered as descriptive triangulation, not a decision rule, but sensitivity[].holds is true because the co-mention difference excludes 0. That is a different null from ROC AUC minus one half."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.3,
+    "reviewer_confidence": 0.35,
+    "note": "The worker's 0.3 matches the hedged claim: the pre-registered interval includes zero, and the number is not evidence that human-target similarity fails on the clinical anti-Chagas set. I am about as confident in that narrow statement. I am not confident in reading AUC 0.4605 as a test of benznidazole, nifurtimox, or the CYP51 azoles, because those molecules are outside the 29 and a quarter of the 29 are artifact-qHTS Potency only."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T053350-review-repurposing-structural-similarity.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "antiparasitic-activity-cliffs",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 1,
+    "calibration": 1
+  },
+  "score": 5,
+  "verdict": "revise",
+  "summary": "The pre-registered contrast is an inconclusive +1.39 percentage points (T. cruzi 15.13% of 4588 similar pairs versus human kinases 13.74% of 63081; 95% CI -2.61 to 5.80), and that arithmetic matches key_findings and the replication. The submitted brief.md is an older draft: it marks promiscuity holds true and Morgan-radius, PAINS, and leave-one-out holds false, and it cites four DOIs that are not in result.json. The same tables show the positive point estimate is an endpoint and modality mixture: the IC50-only margin is -0.86 percentage points, and a post-hoc binding-only interval lies entirely above 0 while the stored prose says the contrast does not support a higher T. cruzi rate.",
+  "strengths": [
+    "The primary estimand follows prereg.json: within (assay_chembl_id, standard_type) groups, equality rows only, Morgan radius 2, Tanimoto >= 0.80, |delta pChEMBL| >= 1.0, pair-weighted rates, assay-clustered percentile bootstrap with 10000 resamples and seed 20261016. 694/4588 minus 8668/63081 equals 1.3854 percentage points, the stored CI is [-2.611422, 5.804446], decision_met is false, and status is inconclusive.",
+    "Identifier handling is explicit. All six kinase targets resolved (n_targets_unresolved 0) as Homo sapiens SINGLE PROTEIN; target_organism was asserted on the parasite pulls; paging gaps are 0; confidence_score was joined and not used as a filter that would delete phenotypic assays (T. cruzi groups by score: 321 at 1, 1 at 8, 61 at 9). The local pair loop and biotech.chem.activity_cliffs agree on CHEMBL1863510 (16 cliffs of 238 similar pairs).",
+    "Figure cliff_rate_by_arm.png shows overlapping assay-clustered intervals for T. cruzi (15.1%) and the kinases (13.7%) and a clearly lower L. donovani rate (5.5%). Figure per_assay_rates.png shows why the unrestricted equal-weight difference of -3.68 percentage points is carried by groups with few similar pairs."
+  ],
+  "issues": [
+    {
+      "severity": "critical",
+      "text": "brief.md does not describe the same run as result.json or the brief that analysis.py render_brief() writes. Line 56 says '6 of 7 sensitivity analyses did not hold. 1 of 7 met the interval rule.' Lines 59-61 mark Morgan radius 3, PAINS, and dominant-group leave-one-out as holds: false; line 64 marks promiscuity holds: true. result.json sets those three rate checks holds true under the pre-registered sign rule (estimates +1.66, +1.87, and +1.21 percentage points) and sets promiscuity holds false; numbers.diagnostics reports n_prereg_rate_sign_holds 3, n_prereg_rate_interval_holds 0, and n_sensitivity_holds 9 of 14. Line 48 says stored identity pairs 'are not limited to the primary threshold'; diagnostics.identity has tcruzi_stored_pairs 507 equal to tcruzi_primary_pairs 507 (kinase 3731 equals 3731). Related work in brief.md cites 10.1002/minf.202400054, 10.1002/cmdc.202200434, 10.1371/journal.pntd.0003878, and 10.1371/journal.pntd.0014648. result.json.related_work, which the citation check verified, lists 10.3390/molecules26164916, 10.60084/hjas.v4i2.462, 10.1021/ci7004093, and 10.1371/journal.pntd.0000740. A re-run into _review keeps the same key_findings and writes the result.json wording, including promiscuity holds false. The headline 1.39 percentage-point interval is the same in both files, so this desynchronisation does not by itself falsify that number.",
+      "fix": "Regenerate brief.md with the same analysis.py command that writes result.json, and do not hand-edit either file afterward. The holds flags, identity-pair sentence, revision checks, and related_work DOIs in the brief must be the ones in result.json."
+    },
+    {
+      "severity": "major",
+      "text": "The pre-registered arms are not a modality-matched comparison, and that mixture is the bulk of the similar-pair denominator. Of 4588 T. cruzi similar pairs, 3965 (86.42%) are assay_type F and 3745 (81.63%) have confidence_score 1 (557 cliffs, 14.87%). Of 63081 kinase similar pairs, 61832 (98.02%) are assay_type B, and 24534 (38.89%) have confidence_score 8. Among confidence_score 8 kinase assays, 878 of 935 (93.90%) have a null assay_organism (22078 of 25106 activity rows). The pre-registered functional-only check reverses the point estimate: T. cruzi 14.27% (566/3965, 264 assays) versus kinase 18.00% (101/561, 29 assays), difference -3.73 percentage points, 95% CI -10.92 to 6.75. Restricting the kinase arm to confidence_score 9 shrinks the difference to +0.34 percentage points (95% CI -4.08 to 4.98). Document CHEMBL1201862 supplies 30594 of 44789 T. cruzi activity rows (68.31%) across 5 assays, including the capped cruzain qHTS sets CHEMBL1613769 (Potency, 27983 molecules cut to 800) and CHEMBL1614195 (1949 cut to 800); after the cap those groups contribute 38 similar pairs and 0 cliffs, so row dominance and pair dominance are different facts. The submitted brief quotes the functional counts and then leaves the 68.31% document share and the null-organism audit out of the Results lead.",
+      "fix": "Lead Results with the assay_type and confidence_score pair shares and with CHEMBL1201862. Keep the pre-registered call inconclusive, and state that the headline interval compares whole-organism functional assays with mostly binding kinase measurements unless a restricted contrast is the one being quoted."
+    },
+    {
+      "severity": "major",
+      "text": "Standard types are separated inside groups and then pooled into one rate, and the published margins do not share the sign of the +1.39 point estimate. T. cruzi similar pairs are IC50 456/3179 (14.34%, 69.29% of pairs), EC50 179/959 (18.67%, 20.90%), Ki 49/221 (22.17%), and Potency 9/220 (4.09%). Kinase similar pairs are IC50 7246/47653 (15.21%, 75.54%), Ki 1285/13619 (9.44%, 21.59%), Kd 39/1016 (3.84%), and EC50 98/793 (12.36%). The IC50-only difference is 14.34 minus 15.21 = -0.86 percentage points. Dropping Ki and Kd from both arms, using only those published counts, leaves 645/4367 (14.77%) versus 7344/48446 (15.16%), difference -0.39 percentage points. The dominant kinase group is itself a smooth Ki set: CHEMBL5731935 has 29 cliffs among 3008 similar pairs (0.96%). Identity-fingerprint pairs are also inside the primary numerator: 94 of 694 T. cruzi cliffs (13.54%) and 662 of 8668 kinase cliffs (7.64%). Removing them leaves +1.21 percentage points (95% CI -2.68 to 5.39), so the decision does not flip, but the primary rate still counts replicate-like identical fingerprints as cliffs. No standard_type-matched interval is reported, so this decomposition is a point-estimate check on the published tables, not a new clustered CI.",
+      "fix": "Add a pre-specified IC50-only (and, separately, Ki-only) arm difference with the same assay-clustered bootstrap, and make the identity-excluded rate the primary numerator or report it beside the primary with equal prominence."
+    },
+    {
+      "severity": "major",
+      "text": "interval_holds is defined so that it is false whenever the primary interval includes 0, even if the sensitivity interval itself excludes 0. side_holds in analysis.py returns false when the primary CI covers 0. The binding-only row therefore says 'This interval lies entirely above 0' and then 'The interval rule is not met, so this contrast does not support a higher T. cruzi rate.' The numbers are T. cruzi binding 128/623 = 20.55% (43 assays) versus kinase binding 8453/61832 = 13.67% (1183 assays), difference +6.87 percentage points, 95% CI 1.53 to 13.30. Figure sensitivity_forest.png colours that row as excluding zero. The row is one of seven contrasts added after review. n_sensitivity_holds is 9/14 on the sign rule, while n_prereg_rate_interval_holds is 0, and there is no multiplicity adjustment. L. donovani versus kinases is -8.26 percentage points (168/3065 = 5.48%; 95% CI -10.82 to -5.71), entirely below 0, so a second kinetoplastid in the same database is smoother than the kinase arm.",
+      "fix": "State the binding-only and L. donovani intervals on their own terms, label both as exploratory relative to the pre-registered mixed-arm estimand, and apply a multiplicity correction if several post-hoc slices are used to claim that a sub-population differs. Do not let a primary interval that includes 0 force every other excluding interval to read as non-supportive."
+    },
+    {
+      "severity": "minor",
+      "text": "capability_gaps says there is no PubChem BioAssay client. lib/bio/pubchem.py defines PubChem, and the two capped T. cruzi groups are PubChem qHTS cruzain assays deposited under CHEMBL1201862. The verified Guha and Van Drie paper (10.1021/ci7004093) is the SALI definition behind the reported median 8.75 (95% CI 8.31 to 9.29, n = 600), but the relevance string only says the paper does not report this contrast. Figure threshold_sweep.png draws a continuous band through three discrete Tanimoto cuts and extends the axis to 0.95, where no estimate is computed.",
+      "fix": "Either run a stated PubChem check or name the client as unused. Point the SALI citation at the median that was computed. Draw the threshold intervals as error bars at 0.70, 0.80, and 0.85."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "T. cruzi minus kinase cliff-rate difference is +1.39 percentage points (95% CI -2.61 to 5.80); the decision rule is not met.",
+      "verified": true,
+      "note": "694/4588 - 8668/63081 = 1.3853536616896172. key_findings[0] CI is [-2.611422, 5.804446]. replication.json reports ok true and diffs empty."
+    },
+    {
+      "claim": "T. cruzi pooled cliff rate is 15.13% (4588 similar pairs, 694 cliffs) and the kinase rate is 13.74% (63081 pairs, 8668 cliffs).",
+      "verified": true,
+      "note": "Both ratios match key_findings[1] and [2]. Figure cliff_rate_by_arm.png labels 15.1% and 13.7% with overlapping intervals."
+    },
+    {
+      "claim": "L. donovani cliff rate is 5.48%, and the difference versus kinases is -8.26 percentage points (95% CI -10.82 to -5.71).",
+      "verified": true,
+      "note": "168/3065 = 5.481239804241436. The sensitivity estimate is -8.259823273388914 with ci_high -5.712145303354637."
+    },
+    {
+      "claim": "Brief sensitivity summary: 6 of 7 analyses did not hold, 1 of 7 met the interval rule, and promiscuity holds true.",
+      "verified": false,
+      "note": "result.json promiscuity holds is false. Fingerprint, PAINS, and dominant-group holds are true. diagnostics.n_prereg_rate_interval_holds is 0. The _review brief matches result.json rather than the submitted brief.md."
+    },
+    {
+      "claim": "Stored identity-pair counts are not limited to the primary Tanimoto threshold.",
+      "verified": false,
+      "note": "diagnostics.identity tcruzi_counts_match and kinase_counts_match are true (507 and 3731). Identity cliffs are 94/694 of the T. cruzi primary numerator."
+    },
+    {
+      "claim": "Binding-only difference +6.87 percentage points (95% CI 1.53 to 13.30) does not support a higher T. cruzi rate.",
+      "verified": false,
+      "note": "128/623 - 8453/61832 = 6.8748 percentage points, and the stored CI [1.532167, 13.303968] lies entirely above 0. The denial comes from side_holds requiring the primary CI to exclude 0."
+    },
+    {
+      "claim": "Unweighted per-group difference is -3.68 percentage points (95% CI -6.02 to -1.27).",
+      "verified": true,
+      "note": "numbers.unweighted_diff is -3.677569528264149 with CI [-6.020438, -1.265570]. At a floor of 10 similar pairs the unweighted difference is -0.33 (95% CI -3.02 to 2.52). The submitted brief quotes the unrestricted interval and omits that floor."
+    },
+    {
+      "claim": "IC50-only margins have the same sign as the pooled +1.39 point estimate.",
+      "verified": false,
+      "note": "From data.arms standard_types: 456/3179 = 14.34% versus 7246/47653 = 15.21%, difference -0.86 percentage points. No clustered CI for this slice is in result.json."
+    }
+  ],
+  "prereg_deviations": [
+    "Seven result.json contrasts are marked added after review and are absent from planned_sensitivity: identity pairs removed, kinase confidence_score 9, both arms at confidence_score 9, binding assays only, equal-weight means at floors of 10 and 20 similar pairs, and subsampled T. cruzi groups removed.",
+    "prereg.json defines sensitivity holds as an unchanged sign of the arm difference. result.json follows that sign rule. The submitted brief.md instead treats holds as an interval that excludes 0, and it records promiscuity as holds true while result.json records holds false.",
+    "analysis.py side_holds (stored as interval_holds) is false for every contrast in this run because the primary CI includes 0, including the binding-only contrast whose own CI is entirely above 0. That extra requirement is not in the pre-registered decision rule.",
+    "data_plan and capability_gaps say no second bioactivity database is wrapped in lib/. PubChem is implemented in lib/bio/pubchem.py and was not used to triangulate the cliff rate."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.42,
+    "reviewer_confidence": 0.48,
+    "note": "0.42 matches an inconclusive primary interval and is not an equivalence claim. Reviewer confidence that the pre-registered difference is +1.39 percentage points with a CI covering 0 is higher than 0.48; 0.48 is confidence that this interval answers the scientific comparison of antiparasitic series with commercial kinase chemistry, after the modality split, the IC50 sign flip in the published margins, and a brief that contradicts result.json."
+  },
+  "reproducible": false,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T095334-review-antiparasitic-activity-cliffs.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

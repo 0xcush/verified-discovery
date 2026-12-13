@@ -1,0 +1,115 @@
+{
+  "slug": "giant-african-snail-spread",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The extract is a reproducible exploratory GBIF chronology: the Unix-epoch row is out, the OLS slope on the remaining georeferenced staircase is 269.5 km/yr (dataset-cluster interval 136.5 to 283.1; n=5118), and dropping iNaturalist correctly fails as a regional front. That lead line is fit through a series that moves only from 6508.7 km in 2019 to 6509.7 km in 2025, and two robustness results marked as holding do not survive the records that actually set the steps. The Colombia contemporaneous pass (lag 0) and the Argentina 2010 anchor are weaker than the sensitivity table states.",
+  "strengths": [
+    "Taxon handling is explicit and checked against the cache: backbone usageKey 8790531, synonym 10928934, and 5 Cuban Achatina fasciata rows inside that key removed by the fulica name rule. The single bbox outlier (latitude 60.416, GBIF 4979136938, COUNTRY_COORDINATE_MISMATCH) is excluded.",
+    "GBIF 5292868390 is correctly treated as a Unix-epoch upload (verbatimEventDate Wed Dec 31 1969 19:00:00 GMT -0500, photo 1970-01-01T00:00:00Z, dateIdentified 2025-08-20) and is out of the chronology. Colombia's first remaining name-matched year is the 2010 Putumayo preserved specimen (GBIF 4979117342).",
+    "Record bias is measured. iNaturalist is 6281/6498 (0.9666). The non-iNaturalist envelope is 140 points in BR, CO and EC, slope 190.9 km/yr, and the regional-front sensitivity holds false. The preserved-specimen fold is 0.62 (country interval 0.2 to 4.76, late numerator 3), so the 6.84 all-bases fold is not read as a population increase.",
+    "Recomputed from the cached occurrences: OLS slope 269.49 km/yr, 2025 maximum 6509.7 km, Theil-Sen 193.5 km/yr, Brazil-only slope 108.9 km/yr, fitted 2025 value 7441.6 km (931.9 km above the data). Replication reports empty diffs."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The leave-one-record sensitivity is marked holds true at a width of 4.6 km/yr (269.5 to 274.1), against a dataset-cluster half-width of 73.3. The record it drops as farthest is GBIF 5291867586 (Ciudad de la Habana, eventDate 2025-08-08). Removing it changes the 2025 maximum from 6509.7 km to 6509.5 km. Seventeen envelope points lie within 2 km of that maximum, so one deletion cannot move the outer front. The 2008 step is similarly paired: Santa Elena, Ecuador, GBIF 2447933554 at 4411.3 km, and Nueva Esparta, Venezuela, GBIF 4039139004 at 4326.0 km. Dropping every Ecuador 2008 point leaves slope 270.3 km/yr. The check cannot fail on this staircase, and it is the check the brief uses to say single records are unimportant.",
+      "fix": "Replace leave-one-record with leave-one-step: drop all points that set each long step (2008 Ecuador and Venezuela, 2016 La Altagracia, 2019 Havana) and report the slope after each deletion. Keep holds false unless those deletions leave the slope inside a pre-stated band that is tighter than the cluster interval."
+    },
+    {
+      "severity": "major",
+      "text": "The lead number is an OLS fit to a cumulative maximum that is a four-step staircase and then a plateau: 6508.7 km in 2019 and 6509.7 km in 2025 (+1.0 km over 6 years). The line at 2025 is 7441.6 km, 931.9 km above the observed maximum (R2 0.76). Theil-Sen on the same 21 years is 193.5 km/yr (year-unit interval 134.7 to 338.6). The dataset-cluster interval 136.5 to 283.1 places 269.5 only 13.6 km/yr below its upper end, which is what resampling a maximum does when a replicate cannot create a farther coordinate. The year-unit interval resamples those 21 cumulative values as exchangeable years. Requiring at least 3 georeferenced records in a country-year moves the slope to 194.0 km/yr (relative change 0.28) and is still marked holds true because 194.0 sits inside 136.5 to 283.1.",
+      "fix": "Lead with the dated steps and the Theil-Sen slope. If OLS stays, state the 931.9 km overshoot beside 269.5 in the key finding, and define holds by a relative-change limit (the 0.28 move should fail the same rule used for the 0.15 partial-year cut). Describe the cluster interval as a lower tail from dropping datasets, with a one-sided reading, consistent with the one-sided lower bound already used for the 6509.7 km maximum (4008.2 km)."
+    },
+    {
+      "severity": "major",
+      "text": "Contemporaneous literature agreement is 2 of 3 and Colombia is the clean pass (lag 0). The De La Ossa-Lacayo abstract says the first national alert was Corpoamazonia in August 2010, lists Putumayo among departments reported in 2011, and is itself a Sincelejo (Sucre) record published in 2012. In this extract, 2011 Colombia is one Guainía record and Sucre first appears in 2018. The GBIF year 2010 is a Putumayo preserved lot (GBIF 4979117342, eventDate 2010-09-01, locality 'Diversos sitios casco urbano'), which the abstract does not identify as the Sincelejo detection. Ecuador's pass is 'hace 10 años' in a 2019 home-range paper, coded as 2009. Cuba's 2014 paper, whose abstract says 'This is the first record of A. fulica in Cuba', is binned as a publication year and left out of the 2-of-3 denominator (GBIF year 2019, establishment year 2023).",
+      "fix": "Score Colombia against the abstract's full chronology (2010 alert, 2011 department list, 2012 Sucre), and report the GBIF year for Sucre (2018) next to the paper. Put the Cuba first-record paper in the contemporaneous denominator or show the 2-of-4 count beside 2-of-3. Keep the overall holds false."
+    },
+    {
+      "severity": "major",
+      "text": "The Argentina stated year 2010 is taken from DOI 10.5281/zenodo.18192973. The cached OpenAlex abstract begins '(Uploaded by Plazi for the IPBES Invasive Alien Species Assessment)' and the landing page is a SEDICI PDF, with OpenAlex publication_year 2013. The peer-reviewed first-record paper (DOI 10.4003/006.029.0205, American Malacological Bulletin, 2011) says the snail is 'reported for the first time in Argentina, in Puerto Iguazú' and does not contain the year 2010; that paper is excluded from the pass count as a publication-year anchor (lag 8). Thiengo and colleagues (DOI 10.1007/s10530-006-9069-6), the regional spread synthesis, has an empty abstract and contributes no state-year comparison.",
+      "fix": "Cite the 2011 journal article as the Argentina detection anchor and quote only a year that appears in that paper or its deposited PDF. Label the Zenodo DOI as a Plazi/IPBES treatment. If Thiengo's PDF is unavailable, say the main Brazilian chronology was not compared, and keep confidence capped for that gap."
+    },
+    {
+      "severity": "minor",
+      "text": "The 2005 centroid (latitude -23.827, longitude -46.405) is the mean of two iNaturalist photographs: GBIF 3802316973, Rio de Janeiro, uncertainty 75 m, photo 2005-06-23T16:57:00Z, identified 2022-05-25; and GBIF 5230673623, São Paulo, uncertainty 23670 m, photo timestamp offset -07:00, identified 2025-07-12. Sixty-five of 83 pre-2015 envelope points are iNaturalist. The limitations say the iNaturalist network matters after 2015. The earliest preserved georeferenced point is the 2006 Museu Nacional lot at Bicas, Minas Gerais (GBIF 1435835120, identified 2009-09-30). The 2008 Santa Elena point that sits on the 4411.3 km step (GBIF 2447933554) has verbatimEventDate '2008/04/21 9:42 AM HST'. The 2016 La Altagracia point (GBIF 3456534798, 5297.4 km) has coordinateUncertaintyInMeters 9125 and a +0300 verbatim timezone.",
+      "fix": "State that both origin rows are iNaturalist, with identification years 2022 and 2025, and flag the São Paulo uncertainty and the -07:00 photo offset next to the centroid. Note the HST and +0300 timestamps on the 2008 and 2016 step-setting rows as unresolved EXIF timezone clashes."
+    },
+    {
+      "severity": "minor",
+      "text": "The median lag of 3.0 years is the median of lags 3, 0, -1, 5 and 9, mixing two publication-year proxies with three detection anchors. Key finding n=5118 is the point count on a regression of 21 yearly maxima and a bootstrap of 13 datasets. Wilson intervals on 11/13 countries and on 6281/6498 are intervals for complete enumerations of this extract. The first-year figure draws a line from Colombia 2010 to 2016 and from the Dominican Republic 2016 to 2024; Colombia already has records in 2011, 2014 and 2015, so the segment is the wait until three records in one calendar year.",
+      "fix": "Report the median only over stated detection years, and give the OLS finding an n of 21 years (and 13 datasets for the interval). Caption the first-year segments as time-to-three-records so they are not read as empty gaps."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "OLS slope of the cumulative maximum after the epoch exclusion is 269.5 km/yr, with dataset-cluster interval 136.5 to 283.1.",
+      "verified": true,
+      "note": "Recomputed from cached occurrences as 269.49 km/yr on 5118 points, origin 2005, 2025 maximum 6509.7 km. The interval is the published dataset bootstrap; its upper end is only 13.6 km/yr above the estimate."
+    },
+    {
+      "claim": "From 2019 to 2025 the cumulative maximum changes from 6508.7 km to 6509.7 km, and the linear summary at 2025 is 7441.6 km (931.9 km above the data).",
+      "verified": true,
+      "note": "2019 Havana step and the 2025 argmax match the cache. Haversine from the stated centroid to the 2019 coordinates is 6508.7 km."
+    },
+    {
+      "claim": "Theil-Sen slope of the same series is 193.5 km/yr.",
+      "verified": true,
+      "note": "theil_sen on the 21 yearly cumulative maxima returns 193.5."
+    },
+    {
+      "claim": "Excluding iNaturalist leaves 140 georeferenced points in BR, CO and EC and slope 190.9 km/yr; the regional outer front does not hold.",
+      "verified": true,
+      "note": "Recomputed: slope 190.9, origin 2006, 2025 distance 4880.5 km, 12 datasets, countries BR, CO, EC."
+    },
+    {
+      "claim": "Leave-one-record slopes from 269.5 to 274.1 km/yr show the envelope rate is stable to single records.",
+      "verified": false,
+      "note": "The farthest deletion (GBIF 5291867586) moves the endpoint from 6509.7 to 6509.5 km. Seventeen points are within 2 km of the maximum. Dropping the 2008 Ecuador step-setter leaves the slope at 270.3 because Venezuela 2008 is already at 4326.0 km."
+    },
+    {
+      "claim": "Colombia's GBIF year 2010 matches the 2010 alert (lag 0) and is a contemporaneous pass.",
+      "verified": false,
+      "note": "The abstract's 2010 phrase is the August Corpoamazonia alert; Putumayo is listed with 2011 departmental reports; the paper records Sincelejo. GBIF has one Guainía record in 2011 and Sucre only in 2018. The 2010 row is Putumayo GBIF 4979117342."
+    },
+    {
+      "claim": "GBIF 5292868390 is a 1969 Colombian detection.",
+      "verified": false,
+      "note": "Verbatim event date is the Unix epoch in UTC-5, photo timestamp 1970-01-01T00:00:00Z, identification 2025-08-20. The brief excludes it. The exclusion matches the cache."
+    },
+    {
+      "claim": "Five Achatina fasciata records sit under taxonKey 8790531 and are removed by the name rule; iNaturalist is 0.9666 of 6498 scoped records.",
+      "verified": true,
+      "note": "Cache names: 5 Achatina fasciata (Cuba) and 6281 rows in dataset 50c9509d-22c7-4a22-a47d-8c48425ef4a7."
+    }
+  ],
+  "prereg_deviations": [
+    "No prereg.json. The brief sets exploratory true and preregistered false and does not backfill a registration. That matches the exploratory track, and every threshold was chosen on this extract.",
+    "task.md asked for an implied regional spread rate in km/yr. The published question is the OLS slope of a GBIF cumulative maximum. That estimand was fixed after seeing the staircase, the epoch row, and the iNaturalist share.",
+    "Analyst-chosen knobs: establishment at 3 records, an isolated first year as one record and a gap of at least 10 years, a long step at 200 km, uncertainty screens at 100000, 25000 and 10000 m, Galápagos longitude -85, and a literature window of 2 years.",
+    "Holds is not one rule. The ≥3-record slope of 194.0 km/yr (relative change 0.28) holds because it sits inside the cluster interval; the partial-year cut uses relative change 0.15; Theil-Sen and the fold hold when an interval lies above 0 or 1.",
+    "Literature kinds (stated year, publication year, decade, years-before-publication) were assigned after the abstracts were read. That assignment keeps the 2014 Cuba first-record paper out of the 2-of-3 pass count."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.45,
+    "reviewer_confidence": 0.34,
+    "note": "0.45 matches a descriptive reading of this GBIF extract, with the biological-speed reading already withdrawn. 0.34 is for using 269.5 km/yr as the summary of the series: Theil-Sen on the same years is 193.5, the series is flat after 2019 (+1.0 km), and the Caribbean and southern-cone steps are absent once iNaturalist is removed (140 points, slope 190.9, BR/CO/EC only)."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T134510-review-giant-african-snail-spread.log",
+  "citations": {
+    "n": 8,
+    "n_verified": 8,
+    "unverified": []
+  },
+  "prereg_present": false,
+  "validator_errors": []
+}

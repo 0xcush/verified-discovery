@@ -1,0 +1,762 @@
+{
+  "slug": "chagas-trial-drought",
+  "question": "How many interventional trials registered on ClinicalTrials.gov target Chagas disease compared with diseases of similar global DALY burden, per unit of burden, and has the Chagas registration rate risen, fallen or stayed flat across 2005\u20132025?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Chagas disease attracts about one sixth of the interventional trial registrations per unit of global burden that the pooled burden-matched comparator set attracts (18 WHO GHE causes whose 2012 global DALYs are within a factor of 3 of Chagas)",
+      "value": 0.1712,
+      "unit": "rate ratio (trials per DALY, Chagas / pooled comparators)",
+      "ci": [
+        0.127,
+        0.2258
+      ],
+      "n": 10249,
+      "method": "exact conditional-binomial (Poisson) rate ratio; 95% Clopper\u2013Pearson interval",
+      "effect_size": "Chagas 9.48 vs pooled comparators 55.36 trials per 100,000 DALYs (50 vs 10199 registrations)"
+    },
+    {
+      "claim": "That pooled deficit does NOT survive treating the comparator disease as the resampling unit: against the median burden-matched disease the Chagas rate ratio is lower but its 95% interval includes 1, so the pre-registered conjunctive decision rule for the pipeline-gap hypothesis is not met",
+      "value": 0.4417,
+      "unit": "rate ratio (Chagas / comparator median)",
+      "ci": [
+        0.1094,
+        1.0148
+      ],
+      "n": 18,
+      "method": "cluster bootstrap resampling the 18 comparator diseases, 4000 draws, seed 20261016",
+      "effect_size": "6 of 18 comparators have a lower trials-per-DALY rate than Chagas, which ranks 7 of 19 from the bottom"
+    },
+    {
+      "claim": "The burden-matched set is not a single population: trial intensity per DALY spans more than two orders of magnitude at essentially equal burden, separating commercially addressable chronic conditions from poverty-associated infections, and Chagas sits in the lower mode",
+      "value": 336.2,
+      "unit": "ratio of highest to lowest trials-per-DALY rate within the burden-matched set",
+      "n": 19,
+      "method": "descriptive spread of the per-disease rates (exploratory, not pre-registered)",
+      "effect_size": "highest Multiple sclerosis 198.5 vs lowest Ascariasis 0.59 per 100,000 DALYs; the 6 causes below Chagas are Ascariasis, Trypanosomiasis (African), Trichuriasis, Onchocerciasis, Chlamydia, Trachoma"
+    },
+    {
+      "claim": "Chagas interventional registrations show no detectable growth across the primary 2008\u20132025 window (Theil\u2013Sen slope of annual registrations by study start year)",
+      "value": -0.0,
+      "unit": "registrations per year per year",
+      "ci": [
+        -0.2,
+        0.2
+      ],
+      "n": 50,
+      "method": "Theil\u2013Sen on 18 annual counts; 95% moving-block bootstrap (L=3, 4000 draws, seed 20261016)",
+      "effect_size": "50 Chagas interventional registrations with start year 2008\u20132025, median 3.0 per year"
+    },
+    {
+      "claim": "Normalised for platform-wide registration volume, the Chagas share of all interventional registrations also shows no growth",
+      "value": -0.896,
+      "unit": "Chagas trials per 100,000 interventional registrations, change per year",
+      "ci": [
+        -1.4542,
+        1.4187
+      ],
+      "n": 379322,
+      "method": "Theil\u2013Sen on the annual normalised share; 95% moving-block bootstrap",
+      "effect_size": "share was 8.4 per 100,000 registrations in 2008 and 9.7 in 2025, peaking at 39.9; the slope interval spans zero, so neither growth nor decline is established"
+    },
+    {
+      "claim": "Triangulation: Chagas ranks higher on publications per unit burden than on trials per unit burden among the same 19 causes, so the gap is specific to the clinical pipeline rather than to research attention overall",
+      "value": 7,
+      "unit": "rank out of 19 by trials per 100k DALYs (1 = lowest)",
+      "n": 19,
+      "method": "Europe PMC MEDLINE hit counts 2008\u20132025 per 100,000 DALYs, ranked against trial rate",
+      "effect_size": "trials-per-DALY rank 7/19 vs publications-per-DALY rank 12/19; trials per publication rank 3/19"
+    },
+    {
+      "claim": "Chagas interventional registrations 2008\u20132025 with at least one site in each endemic country in scope",
+      "value": 53,
+      "unit": "country-trial pairs (a multi-country trial counts once per country)",
+      "n": 50,
+      "method": "ClinicalTrials.gov query.locn per country",
+      "effect_size": "BR 22; AR 15; CO 8; BO 7; MX 1; PY 0"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ClinicalTrials.gov API v2 \u2014 per-disease interventional counts",
+        "query": "query.cond=<19 condition terms>, filter.advanced='AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[2008-01-01,2025-12-31]'",
+        "n_records": 10249,
+        "retrieved_at": "2026-10-16T17:39:16+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov API v2 \u2014 Chagas annual series",
+        "query": "query.cond='Chagas Disease', filter.advanced=AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[y-01-01,y-12-31], y=2005..2025",
+        "n_records": 53,
+        "retrieved_at": "2026-10-16T17:39:16+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov API v2 \u2014 platform denominator (all interventional, by start year)",
+        "query": "filter.advanced=AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[y-01-01,y-12-31], y=2005..2025",
+        "n_records": 406772,
+        "retrieved_at": "2026-10-16T17:39:16+00:00"
+      },
+      {
+        "name": "WHO Global Health Observatory \u2014 GHE_DALYNUM",
+        "query": "GHE_DALYNUM?$filter=SpatialDim eq 'GLOBAL' (SEX_BTSX, AGEGROUP_AGEAll, years 2000 & 2012)",
+        "n_records": 158,
+        "retrieved_at": "2026-10-16T17:39:16+00:00"
+      },
+      {
+        "name": "Europe PMC REST search \u2014 publication counts",
+        "query": "'<disease terms> AND (SRC:MED) AND (FIRST_PDATE:[2008-01-01 TO 2025-12-31])'",
+        "n_records": 1276440,
+        "retrieved_at": "2026-10-16T17:39:16+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov API v2 \u2014 Chagas by country",
+        "query": "query.cond='Chagas Disease', query.locn=<AR,BO,BR,CO,MX,PY>",
+        "n_records": 53,
+        "retrieved_at": "2026-10-16T17:39:16+00:00"
+      }
+    ],
+    "n_records_analysed": 10249,
+    "datasets": [
+      {
+        "key": "clinicaltrials_v2",
+        "title": "ClinicalTrials.gov study registry, API v2",
+        "url": "https://clinicaltrials.gov/api/v2",
+        "version": "live snapshot 2026-10-16",
+        "n_records": 10249
+      },
+      {
+        "key": "who_ghe",
+        "title": "WHO Global Health Estimates \u2014 DALYs by cause (GHO OData indicator GHE_DALYNUM)",
+        "url": "https://ghoapi.azureedge.net/api/GHE_DALYNUM",
+        "version": "GHE release with 2000 and 2012 estimate years",
+        "n_records": 158
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC REST search (MEDLINE subset, SRC:MED)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "version": "live snapshot 2026-10-16",
+        "n_records": 1276440
+      },
+      {
+        "key": "openalex",
+        "title": "OpenAlex works (related-work discovery and DOI verification)",
+        "url": "https://api.openalex.org",
+        "version": "live snapshot 2026-10-16",
+        "n_records": 6
+      }
+    ],
+    "provenance": {
+      "clinicaltrials": {
+        "base": "https://clinicaltrials.gov/api/v2",
+        "n_calls_live": 0,
+        "n_calls_cached": 86,
+        "n_urls": 86,
+        "first_retrieved": "2026-10-16T17:10:13+00:00",
+        "last_retrieved": "2026-10-16T17:17:36+00:00",
+        "sample_urls": [
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2008-01-01%2C2025-12-31%5D&pageSize=1&query.cond=Chagas+Disease",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2008-01-01%2C2025-12-31%5D&pageSize=1&query.cond=Urolithiasis",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2008-01-01%2C2025-12-31%5D&pageSize=1&query.cond=Vitamin+A+Deficiency",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2008-01-01%2C2025-12-31%5D&pageSize=1&query.cond=Dengue",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2008-01-01%2C2025-12-31%5D&pageSize=1&query.cond=Infertility"
+        ]
+      },
+      "who_gho": {
+        "base": "https://ghoapi.azureedge.net/api",
+        "n_calls_live": 0,
+        "n_calls_cached": 2,
+        "n_urls": 2,
+        "first_retrieved": "2026-10-16T17:10:22+00:00",
+        "last_retrieved": "2026-10-16T17:10:31+00:00",
+        "sample_urls": [
+          "https://ghoapi.azureedge.net/api/DIMENSION/GHECAUSES/DimensionValues",
+          "https://ghoapi.azureedge.net/api/GHE_DALYNUM?%24filter=SpatialDim+eq+%27GLOBAL%27"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 19,
+        "n_urls": 19,
+        "first_retrieved": "2026-10-16T17:17:20+00:00",
+        "last_retrieved": "2026-10-16T17:17:32+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22Chagas+disease%22+OR+%22Trypanosoma+cruzi%22%29+AND+%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2008-01-01+TO+2025-12-31%5D%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28urolithiasis+OR+%22kidney+stones%22%29+AND+%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2008-01-01+TO+2025-12-31%5D%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22vitamin+A+deficiency%22%29+AND+%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2008-01-01+TO+2025-12-31%5D%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28dengue%29+AND+%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2008-01-01+TO+2025-12-31%5D%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28infertility%29+AND+%28SRC%3AMED%29+AND+%28FIRST_PDATE%3A%5B2008-01-01+TO+2025-12-31%5D%29"
+        ]
+      }
+    },
+    "per_disease": {
+      "Chagas disease": {
+        "ghe_code": "GHE024",
+        "daly_2012": 527660.0,
+        "daly_2000": 527809.0,
+        "trials_2008_2025": 50,
+        "trials_all_years": 58,
+        "trials_per_100k_daly": 9.4758,
+        "trials_per_100k_daly_ci": [
+          7.0331,
+          12.4927
+        ],
+        "epmc_pubs_2008_2025": 29545,
+        "pubs_per_100k_daly": 5599.25
+      },
+      "Urolithiasis": {
+        "ghe_code": "GHE129",
+        "daly_2012": 1578548.0,
+        "daly_2000": 1578561.0,
+        "trials_2008_2025": 620,
+        "trials_all_years": 757,
+        "trials_per_100k_daly": 39.2766,
+        "trials_per_100k_daly_ci": [
+          36.2454,
+          42.4936
+        ],
+        "epmc_pubs_2008_2025": 40635,
+        "pubs_per_100k_daly": 2574.201
+      },
+      "Vitamin A deficiency": {
+        "ghe_code": "GHE057",
+        "daly_2012": 1536520.0,
+        "daly_2000": 1472524.0,
+        "trials_2008_2025": 352,
+        "trials_all_years": 405,
+        "trials_per_100k_daly": 22.9089,
+        "trials_per_100k_daly_ci": [
+          20.5779,
+          25.4316
+        ],
+        "epmc_pubs_2008_2025": 84549,
+        "pubs_per_100k_daly": 5502.629
+      },
+      "Dengue": {
+        "ghe_code": "GHE030",
+        "daly_2012": 1444767.0,
+        "daly_2000": 1444782.0,
+        "trials_2008_2025": 192,
+        "trials_all_years": 229,
+        "trials_per_100k_daly": 13.2893,
+        "trials_per_100k_daly_ci": [
+          11.476,
+          15.3079
+        ],
+        "epmc_pubs_2008_2025": 78260,
+        "pubs_per_100k_daly": 5416.79
+      },
+      "Infertility": {
+        "ghe_code": "GHE131",
+        "daly_2012": 1439561.0,
+        "daly_2000": 1219562.0,
+        "trials_2008_2025": 1973,
+        "trials_all_years": 2256,
+        "trials_per_100k_daly": 137.0557,
+        "trials_per_100k_daly_ci": [
+          131.0742,
+          143.2398
+        ],
+        "epmc_pubs_2008_2025": 162120,
+        "pubs_per_100k_daly": 11261.767
+      },
+      "Macular degeneration": {
+        "ghe_code": "GHE106",
+        "daly_2012": 1430038.0,
+        "daly_2000": 1029348.0,
+        "trials_2008_2025": 1216,
+        "trials_all_years": 1580,
+        "trials_per_100k_daly": 85.0327,
+        "trials_per_100k_daly_ci": [
+          80.3199,
+          89.9498
+        ],
+        "epmc_pubs_2008_2025": 69275,
+        "pubs_per_100k_daly": 4844.277
+      },
+      "Chlamydia": {
+        "ghe_code": "GHE006",
+        "daly_2012": 1429973.0,
+        "daly_2000": 1287026.0,
+        "trials_2008_2025": 133,
+        "trials_all_years": 194,
+        "trials_per_100k_daly": 9.3009,
+        "trials_per_100k_daly_ci": [
+          7.7874,
+          11.0226
+        ],
+        "epmc_pubs_2008_2025": 68711,
+        "pubs_per_100k_daly": 4805.056
+      },
+      "Ascariasis": {
+        "ghe_code": "GHE034",
+        "daly_2012": 1355057.0,
+        "daly_2000": 2101112.0,
+        "trials_2008_2025": 8,
+        "trials_all_years": 12,
+        "trials_per_100k_daly": 0.5904,
+        "trials_per_100k_daly_ci": [
+          0.2549,
+          1.1633
+        ],
+        "epmc_pubs_2008_2025": 8960,
+        "pubs_per_100k_daly": 661.227
+      },
+      "Acute hepatitis C": {
+        "ghe_code": "GHE020",
+        "daly_2012": 1269760.0,
+        "daly_2000": 1269774.0,
+        "trials_2008_2025": 1453,
+        "trials_all_years": 1892,
+        "trials_per_100k_daly": 114.4311,
+        "trials_per_100k_daly_ci": [
+          108.6222,
+          120.4699
+        ],
+        "epmc_pubs_2008_2025": 202495,
+        "pubs_per_100k_daly": 15947.502
+      },
+      "Trypanosomiasis (African)": {
+        "ghe_code": "GHE023",
+        "daly_2012": 1264174.0,
+        "daly_2000": 3740763.0,
+        "trials_2008_2025": 23,
+        "trials_all_years": 28,
+        "trials_per_100k_daly": 1.8194,
+        "trials_per_100k_daly_ci": [
+          1.1533,
+          2.7299
+        ],
+        "epmc_pubs_2008_2025": 10188,
+        "pubs_per_100k_daly": 805.902
+      },
+      "Glaucoma": {
+        "ghe_code": "GHE103",
+        "daly_2012": 1263498.0,
+        "daly_2000": 863500.0,
+        "trials_2008_2025": 1318,
+        "trials_all_years": 1660,
+        "trials_per_100k_daly": 104.3136,
+        "trials_per_100k_daly_ci": [
+          98.7573,
+          110.101
+        ],
+        "epmc_pubs_2008_2025": 119220,
+        "pubs_per_100k_daly": 9435.709
+      },
+      "Multiple sclerosis": {
+        "ghe_code": "GHE098",
+        "daly_2012": 1165449.0,
+        "daly_2000": 1165457.0,
+        "trials_2008_2025": 2313,
+        "trials_all_years": 2785,
+        "trials_per_100k_daly": 198.4643,
+        "trials_per_100k_daly_ci": [
+          190.4578,
+          206.7208
+        ],
+        "epmc_pubs_2008_2025": 209329,
+        "pubs_per_100k_daly": 17961.232
+      },
+      "Trichuriasis": {
+        "ghe_code": "GHE035",
+        "daly_2012": 665563.0,
+        "daly_2000": 698627.0,
+        "trials_2008_2025": 26,
+        "trials_all_years": 31,
+        "trials_per_100k_daly": 3.9065,
+        "trials_per_100k_daly_ci": [
+          2.5518,
+          5.7239
+        ],
+        "epmc_pubs_2008_2025": 5568,
+        "pubs_per_100k_daly": 836.585
+      },
+      "Cleft lip and cleft palate": {
+        "ghe_code": "GHE142",
+        "daly_2012": 656927.0,
+        "daly_2000": 804322.0,
+        "trials_2008_2025": 177,
+        "trials_all_years": 203,
+        "trials_per_100k_daly": 26.9436,
+        "trials_per_100k_daly_ci": [
+          23.1204,
+          31.2185
+        ],
+        "epmc_pubs_2008_2025": 40420,
+        "pubs_per_100k_daly": 6152.891
+      },
+      "Onchocerciasis": {
+        "ghe_code": "GHE028",
+        "daly_2012": 598270.0,
+        "daly_2000": 590098.0,
+        "trials_2008_2025": 28,
+        "trials_all_years": 32,
+        "trials_per_100k_daly": 4.6802,
+        "trials_per_100k_daly_ci": [
+          3.1099,
+          6.7641
+        ],
+        "epmc_pubs_2008_2025": 5964,
+        "pubs_per_100k_daly": 996.874
+      },
+      "Gonorrhoea": {
+        "ghe_code": "GHE007",
+        "daly_2012": 545145.0,
+        "daly_2000": 476590.0,
+        "trials_2008_2025": 109,
+        "trials_all_years": 138,
+        "trials_per_100k_daly": 19.9947,
+        "trials_per_100k_daly_ci": [
+          16.4177,
+          24.1195
+        ],
+        "epmc_pubs_2008_2025": 24640,
+        "pubs_per_100k_daly": 4519.898
+      },
+      "Trachoma": {
+        "ghe_code": "GHE031",
+        "daly_2012": 298711.0,
+        "daly_2000": 432918.0,
+        "trials_2008_2025": 28,
+        "trials_all_years": 39,
+        "trials_per_100k_daly": 9.3736,
+        "trials_per_100k_daly_ci": [
+          6.2287,
+          13.5475
+        ],
+        "epmc_pubs_2008_2025": 6061,
+        "pubs_per_100k_daly": 2029.051
+      },
+      "Leprosy": {
+        "ghe_code": "GHE029",
+        "daly_2012": 257376.0,
+        "daly_2000": 257386.0,
+        "trials_2008_2025": 33,
+        "trials_all_years": 43,
+        "trials_per_100k_daly": 12.8217,
+        "trials_per_100k_daly_ci": [
+          8.8259,
+          18.0064
+        ],
+        "epmc_pubs_2008_2025": 33788,
+        "pubs_per_100k_daly": 13127.875
+      },
+      "Diphtheria": {
+        "ghe_code": "GHE014",
+        "daly_2012": 223248.0,
+        "daly_2000": 493860.0,
+        "trials_2008_2025": 197,
+        "trials_all_years": 326,
+        "trials_per_100k_daly": 88.2427,
+        "trials_per_100k_daly_ci": [
+          76.3499,
+          101.4628
+        ],
+        "epmc_pubs_2008_2025": 76712,
+        "pubs_per_100k_daly": 34361.786
+      }
+    },
+    "chagas_annual": {
+      "2005": {
+        "trials": 0,
+        "all_interventional": 7729,
+        "per_100k_registrations": 0.0
+      },
+      "2006": {
+        "trials": 1,
+        "all_interventional": 9299,
+        "per_100k_registrations": 10.754
+      },
+      "2007": {
+        "trials": 2,
+        "all_interventional": 10422,
+        "per_100k_registrations": 19.19
+      },
+      "2008": {
+        "trials": 1,
+        "all_interventional": 11900,
+        "per_100k_registrations": 8.403
+      },
+      "2009": {
+        "trials": 1,
+        "all_interventional": 12849,
+        "per_100k_registrations": 7.783
+      },
+      "2010": {
+        "trials": 1,
+        "all_interventional": 13420,
+        "per_100k_registrations": 7.452
+      },
+      "2011": {
+        "trials": 4,
+        "all_interventional": 14217,
+        "per_100k_registrations": 28.135
+      },
+      "2012": {
+        "trials": 6,
+        "all_interventional": 15027,
+        "per_100k_registrations": 39.928
+      },
+      "2013": {
+        "trials": 5,
+        "all_interventional": 15897,
+        "per_100k_registrations": 31.452
+      },
+      "2014": {
+        "trials": 4,
+        "all_interventional": 17600,
+        "per_100k_registrations": 22.727
+      },
+      "2015": {
+        "trials": 4,
+        "all_interventional": 18948,
+        "per_100k_registrations": 21.11
+      },
+      "2016": {
+        "trials": 2,
+        "all_interventional": 20371,
+        "per_100k_registrations": 9.818
+      },
+      "2017": {
+        "trials": 3,
+        "all_interventional": 21264,
+        "per_100k_registrations": 14.108
+      },
+      "2018": {
+        "trials": 5,
+        "all_interventional": 22869,
+        "per_100k_registrations": 21.864
+      },
+      "2019": {
+        "trials": 5,
+        "all_interventional": 23828,
+        "per_100k_registrations": 20.984
+      },
+      "2020": {
+        "trials": 0,
+        "all_interventional": 23596,
+        "per_100k_registrations": 0.0
+      },
+      "2021": {
+        "trials": 4,
+        "all_interventional": 28330,
+        "per_100k_registrations": 14.119
+      },
+      "2022": {
+        "trials": 1,
+        "all_interventional": 28112,
+        "per_100k_registrations": 3.557
+      },
+      "2023": {
+        "trials": 0,
+        "all_interventional": 29480,
+        "per_100k_registrations": 0.0
+      },
+      "2024": {
+        "trials": 1,
+        "all_interventional": 30664,
+        "per_100k_registrations": 3.261
+      },
+      "2025": {
+        "trials": 3,
+        "all_interventional": 30950,
+        "per_100k_registrations": 9.693
+      }
+    },
+    "chagas_by_country": {
+      "AR": 15,
+      "BO": 7,
+      "BR": 22,
+      "CO": 8,
+      "MX": 1,
+      "PY": 0
+    },
+    "comparator_band": {
+      "ghe_cause": "Chagas disease",
+      "daly_2012": 527660.0,
+      "band_daly": [
+        175887,
+        1582980
+      ],
+      "rule_rederived_matches_prereg_list": true,
+      "n_comparators": 18
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Leave-one-comparator-out jackknife of the pooled rate ratio (18 refits)",
+      "result": "rate ratio stays in [0.159, 0.207]; most influential comparator Multiple sclerosis (RR 0.207)",
+      "holds": true
+    },
+    {
+      "what": "Alternative burden denominator: WHO GHE year-2000 global DALYs instead of 2012",
+      "result": "rate ratio 0.194 [0.144, 0.256] (2012 primary: 0.171)",
+      "holds": true
+    },
+    {
+      "what": "Alternative trend window: 2005\u20132025 (full post-ICMJE) instead of the primary 2008\u20132025",
+      "result": "Theil\u2013Sen slope -0.000 [-0.167, +0.167] trials/year vs primary -0.000 [-0.200, +0.200]; same decision",
+      "holds": true
+    },
+    {
+      "what": "Effort-controlled trend: Chagas share of all interventional registrations with the same start year",
+      "result": "Theil\u2013Sen slope -0.896 [-1.454, +1.419] per 100,000 registrations per year; same decision as the raw-count trend",
+      "holds": true
+    },
+    {
+      "what": "Triangulation against an independent source (Europe PMC publications per unit burden, 2008\u20132025)",
+      "result": "Chagas ranks 7/19 on trials per DALY but 12/19 on publications per DALY (29545 MEDLINE records, 5599 per 100,000 DALYs); on the burden-free ratio of trials to publications it ranks 3/19 (1.69 trials per 1,000 papers). The literature does not show the same deficit, so the gap is specific to the clinical pipeline rather than a general absence of research",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "A trial count is a count of registrations, not of trials conducted. ClinicalTrials.gov under-records studies run entirely outside the US/ICMJE orbit, and Latin American academic trials are disproportionately registered on national registries or ReBEC/RPCEC instead, which are not in this denominator. The absolute Chagas count is therefore a floor, and some of the measured gap could be registry choice rather than pipeline size.",
+    "The burden denominator is the WHO GHO GHE series, whose only estimate years exposed through the OData API are 2000 and 2012. DALYs for Chagas have been revised downward in later GBD rounds, so a 2021-vintage denominator would raise the Chagas rate somewhat; the direction of the headline is robust to the 2000/2012 swap tested here but was not tested against GBD 2021.",
+    "WHO GHO exposes no uncertainty interval for GHE_DALYNUM, so every interval reported here reflects only sampling noise in registration counts, not uncertainty in the burden estimates. The true intervals are wider.",
+    "Condition-term mapping is lossy in both directions. GHE 'Acute hepatitis C' was mapped to the ClinicalTrials.gov term 'Hepatitis C', which is dominated by chronic infection and therefore inflates that comparator's trial count against an acute-only DALY figure; the jackknife quantifies its influence. ClinicalTrials.gov condition search also expands synonyms, so counts include studies where the condition is a secondary listing. The clearest example is Diphtheria (197 registrations, 88.2 per 100,000 DALYs), almost all of which are combination DTP/DTaP-containing vaccine trials rather than diphtheria-specific studies; it inflates the comparator pool and therefore makes the headline rate ratio slightly more extreme than it should be.",
+    "The Chagas annual series is 50 registrations spread over 18 years, a median of 3 per year. A Theil\u2013Sen slope on counts that small has very little power: the reported interval is consistent with anything between losing and gaining about 0.2 trials per year, which over 18 years is a factor-of-two change either way. 'No detectable growth' is the correct reading; 'proven flat' is not.",
+    "Of the 19 condition terms, 0 returned zero interventional studies in any year (none); zeros were retained in the pool because a true zero is informative, but they cannot be distinguished from a mapping failure without manual review.",
+    "Study start year is missing or imputed for some registrations and recent years are subject to registration lag and to post-hoc start-date revision, so the last one to two years of the annual series are provisional.",
+    "The comparator set is matched on global DALYs only. It is not matched on commercial market size, high-income-country prevalence, or biological tractability, all of which plausibly drive trial counts; the analysis measures the gap, it does not identify its cause."
+  ],
+  "confidence": 0.72,
+  "figures": [
+    {
+      "file": "figures/trials_per_daly.png",
+      "caption": "Interventional trial registrations (ClinicalTrials.gov, study start 2008\u20132025) per 100,000 global DALYs (WHO GHE 2012) for Chagas disease and the 18 burden-matched comparator causes. Bars are exact Poisson 95% intervals on the registration count; the dashed line is the pooled comparator rate."
+    },
+    {
+      "file": "figures/chagas_trend.png",
+      "caption": "Annual count of interventional ClinicalTrials.gov registrations with a Chagas disease condition term, by study start year 2005\u20132025. Line is the Theil\u2013Sen slope fitted on the pre-registered 2008\u20132025 window; band is its 95% moving-block (L=3) bootstrap interval. 2005\u20132007 is shaded because registration practice was still changing after the 2005 ICMJE requirement."
+    },
+    {
+      "file": "figures/chagas_share.png",
+      "caption": "Chagas interventional registrations expressed per 100,000 interventional registrations with the same study start year \u2014 a normalised share that removes platform-wide growth in registration volume. Dashed line is the Theil\u2013Sen slope with its 95% block-bootstrap band."
+    },
+    {
+      "file": "figures/triangulation.png",
+      "caption": "Triangulation: publications per 100,000 DALYs (Europe PMC, MEDLINE-sourced, 2008\u20132025) against trial registrations per 100,000 DALYs, for the same 19 causes. Chagas disease in orange. A disease low on both axes is under-researched overall; a disease low only on the vertical axis has a pipeline-specific gap."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CO",
+    "MX",
+    "PY"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1590/s0074-02762010000200022",
+      "title": "In vitro and in vivo experimental models for drug screening and development for Chagas disease",
+      "year": 2010,
+      "authors": [
+        "\u00c1lvaro J. Romanha",
+        "Solange Lisboa de Castro",
+        "Maria de Nazar\u00e9 Correia Soeiro",
+        "Joseli Lannes-Vieira"
+      ],
+      "relevance": "Chagas / neglected-disease R&D pipeline context"
+    },
+    {
+      "doi": "10.1056/nejmoa1507574",
+      "title": "Randomized Trial of Benznidazole for Chronic Chagas\u2019 Cardiomyopathy",
+      "year": 2015,
+      "authors": [
+        "Carlos Arturo Morillo",
+        "Jos\u00e9 Ant\u00f4nio Marin\u2010Neto",
+        "\u00c1lvaro Avezum",
+        "Sergio Sosa\u2010Est\u00e1ni"
+      ],
+      "relevance": "Chagas / neglected-disease R&D pipeline context"
+    },
+    {
+      "doi": "10.1080/17512433.2018.1509704",
+      "title": "Clinical and pharmacological profile of benznidazole for treatment of Chagas disease",
+      "year": 2018,
+      "authors": [
+        "Jadel Muller Kratz",
+        "Facundo Garc\u00eda\u2010Bournissen",
+        "Colin Forsyth",
+        "Sergio Sosa\u2010Est\u00e1ni"
+      ],
+      "relevance": "Chagas / neglected-disease R&D pipeline context"
+    },
+    {
+      "doi": "10.1017/s0031182017001469",
+      "title": "Biological factors that impinge on Chagas disease drug development",
+      "year": 2017,
+      "authors": [
+        "Amanda Fortes Francisco",
+        "Shiromani Jayawardhana",
+        "Michael D. Lewis",
+        "Martin Craig Taylor"
+      ],
+      "relevance": "Chagas / neglected-disease R&D pipeline context"
+    },
+    {
+      "doi": "10.1016/s1473-3099(17)30538-8",
+      "title": "Treatment of adult chronic indeterminate Chagas disease with benznidazole and three E1224 dosing regimens: a proof-of-concept, randomised, placebo-controlled trial",
+      "year": 2018,
+      "authors": [
+        "Faustino Torrico",
+        "Joaqu\u00edm Gasc\u00f3n",
+        "Lourdes Ortiz",
+        "Cristina Alonso\u2010Vega"
+      ],
+      "relevance": "Chagas / neglected-disease R&D pipeline context"
+    },
+    {
+      "doi": "10.1177/1087057114550585",
+      "title": "Chagas Disease Drug Discovery: Toward a New Era",
+      "year": 2014,
+      "authors": [
+        "Eric Chatelain"
+      ],
+      "relevance": "Chagas / neglected-disease R&D pipeline context"
+    }
+  ],
+  "preregistered": true,
+  "capsule": {
+    "git_commit": "bbff4df",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-16T17:40:44+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "64878233804b3427e8827601fbd33ef970bab9321fa6000ec910cf1bed5cf2f4",
+    "seed": 20261016,
+    "n_bootstrap": 4000,
+    "block_length": 3,
+    "citations": {
+      "n": 26,
+      "n_verified": 26,
+      "unverified": []
+    }
+  },
+  "decision_rules": {
+    "H1a_pipeline_gap": {
+      "rule": "95% CI of rate ratio entirely below 1, AND cluster-bootstrap CI excludes 1",
+      "met": false,
+      "pooled_exact_test_met": true,
+      "comparator_cluster_test_met": false,
+      "note": "Both conditions were required in advance. The pooled test is met decisively; the disease-level cluster test is not, because the burden-matched comparators are extremely heterogeneous and several are as neglected as Chagas."
+    },
+    "H1b_no_growth": {
+      "rule": "95% block-bootstrap CI of the Theil\u2013Sen slope includes 0 or lies below 0",
+      "met": true
+    }
+  },
+  "runtime_s": 87.7,
+  "model": "claude-opus-5-5"
+}

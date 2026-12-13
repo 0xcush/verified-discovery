@@ -1,0 +1,115 @@
+{
+  "slug": "predicted-vs-experimental-pockets",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 6,
+  "verdict": "revise",
+  "summary": "The pre-registered call is numerically right and re-computes exactly: the pooled mean rank-1 centroid distance is 9.381 Å (95% bootstrap CI 4.327–15.594, n=25), so the interval does not lie entirely below 5 Å. That mean is a poor description of the sample. The median is 2.213 Å, 16 of 25 pairs sit under 5 Å, and the upper tail mixes genuine rank-1 mismatches with four superpositions that match PDB residue numbers to AlphaFold numbers by chance (coverage about 6%, Cα RMSD 5.54–27.68 Å). The pLDDT contrast in the hypothesis is empty (0 of 25 linings below 70; minimum 79.07).",
+  "strengths": [
+    "The confirmatory rule is applied as written and reported as not met, with a protein-level percentile bootstrap and a Wilson interval on the 16/25 proportion under 5 Å.",
+    "An independent recomputation matched the headline exactly: mean 9.380944902886728, CI [4.3273, 15.5940], Spearman −0.2823076923076923, median Jaccard 0.6578947368421053, and 1HSG control 0.5165555928406158 Å.",
+    "Experimental scans are restricted to one SIFTS author chain and chains_scanned is reported; the 1HHO chain-B check returns 187.0 Å³ against AlphaFold P68871 at 192.0 Å³ with chains_scanned ['B'] and ['A'].",
+    "The brief states that a cavity is geometry from one conformation and is not a druggability call, and the limitations already flag rank-1 pairing."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Superposition keys on identical res_id and res_name with a silent floor of 20 Cα pairs and no RMSD or coverage filter, so author numbering that is not UniProt numbering is either dropped or treated as an alignment. Four of the 25 pairs in the mean of 9.381 Å fail that check: C4QH88/4MDU (22 Cα, 6% of the model, RMSD 5.54 Å, distance 25.83 Å), P16641/4WOD (49 Cα, RMSD 27.68 Å, distance 9.12 Å), Q26609/1BDG (30 Cα, RMSD 13.81 Å, distance 4.81 Å), and P90597/2QAE (29 Cα, RMSD 15.78 Å, distance 3.21 Å). The same join drops four other accessions that never enter the estimate (A0A3Q0KJ78 n_ca=6 on 5IOL, 5IOM and 5KK8; Q26548 n_ca=9 on 2CMT and 2CK1; P09383 n_ca=10; P32070 n_ca=2), even when the crystal and the model have similar lengths. Two analysed objects are also the wrong physical unit: A0A3Q0KDV9/4KV9 is the septin-10 GTPase domain (246 of 412 AlphaFold residues, distance 36.78 Å), and the sole Leishmania infantum row, O44012/6AZ1, is ribosomal protein eS6 cut out of a cryo-EM small-subunit map (distance 19.26 Å).",
+      "fix": "Map residues through SIFTS to UniProt positions, report n_ca, coverage and Cα RMSD for every pair, and exclude pairs below a pre-set coverage and RMSD. Fall back to another PDB entry when the best-resolution file does not align, and keep domain crystals and ribosome chains out of the monomer comparison or analyse them separately."
+    },
+    {
+      "severity": "major",
+      "text": "The reported mean is not the typical distance. Recomputing the same 25 distances gives a median of 2.213 Å (bootstrap CI 1.277–7.835, which also crosses 5 Å) and 16/25 distances below 5 Å. Five pairs have lining Jaccard exactly 0, at distances 19.26, 25.83, 26.39, 36.78 and 62.63 Å. On the three well-aligned members of that set a different cavity pair lies within 5 Å: fumarase A0A3Q0KQY7/6U4O is 62.63 Å at rank 1 but 0.66 Å at the nearest pair (RMSD 1.28 Å, 479/488 Cα); Q09734/8BK4 is 26.39 Å versus a nearest pair of 2.77 Å; O44012/6AZ1 is 19.26 Å versus 2.40 Å. Dropping only the 62.63 Å pair moves the mean to 7.162 Å (CI 3.507–11.418), still not entirely below 5 Å, so the decision survives but the magnitude 9.38 Å is one protein's rank mismatch. Volume, which the question asks about, is unreported; O96507 is 225 versus 876 Å³ at Jaccard 0.390 and distance 7.84 Å, and G4VJD6 is 181 versus 570 Å³ at Jaccard 0.621 and distance 7.24 Å, so a centroid shift inside an overlapping site is counted like a different pocket.",
+      "fix": "Put the median distance, the nearest-cavity distance, and both volumes into key_findings with the same protein bootstrap, and ship a per-protein table (accession, PDB, RMSD, coverage, rank-1 distance, nearest distance, Jaccard)."
+    },
+    {
+      "severity": "major",
+      "text": "The sensitivity holds flags do not measure whether the conclusion is stable. The pLDDT≥70 gate returns 9.3809 Å, CI [4.3273, 15.5940], n=25, identical to the primary, because every rank-1 lining is already at or above 79.07; holds is false only because that shared interval is not entirely below 5 Å. The resolution flag is false because the high-resolution point mean 9.470 Å (n=22) is larger than the low-resolution point mean 8.731 Å (n=3). Those three pairs are 6AZ1 (ribosomal eS6, 19.26 Å), 1BDG (RMSD 13.81 Å, distance 4.81 Å) and 7JH0 (2.12 Å). The min_psp=7 arm falls to n=7 with CI [1.381, 22.632]. Species composition is unreported and the pool averages unlike groups: Schistosoma mansoni mean 12.109 Å (CI 4.087–22.211, n=14), Trypanosoma cruzi mean 4.573 Å (CI 1.192–10.018, n=10), Leishmania infantum one distance of 19.26 Å.",
+      "fix": "Define holds as whether the decision is unchanged, and replace the n=3 resolution contrast with a pre-specified RMSD filter and a per-species estimate. State that the pLDDT gate removed no pockets."
+    },
+    {
+      "severity": "major",
+      "text": "The spatial claim has no second source. The sensitivity marked holds true is the same LIGSITE scan's detection concordance, 80.645% (Wilson 63.720–90.813, n=31), with an unregistered rule that the lower bound exceed 50%. The 1HSG control, 0.517 Å, is a different protein and is scanned on the full dimer (chains A and B; MK1 sits on chain B; top-cavity volume 401 Å³), while every cohort pair scans one chain. No ligand centroid inside this cohort is compared with the matched cavity.",
+      "fix": "Triangulate rank-1 and nearest-cavity distances against bound-ligand centroids on the cohort entries that contain a ligand, or against a second cavity finder, and report that check as the triangulation."
+    },
+    {
+      "severity": "minor",
+      "text": "positive_control_1hsg.png sets ylim to 2.5 and still legends a '5 Å reference', so the line is outside the axes; 5 Å is the co-localisation null, while the detector benchmark this bar is for is about 0.6 Å (the recomputed distance is 0.517 Å). distance_by_plddt_stratum.png is captioned as stratified by pLDDT, and the under-70 series has n=0. Neither distribution figure marks the mean's bootstrap interval.",
+      "fix": "Draw the 0.6 Å detector benchmark on the control chart inside the axis limits, label the empty low-pLDDT stratum, and annotate the mean and its CI on the distance plot."
+    },
+    {
+      "severity": "minor",
+      "text": "All six related_work entries share the relevance string 'context on AlphaFold accuracy, pocket geometry and structure-based drug discovery'. The brief says the result sits alongside Jumper et al. 2021, Yin et al. 2022 and McGreig et al. 2022 and that it adds a geometric comparison. Yin et al. is a complex-modeling benchmark and Ruff & Pappu 2021 concerns disordered proteins, a pLDDT band this crystal-selected cohort does not contain (minimum lining pLDDT 79.07).",
+      "fix": "For each citation, state in one sentence whether the cavity result agrees with, extends, or does not address that paper's finding."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Mean rank-1 centroid distance is 9.381 Å with 95% CI [4.327, 15.594] on n=25, so the pre-registered rule (CI entirely below 5 Å) is not met.",
+      "verified": true,
+      "note": "Recomputed from the 25 pair distances with the brief's bootstrap (5000 resamples, seed 20261017). The same call after dropping the four RMSD>5 and coverage<0.2 pairs is mean 9.122 Å, CI [3.477, 16.168], n=21, which still crosses 5 Å."
+    },
+    {
+      "claim": "0 of 25 usable proteins have AlphaFold rank-1 lining mean pLDDT below 70, so the high-pLDDT stratum is the full usable cohort.",
+      "verified": true,
+      "note": "Minimum lining pLDDT in the 25 pairs is 79.07 (P07749). The pre-registered 'worse below 70' contrast has no observations."
+    },
+    {
+      "claim": "64.0% of proteins (Wilson 95% CI 44.52–79.75%, n=25) have rank-1 distance below 5 Å.",
+      "verified": true,
+      "note": "16/25. Wilson interval matches stats.wilson_ci."
+    },
+    {
+      "claim": "Median rank-1 lining Jaccard is 0.658 (95% CI 0.170–0.750, n=25).",
+      "verified": true,
+      "note": "Median of the 25 indexes is 0.6578947368421053. Five pairs are exactly 0 (the five distances from 19.26 to 62.63 Å)."
+    },
+    {
+      "claim": "Spearman correlation between lining pLDDT and rank-1 distance is −0.282 (95% CI −0.679–0.152, n=25).",
+      "verified": true,
+      "note": "scipy.stats.spearmanr on the 25 pairs returns −0.2823076923076923. The pLDDT values only span 79–99, so the correlation is estimated inside the high-confidence band."
+    },
+    {
+      "claim": "Positive control: 1HSG rank-1 cavity centroid is 0.517 Å from the indinavir (MK1) centroid.",
+      "verified": true,
+      "note": "Re-ran positive_control_1hsg: 0.5165555928406158 Å at min_psp 5, and 0.89896 Å at min_psp 7. The scan is the full asymmetric unit (chains A and B), not a single chain."
+    },
+    {
+      "claim": "The pLDDT-minimum-70 sensitivity is a distinct robustness check and does not hold.",
+      "verified": false,
+      "note": "result.json repeats the primary estimate 9.3809 Å, CI [4.3273, 15.5940], n=25. The gate removes no pockets. holds:false restates the primary decision rule."
+    },
+    {
+      "claim": "The cohort supports a joint statement for T. cruzi, L. infantum and S. mansoni.",
+      "verified": false,
+      "note": "Usable pairs are 14 S. mansoni (mean 12.109 Å), 10 T. cruzi (mean 4.573 Å) and 1 L. infantum (O44012, ribosomal eS6 in 6AZ1, 19.26 Å). Those species means are not in result.json."
+    }
+  ],
+  "prereg_deviations": [
+    "Experimental pocket scans pass chain= from the first lexicographic SIFTS author chain. The pre-registered data plan does not mention chain=, and the revision notes say this restriction was added after a whole-assembly scan.",
+    "Superposition uses match_chain=False (res_id and res_name only). The pre-registration says matched Cα atoms on the same chain, res_id and res_name.",
+    "Lining Jaccard is computed on residue index alone. The pre-registration specifies chain:res_id sets. Chain labels differ between AlphaFold and PDB, so the registered definition would have driven the index toward 0.",
+    "holds is not defined in the pre-registration. Spatial rows are true only when the CI lies entirely below 5 Å, and the resolution row is true only when the high-resolution point mean is ≤ the low-resolution point mean.",
+    "Pairs with fewer than 20 matched Cα atoms are dropped. That threshold is not in the pre-registration, and no RMSD or coverage threshold is stated."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.62,
+    "reviewer_confidence": 0.48,
+    "note": "0.62 is reasonable for the narrow claim that this pooled rank-1 mean's CI is not entirely below 5 Å: that call survives dropping the four spurious alignments. It is high for reading 9.38 Å as how far the cavities sit, because the median is 2.21 Å, several large rank-1 gaps have a nearer cavity within 3 Å, and residue-number superposition was not checked."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T072144-review-predicted-vs-experimental-pockets.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

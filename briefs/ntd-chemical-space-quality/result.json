@@ -1,0 +1,1031 @@
+{
+  "slug": "ntd-chemical-space-quality",
+  "question": "Comparing compounds with reported activity (pChEMBL >= 6) against Trypanosoma cruzi or Leishmania with approved drugs (ChEMBL max_phase 4), what fraction of each carries PAINS substructure alerts, and how do their physicochemical property distributions and scaffold diversity differ?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "PAINS-alert rate difference, antiparasitic actives (pChEMBL >= 6 against Trypanosoma cruzi or Leishmania spp.) minus approved drugs (max_phase 4)",
+      "value": 1.6106,
+      "unit": "percentage points",
+      "ci": "[-0.7481, 4.7877] 95%",
+      "n": 8479,
+      "method": "document-block percentile bootstrap of the PAINS-rate difference; percentile bootstrap, 5000 resamples, seed 20261016, 3939 blocks, 5000 of 5000 resamples finite",
+      "effect_size": 0.06609919815610166
+    },
+    {
+      "claim": "Percentage of distinct antiparasitic active molecules carrying at least one PAINS alert",
+      "value": 7.1711,
+      "unit": "percent",
+      "ci": "[5.003, 10.0648] 95%",
+      "n": 5062,
+      "method": "document-block percentile bootstrap of the active-set PAINS rate; percentile bootstrap, 5000 resamples, seed 20261016, 522 blocks, 5000 of 5000 resamples finite"
+    },
+    {
+      "claim": "Percentage of approved drugs (ChEMBL max_phase 4) carrying at least one PAINS alert",
+      "value": 5.5604,
+      "unit": "percent",
+      "ci": "[4.7703, 6.3221] 95%",
+      "n": 3417,
+      "method": "molecule-block percentile bootstrap of the approved-drug PAINS rate; percentile bootstrap, 5000 resamples, seed 20261016, 3417 blocks, 5000 of 5000 resamples finite"
+    },
+    {
+      "claim": "Ratio of the PAINS-alert rate in antiparasitic actives to the rate in approved drugs",
+      "value": 1.2897,
+      "unit": "ratio",
+      "ci": "[0.8674, 1.9033] 95%",
+      "n": 8479,
+      "method": "document-block percentile bootstrap of the PAINS rate ratio; percentile bootstrap, 5000 resamples, seed 20261016, 3939 blocks, 5000 of 5000 resamples finite"
+    },
+    {
+      "claim": "Brenk unwanted-functionality alert-rate difference, antiparasitic actives minus approved drugs (triangulation T1)",
+      "value": -6.8183,
+      "unit": "percentage points",
+      "ci": "[-17.8859, 5.7838] 95%",
+      "n": 8479,
+      "method": "document-block percentile bootstrap of the Brenk-rate difference; percentile bootstrap, 5000 resamples, seed 20261016, 3939 blocks, 5000 of 5000 resamples finite"
+    },
+    {
+      "claim": "Property shift in molecular weight (Da), antiparasitic actives versus approved drugs (median 402.3570 vs 376.3690); not called)",
+      "value": 0.1204,
+      "unit": "Cliff's delta",
+      "ci": "[0.0683, 0.1766] 95%",
+      "n": 8479,
+      "method": "Cliff's delta, document-block percentile bootstrap (2000 resamples, seed 20261016); document-clustered permutation p = 0.0148985, Benjamini-Hochberg adjusted p = 0.0223478; call requires BH rejection, |delta| >= 0.147, and a clustered interval excluding 0 on the same side (not called)",
+      "p_value": 0.01489851,
+      "p_adjusted": 0.02234777
+    },
+    {
+      "claim": "Property shift in cLogP, antiparasitic actives versus approved drugs (median 3.9281 vs 2.4396); called)",
+      "value": 0.4224,
+      "unit": "Cliff's delta",
+      "ci": "[0.3618, 0.48] 95%",
+      "n": 8479,
+      "method": "Cliff's delta, document-block percentile bootstrap (2000 resamples, seed 20261016); document-clustered permutation p = 9.999e-05, Benjamini-Hochberg adjusted p = 0.00019998; call requires BH rejection, |delta| >= 0.147, and a clustered interval excluding 0 on the same side (called)",
+      "p_value": 9.999e-05,
+      "p_adjusted": 0.00019998
+    },
+    {
+      "claim": "Property shift in TPSA (A^2), antiparasitic actives versus approved drugs (median 75.1900 vs 83.8300); not called)",
+      "value": -0.1174,
+      "unit": "Cliff's delta",
+      "ci": "[-0.1979, -0.0341] 95%",
+      "n": 8479,
+      "method": "Cliff's delta, document-block percentile bootstrap (2000 resamples, seed 20261016); document-clustered permutation p = 0.183582, Benjamini-Hochberg adjusted p = 0.220298; call requires BH rejection, |delta| >= 0.147, and a clustered interval excluding 0 on the same side (not called)",
+      "p_value": 0.18358164,
+      "p_adjusted": 0.22029797
+    },
+    {
+      "claim": "Property shift in fraction sp3 carbon, antiparasitic actives versus approved drugs (median 0.2632 vs 0.4167); called)",
+      "value": -0.3906,
+      "unit": "Cliff's delta",
+      "ci": "[-0.4373, -0.3402] 95%",
+      "n": 8479,
+      "method": "Cliff's delta, document-block percentile bootstrap (2000 resamples, seed 20261016); document-clustered permutation p = 9.999e-05, Benjamini-Hochberg adjusted p = 0.00019998; call requires BH rejection, |delta| >= 0.147, and a clustered interval excluding 0 on the same side (called)",
+      "p_value": 9.999e-05,
+      "p_adjusted": 0.00019998
+    },
+    {
+      "claim": "Property shift in QED, antiparasitic actives versus approved drugs (median 0.5159 vs 0.5076); not called)",
+      "value": 0.031,
+      "unit": "Cliff's delta",
+      "ci": "[-0.0974, 0.1439] 95%",
+      "n": 8479,
+      "method": "Cliff's delta, document-block percentile bootstrap (2000 resamples, seed 20261016); document-clustered permutation p = 0.79942, Benjamini-Hochberg adjusted p = 0.79942; call requires BH rejection, |delta| >= 0.147, and a clustered interval excluding 0 on the same side (not called)",
+      "p_value": 0.79942006,
+      "p_adjusted": 0.79942006
+    },
+    {
+      "claim": "Property shift in aromatic ring count, antiparasitic actives versus approved drugs (median 3.0000 vs 2.0000); called)",
+      "value": 0.4972,
+      "unit": "Cliff's delta",
+      "ci": "[0.4483, 0.5407] 95%",
+      "n": 8479,
+      "method": "Cliff's delta, document-block percentile bootstrap (2000 resamples, seed 20261016); document-clustered permutation p = 9.999e-05, Benjamini-Hochberg adjusted p = 0.00019998; call requires BH rejection, |delta| >= 0.147, and a clustered interval excluding 0 on the same side (called)",
+      "p_value": 9.999e-05,
+      "p_adjusted": 0.00019998
+    },
+    {
+      "claim": "Post-hoc PAINS-alert rate difference after excluding document clusters on the large side of the cluster-size gap, antiparasitic actives minus approved drugs",
+      "value": 3.2745,
+      "unit": "percentage points",
+      "ci": "[0.6929, 6.2103] 95%",
+      "n": 7039,
+      "method": "document-block percentile bootstrap; percentile bootstrap, 5000 resamples, seed 20261016, 3936 blocks, 5000 of 5000 resamples finite"
+    },
+    {
+      "claim": "Post-hoc PAINS-alert rate difference after excluding the cruzain qHTS document cluster, antiparasitic actives minus approved drugs",
+      "value": 1.5948,
+      "unit": "percentage points",
+      "ci": "[-0.8245, 5.0034] 95%",
+      "n": 8043,
+      "method": "document-block percentile bootstrap; percentile bootstrap, 5000 resamples, seed 20261016, 3938 blocks, 5000 of 5000 resamples finite"
+    },
+    {
+      "claim": "Difference in the Bemis-Murcko singleton-scaffold fraction (fraction of distinct scaffolds represented by exactly one molecule), antiparasitic actives minus approved drugs",
+      "value": 21.7794,
+      "unit": "percentage points",
+      "n": 4113,
+      "method": "Point estimate on the full molecule sets. No interval: a document-block percentile bootstrap resamples molecules with replacement and duplicates scaffolds, which biases the singleton fraction sharply downward relative to the observed value (METHODS section 3e). The actives singleton fraction is 72.7136% over 2668 scaffolds; approved drugs 50.9343% over 1445 scaffolds."
+    },
+    {
+      "claim": "Difference in the percentage of scaffold-bearing molecules that sit in a Bemis-Murcko scaffold of size at least 10, antiparasitic actives minus approved drugs",
+      "value": -2.1773,
+      "unit": "percentage points",
+      "ci": "[-2.8791, 18.8383] 95%",
+      "n": 8153,
+      "method": "document-block percentile bootstrap; percentile bootstrap, 2000 resamples, seed 20261016, 3939 blocks, 2000 of 2000 resamples finite"
+    },
+    {
+      "claim": "Post-hoc Cliff's delta for cLogP on the largest SMILES fragment, antiparasitic actives versus approved drugs",
+      "value": 0.4181,
+      "unit": "Cliff's delta",
+      "ci": "[0.3573, 0.4791] 95%",
+      "n": 8479,
+      "method": "document-block percentile bootstrap of Cliff's delta on largest-fragment cLogP; percentile bootstrap, 2000 resamples, seed 20261016, 3939 blocks, 2000 of 2000 resamples finite"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL activity endpoint (antiparasitic actives)",
+        "query": "activity.json?pchembl_value__isnull=false&pchembl_value__gte=6&target_organism=Trypanosoma cruzi | Leishmania donovani | Leishmania infantum | Leishmania major | Leishmania amazonensis | Leishmania braziliensis | Leishmania mexicana",
+        "n_records": 7928,
+        "retrieved_at": "2026-10-17T09:52:38+00:00"
+      },
+      {
+        "name": "ChEMBL molecule endpoint (approved-drug comparator)",
+        "query": "molecule.json?max_phase=4",
+        "n_records": 4225,
+        "retrieved_at": "2026-10-17T09:52:38+00:00"
+      },
+      {
+        "name": "ChEMBL activity endpoint (promiscuity counts for sensitivity S3)",
+        "query": "activity.json?molecule_chembl_id=<each of 200 subsampled actives>&pchembl_value__gte=6",
+        "n_records": 384,
+        "retrieved_at": "2026-10-17T09:52:38+00:00"
+      },
+      {
+        "name": "ChEMBL document endpoint (labels for the largest active-set clusters)",
+        "query": "document/{document_chembl_id}.json",
+        "n_records": 8,
+        "retrieved_at": "2026-10-17T09:52:38+00:00"
+      },
+      {
+        "name": "Europe PMC search (triangulation T2)",
+        "query": "(\"Trypanosoma cruzi\") AND (SRC:MED) ; (Leishmania) AND (SRC:MED)",
+        "n_records": 113490,
+        "retrieved_at": "2026-10-17T09:52:38+00:00"
+      }
+    ],
+    "n_records_analysed": 8479,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL bioactivity database, REST API",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "version": "live REST release (queried 2026-10-16, re-read 2026-10-17)",
+        "n_records": 12153
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC RESTful search (MEDLINE subset)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "version": "live",
+        "n_records": 113490
+      },
+      {
+        "key": "rdkit-pains",
+        "title": "RDKit FilterCatalog PAINS (Baell and Holloway substructure filters)",
+        "doi": "10.1021/jm901137j",
+        "url": "https://www.rdkit.org",
+        "version": "RDKit FilterCatalogs.PAINS",
+        "n_records": 480
+      },
+      {
+        "key": "rdkit-brenk",
+        "title": "RDKit FilterCatalog BRENK unwanted-functionality alerts",
+        "doi": "10.1002/cmdc.200700139",
+        "url": "https://www.rdkit.org",
+        "version": "RDKit FilterCatalogs.BRENK",
+        "n_records": 105
+      }
+    ],
+    "provenance": {
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 229,
+        "n_urls": 229,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:55:50+00:00",
+        "last_retrieved": "2026-10-17T00:40:05+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=0&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=1000&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=2000&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=3000&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=4000&pchembl_value__gte=6.0&pchembl_value__isnull=false&target_organism=Trypanosoma+cruzi"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 3,
+        "n_urls": 3,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T19:51:29+00:00",
+        "last_retrieved": "2026-10-17T07:53:21+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/fields?format=json",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22Trypanosoma+cruzi%22%29+AND+%28SRC%3AMED%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28Leishmania%29+AND+%28SRC%3AMED%29"
+        ]
+      },
+      "seed": 20261016,
+      "assay_filters": {
+        "pchembl_value__isnull": "false",
+        "pchembl_value__gte": 6.0,
+        "target_organism": [
+          "Trypanosoma cruzi",
+          "Leishmania donovani",
+          "Leishmania infantum",
+          "Leishmania major",
+          "Leishmania amazonensis",
+          "Leishmania braziliensis",
+          "Leishmania mexicana"
+        ],
+        "assay_types_present": {
+          "B": 981,
+          "F": 6941
+        },
+        "assay_format_bao_label_top": {
+          "organism-based format": 5952,
+          "single protein format": 862,
+          "assay format": 797,
+          "cell-based format": 311
+        },
+        "standard_type_counts": {
+          "IC50": 5831,
+          "Ki": 375,
+          "EC50": 1181,
+          "ED50": 1,
+          "Potency": 519,
+          "AC50": 10,
+          "Kd": 11
+        },
+        "note": "confidence_score lives on the assay record. The assay-endpoint join was too slow and returned HTTP 500 for one organism in the original run, so it was not repeated. assay_type, standard_type and the BAO format label are reported instead. Whole-organism phenotypic assays are not filtered on confidence_score, because that score is a target-assignment flag and is low when no molecular target was assigned. Deviation from pre-registered data-plan item 3."
+      },
+      "processing": {
+        "salts_stripped": false,
+        "property_input": "RDKit-standardised SMILES with all fragments retained",
+        "n_multicomponent_actives": 429,
+        "n_multicomponent_drugs": 1205,
+        "n_parent_clogp_fallbacks": 0,
+        "n_rows_input": 7928,
+        "n_rows_used": 7922,
+        "n_rows_dropped_incomplete": 6,
+        "drop_reasons": {
+          "no_smiles": 6
+        },
+        "n_null_journal_rows": 2744,
+        "n_documents_with_null_journal": 14,
+        "assay_type_molecules": {
+          "F": 4433,
+          "B": 724,
+          "both_F_and_B": 95,
+          "F_only": 4338,
+          "B_only": 629,
+          "neither": 0
+        },
+        "organism_molecules_inclusive": {
+          "Trypanosoma cruzi": 3551,
+          "Leishmania spp.": 1894,
+          "both_counted_in_each": 383
+        },
+        "organism_molecules_exclusive": {
+          "Trypanosoma cruzi": {
+            "n": 3168,
+            "n_pains": 151,
+            "rate": 4.766414141414142
+          },
+          "Leishmania spp.": {
+            "n": 1511,
+            "n_pains": 190,
+            "rate": 12.574454003970882
+          },
+          "both": 383
+        }
+      },
+      "identifier_resolution": {
+        "n_activity_records": 7928,
+        "n_distinct_molecules_before_parsing": 5062,
+        "n_rdkit_parse_failures_actives": 0,
+        "n_approved_drugs_pulled": 4225,
+        "n_approved_drugs_without_structure": 808,
+        "n_rdkit_parse_failures_drugs": 0,
+        "n_molecules_in_both_sets": 41,
+        "molecules_in_both_sets": [
+          "CHEMBL104",
+          "CHEMBL110",
+          "CHEMBL1103",
+          "CHEMBL119",
+          "CHEMBL1200438",
+          "CHEMBL1200471",
+          "CHEMBL1200836",
+          "CHEMBL125",
+          "CHEMBL1256841",
+          "CHEMBL1292",
+          "CHEMBL1397",
+          "CHEMBL1448",
+          "CHEMBL1559",
+          "CHEMBL157101",
+          "CHEMBL159",
+          "CHEMBL1714574",
+          "CHEMBL178",
+          "CHEMBL218650",
+          "CHEMBL22",
+          "CHEMBL267345",
+          "CHEMBL277535",
+          "CHEMBL290960",
+          "CHEMBL311498",
+          "CHEMBL34259",
+          "CHEMBL3545252"
+        ],
+        "n_promiscuity_subsample_unresolved": 0,
+        "activities_per_organism_records": {
+          "Trypanosoma cruzi": 4931,
+          "Leishmania donovani": 1461,
+          "Leishmania infantum": 543,
+          "Leishmania major": 472,
+          "Leishmania amazonensis": 237,
+          "Leishmania braziliensis": 46,
+          "Leishmania mexicana": 238
+        }
+      },
+      "alert_catalogues": {
+        "pains_entries": 480,
+        "brenk_entries": 105,
+        "pains_actives": 363,
+        "pains_drugs": 190,
+        "brenk_actives": 2274,
+        "brenk_drugs": 1768
+      },
+      "wilson_independence_intervals": {
+        "note": "Wilson intervals treat molecules as independent. They are stored so the anti-conservative picture can be seen. The decision uses the document-block difference interval.",
+        "pains_actives": {
+          "estimate": 7.171078625049388,
+          "ci": [
+            6.492327065744216,
+            7.914785054787838
+          ]
+        },
+        "pains_drugs": {
+          "estimate": 5.560433128475271,
+          "ci": [
+            4.840802453685359,
+            6.379871273562444
+          ]
+        },
+        "brenk_actives": {
+          "estimate": 44.92295535361517,
+          "ci": [
+            43.557048449657984,
+            46.296562166106185
+          ]
+        },
+        "brenk_drugs": {
+          "estimate": 51.741293532338304,
+          "ci": [
+            50.0648256373212,
+            53.413850630857105
+          ]
+        }
+      },
+      "top_pains_alerts_actives": [
+        {
+          "alert": "quinone_A(370)",
+          "n_molecules": 72
+        },
+        {
+          "alert": "dyes5A(27)",
+          "n_molecules": 47
+        },
+        {
+          "alert": "amino_acridine_A(46)",
+          "n_molecules": 45
+        },
+        {
+          "alert": "anil_di_alk_C(246)",
+          "n_molecules": 40
+        },
+        {
+          "alert": "anil_di_alk_A(478)",
+          "n_molecules": 35
+        }
+      ],
+      "top_pains_alerts_drugs": [
+        {
+          "alert": "catechol_A(92)",
+          "n_molecules": 41
+        },
+        {
+          "alert": "quinone_A(370)",
+          "n_molecules": 22
+        },
+        {
+          "alert": "azo_A(324)",
+          "n_molecules": 14
+        }
+      ],
+      "decision_rule_met": false,
+      "n_document_clusters_actives": 522,
+      "descriptor_call": {
+        "family_size": 6,
+        "n_called": 3,
+        "called_keys": [
+          "clogp",
+          "fraction_csp3",
+          "aromatic_rings"
+        ],
+        "small_threshold": 0.147,
+        "rule": "Benjamini-Hochberg at 0.05 on a document-clustered permutation of Cliff's delta, AND |delta| >= 0.147, AND the document-block bootstrap interval excludes 0 on the same side as the estimate. Aromatic ring count was added because the hypothesis named it; the FDR family is six tests, not the five written in the plan."
+      },
+      "dominant_deposits": {
+        "rule": "largest multiplicative gap in the document-cluster size ranking; applied only if that ratio is at least 2",
+        "gap": {
+          "min_ratio": 2.0,
+          "applied": true,
+          "ratio": 5.301369863013699,
+          "left_n": 387,
+          "right_n": 73,
+          "n_clusters_on_large_side": 3,
+          "threshold_n": 387
+        },
+        "clusters": [
+          {
+            "cluster": "doc:CHEMBL1862790",
+            "document_chembl_id": "CHEMBL1862790",
+            "n_molecules": 617,
+            "n_pains": 5,
+            "pains_percent": 0.8103727714748784,
+            "modal_assay": "DNDI: Inhibition of Chagas Disease parasite Trypanosoma cruzi (Tulahuen LacZ, Clone C4), in vitro.",
+            "n_rows_in_document": 657,
+            "title": "Optimisation of fenarimol series for the treatment of Chagas disease",
+            "doc_type": "DATASET",
+            "journal": null,
+            "year": null,
+            "doi": "10.6019/CHEMBL1862790",
+            "authors": "DNDi lead Optimization consortium (Epichem, Murdoch University, CDCO)"
+          },
+          {
+            "cluster": "doc:CHEMBL1201862",
+            "document_chembl_id": "CHEMBL1201862",
+            "n_molecules": 436,
+            "n_pains": 32,
+            "pains_percent": 7.339449541284404,
+            "modal_assay": "PUBCHEM_BIOASSAY: qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (without detergent)",
+            "n_rows_in_document": 528,
+            "title": "PubChem BioAssay data set",
+            "doc_type": "DATASET",
+            "journal": null,
+            "year": null,
+            "doi": null,
+            "authors": ""
+          },
+          {
+            "cluster": "doc:CHEMBL3430912",
+            "document_chembl_id": "CHEMBL3430912",
+            "n_molecules": 387,
+            "n_pains": 6,
+            "pains_percent": 1.550387596899225,
+            "modal_assay": "GSK_TCAKS: pIC50 Trypanosoma cruzi Imaging: Amastigotes/Cell",
+            "n_rows_in_document": 1129,
+            "title": "GSK Tres Cantos Anti-Kinetoplastid Screening (TCAKS) Data.",
+            "doc_type": "DATASET",
+            "journal": null,
+            "year": null,
+            "doi": "10.6019/CHEMBL3430912",
+            "authors": "Imanol Pena, M. Pilar Manzano, Juan Cantizani, Albane Kessler, Julio Alonso-Padilla, Ana I. Bardera, Emilio Alvarez, Gonzalo Colmenarejo, Ignacio Cotillo, Irene"
+          }
+        ],
+        "next_and_top": [
+          {
+            "cluster": "doc:CHEMBL1862790",
+            "document_chembl_id": "CHEMBL1862790",
+            "n_molecules": 617,
+            "n_pains": 5,
+            "pains_percent": 0.8103727714748784,
+            "modal_assay": "DNDI: Inhibition of Chagas Disease parasite Trypanosoma cruzi (Tulahuen LacZ, Clone C4), in vitro.",
+            "n_rows_in_document": 657,
+            "title": "Optimisation of fenarimol series for the treatment of Chagas disease",
+            "doc_type": "DATASET",
+            "journal": null,
+            "year": null,
+            "doi": "10.6019/CHEMBL1862790",
+            "authors": "DNDi lead Optimization consortium (Epichem, Murdoch University, CDCO)"
+          },
+          {
+            "cluster": "doc:CHEMBL1201862",
+            "document_chembl_id": "CHEMBL1201862",
+            "n_molecules": 436,
+            "n_pains": 32,
+            "pains_percent": 7.339449541284404,
+            "modal_assay": "PUBCHEM_BIOASSAY: qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (without detergent)",
+            "n_rows_in_document": 528,
+            "title": "PubChem BioAssay data set",
+            "doc_type": "DATASET",
+            "journal": null,
+            "year": null,
+            "doi": null,
+            "authors": ""
+          },
+          {
+            "cluster": "doc:CHEMBL3430912",
+            "document_chembl_id": "CHEMBL3430912",
+            "n_molecules": 387,
+            "n_pains": 6,
+            "pains_percent": 1.550387596899225,
+            "modal_assay": "GSK_TCAKS: pIC50 Trypanosoma cruzi Imaging: Amastigotes/Cell",
+            "n_rows_in_document": 1129,
+            "title": "GSK Tres Cantos Anti-Kinetoplastid Screening (TCAKS) Data.",
+            "doc_type": "DATASET",
+            "journal": null,
+            "year": null,
+            "doi": "10.6019/CHEMBL3430912",
+            "authors": "Imanol Pena, M. Pilar Manzano, Juan Cantizani, Albane Kessler, Julio Alonso-Padilla, Ana I. Bardera, Emilio Alvarez, Gonzalo Colmenarejo, Ignacio Cotillo, Irene"
+          },
+          {
+            "cluster": "doc:CHEMBL1136968",
+            "document_chembl_id": "CHEMBL1136968",
+            "n_molecules": 73,
+            "n_pains": 6,
+            "pains_percent": 8.21917808219178,
+            "modal_assay": "Antitrypanosomal activity against Trypanosoma cruzi Tulahuen amastigotes in mouse 3T3 cells by beta-galactosidase reporter gene assay",
+            "n_rows_in_document": 73,
+            "title": "Structurally simple inhibitors of lanosterol 14alpha-demethylase are efficacious in a rodent model of acute Chagas disease.",
+            "doc_type": "PUBLICATION",
+            "journal": "J Med Chem",
+            "year": 2009,
+            "doi": "10.1021/jm900030h",
+            "authors": "Suryadevara PK, Olepu S, Lockman JW, Ohkanda J, Karimi M, Verlinde CL, Kraus JM, Schoepe J, Van Voorhis WC, Hamilton AD, Buckner FS, Gelb MH."
+          },
+          {
+            "cluster": "doc:CHEMBL4049454",
+            "document_chembl_id": "CHEMBL4049454",
+            "n_molecules": 71,
+            "n_pains": 0,
+            "pains_percent": 0.0,
+            "modal_assay": "Antileishmanial activity against Trypanosoma cruzi infected in human MRC-5 cells by luciferase reporter gene assay",
+            "n_rows_in_document": 162,
+            "title": "7-Substituted 2-Nitro-5,6-dihydroimidazo[2,1-b][1,3]oxazines: Novel Antitubercular Agents Lead to a New Preclinical Candidate for Visceral Leishmaniasis.",
+            "doc_type": "PUBLICATION",
+            "journal": "J Med Chem",
+            "year": 2017,
+            "doi": "10.1021/acs.jmedchem.7b00034",
+            "authors": "Thompson AM, O'Connor PD, Marshall AJ, Yardley V, Maes L, Gupta S, Launay D, Braillard S, Chatelain E, Franzblau SG, Wan B, Wang Y, Ma Z, Cooper CB, Denny WA."
+          },
+          {
+            "cluster": "doc:CHEMBL2439965",
+            "document_chembl_id": "CHEMBL2439965",
+            "n_molecules": 68,
+            "n_pains": 7,
+            "pains_percent": 10.294117647058822,
+            "modal_assay": "Antitrypanosomal activity against Trypanosoma cruzi Tulahuen infected in 3T3 cells after 7 days by beta-galactosidase assay",
+            "n_rows_in_document": 70,
+            "title": "Dialkylimidazole inhibitors of Trypanosoma cruzi sterol 14α-demethylase as anti-Chagas disease agents.",
+            "doc_type": "PUBLICATION",
+            "journal": "Bioorg Med Chem Lett",
+            "year": 2013,
+            "doi": "10.1016/j.bmcl.2013.08.015",
+            "authors": "Suryadevara PK, Racherla KK, Olepu S, Norcross NR, Tatipaka HB, Arif JA, Planer JD, Lepesheva GI, Verlinde CL, Buckner FS, Gelb MH."
+          },
+          {
+            "cluster": "doc:CHEMBL4020832",
+            "document_chembl_id": "CHEMBL4020832",
+            "n_molecules": 67,
+            "n_pains": 1,
+            "pains_percent": 1.4925373134328357,
+            "modal_assay": "Antitrypanosomal activity against Trypanosoma cruzi infected in human MRC5 cells after 7 days by alpha-galactosidase reporter gene assay",
+            "n_rows_in_document": 122,
+            "title": "Development of (6 R)-2-Nitro-6-[4-(trifluoromethoxy)phenoxy]-6,7-dihydro-5 H-imidazo[2,1- b][1,3]oxazine (DNDI-8219): A New Lead for Visceral Leishmaniasis.",
+            "doc_type": "PUBLICATION",
+            "journal": "J Med Chem",
+            "year": 2018,
+            "doi": "10.1021/acs.jmedchem.7b01581",
+            "authors": "Thompson AM, O'Connor PD, Marshall AJ, Blaser A, Yardley V, Maes L, Gupta S, Launay D, Braillard S, Chatelain E, Wan B, Franzblau SG, Ma Z, Cooper CB, Denny WA."
+          },
+          {
+            "cluster": "doc:CHEMBL2448688",
+            "document_chembl_id": "CHEMBL2448688",
+            "n_molecules": 58,
+            "n_pains": 2,
+            "pains_percent": 3.4482758620689653,
+            "modal_assay": "DNDI: Chagas in Vitro",
+            "n_rows_in_document": 108,
+            "title": "Selection and optimization of hits from a high-throughput phenotypic screen against Trypanosoma cruzi. Exported from HEOS 25-Oct-2013. See also related datasets CHEMBL3137440 and CHEMBL3137386.",
+            "doc_type": "DATASET",
+            "journal": null,
+            "year": null,
+            "doi": "10.6019/CHEMBL2448688",
+            "authors": "Martine Keenan, Paul W. Alexander, Jason H Chaplin, Michael J Abbott, Hugo Diao, Zhisen Wang, Wayne M Best, Catherine J Perez, Scott MJ Cornwall, Sarah K Keatle"
+          }
+        ],
+        "n_molecules": 1440,
+        "n_pains": 43,
+        "pains_percent": 2.986111111111111,
+        "outside_n": 3622,
+        "outside_n_pains": 320,
+        "outside_pains_percent": 8.83489784649365,
+        "organism_counts_inside": {
+          "Trypanosoma cruzi": 1279,
+          "Leishmania spp.": 61,
+          "both": 100
+        },
+        "cruzain_qhts_clusters": [
+          {
+            "cluster": "doc:CHEMBL1201862",
+            "document_chembl_id": "CHEMBL1201862",
+            "n_molecules": 436,
+            "n_pains": 32,
+            "pains_percent": 7.339449541284404,
+            "modal_assay": "PUBCHEM_BIOASSAY: qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (without detergent)",
+            "n_rows_in_document": 528,
+            "title": "PubChem BioAssay data set",
+            "doc_type": "DATASET",
+            "journal": null,
+            "year": null,
+            "doi": null,
+            "authors": ""
+          }
+        ]
+      },
+      "posthoc_intervals": {
+        "drop_dominant": {
+          "estimate": 3.274464718018379,
+          "ci": [
+            0.6928824747117158,
+            6.210284511193815
+          ],
+          "n_valid": 5000,
+          "n_clusters": 3936
+        },
+        "drop_cruzain": {
+          "estimate": 1.5947765559172922,
+          "ci": [
+            -0.8245221537332362,
+            5.003436756449845
+          ],
+          "n_valid": 5000,
+          "n_clusters": 3938
+        },
+        "organism_after_drop": {
+          "Trypanosoma cruzi": {
+            "n": 2172,
+            "rate": 6.583793738489871,
+            "n_pains": 143,
+            "diff": 1.0233606100146,
+            "ci": [
+              -1.174618592900511,
+              3.573610278283153
+            ]
+          },
+          "Leishmania spp.": {
+            "n": 1733,
+            "rate": 11.309867282169648,
+            "n_pains": 196,
+            "diff": 5.749434153694377,
+            "ci": [
+              1.3562578255991802,
+              11.086555102588685
+            ]
+          }
+        }
+      },
+      "scaffold_counts": {
+        "actives_n_scaffolds": 2668,
+        "actives_largest_cluster": 78,
+        "actives_n_acyclic": 52,
+        "actives_singleton_percent": 72.71364317841079,
+        "actives_n_series_scaffolds": 50,
+        "actives_n_molecules_in_series": 935,
+        "actives_series_molecule_percent": 18.6626746506986,
+        "actives_top_scaffolds": [
+          {
+            "smiles": "c1ccccc1",
+            "n_molecules": 78,
+            "name": "benzene"
+          },
+          {
+            "smiles": "c1ccc(C(c2ccccc2)c2cccnc2)cc1",
+            "n_molecules": 76,
+            "name": null
+          },
+          {
+            "smiles": "O=c1cc(-c2ccccc2)c2cc(C(c3ccccc3)c3cnc[nH]3)ccc2[nH]1",
+            "n_molecules": 35,
+            "name": null
+          }
+        ],
+        "drugs_n_scaffolds": 1445,
+        "drugs_largest_cluster": 285,
+        "drugs_n_acyclic": 274,
+        "drugs_singleton_percent": 50.93425605536333,
+        "drugs_n_series_scaffolds": 25,
+        "drugs_n_molecules_in_series": 655,
+        "drugs_series_molecule_percent": 20.839961819917278,
+        "drugs_top_scaffolds": [
+          {
+            "smiles": "c1ccccc1",
+            "n_molecules": 285,
+            "name": "benzene"
+          },
+          {
+            "smiles": "c1ccc(Cc2ccccc2)cc1",
+            "n_molecules": 33,
+            "name": null
+          },
+          {
+            "smiles": "O=C1C=C2CC[C@H]3[C@@H]4CCCC4CC[C@@H]3C2CC1",
+            "n_molecules": 23,
+            "name": null
+          }
+        ],
+        "singleton_difference_pp": 21.779387123047467,
+        "singleton_interval_note": "No interval: document-block bootstrap duplicates scaffolds and biases the singleton fraction downward (METHODS section 3e).",
+        "series_difference_pp": -2.1772871692186753,
+        "series_percentile_ci": [
+          -2.879112288065012,
+          18.83829340107827
+        ],
+        "series_min_molecules": 10
+      },
+      "tanimoto_subsample_not_a_finding": {
+        "note": "Mean pairwise Morgan Tanimoto distance on one seeded subsample. No interval was computed, because a document-block bootstrap of an O(n^2) pairwise statistic was outside the budget. Not a key finding.",
+        "n": 1200,
+        "seed": 20261016,
+        "actives_mean_distance": 0.8839906513663883,
+        "drugs_mean_distance": 0.9041779624952463,
+        "difference": -0.020187311128857965
+      },
+      "europepmc_counts": {
+        "Trypanosoma cruzi": 40783,
+        "Leishmania spp.": 72707
+      },
+      "promiscuity": {
+        "n_subsampled": 200,
+        "n_promiscuous": 1,
+        "n_non_promiscuous": 199,
+        "n_unresolved": 0,
+        "subsample_pains_percent": 10.5,
+        "remainder_pains_percent": 10.5528,
+        "remainder_n_pains": 21,
+        "remainder_wilson_ci": [
+          7.00631887478877,
+          15.593330667870367
+        ],
+        "full_set_pains_percent": 7.171078625049388,
+        "threshold_distinct_targets": 10,
+        "difference": {
+          "estimate": 4.992330690620205,
+          "ci": [
+            0.16384744398871992,
+            11.442738954412448
+          ],
+          "n_valid": 5000,
+          "n_clusters": 3518
+        }
+      },
+      "s1": {
+        "n": 1840,
+        "rate": 5.706521739130435,
+        "diff": {
+          "estimate": 0.14608861065516354,
+          "ci": [
+            -2.7397804605466627,
+            4.737204381170046
+          ],
+          "n_valid": 5000,
+          "n_clusters": 3654
+        },
+        "n_parse_failures": 0
+      },
+      "parent_clogp": {
+        "delta": 0.4180699565366049,
+        "magnitude": "medium",
+        "ci": [
+          0.3573431385088642,
+          0.47908673561871074
+        ],
+        "holds": true
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "S1 potency threshold pChEMBL >= 7 (1840 molecules). Pre-registered. Holds only if the difference interval excludes 0 on the same side as the primary estimate.",
+      "result": "PAINS rate 5.71% among the stricter actives; difference versus approved drugs 0.15 pp (95% CI [-2.74, 4.74], interval includes 0).",
+      "holds": false
+    },
+    {
+      "what": "S2 assay type, pre-registered: functional/whole-cell (assay_type F) and binding (assay_type B), each required to exclude 0 on the same side as the primary. Molecules with both assay types are in both arms.",
+      "result": "functional subset n=4433, PAINS 7.51%, difference 1.95 pp (95% CI [-0.62, 5.63], interval includes 0); binding subset n=724, PAINS 4.14%, difference -1.42 pp (95% CI [-3.77, 1.91], interval includes 0). 95 molecules carry both assay types and 0 carry neither, so the functional-only count is 4338 and the binding-only count is 629.",
+      "holds": false
+    },
+    {
+      "what": "S3 promiscuity exclusion, pre-registered, on a seeded subsample of 200 actives: drop compounds active at pChEMBL >= 6 against more than 10 distinct ChEMBL targets. The pre-registered rule compares the point rate of the remainder with the approved-drug point rate. The clustered difference interval is reported with it and does not define the flag.",
+      "result": "1 of 200 subsampled actives exceed the target-count cut; 0 molecules were unresolved and are not in the remainder. Subsample PAINS rate 10.50% against 7.17% in the full active set of 5062. Remainder n=199, PAINS 10.55% (Wilson interval on the remainder [7.01, 15.59]), against the approved-drug point rate 5.56%. Document-clustered difference 4.99 pp (95% CI [0.16, 11.44], interval lies entirely above 0). A point rate above the drug rate is not an interval estimate of an excess.",
+      "holds": true
+    },
+    {
+      "what": "S4 property-matched comparator, pre-registered: both sets restricted to 150-700 Da. Holds only if that difference interval excludes 0 on the same side as the primary.",
+      "result": "4910 actives and 2912 approved drugs in range; difference 1.69 pp (95% CI [-0.67, 4.81], interval includes 0).",
+      "holds": false
+    },
+    {
+      "what": "S5 organism split, pre-registered: Trypanosoma cruzi and Leishmania spp. Molecules active on both are counted in both arms. Holds only if both arms exclude 0 and share a sign. A single arm above 0 does not pass this check.",
+      "result": "Trypanosoma cruzi: n=3551 including dual-organism molecules, PAINS 4.87%, difference -0.69 pp (95% CI [-2.53, 1.98], interval includes 0); Leishmania spp.: n=1894 including dual-organism molecules, PAINS 11.19%, difference 5.63 pp (95% CI [1.22, 10.92], interval lies entirely above 0). Dual-organism molecules: 383. Exclusive of that overlap, Trypanosoma cruzi n=3168, PAINS 4.77% (151/3168); Leishmania spp. n=1511, PAINS 12.57% (190/1511). The exclusive counts are a disclosure, not a second decision rule.",
+      "holds": false
+    },
+    {
+      "what": "T1 triangulation, pre-registered: Brenk unwanted-functionality catalogue (RDKit FilterCatalogs.BRENK), an alert list built for neglected-disease library design. Holds only if its difference interval excludes 0 and the estimate has the same sign as the PAINS difference.",
+      "result": "Brenk alert rate 44.92% in antiparasitic actives versus 51.74% in approved drugs, difference -6.82 pp (95% CI [-17.89, 5.78], interval includes 0), the opposite sign from the PAINS difference of 1.61 pp.",
+      "holds": false
+    },
+    {
+      "what": "T2 triangulation, pre-registered: Europe PMC MEDLINE counts for both organism groups and a ChEMBL document-cluster count above 100. This flag is literature breadth. It is not a test of whether a few deposits dominate the molecules.",
+      "result": "Europe PMC indexes 40783 Trypanosoma cruzi and 72707 Leishmania MEDLINE records. The actives carry 522 document-cluster labels. 2744 of 7928 activity rows have a null journal, across 14 document ids. The large side of the cluster-size gap contains 1440 of 5062 molecules with PAINS 2.99%, against 8.83% in the remaining 3622. Breadth of the literature is not balance across deposits.",
+      "holds": true
+    },
+    {
+      "what": "Post-hoc P1, not pre-registered: drop document clusters on the large side of the single largest multiplicative gap in the cluster-size ranking, provided that gap is at least 2. Holds only if the remaining PAINS difference excludes 0 on the same side as the primary estimate. A pass here does not change the primary decision.",
+      "result": "Excluded 1440 molecules in 3 document clusters (size gap ratio 5.30 between 387 and 73). PAINS inside the excluded clusters 2.99% (43/1440); outside 8.83% (320/3622). Difference versus approved drugs 3.27 pp (95% CI [0.69, 6.21], interval lies entirely above 0). Organism mix inside the excluded clusters: {'Trypanosoma cruzi': 1279, 'Leishmania spp.': 61, 'both': 100}.",
+      "holds": true
+    },
+    {
+      "what": "Post-hoc P2, not pre-registered: drop only the document cluster whose modal assay name is a cruzain promiscuity or qHTS screen. Separate from P1. Holds only if the remaining difference excludes 0 on the same side as the primary.",
+      "result": "Excluded 436 molecules in 1 document cluster(s) whose modal assay name matches a cruzain qHTS. Difference versus approved drugs 1.59 pp (95% CI [-0.82, 5.00], interval includes 0).",
+      "holds": false
+    },
+    {
+      "what": "Post-hoc P3, not pre-registered: S5's organism split after the P1 exclusion. Holds only if both organism arms exclude 0 and share a sign. It asks whether the S5 sign split remains after the dominant deposits are removed.",
+      "result": "Trypanosoma cruzi: n=2172, PAINS 6.58%, difference 1.02 pp (95% CI [-1.17, 3.57], interval includes 0); Leishmania spp.: n=1733, PAINS 11.31%, difference 5.75 pp (95% CI [1.36, 11.09], interval lies entirely above 0). These arms are the organism split after P1. They were not pre-registered, and an arm whose interval includes 0 means the joint organism check still fails.",
+      "holds": false
+    },
+    {
+      "what": "Post-hoc P4, not pre-registered: Cliff's delta for cLogP recomputed on the largest SMILES fragment. Primary descriptors keep salts and mixtures. Holds only if the parent-fragment interval excludes 0, has the same sign as the primary cLogP delta, and |delta| >= 0.147.",
+      "result": "Largest-fragment cLogP Cliff's delta 0.4181 (95% CI [0.3573, 0.4791], interval lies entirely above 0), the same sign as the primary cLogP delta of 0.4224. Multi-component SMILES: 429 actives and 1205 drugs. Largest-fragment cLogP failed and fell back for 0 molecules.",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "ChEMBL records what was published. Negative results are largely absent, so the denominator is compounds someone reported as active and chose to publish, not compounds that are active. The PAINS rate is a property of a published hit list.",
+    "PAINS filters were derived from one AlphaScreen panel. Several approved drugs carry PAINS substructures (5.56% of this comparator under a Wilson point estimate; the document-block interval for the drug rate is [4.77, 6.32]). A PAINS flag is a reason to counter-screen, not a verdict that a compound is an artefact.",
+    "The comparator is approved drugs, which have survived attrition. cLogP and fraction sp3 differences describe published hits versus that survivor set. There is no published-active control from another disease area in this run, and S4 matches molecular weight only. The property shift is not evidence of assay interference.",
+    "The triangulation is not cross-source. T1 changes the alert catalogue and does not share the PAINS sign. T2 counts MEDLINE records and document labels; it does not confirm compound-level alert rates. No second compound database was scored.",
+    "Deviation from data-plan item 3: confidence_score was not joined. 7928 activity rows would have needed an assay-endpoint pull that previously returned HTTP 500 for one organism. assay_type counts are B 981, F 6941. These are mostly whole-organism assays, for which a high confidence_score was never assigned.",
+    "Deviation from the written descriptor rule: the plan's permutation tested an unclustered difference of means. This revision permutes Cliff's delta at document-cluster level, applies Benjamini-Hochberg across 6 descriptors including aromatic ring count, and calls a descriptor only when that test, |delta| >= 0.147, and the document-block interval agree. Aromatic ring count was named in the hypothesis and was not in the five descriptors originally tested.",
+    "P1, P2, P3 and P4 were added after review and are not in the pre-registration. P1 drops 1440 molecules. They do not replace the primary decision rule, which was not met.",
+    "41 molecules sit in both sets and were kept in both.",
+    "Properties were computed on standardised SMILES with fragments retained (429 multi-component actives, 1205 multi-component drugs). P4 recomputes cLogP on the largest fragment.",
+    "6 activity rows lacked a molecule id, a SMILES or a numeric pChEMBL and were dropped before parsing. RDKit parse failures after that filter were 0 actives and 0 drugs. Those two counts are different events.",
+    "The seeded Tanimoto subsample has no interval and is not a finding. The singleton-scaffold fraction counts distinct scaffolds, so its difference is a point estimate only (METHODS section 3e). The series-membership difference has a document-block interval (2000 resamples) that includes 0.",
+    "cLogP is a Crippen estimate and QED is a composite trained on oral drugs. QED penalises non-oral chemistry."
+  ],
+  "confidence": 0.48,
+  "figures": [
+    {
+      "file": "figures/fig1_alert_rates.png",
+      "caption": "PAINS and Brenk alert rates for antiparasitic actives and approved drugs. Error bars are document-block bootstrap 95% intervals for the actives and molecule-block intervals for the drugs, not Wilson intervals. The title states the PAINS difference and its document-block interval, which is the pre-registered estimand. Wilson intervals are in provenance and are narrower because they treat molecules as independent."
+    },
+    {
+      "file": "figures/fig2_property_delta.png",
+      "caption": "Cliff's delta for six descriptors, published hits versus approved drugs, with document-block bootstrap 95% intervals. Filled points were called: Benjamini-Hochberg on a document-clustered permutation, absolute delta at least the pre-registered small threshold, and an interval excluding zero. Open points were not called. Positive means the actives sit higher. This is a hit-versus-approved-drug description, not an interference result."
+    },
+    {
+      "file": "figures/fig3_clogp_ecdf.png",
+      "caption": "Cumulative distribution of Crippen cLogP on salted SMILES, with the two medians annotated at different heights so the labels do not sit on top of each other."
+    },
+    {
+      "file": "figures/fig4_sensitivity.png",
+      "caption": "Primary PAINS-rate interval includes zero. Each row is a PAINS-rate difference in percentage points with a document-block bootstrap 95% interval. Blue rows are the primary contrast and pre-registered arms S1, S2, S3, S4 and S5. S3 is a seeded subsample. Orange rows are post-hoc deposit exclusions and were not pre-registered. Brenk is a different estimand and is not on this axis. One organism arm lying above zero does not mean the joint organism check passed."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CO",
+    "MX",
+    "PY",
+    "PE",
+    "VE",
+    "GT",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "EC",
+    "CL",
+    "UY"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1021/jm901137j",
+      "title": "New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS) from Screening Libraries and for Their Exclusion in Bioassays",
+      "year": 2010,
+      "authors": [
+        "Jonathan B. Baell",
+        "Georgina A. Holloway"
+      ],
+      "relevance": "Source of the PAINS filters used as the primary metric, and of the limits of what an alert means."
+    },
+    {
+      "doi": "10.1002/cmdc.200700139",
+      "title": "Lessons Learnt from Assembling Screening Libraries for Drug Discovery for Neglected Diseases",
+      "year": 2007,
+      "authors": [
+        "Ruth Brenk",
+        "Alessandro Schipani",
+        "Daniel James"
+      ],
+      "relevance": "Source of the unwanted-functionality list used in T1. It is a library-design paper, not a comparison of published T. cruzi or Leishmania hits with approved drugs."
+    },
+    {
+      "doi": "10.1021/acs.jmedchem.7b00154",
+      "title": "How Frequently Are Pan-Assay Interference Compounds Active? Large-Scale Analysis of Screening Data Reveals Diverse Activity Profiles",
+      "year": 2017,
+      "authors": [
+        "Swarit Jasial",
+        "Ye Hu",
+        "Jurgen Bajorath"
+      ],
+      "relevance": "PAINS-flagged compounds are often genuinely active and are not uniformly promiscuous. Cited for that meaning of an alert. The S3 subsample is not a replication of this study."
+    },
+    {
+      "doi": "10.1021/acs.jcim.6b00465",
+      "title": "Phantom PAINS: Problems with the Utility of Alerts for Pan-Assay Interference Compounds",
+      "year": 2017,
+      "authors": [
+        "Stephen J. Capuzzi",
+        "Eugene N. Muratov",
+        "Alexander Tropsha"
+      ],
+      "relevance": "Argues that PAINS alerts are an unreliable proxy for pan-assay interference. Cited for that objection. A null active-versus-drug gap is not treated as confirmation of the paper."
+    },
+    {
+      "doi": "10.1038/nrmicro.2016.193",
+      "title": "Anti-trypanosomatid drug discovery: an ongoing challenge and a continuing need",
+      "year": 2017,
+      "authors": [
+        "Mark C. Field",
+        "David Horn",
+        "Alan H. Fairlamb"
+      ],
+      "relevance": "Review of the T. cruzi and Leishmania pipeline that motivates asking how much of the published starting-point list is followable."
+    }
+  ],
+  "capability_gaps": [
+    "no bulk ChEMBL assay-metadata join: confidence_score lives on the assay record and the assay endpoint is too slow and unreliable to join across the activity set",
+    "no aggregate promiscuity endpoint: the target-count cut uses a 200-molecule subsample",
+    "no second compound database client used to re-score the same molecules outside ChEMBL"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "revision_notes": [
+    "Figure 4's title is the primary interval decision. It no longer says an excess survived.",
+    "Brenk was taken off the PAINS axis. S3 is on that axis with a difference interval.",
+    "Catalogue n_records are FilterCatalog entry counts. Hit counts are stored separately.",
+    "The Brenk sentence states the sign only when the product of the two estimates is positive.",
+    "Descriptor p-values are a document-clustered permutation of Cliff's delta. A call also needs the clustered interval and the magnitude gate. QED is not called from an unclustered mean test.",
+    "Aromatic ring count is computed. Property shifts are described as hits versus approved drugs.",
+    "Dominant document clusters are named from the size-gap rule, with a separate cruzain qHTS exclusion and an organism split after the exclusion.",
+    "Singleton-scaffold difference is a point estimate only (invalid document bootstrap for distinct scaffolds). Series-membership uses a document-block interval. Benzene is named on the largest scaffold.",
+    "Figure 1 uses document-block intervals and prints the PAINS difference interval. Figure 3 offsets the two median labels.",
+    "Dual-organism molecules, assay-type overlap, standard_type, dropped rows, null journals and salt handling are reported.",
+    "Confidence is lower because the primary interval includes 0, Brenk disagrees in sign, and a few deposits carry a large share of the molecules.",
+    "Singleton-scaffold difference: point estimate only; document-block bootstrap removed (METHODS 3e). Descriptor p_adjusted stored on key findings for prose provenance."
+  ],
+  "capsule": {
+    "git_commit": "2905117",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T09:58:41+00:00",
+    "prereg_sha256": "80f8dc9dde698b25405bfdd29afd92db4df5f58d7745089f2c145ae77c083865",
+    "analysis_sha256": "692e6658b5c9bb41054ab0d932eb89847ea2a9da64569c2c87b910545784504b",
+    "analysis_path": "briefs/ntd-chemical-space-quality/analysis.py"
+  },
+  "runtime_s": 362.7,
+  "model": "grok-4.7"
+}

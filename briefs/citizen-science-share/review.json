@@ -1,0 +1,107 @@
+{
+  "slug": "citizen-science-share",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 0,
+    "calibration": 0
+  },
+  "score": 3,
+  "verdict": "reject",
+  "summary": "The arithmetic of several headline counts is internally consistent, but the submission fails confirmatory integrity and reproducibility requirements. The registered primary window and decision rule (2015-2024 with clustered intervals) do not match the reported analysis (2015-2025 with iid-style headline intervals), and required contract fields are missing. Because the current `analysis.py` also fails to re-run, the headline cannot be accepted as a reproducible confirmatory result.",
+  "strengths": [
+    "Core count arithmetic checks out: `counts` reproduce reported shares (e.g., iNaturalist 5.021%, preserved 1.404%, difference 3.618 percentage points).",
+    "Country-level and year-level facets are extensive, and key denominators are explicitly stated.",
+    "The brief does acknowledge major GBIF/eBird effort biases and warns against interpreting record counts as ecological reality."
+  ],
+  "issues": [
+    {
+      "severity": "critical",
+      "text": "Pre-registration mismatch invalidates confirmatory framing. `prereg.json` defines a 2015-2024 primary window and clustered decision rule, but `result.json` headline claims use 2015-2025 and iid-style intervals/sensitivities. This changes the estimand materially: from `result.json.by_year`, 2015-2024 gives iNaturalist-preserved = 2.707 pp, while the reported 2015-2025 headline is 3.618 pp.",
+      "fix": "Either (a) re-run and report the confirmatory analysis exactly as pre-registered (2015-2024, clustered decision rule), or (b) relabel the output as exploratory and explicitly separate confirmatory vs exploratory claims."
+    },
+    {
+      "severity": "critical",
+      "text": "Reproducibility is currently broken. Running `.venv/bin/python briefs/citizen-science-share/analysis.py --out briefs/citizen-science-share/_review` fails with `KeyError: 'doi_display'` in `render_brief`, so the brief cannot be regenerated from source. `result.json` also lacks `capsule`, `preregistered`, and prereg hash linkage.",
+      "fix": "Fix the runtime error, ensure deterministic regeneration of `result.json` and figures, and stamp `result.json.capsule = capsule(prereg_path=...)` with prereg hash plus `preregistered`/`exploratory` fields."
+    },
+    {
+      "severity": "major",
+      "text": "Validator-blocking evidence/provenance fields are missing: `related_work` has 0 entries (needs >=3 DOI-verified peer-reviewed works) and `data.datasets` has 0 entries (needs top contributing GBIF datasets with citation metadata).",
+      "fix": "Populate `related_work` with >=3 DOI-verified papers tied to specific claims, and add `data.datasets` using `GBIF.top_datasets` (key/title/DOI/n_records)."
+    },
+    {
+      "severity": "major",
+      "text": "Sensitivity reporting is incomplete and non-auditable: all `sensitivity[*].holds` are null, and only 5 sensitivities are reported versus 7 planned in preregistration.",
+      "fix": "Add explicit `holds: true|false` for every sensitivity and report/justify all pre-registered sensitivity analyses (including any omissions as declared deviations)."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure-window alignment is potentially confusing: `annual_source_mix.png` is 2015-2024 while primary headline percentages and country shares are 2015-2025, where 2025 has eBird=0 and iNaturalist=76.685%.",
+      "fix": "Align figures with the primary estimand window or present side-by-side windows with explicit labels and rationale."
+    },
+    {
+      "severity": "critical",
+      "text": "validator errors: related_work must list >=3 peer-reviewed works with DOIs (verified against OpenAlex); capsule missing: set result['capsule'] = capsule(prereg_path=...); data.datasets must cite the top contributing GBIF datasets (use GBIF.top_datasets); sensitivity[0] needs holds: true|false; sensitivity[1] needs holds: true|false; sensitivity[2] needs holds: true|false; sensitivity[3] needs holds: true|false; sensitivity[4] needs holds: true|false",
+      "fix": "fix result.json"
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "iNaturalist share is 5.021% and preserved-specimen share is 1.404% (2015-2025).",
+      "verified": true,
+      "note": "Recomputed directly from `counts` (`inat=10100937`, `preserved=2824066`, `total=201154513`) and matches `key_findings` after rounding."
+    },
+    {
+      "claim": "iNaturalist exceeds preserved counts in 24 of 26 countries.",
+      "verified": true,
+      "note": "Count from `by_country` where `n_inat > n_preserved` equals 24, matching `counts.countries_inat_exceeds_preserved`."
+    },
+    {
+      "claim": "Aves is strongly over-represented in iNaturalist relative to preserved specimens.",
+      "verified": true,
+      "note": "`key_findings.aves_log2fc` = 5.351 with CI [5.333, 5.369], both far above 0."
+    },
+    {
+      "claim": "This is a valid confirmatory test of the pre-registered hypothesis.",
+      "verified": false,
+      "note": "Primary window and decision-rule implementation in reported outputs do not match preregistration; sensitivity set also differs."
+    },
+    {
+      "claim": "The brief is reproducible from current source files.",
+      "verified": false,
+      "note": "Local rerun fails (`KeyError: 'doi_display'`), and required reproducibility capsule metadata is missing from `result.json`."
+    }
+  ],
+  "prereg_deviations": [
+    "Primary analysis window in preregistration is 2015-2024, but reported headline findings use 2015-2025.",
+    "Pre-registered decision rule requires clustered (country and year-block) intervals for the share claim; reported headline uncertainty is iid Wilson/multinomial style.",
+    "Pre-registered sensitivity list has 7 items; reported result contains 5 and omits required `holds` booleans.",
+    "Pre-registration linkage is not machine-verifiable in output because capsule/prereg hash fields are absent."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.93,
+    "note": "The numerical direction of the core share claim is plausible, but confidence calibration is too high for a submission with broken rerun, missing provenance/citation fields, and confirmatory-prereg mismatches."
+  },
+  "reproducible": false,
+  "reviewer_model": "gpt-5.3-codex-high",
+  "review_run": "runs/logs/20261016T173239-review-citizen-science-share.log",
+  "citations": {
+    "n": 0,
+    "n_verified": 0,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": [
+    "related_work must list >=3 peer-reviewed works with DOIs (verified against OpenAlex)",
+    "capsule missing: set result['capsule'] = capsule(prereg_path=...)",
+    "data.datasets must cite the top contributing GBIF datasets (use GBIF.top_datasets)",
+    "sensitivity[0] needs holds: true|false",
+    "sensitivity[1] needs holds: true|false",
+    "sensitivity[2] needs holds: true|false",
+    "sensitivity[3] needs holds: true|false",
+    "sensitivity[4] needs holds: true|false"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "slug": "plm-scores-vs-clinvar-labels",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 0,
+    "reproducibility": 2,
+    "calibration": 0
+  },
+  "score": 4,
+  "verdict": "reject",
+  "summary": "The headline AUC of 0.2725 scores the raw ESM-2 masked marginal, log p(mt)−log p(wt), as if a higher value were more pathogenic. On the held-out rows that likelihood ratio is lower for pathogenic than benign variants, so the documented deleteriousness ranking (−score) has AUC 0.7275 and a paired gap versus the constant of +0.2275, not −0.2275. The test slice is 190 pathogenic versus 22 benign variants in VHL, SDHB, OTC and PMS2; gnomAD’s AUC of 1.0 is a hard frequency gap on those 22 benign alleles; and the 3-star sign flip is TP53 held out alone.",
+  "strengths": [
+    "The gene panel, two-star threshold, gene-grouped split and paired decision rule were pre-registered, and replication reproduced the key findings.",
+    "Wild-type mismatches were measured: G6PD (rejection rate 0.4915) and MUTYH (0.90) were dropped instead of scored against the wrong UniProt sequence, and kept genes had a 0/692 refusal count.",
+    "The analysis does include a constant baseline, BLOSUM62 and gnomAD, with paired cluster bootstrap intervals, and it marks the 3-star and gnomAD-matched sensitivities as holds false.",
+    "The brief states that the checkpoint is the 35M model, that ClinVar is clinically ascertained, and that the result is not an ancestry or Latin America evaluation."
+  ],
+  "issues": [
+    {
+      "severity": "critical",
+      "text": "The primary contrast ranks the masked-marginal score in the wrong direction, which reverses the decision. plm.score_variants defines score = log p(mt) − log p(wt), and a negative value is the deleteriousness direction. analysis.py passes that raw score to roc_auc_score, where higher means pathogenic (label 1). Brief.md says the score was oriented so that “higher = more pathogenic on training genes.” It was not. Training-set AUC of the raw score is 0.3536 (TP53, MLH1, MSH2, TTR); test-set AUC is 0.2725 on 212 variants. Negating the score gives test AUC 0.7275 exactly (1 − 0.2725), and the paired delta versus the constant flips from −0.2275 [−0.3347, −0.1129] to +0.2275 [0.1129, 0.3347]. Within genes the same direction holds for the three non-VHL test genes (raw AUC PMS2 0.0365, OTC 0.0694, SDHB 0.2262; −score AUC 0.9635, 0.9306, 0.7738). The published conclusion that ESM-2 is worse than chance is the complement of the score the module documents.",
+      "fix": "Rank pathogenicity by −score, or pre-register an orientation fit only on training genes and report that chosen sign. Recompute every AUC and paired delta, including sensitivities, and replace the decision string. Report per-gene AUCs so VHL and TP53, which run the other way (raw AUC 0.7370 and 0.6179), are visible rather than absorbed into the pool."
+    },
+    {
+      "severity": "major",
+      "text": "The held-out evaluation is 22 benign variants, and the reported interval does not survive leaving out one gene. Largest-first grouped_split puts TP53 (200), MLH1 (113), MSH2 (102) and TTR (65) in train (480) and VHL (100; 96 pathogenic / 4 benign), SDHB (46; 42/4), OTC (38; 36/2) and PMS2 (28; 16/12) in test (212). Overall labels are 599 pathogenic / 93 benign; the test set is 190 / 22. VHL is 100/212 of test rows. protein_change_key is unique on all 692 rows, so the cluster bootstrap is an iid draw of variants. Dropping PMS2, which holds 12 of the 22 benign test labels, moves raw AUC from 0.2725 to 0.4293, outside the reported CI [0.1719, 0.3873]. Dropping VHL moves it to 0.1005. The brief never names the four test genes or the benign counts. The method line “70% train / 30% test by variant rows” describes a different split: the assignment is greedy on genes, frac_train_actual is 0.6936, and VHL (100) is held out while smaller TTR (65) is trained.",
+      "fix": "Name the train and test genes and the pathogenic/benign counts in the brief and in result.json. Add within-gene AUCs and a gene-level resample, or state that four genes cannot support a gene-holdout interval. Do not describe the split as a row-wise 30% cut."
+    },
+    {
+      "severity": "major",
+      "text": "gnomAD AUC 1.0000 is complete separation of 22 benign alleles, not a stable frequency baseline, and the brief attributes it to the wrong mechanism. On the test set every benign variant is in gnomAD (22/22) and 129/190 pathogenic variants are absent. Among matches, the maximum pathogenic AF is 1.71e-5 and the minimum benign AF is 3.05e-5, with zero overlap, so the matched-only sensitivity is also AUC 1.0000 (n=83). Imputing AF=0 for absences pushes pathogenic scores to the ceiling, but the gap is already complete without those rows. The interval is omitted as degenerate, and fig1 draws a zero-length error bar, so the chart reads as a precise AUC of 1. missense_table’s call-set meta is discarded: VHL is 448 exome rows versus 15 genome rows, median allele-number ratio 9.5. The same pattern is about 9.6-fold on SDHB, OTC, PMS2 and TP53.",
+      "fix": "Report the label-by-presence table, the AF range by class, and exome/genome counts with median AN. Keep AUC 1.0 only with an explicit statement that separation is complete in this 22-benign slice and that the bootstrap cannot express uncertainty about it. Do not describe imputation as the reason the matched sensitivity is also 1.0."
+    },
+    {
+      "severity": "major",
+      "text": "The 3-star sensitivity is not a re-test of the primary genes. At min_stars=3 the scored panel shrinks to 215 labels and largest-first assignment puts only TP53 in test (66 variants, 43 pathogenic / 23 benign; train MLH1, MSH2, PMS2, VHL). Raw AUC on that slice is 0.6026, hence delta +0.1026 [−0.0704, 0.2583]. TP53 was entirely in the primary training set, where its own raw AUC is already 0.6179. The sign flip versus −0.2275 is a different estimand. The strict-label split also changes membership (test becomes OTC, PMS2, TTR, VHL; SDHB moves to train). Confidence is hardcoded as 0.58 whenever status is completed, so the failed sensitivity does not move it.",
+      "fix": "Freeze the primary train/test genes before the sensitivity, and say when a gene falls below the label minimum. If the split must be redone, report the new gene list and do not call the sign change a failure of the same contrast. Set confidence from the failed sensitivity and the benign count, not from status alone."
+    },
+    {
+      "severity": "major",
+      "text": "figures/fig1_auc.png hides the primary estimate. analysis.py sets ylim to (0.4, 1.0) while ESM-2 AUC is 0.2725, so that bar is below the axis. gnomAD and the constant have ci null and are drawn with zero-length errors, which reads as certainty around 1.0 and 0.5. The forest plot does show the negative deltas, but the bar chart that is captioned as test-set AUC by scorer does not show the model.",
+      "fix": "Set the AUC axis to [0, 1], omit whiskers when the interval is undefined, and annotate n and n_benign. After the sign correction, redraw both figures from the recomputed table."
+    },
+    {
+      "severity": "minor",
+      "text": "The triangulation sentence says the matched-variant check “does not hold vs primary gnomAD comparison sign.” Both deltas are negative (−0.7275 and −0.7519). holds is false because AUC_plm 0.2481 is not above AUC_constant, which is the other clause in the pre-registered rule. The constant-baseline key finding says “sklearn DummyClassifier”; the code fills a constant vector with the training prevalence (409/480 = 0.852 on the training genes). Any constant has AUC 0.5, so “worse than predicting the training prevalence” describes accuracy of a majority rule, which was not computed. The 0.0% rejection key finding (Wilson [0.0000, 0.5521], n=692) is computed only after G6PD and MUTYH were removed.",
+      "fix": "Correct the triangulation clause, name DummyClassifier only if it is called, and report the panel refusal rate with the two dropped genes in the numerator or as a separate count. Phrase the constant comparison as chance ranking, not as prevalence prediction."
+    },
+    {
+      "severity": "minor",
+      "text": "Related-work relevance is the same boilerplate string on all three papers, and year is null in result.json. The Brandes et al. sentence treats AUC 0.2725 as the model’s rank performance against published benchmarks. The PATHOS sentence says the result “supports combining or replacing raw PLM scores with simpler population data”; that paper is a combined predictor, and the frequency result here is complete separation of 22 benign alleles.",
+      "fix": "State agreement or conflict against the documented score direction, and drop the replacement claim unless a pre-registered comparison still shows it after −score is used and the AF gap is described."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Held-out-gene ESM-2 ROC AUC is 0.2725, 95% CI [0.1719, 0.3873], n=212.",
+      "verified": true,
+      "note": "Recomputed raw-score AUC is 0.272488 on the 212 test rows. That is ROC AUC with higher LLR treated as pathogenic. AUC of −score on the same rows is 0.727512."
+    },
+    {
+      "claim": "ESM-2 is worse than the constant baseline: paired delta −0.2275, CI [−0.3347, −0.1129].",
+      "verified": false,
+      "note": "0.2725 − 0.5 = −0.2275 is true for the raw score only. Training raw AUC is 0.3536, so the brief’s claim that higher scores were more pathogenic on training genes is false. The documented deleteriousness direction reverses the paired delta to +0.2275 with CI [0.1129, 0.3347]."
+    },
+    {
+      "claim": "The gene-held-out test set is 4 genes, 480 train / 212 test.",
+      "verified": true,
+      "note": "Train is TP53, MLH1, MSH2, TTR. Test is VHL (96 pathogenic / 4 benign), SDHB (42/4), OTC (36/2), PMS2 (16/12): 190 pathogenic and 22 benign. Those names and class counts are not in the brief."
+    },
+    {
+      "claim": "gnomAD AF baseline test AUC is 1.0000 because absent rows (AF imputed to 0) align with pathogenic labels.",
+      "verified": false,
+      "note": "AUC 1.0 is correct, including on the 83 gnomAD-matched test variants. All 22 benign test variants are present (minimum AF 3.05e-5) and all 61 matched pathogenic variants are rarer (maximum AF 1.71e-5). Imputation is not required for the perfect rank."
+    },
+    {
+      "claim": "min_stars=3 flips the sign of delta_plm−constant to +0.1026, CI [−0.0704, 0.2583].",
+      "verified": false,
+      "note": "The stored delta matches a recomputation, but the test set is TP53 alone (66 variants, 43 pathogenic / 23 benign, raw AUC 0.6026), not the primary genes. It is not a sign flip of the pre-registered contrast."
+    },
+    {
+      "claim": "Wild-type rejection rate is 0.0% (Wilson [0.0000, 0.5521], n=692 submitted).",
+      "verified": false,
+      "note": "0/692 is the rate after the 20% screen. G6PD was submitted and rejected at 0.4915, MUTYH at 0.90. Both are excluded from n=692."
+    },
+    {
+      "claim": "BLOSUM62 test AUC is 0.7029, CI [0.5807, 0.8051], and 285/692 variants (41.2%) have a gnomAD row.",
+      "verified": true,
+      "note": "Recomputed BLOSUM AUC 0.70287. 285/692 = 0.4118."
+    },
+    {
+      "claim": "The gnomAD-matched sensitivity does not hold because the sign of AUC_plm − AUC_af disagrees with the primary.",
+      "verified": false,
+      "note": "Both deltas are negative (−0.7275 and −0.7519). The hold fails because matched AUC_plm 0.2481 is below the constant, not because the AF comparison changed sign."
+    }
+  ],
+  "prereg_deviations": [
+    "The pre-registration names the masked-marginal score and does not fix its sign. The brief then asserts an orientation (higher = pathogenic on training genes) that the code never applies; training raw AUC is 0.3536.",
+    "The min_stars=3 and strict-label sensitivities re-run largest-first grouped_split, so the held-out genes change (3-star test is TP53 only; strict test swaps SDHB for TTR). The pre-registered sign comparison is therefore across different genes.",
+    "The constant baseline is a prevalence-filled vector, not biotech.ml.baselines() DummyClassifier as named in the pre-registration and in key_findings.",
+    "The random-split hold flag tests whether both intervals exclude zero, not whether they do so in the same direction. On these numbers both are negative, so the published flag still matches the plan.",
+    "Marginal AUC intervals use n_boot=1500. The pre-registered paired comparisons use 2000."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.58,
+    "reviewer_confidence": 0.2,
+    "note": "0.58 is assigned whenever status is completed and does not move when the first sensitivity fails or when the negative class has 22 variants. Confidence that the written headline (ESM-2 worse than chance, AUC 0.2725) is the right reading of this score is low: the documented direction on the same rows is AUC 0.7275. Confidence that even the corrected pooled AUC would generalize is also low, because leaving out PMS2 or VHL moves the estimate outside the published interval and the only balanced test gene has 12 benign labels."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T150219-review-plm-scores-vs-clinvar-labels.log",
+  "citations": {
+    "n": 3,
+    "n_verified": 3,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

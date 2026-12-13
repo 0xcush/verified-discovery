@@ -1,0 +1,15 @@
+{
+  "slug": "antiparasitic-activity-cliffs",
+  "ok": false,
+  "inconclusive": false,
+  "diffs": [
+    "key_findings[1].value: 15.126416739319966 vs 11.444531614135872",
+    "key_findings[2].value: 13.741063077630349 vs -1.4040556558788868"
+  ],
+  "ran_at": "2026-10-17T10:52:44+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 3.39,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 570.3
+}

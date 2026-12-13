@@ -1,0 +1,132 @@
+{
+  "slug": "scaffold-promiscuity-confound",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 6,
+  "verdict": "revise",
+  "summary": "The pre-registered Spearman call reproduces: rho is 0.986006 with 95% CI [0.967740, 0.997995] on 303 scaffolds, entirely above 0.9, so decision.met is false, and the top-20 advantage share 0.030155 has a CI that includes 0. That stability is mostly ties: 274 of 303 intersection medians are unchanged, while the unfiltered rank-3 scaffold falls from 8.85 to 8.10 and from 3rd to 13th, and the Leishmania-only run empties 7 of its top 20. The PubChem contrast, eight molecules per class with a single-target hit rate of 1.0 on 15 assays, does not check the ChEMBL target-count filter.",
+  "strengths": [
+    "The pull uses activities_for_assay_organism for the seven named species, refuses a truncated assay or activity page, keeps phenotypic confidence_score 1 rows in the primary set (5291 of 6477 IC50/EC50 rows), and leaves confidence_score >= 8 as a sensitivity (882 rows, 32 intersection scaffolds).",
+    "promiscuity_panel resolves all 4785 requested molecules (measured 4785, zero 0, unknown 0, unresolved 0, no truncated page). The primary rule removes 232 of 2202 qualifying-scaffold molecules (145 PAINS, 74 promiscuous, 13 both).",
+    "The decision block matches prereg.json: the hypothesis required the scaffold bootstrap CI to lie entirely below 0.9, and the observed interval lies entirely above it. Recomputation from cache with seed 7 and 2000 resamples reproduced rho 0.9860057009158149, median change 0.0, and advantage share 0.030154621143216986. replication.json is ok with no key-finding diffs."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Results opens with 'The filter does not break the scaffold ranking,' but the Spearman statistic is a correlation of a vector with itself. Of 303 intersection scaffolds, 274 have an identical median before and after the filter (11 rise, 18 fall); the median absolute change is 0 and the 95th percentile of absolute change is 0.06 pChEMBL. The unfiltered rank-3 scaffold (one document, n=10, n_clean=7, three promiscuous molecules removed) falls from 8.85 to 8.10 and from 3rd to 13th among the 18 original top-20 scaffolds that still have at least 3 molecules. Against the qualifying-scaffold median of 6.6, its advantage falls from 2.25 to 1.50, which is 0.75 of the net 1.0775 pChEMBL of top-20 advantage lost (about 70%). Rank 6 (8.575 to 8.2325, n_clean 2) leaves the correlation entirely. Global rho 0.986006 does not answer whether the top of the shortlist survives.",
+      "fix": "Lead with a top-20 table: unfiltered rank, rank among scaffolds that still have at least 3 molecules, both medians, n, n_clean, and document count. State 274/303 unchanged medians before describing global rank stability. Report the contribution of the rank-3 scaffold to the 0.030155 share."
+    },
+    {
+      "severity": "major",
+      "text": "Pooled top-20 counts (0 emptied, 2 below 3 molecules) are a Trypanosoma cruzi shortlist, and holds does not record shortlist loss. Nineteen of the 20 unfiltered top scaffolds contain only T. cruzi rows; rank 13 also has Leishmania donovani rows. The Leishmania-only sensitivity reports Spearman 0.975669, CI [0.943024, 0.996706], n=114, with 7 of 20 top scaffolds emptied and 9 of 20 below the size minimum (the 9 include the 7 emptied). Brenk empties 5 of 20 and puts 8 of 20 below the minimum, while rho stays 0.991592. All 13 sensitivity rows set holds to false solely when the Spearman CI is not entirely below 0.9, so a run that deletes the shortlist is coded the same way as minimum-size-5 rho 0.996908.",
+      "fix": "Say in Results that the pooled top 20 are T. cruzi series, and quote the Leishmania and Brenk emptied and below-minimum counts there. Split holds into the pre-registered Spearman bar versus top-20 survival, so a destroyed shortlist is not stored as the same failure as a CI that stays above 0.9."
+    },
+    {
+      "severity": "major",
+      "text": "The PubChem contrast does not test whether a ChEMBL target count is promiscuity. Eight promiscuous molecules have unweighted mean hit rate 0.790050 (sum of denominators 1459) versus eight single-target molecules at 1.000000, every one of them on median denominator 2.0 and a summed denominator of 15 (rates 1/1, 1/1, 1/1, 2/2, 2/2, 2/2, 3/3, 3/3). The 95% CI [-0.445190, -0.021959] lies entirely below 0, opposite the pre-registered direction (interval entirely above 0). Assay-weighted, the promiscuous class is 437/1459 = 0.2995, because six of the eight molecules have denominators of 6 to 24 and hit rate 1.0 while CHEMBL528694 (137/753) and tubercidin (180/573) dominate the assay count. The attempt cap of 24 and measured cap of 8 are not in prereg.json; 87 promiscuous and 1333 single-target candidates were available.",
+      "fix": "Treat the contrast as not estimable for triangulation when the single-target denominators sum to 15. Report an assay-weighted or AID-clustered rate, require a pre-registered minimum denominator, and do not code an interval that excludes 0 from below as the same holds value as an interval that covers 0."
+    },
+    {
+      "severity": "major",
+      "text": "The section 'What would change our mind' restates outcomes that are already in decision and sensitivity. The Spearman CI already lies entirely above 0.9 (decision.entirely_above_bar true), the advantage-share CI already includes 0 ([-0.001418, 0.135815]), and the PubChem CI already lies entirely below 0. A reader of that section is told these results would change the authors' mind, while Results has already adopted them as the finding.",
+      "fix": "Rewrite the section from the conclusion actually drawn (hypothesis not met; pooled mean advantage not clearly reduced). Name results that would overturn that conclusion, such as a document-clustered or family-collapsed target count that pushes the Spearman interval across 0.9, or a New World Leishmania top-20 whose advantage-share CI lies entirely above 0."
+    },
+    {
+      "severity": "minor",
+      "text": "167 of 6477 primary IC50/EC50 rows have a target organism that is not the assay species: Homo sapiens 118 (including 60 Leishmania major binding rows on human farnesyl pyrophosphate synthase CHEMBL1782 and 41 Leishmania mexicana functional rows on human GLUT1 CHEMBL2535, all confidence_score 8), Plasmodium falciparum 45 (L. mexicana functional rows on CHEMBL4697), human rhinovirus 3, Arabidopsis thaliana 1. Those 167 rows are 101 molecules; 27 of them sit in 8 qualifying scaffolds and none sit in the top 20. target_organism was stored on the row and never reported. A separate 117 rows labelled 'Trypanosoma cruzi (strain CL Brener)' are the same species under another string.",
+      "fix": "Report the target-organism histogram next to the confidence and assay-type histograms. Exclude non-parasite targets from the parasite potency median, or show a sensitivity without them."
+    },
+    {
+      "severity": "minor",
+      "text": "key_findings method text says 'resampled by row' because bootstrap_ci was called without cluster; each element is one scaffold, so the unit is the scaffold. A document-clustered recomputation (157 documents on the intersection, 2000 resamples, seed 7) gives Spearman CI [0.963051, 0.997662], still entirely above 0.9, and advantage-share CI [-0.001508, 0.154968], which still includes 0. The pre-registered drop of CHEMBL1862790 (657 rows, modal document for 55 of 342 qualifying scaffolds and 468 of 2202 molecules) removes none of the top 20. Fourteen of those 20 scaffolds have n_docs 1, and the top two (medians 9.275 and 9.08) are both only CHEMBL4321814.",
+      "fix": "Label the interval as scaffold-resampled. Add the document-clustered interval. Name that the largest document is absent from the top 20 and that the first two scaffolds share one document."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure 1 plots only the 303 scaffolds that remain at size >= 3, so the 39 scaffolds that fall below the minimum are invisible. Figure 3 keeps the unfiltered rank labels, so the scaffold whose median moves from 8.85 to 8.10 is still called rank 3, and identical before/after points hide the blue marker. Figure 2 draws the axis from about 0 to 1, so intervals that sit between 0.94 and 1.00 look like points, and the y labels are cut at 42 characters ('pChEMB', 'skeleton inste').",
+      "fix": "Mark scaffolds lost from the intersection, annotate filtered rank on figure 3, and zoom figure 2 to the region around 0.9 with full sensitivity names."
+    },
+    {
+      "severity": "minor",
+      "text": "All four related_work relevance strings are the same sentence and do not say whether the result agrees, extends, or conflicts. Vidler et al. 2018 (company PAINS alerts are often not frequent hitters) and Gilberg, Stumpfe and Bajorath 2017 (analog series that contain PAINS) are the papers that bear on a scaffold-level PAINS filter; the brief does not use them. Of 2888 primary Leishmania IC50/EC50 rows, L. donovani (1318) and L. major (458) are 1776 (61.5%), while L. braziliensis is 46. The Latin American framing therefore rests on a Leishmania pool that is mostly Old World species. The T. cruzi-only sensitivity (rho 0.988901, 0 of 20 emptied) is the regional stratum, and it is not identified as such.",
+      "fix": "Give each citation one sentence tied to this negative scaffold result. Report the Old World share of Leishmania rows and add a stratum limited to T. cruzi plus L. infantum, L. braziliensis, L. amazonensis, and L. mexicana."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Spearman rho 0.986006, 95% CI [0.967740, 0.997995], n=303",
+      "verified": true,
+      "note": "Recomputed from the cached ChEMBL pull: estimate 0.9860057009158149, percentile interval (0.9677404759826522, 0.9979946417939295), 2000 of 2000 resamples finite, seed 7. Each resampled element is one scaffold pair."
+    },
+    {
+      "claim": "Change in median scaffold pChEMBL is 0.000000, CI [-0.025000, 0.025000], n=303",
+      "verified": true,
+      "note": "Recomputed delta is exactly 0.0; raw bootstrap interval (-0.025000000000000355, 0.025000000000000355)."
+    },
+    {
+      "claim": "Top-20 advantage share 0.030155, CI [-0.001418, 0.135815], n=342, and the interval includes 0",
+      "verified": true,
+      "note": "Qualifying-scaffold median is 6.6; mean top-20 advantage 1.786625 before and 1.73275 after; share 0.030154621143216986. The lower endpoint -0.001418 is below 0."
+    },
+    {
+      "claim": "39 of 342 qualifying scaffolds fall below 3 molecules; of the top 20, 0 are emptied and 2 fall below 3",
+      "verified": true,
+      "note": "Recomputed n_lost 39, n_top_empty 0, n_top_below_min 2 (unfiltered ranks 6 and 13, n_clean 2 and 1)."
+    },
+    {
+      "claim": "274 of 303 intersection scaffolds have the same median before and after the filter",
+      "verified": true,
+      "note": "Recomputed from intersection pairs: 274 unchanged, 11 up, 18 down."
+    },
+    {
+      "claim": "The filter does not break the scaffold ranking",
+      "verified": false,
+      "note": "The global CI stays above 0.9 because 274 medians are unchanged. The rank-3 scaffold moves to 13th among size>=3 survivors (8.85 to 8.10), and the Leishmania-only sensitivity puts 9 of 20 top scaffolds below the size minimum."
+    },
+    {
+      "claim": "Bucket counts alert 145, both 13, kept 1970, promiscuous 74",
+      "verified": true,
+      "note": "Recomputed on molecules inside qualifying scaffolds. Removed fraction 232/2202 = 0.1054."
+    },
+    {
+      "claim": "PubChem promiscuous minus single-target mean hit rate is -0.209950, CI [-0.445190, -0.021959]; single-target mean 1.0",
+      "verified": true,
+      "note": "The eight stored promiscuous rates average to 0.7900499201251688 and the eight single-target rates are all 1.0. Denominator sums 1459 and 15 match. Active counts 24+15+8+137+61+180+6+6 = 437, so the assay-weighted promiscuous rate is 0.2995."
+    },
+    {
+      "claim": "Promiscuity panel: 4785 requested, 4785 measured, 0 zero, 0 unknown, 0 unresolved",
+      "verified": true,
+      "note": "Recomputed with promiscuity_panel on the primary-plus-Ki molecule ids. n_activities 28931."
+    },
+    {
+      "claim": "Largest primary document CHEMBL1862790 has 657 IC50 or EC50 rows",
+      "verified": true,
+      "note": "Document counter on the 6477 primary rows. It is the modal document for 55 qualifying scaffolds and for none of the top 20."
+    }
+  ],
+  "prereg_deviations": [
+    "PubChem attempt_cap 24 and measured_cap 8 are fixed in analysis.py and are not in prereg.json, which only names the hit-rate contrast. The caps select 8 measured molecules from 87 promiscuous and 1333 single-target candidates.",
+    "prereg.json sets the PubChem null as a mean hit-rate difference of 0. The code sets holds true only when the CI lies entirely above 0, so the observed interval [-0.445190, -0.021959], which excludes 0, is stored as holds false.",
+    "The brief and classify() treat promiscuity status zero as not measured and would drop it. prereg.json removes a status that is not measured; the client's zero status is a measured count of 0. n_zero was 0, so the estimate did not change."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.42,
+    "reviewer_confidence": 0.4,
+    "note": "0.42 matches the evidence for the narrow statement that the pre-registered Spearman interval stays above 0.9 and that the mean top-20 advantage-share interval includes 0. It is high for the sentence that the filter does not break the ranking: one leading scaffold falls ten places, and the Leishmania stratum leaves 9 of 20 top scaffolds below the size minimum. The PubChem sample cannot carry the triangulation."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T182348-review-scaffold-promiscuity-confound.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

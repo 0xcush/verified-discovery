@@ -1,0 +1,128 @@
+{
+  "slug": "citizen-science-share",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 0,
+    "calibration": 0
+  },
+  "score": 3,
+  "verdict": "reject",
+  "summary": "The GBIF query filters (datasetKey, basisOfRecord, taxonKey) and country/class identifier resolution are sound and the arithmetic in result.json is internally self-consistent, but the brief silently swapped its own pre-registered primary estimand (2015-2024, dual cluster-bootstrap decision rule) for a different, more favorable one (2015-2025, Wilson/multinomial 'index precision' intervals that prereg.json explicitly disqualifies as decision intervals), inflating the headline gap from 2.71pp to 3.62pp. The current analysis.py also crashes (KeyError: 'doi_display') before writing result.json, so the shipped artifact is not reproducible, and required contract fields (related_work, data.datasets, sensitivity[*].holds, capsule) are missing.",
+  "strengths": [
+    "GBIF identifiers are correctly resolved: iNaturalist datasetKey 50c9509d-22c7-4a22-a47d-8c48425ef4a7, eBird 4fa7b334-ce0d-4e88-aaae-2e0c138d049e (confirmed by title 'EOD - eBird Observation Dataset'), Aves taxonKey 212, basisOfRecord=PRESERVED_SPECIMEN; class-key-to-name lookups are defensively checked against a name mismatch (analysis.py line ~1810).",
+    "Limitations section is unusually candid about eBird's checklist-row inflation, the non-effort-corrected nature of record shares, and the fact that Wilson/Katz intervals 'understate uncertainty about any re-weighted scientific estimand' -- the worker clearly knew the headline intervals were the wrong tool, which makes shipping them as the decision basis harder to excuse.",
+    "The 'What would change our mind' section is concrete and falsifiable, and the worker correctly retracts the flowering-plant twofold claim once the exclude-Aves sensitivity fails it (Magnoliopsida -0.538, Plantae -0.565)."
+  ],
+  "issues": [
+    {
+      "severity": "critical",
+      "text": "The headline key_findings and brief.md Results use event years 2015-2025 with Wilson/multinomial CIs (inat_share=5.021%, preserved_share=1.404%, inat_minus_preserved=3.618pp). prereg.json's decision_rule explicitly names the 2015-2024 window as primary ('the last year in which the eBird Observation Dataset is present in this index') and explicitly disqualifies Wilson/multinomial/Katz intervals as decision intervals ('reported only as index precision, not as the decision intervals'); only a country-cluster bootstrap AND a year-block bootstrap of the difference, both excluding 0, can declare the share claim met. Recomputing the pre-registered 2015-2024 estimand directly from result.json.by_year (summing years 2015-2024: n=198,563,090, n_inat=8,113,704, n_preserved=2,739,084) gives inat=4.086%, preserved=1.379%, a difference of 2.707 percentage points -- 25% smaller than the reported 3.618pp headline. No country-cluster or year-block bootstrap CI for this difference appears anywhere in result.json (checked: zero occurrences of 'cluster' or 'year_block' as substrings in the file); the only cluster/bootstrap entries present are for the unweighted country median (seed 42) and class-level CIs, not for the primary share difference.",
+      "fix": "Report the 2015-2024 window as primary per prereg.json, compute and publish the country-cluster (seed 42) and year-block (seed 43) bootstrap 95% CIs of the difference as the decision interval, and state explicitly whether the SHARE CLAIM and AVES CLAIM are 'met' or 'not met' under that rule. If 2015-2025 is kept as an additional descriptive window, label it exploratory, not the headline."
+    },
+    {
+      "severity": "critical",
+      "text": "The brief is not reproducible from the files currently in the repo. Running `.venv/bin/python briefs/citizen-science-share/analysis.py --out /tmp/review2_check` crashes: `KeyError: 'doi_display'` inside render_brief() at analysis.py line 676 (`ds['doi_display']` is never set on the dataset dicts). No result.json, result files, or brief.md are produced by the current source; only prereg.json and empty figures/ are written before the crash. The shipped result.json (mtime 16:43) and analysis.py (mtime 17:32) are therefore from different, incompatible revisions -- e.g. the current analysis.py prints 'primary window 2015-2024' and builds findings worded '...GBIF occurrences with event years 2015-2024' (lines ~1877-1888), which does not match the shipped result.json's 2015-2025-worded findings at all, and the shipped confidence of 0.72 exceeds every confidence branch the current code can produce (0.4 / 0.55 / 0.6, lines ~1826-1844).",
+      "fix": "Fix the KeyError (populate doi_display on every dataset dict before render_brief), re-run analysis.py end-to-end, and regenerate result.json/brief.md/figures from a single consistent revision of the code. Confirm orchestrator/replicate.py passes against the current source, not a stale replication.json from an earlier revision (replication.json here is dated 16:57, before the analysis.py edit at 17:32)."
+    },
+    {
+      "severity": "major",
+      "text": "result.json has no related_work (0 entries; AGENTS.md and docs/METHODS.md require >=3 DOI-verified peer-reviewed works for a status=completed brief) and no data.datasets (the CONTRACT key the validator checks); a `top_datasets` list exists but is a top-level field, not nested under `data.datasets` as the schema requires, so the validator correctly reports it as missing.",
+      "fix": "Call search_works() for >=3 relevant papers (e.g. on iNaturalist/GBIF data quality or citizen-science taxonomic bias) and populate result.json.related_work with DOIs; move/duplicate the dataset list into data.datasets."
+    },
+    {
+      "severity": "major",
+      "text": "All 5 sensitivity entries lack a `holds` boolean, and 2 of the 7 pre-registered sensitivities are missing entirely (the equal-year-weight check with seed 45, and the strict Magnoliopsida/Liliopsida exclude-Aves holds test from planned_sensitivity item 6). Where they can be checked against the stated decision criteria, at least one appears to fail silently: planned_sensitivity item 6 requires Magnoliopsida AND Liliopsida to remain <= -1 log2fc with a Katz CI entirely below 0 after excluding Aves, 'otherwise holds is false and the flowering-plant twofold statement is not defended' -- the actual values are -0.538 and -0.451 (sensitivity_detail.magnoliopsida_non_aves / liliopsida_non_aves), both inside the twofold band, so this should be holds:false, but no holds field states that.",
+      "fix": "Add holds:true|false to every sensitivity entry using the exact criteria text written in prereg.json.planned_sensitivity, and report all 7 planned sensitivities (or declare and justify any omission as a deviation)."
+    },
+    {
+      "severity": "major",
+      "text": "The sensitivity labelled 'Event years 2019-2025 instead of 2015-2025' (sensitivity[0]) does not match any single planned_sensitivity item. prereg.json's planned_sensitivity[1] specifies 'Alternative window 2019-2024' (not 2019-2025), and planned_sensitivity[0] specifies 'Include incomplete event year 2025' as the sensitivity relative to a 2015-2024 primary. The shipped sensitivity list instead treats 'drop 2025' (sensitivity[4]) as the sensitivity check, i.e. primary and sensitivity roles for the year-completeness check are inverted relative to the pre-registration -- consistent with the broader primary-window swap in issue #1.",
+      "fix": "Align every sensitivity's window exactly to the text in prereg.json.planned_sensitivity, including the 2019-2024 (not 2019-2025) alternative window."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure window inconsistency: 3 of 4 figures (source_share_by_country.png, class_log2_fold_change.png, inat_share_exclude_aves.png) use 2015-2025, while annual_source_mix.png uses 2015-2024 only, with no figure showing the pre-registered primary window's headline diff with its cluster/year-block CI.",
+      "fix": "Pick one primary window consistently across all figures, or add a figure showing the 2015-2024 cluster-bootstrap CI for the headline difference."
+    },
+    {
+      "severity": "minor",
+      "text": "brief.md omits the 'Pre-registered hypothesis' and 'Related work' sections required by AGENTS.md step 9 (Question / Why it matters / Pre-registered hypothesis / Data / Method / Results / Sensitivity & triangulation / Limitations / Related work / What would change our mind / Next steps), and never discusses or justifies result.json's confidence=0.72 in prose.",
+      "fix": "Add the missing sections; state the confidence figure and its rationale in the brief text."
+    },
+    {
+      "severity": "minor",
+      "text": "No cross-source triangulation was attempted anywhere (AGENTS.md item 6 / docs/METHODS.md 2b require checking the headline against a second independent source, e.g. a published estimate of iNaturalist's regional growth, or capping confidence if none exists). The brief does not raise this gap or explicitly cap confidence for its absence.",
+      "fix": "Either triangulate against an independent source (e.g. a cited paper's reported iNaturalist/GBIF growth rate for the region) or explicitly state 'no second source checked' and lower confidence accordingly, per the methods standard."
+    },
+    {
+      "severity": "critical",
+      "text": "validator errors: related_work must list >=3 peer-reviewed works with DOIs (verified against OpenAlex); capsule missing: set result['capsule'] = capsule(prereg_path=...); data.datasets must cite the top contributing GBIF datasets (use GBIF.top_datasets); sensitivity[0] needs holds: true|false; sensitivity[1] needs holds: true|false; sensitivity[2] needs holds: true|false; sensitivity[3] needs holds: true|false; sensitivity[4] needs holds: true|false",
+      "fix": "fix result.json"
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "iNaturalist share 5.021% and preserved-specimen share 1.404% (2015-2025 headline).",
+      "verified": true,
+      "note": "10,100,937 / 201,154,513 = 5.021%; 2,824,066 / 201,154,513 = 1.404%. Arithmetic checks out, but this is not the pre-registered primary window (see issue #1)."
+    },
+    {
+      "claim": "iNaturalist minus preserved-specimen difference is 3.618 percentage points and 'holds for this index' (brief.md Results).",
+      "verified": false,
+      "note": "The pre-registered decision rule requires BOTH a country-cluster bootstrap and a year-block bootstrap 95% CI of the 2015-2024 difference to exclude 0; neither is reported for this number, and the number itself uses the non-primary 2015-2025 window. The pre-registered-window equivalent, computed by hand from by_year, is 2.707pp, not 3.618pp."
+    },
+    {
+      "claim": "Aves is over-represented in iNaturalist by a log2 fold-change of 5.351 (Katz CI 5.333-5.369).",
+      "verified": true,
+      "note": "n_inat=3,801,348, n_preserved=24,785 among class-assigned Aves records; the direction and magnitude are not in dispute, but per prereg this AVES CLAIM also requires a year-block bootstrap CI above 0, which is not shown for this specific finding (only the Katz CI is reported in key_findings)."
+    },
+    {
+      "claim": "iNaturalist count exceeds preserved-specimen count in 24 of 26 countries (92.308%).",
+      "verified": true,
+      "note": "Consistent with by_country data; this is a simple count, not dependent on the window dispute."
+    },
+    {
+      "claim": "The analysis is reproducible via `analysis.py --out <dir>` (implicit in status=completed and AGENTS.md rule 7).",
+      "verified": false,
+      "note": "Direct re-run crashes with KeyError: 'doi_display' in render_brief(); no result.json is produced."
+    },
+    {
+      "claim": "status: completed is an appropriate label given the above.",
+      "verified": false,
+      "note": "Given the estimand swap, missing decision-rule evaluation, and broken reproducibility, 'inconclusive' or a revision cycle is more honest than 'completed'."
+    }
+  ],
+  "prereg_deviations": [
+    "Primary analysis window silently changed from prereg's 2015-2024 to 2015-2025 for the headline share/difference findings, inflating inat_minus_preserved from 2.707pp (2015-2024, derivable from by_year) to 3.618pp (2015-2025) -- a ~34% relative increase in the reported effect size.",
+    "Decision-rule intervals (country-cluster bootstrap seed 42 and year-block bootstrap seed 43/44 of the difference) specified in prereg.json.decision_rule as the ONLY valid basis for declaring the SHARE CLAIM and AVES CLAIM 'met' are never computed/reported for the headline difference or for the Aves log2fc in the shipped result.json; the brief instead declares the claim holds using Wilson/multinomial intervals that prereg.json explicitly says are not decision intervals.",
+    "Sensitivity list sent 5 of the 7 planned_sensitivity items, omitting the equal-year-weight check (seed 45) entirely, and re-labels the year-completeness check with primary/sensitivity roles swapped (sensitivity uses 2019-2025 and drop-2025, where prereg specifies 2019-2024 and add-2025 relative to a 2015-2024 primary).",
+    "planned_sensitivity item 6's explicit holds criterion for Magnoliopsida/Liliopsida under exclude-Aves (both must stay <= -1 log2fc with CI below 0) is violated by the reported values (-0.538, -0.451) but is not flagged as holds:false anywhere.",
+    "prereg.json itself documents that it was written after an unregistered first look at the data ('revision_note': written after peer review on an already-seen 2015-2025 corpus), which the methods standard (docs/METHODS.md section 1) treats as a serious caveat even when framed as a revision rather than a fresh backfill."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.3,
+    "note": "0.72 is not supportable: it is higher than any confidence branch the worker's own (currently broken) code computes for this hypothesis (max 0.6), the shipped number never evaluates the pre-registered decision rule, and the artifact does not currently reproduce. The qualitative direction of the claim (iNaturalist share > preserved-specimen share, and growing) is plausible and likely survives a correct re-analysis on the 2015-2024 window with proper cluster CIs, but as submitted the confirmatory claim is not established."
+  },
+  "reproducible": false,
+  "reviewer_model": "claude-sonnet-5-thinking-high",
+  "review_run": "runs/logs/20261016T173546-review2-citizen-science-share.log",
+  "citations": {
+    "n": 0,
+    "n_verified": 0,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": [
+    "related_work must list >=3 peer-reviewed works with DOIs (verified against OpenAlex)",
+    "capsule missing: set result['capsule'] = capsule(prereg_path=...)",
+    "data.datasets must cite the top contributing GBIF datasets (use GBIF.top_datasets)",
+    "sensitivity[0] needs holds: true|false",
+    "sensitivity[1] needs holds: true|false",
+    "sensitivity[2] needs holds: true|false",
+    "sensitivity[3] needs holds: true|false",
+    "sensitivity[4] needs holds: true|false"
+  ]
+}

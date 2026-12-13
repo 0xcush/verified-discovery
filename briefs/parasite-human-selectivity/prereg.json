@@ -1,0 +1,17 @@
+{
+  "slug": "parasite-human-selectivity",
+  "hypothesis": "For each pre-registered parasite enzyme versus its named human homologue, the median same-paper IC50 pChEMBL advantage (parasite minus human) on molecule-document pairs measured on both proteins at ChEMBL confidence_score >= 8 is below the one-log medicinal-chemistry selectivity margin: the document-clustered 95% bootstrap interval for that median lies entirely below 1.0.",
+  "primary_metric": "Per enzyme pair, median of (parasite pChEMBL minus human pChEMBL) across molecule-document units after collapsing replicate IC50 rows to the median per molecule per document per protein; 95% percentile bootstrap with 4000 resamples, seed 7, clustering on document_chembl_id.",
+  "null_model": "Same-paper paired measurements on both proteins; the comparison set is only compounds with IC50 on both targets in one document, not all ChEMBL actives. Ki is analysed separately. The three enzyme pairs are not pooled.",
+  "decision_rule": "For each pair with at least 15 molecule-document units, the pre-registered rule is met only if the 95% bootstrap interval for the median parasite-minus-human pChEMBL lies entirely below 1.0. An interval lying entirely above 1.0 falsifies that pair (the series clears the one-log margin). Intervals that straddle 1.0 are inconclusive for the rule.",
+  "planned_sensitivity": [
+    "Bootstrap clustered on molecule_chembl_id instead of document_chembl_id",
+    "Exclude document CHEMBL1201862",
+    "Exclude molecules with ChEMBL promiscuity_panel status measured or zero and target count >= 10 at pchembl >= 6 (unknown_to_chembl excluded from the promiscuity filter)",
+    "Repeat the median on Ki when both sides have Ki for the same molecule-document unit",
+    "PubChem triangulation: document-stratified sample of at most 25 CIDs per estimable pair, verify_cid, full assay_summary, AIDs restricted to PubChem.aids_for_accession on the pair UniProt accessions; fraction active on parasite accession and inactive on human accession with AID-clustered bootstrap"
+  ],
+  "data_plan": "Resolve UniProt accessions with UniProt.search then ChEMBL.targets_by_accession before any potency pull; report unmapped accessions. Pairs: (1) Trypanosoma cruzi cruzipain (UniProt search cruzipain, organism Trypanosoma cruzi) versus human cathepsin L (search cathepsin L, Homo sapiens; if multiple ChEMBL targets, keep SINGLE PROTEIN target whose pref_name matches cathepsin L and not a dual L/K entry); (2) T. cruzi sterol 14-alpha demethylase CYP51 (gene CYP51, T. cruzi) versus human CYP51A1; (3) Leishmania trypanothione reductase (search trypanothione reductase, organism Leishmania donovani) versus human glutathione reductase. ChEMBL.activities_with_assay per mapped target: standard_type IC50, assay_type B, require_pchembl true, min_confidence 8; report rows removed by the confidence filter. Keep molecule_chembl_id plus document_chembl_id present on both proteins; median pChEMBL per molecule-document-protein. Pairs with fewer than 15 units are not estimable and are not combined.",
+  "written_at": "2026-10-17T18:35:00+00:00",
+  "worker_model": "cursor-composer"
+}

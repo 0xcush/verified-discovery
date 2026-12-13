@@ -1,0 +1,12 @@
+{
+  "slug": "approved-drug-repurposing-ntd",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T04:30:33+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 3.61,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 4.9
+}

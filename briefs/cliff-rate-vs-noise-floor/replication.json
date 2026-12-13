@@ -1,0 +1,12 @@
+{
+  "slug": "cliff-rate-vs-noise-floor",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T17:47:58+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 4.92,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 173.9
+}

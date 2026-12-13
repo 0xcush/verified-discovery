@@ -1,0 +1,116 @@
+{
+  "slug": "pharmacogene-ancestry-divergence",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "GRCh38-matched gnomAD v4 counts reproduce: 13/363 CPIC-defining SNPs meet the ≥5 pp rule (Wilson 95% CI [0.0210, 0.0603]), and the rare-variant denominator (339/363 below 5% in both groups) is real. The pre-registered decision rule would have called that interval consistent with p ≤ 0.15, but the script forces inconclusive, and the exploratory 13/24 result (0.5417) is mostly CYP2D6 segmental-duplication SNPs and normal-function alleles rather than dosing alleles.",
+  "strengths": [
+    "Coordinate matching is correct: every parsed CPIC rsID lines up with the column-indexed GRCh38 change (0 mismatches across eight genes). Spot checks are the standard alleles: CYP2C19*2 rs4244285 is 10-94781859-G-A (amr 0.1039 vs nfe 0.1461), SLCO1B1 c.521 rs4149056 is 12-21178615-T-C (0.1204 vs 0.1524), VKORC1 rs9923231 is 16-31096368-C-T (0.3914 vs 0.3779), NUDT15*3 rs116855232 is 13-48045719-C-T (0.0563 vs 0.0025).",
+    "Mapping loss is reported rather than dropped silently: 69/432 rsIDs unmapped (22 indel/SV, 43 absent SNVs, 4 other), and the brief states that gnomAD amr is an ancestry sample set, not a country.",
+    "The pre-registered intervals recompute exactly, including Wilson [0.0210, 0.0603] on 13/363, Wilson [0.3507, 0.7211] on 13/24, and the gene-cluster bootstrap [0.0147, 0.0528] (8 genes, seed 20261017). Replication diffs are empty.",
+    "The GWAS representation check is scored holds false for the right reason: 6/77 deduplicated cohorts (0.0779) is not below half of the panel amr allele-number share (0.0387)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The pre-registered decision rule is not the rule that was applied. Prereg: if the Wilson upper bound on p_actionable is below 0.15, conclude the panel is consistent with H0. The interval is [0.0210, 0.0603], entirely below 0.15. In analysis.py the status is set to inconclusive whenever n_eligible < n_panel, and n_rare_both is defined as the complement of that eligible set, so vacuous_null_denominator fires whenever any SNP is under 5% in both groups. consistent_with_H0 and reject_H0 are unreachable on this panel. The 339/363 figure is a real description of the estimand; it is not what the pre-registered test decided.",
+      "fix": "Report the pre-registered branch explicitly (Wilson upper bound 0.0603 < 0.15 → consistent with H0 on the full 363-SNP denominator) and, separately, state that this estimand is dominated by 339 SNPs that cannot reach 5 pp. Do not replace the decision rule with a condition that is true for any panel containing one rare SNP."
+    },
+    {
+      "severity": "major",
+      "text": "Key finding 2 (13/24 = 0.5417, Wilson [0.3507, 0.7211], ‘would reject p ≤ 0.15’) and fig 2 do not describe dosing-allele transfer. Of the 13 SNPs with |Δ| ≥ 0.05, seven are CYP2D6 segdup calls, including *4 rs3892097 (no function, amr 0.1116 vs nfe 0.1847, Δ = −0.0731) and *10-linked rs1065852 (Δ = −0.0943), and four are labeled normal function (DPYD rs1801159 Δ = +0.0942, DPYD rs2297595 Δ = −0.0546, SLCO1B1 rs2306283 Δ = +0.0658, SLCO1B1 rs11045819 Δ = −0.0555). Only CYP2C19*17 rs12248560 (Δ = −0.0871) and NUDT15*3 (Δ = +0.0538) remain after that filter. All 10 CYP2D6 SNPs in fig 2 (mean |Δ| = 0.0835) are segdup, and the figure does not say so. The same 5 pp rule misses alleles whose relative shift is large: G6PD A− rs1050828 amr 0.0049 vs nfe 0.0001 (Δ = +0.0048), DPYD*2A rs3918290 0.0011 vs 0.0048, HapB3 tag rs56038477 Δ = −0.0173. Restricting the eligible set to non-segdup altered-function SNPs gives 2/14 = 0.143, Wilson [0.040, 0.399], which spans 0.15. The reported Wilson interval also treats 24 SNPs as independent; the gene-cluster bootstrap is [0.333, 0.667] on 6 genes and was not reported.",
+      "fix": "Make the confirmatory estimand a pre-specified set of dosing alleles (or non-normal-function haplotypes), and show a relative or carrier-frequency contrast for rare high-impact alleles. On fig 2, mark segdup and drop or footnote CYP2D6. Report the 6-gene cluster interval next to 13/24, and do not describe that row as rejecting H0."
+    },
+    {
+      "severity": "major",
+      "text": "Sensitivity holds flags do not share one meaning. Planned rows use ‘does the Wilson interval stay below 0.15?’, which is why AN ≥ 5000 (13/363) and dropping CYP2D6 (6/241, Wilson [0.011, 0.053]) hold. The exploratory rows set holds to whether the lower bound exceeds 0.15, so 13/24 and 13/35 are holds true even though they reverse the full-panel conclusion. The landmark scan and the 1000 Genomes comparison set holds: True in code with no rule. The 1KG point estimates are not concordant: G6PD A− 0.0049 vs 0.0134 (2.7×) and CYP2D6*17 0.0039 vs 0.0086 (2.2×); NUDT15*3 is closer (0.0563 vs 0.0447). The Ensembl helper returns the minimum AMR allele frequency, which happened to be the alternate allele for these three SNPs only because that allele is the minor one.",
+      "fix": "Use one holds definition, the pre-registered stability rule, for every sensitivity row. Score 1KG with a stated agreement test (interval overlap or a bound on the ratio) and leave holds false or unset when that test is not met. Pick the CPIC allele explicitly instead of the minimum frequency."
+    },
+    {
+      "severity": "minor",
+      "text": "Fig 4’s panel titles collide (‘Wilson 95% CIgnomAD’) and the two y-axis labels overlap, so the chart is hard to read. The amr-share interval [0.0382, 0.0394] is a gene bootstrap of a census allele-number ratio that barely moves across genes; drawn on a 0–5% axis it looks like a precise population estimate.",
+      "fix": "Give each panel its own title and y-label with enough margin. Caption the amr share as a coverage-weighted AN ratio with 8 gene clusters, not as a sampling error on people."
+    },
+    {
+      "severity": "minor",
+      "text": "SLCO1B1 rs11045819 (*4, p.P155T) is hardcoded as ‘Normal function’; the CPIC functionality table in cache lists *4 as Uncertain function. G6PD A rs1050829 is CPIC class IV/Normal and still appears in fig 3 because the normal-function list is 10 hand-entered rsIDs, not the functionality workbooks already downloaded for four genes. Neither error changes the count of 2, but the clinical-subset label is narrower than CPIC.",
+      "fix": "Join the CPIC allele-functionality reference on star allele, state the function status used, and apply one rule (drop normal and uncertain, or keep uncertain in a separate row)."
+    },
+    {
+      "severity": "minor",
+      "text": "Two pre-registered secondary results are computed and then omitted: median Cohen’s h on the 363 SNPs is 0.0, and 138/363 Fisher tests are Benjamini–Hochberg significant at q ≤ 0.05 while only the 13 SNPs with |Δ| ≥ 0.05 are both large and significant. The cited gnomAD paper (10.1038/s41586-023-06045-0) is the 76,156-genome constraint map, but 354/363 analysed variants use exome AC/AN.",
+      "fix": "Report median h and the 138/363 FDR count as evidence that tiny differences are ‘significant’ at this allele number. Cite the gnomAD v4 exome release for the exome counts, and keep the genomes paper for the nine genome-only sites (including *17 and rs9923231)."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "13 of 363 mapped SNPs are actionable (0.0358), Wilson 95% CI [0.0210, 0.0603], gene-cluster bootstrap [0.0147, 0.0528].",
+      "verified": true,
+      "note": "Recomputed from cached gnomAD and CPIC tables. 13/363 = 0.03581267. Cluster bootstrap used 8 genes and seed 20261017."
+    },
+    {
+      "claim": "339 of 363 SNPs have both allele frequencies below 5%, so only 24 can reach a 5 pp gap; 13/24 = 0.5417, Wilson [0.3507, 0.7211].",
+      "verified": true,
+      "note": "Eligible genes are CYP2D6 10, CYP2C19 4, DPYD 4, SLCO1B1 4, NUDT15 1, VKORC1 1. Gene-cluster bootstrap on these 24 SNPs is [0.333, 0.667] with 6 clusters, not the Wilson interval printed in the brief."
+    },
+    {
+      "claim": "The pre-registered Wilson test is inconclusive (vacuous_null_denominator).",
+      "verified": false,
+      "note": "Under the written rule, upper bound 0.0603 < 0.15 is ‘consistent with H0’. Inconclusive is an override. The statement that 339/363 SNPs cannot meet the 5 pp rule is true."
+    },
+    {
+      "claim": "After excluding segdup/lcr and CPIC normal-function landmarks, 2 actionable SNPs remain: CYP2C19 rs12248560 and NUDT15 rs116855232. Seven of 13 actionable SNPs are CYP2D6 segdup.",
+      "verified": true,
+      "note": "Count matches the hardcoded filter. CYP2D6*4 rs3892097 (Δ = −0.0731, labeled No function) is one of the seven excluded segdup SNPs, so ‘2 remain’ is not ‘only two dosing alleles differ’."
+    },
+    {
+      "claim": "Landmark |Δ| values: CYP2C19*2 0.042 (5 pp no), SLCO1B1 c.521 0.032 (5 pp no), *17 0.087 and NUDT15*3 0.054 (5 pp yes).",
+      "verified": true,
+      "note": "Unrounded differences are −0.0422, −0.0320, −0.0871 and +0.0538. *2’s proxy rs12769205 is −0.0405 and is a second SNP on the same haplotype."
+    },
+    {
+      "claim": "GWAS triangulation does not hold: LA-inclusive cohorts 6/77 (7.8%) versus amr AN share 3.9%.",
+      "verified": true,
+      "note": "Half of 0.0387 is 0.01935; 0.0779 is above it. Study-level, which is what the prereg asked for, is 9/132 = 0.0682 and also fails that rule. Keyword hits include multi-ancestry strings that only mention Hispanic or Latin American."
+    },
+    {
+      "claim": "gnomAD amr versus 1000 Genomes phase 3 AMR holds (G6PD A− 0.0049 vs 0.0134; CYP2D6*17 0.0039 vs 0.0086; NUDT15*3 0.0563 vs 0.0447).",
+      "verified": false,
+      "note": "The three frequencies match Ensembl alternate alleles, but holds is hardcoded True. There is no agreement test, and the first two ratios are 2.7× and 2.2×."
+    },
+    {
+      "claim": "Mean |AF_amr − AF_nfe| is 0.0048 with gene-cluster 95% CI [0.0021, 0.0066] (n = 363).",
+      "verified": true,
+      "note": "Point estimate 0.004753; bootstrap (0.002115, 0.006628) on 8 genes."
+    }
+  ],
+  "prereg_deviations": [
+    "Decision rule: Wilson [0.0210, 0.0603] is entirely below 0.15, which the prereg maps to consistent with H0 and status completed. The script instead sets vacuous_null_denominator and status inconclusive.",
+    "Two denominators that are not in planned_sensitivity (max AF ≥ 0.05 and ≥ 0.01) are sensitivity rows, and their holds flag means ‘lower bound > 0.15’ rather than ‘same conclusion as the primary Wilson test’.",
+    "GWAS fraction is deduplicated cohorts (6/77) rather than studies (9/132). holds stays false either way.",
+    "Secondary metrics dropped from result.json: median Cohen’s h is 0.0; n_BH among |Δ| ≥ 0.05 is 13; 138/363 variants have BH q ≤ 0.05 at any effect size.",
+    "1000 Genomes triangulation and the 3/4/5 pp landmark scan are not in planned_sensitivity, and both set holds true with no criterion.",
+    "result.json sets exploratory true and preregistered true together; the methods standard uses exploratory true only with preregistered false."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.38,
+    "reviewer_confidence": 0.4,
+    "note": "0.38 is appropriate for an inconclusive full-panel test and for not claiming that guidelines fail to transfer. The descriptive SNP counts are solid enough to trust. It is too high if key finding 2 (0.54 of SNPs with max AF ≥ 5%) is read as a clinical result: 11 of those 13 SNPs are segdup or normal-function labels, and the altered-function non-segdup fraction 2/14 has a Wilson interval that spans 0.15."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T053350-review-pharmacogene-ancestry-divergence.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

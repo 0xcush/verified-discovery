@@ -1,0 +1,115 @@
+{
+  "slug": "pathogen-sequencing-capacity-latam",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 6,
+  "verdict": "revise",
+  "summary": "The ENA country totals recompute (M. tuberculosis 21,246 read_runs versus 935, 1,050 and 1,533 for T. cruzi, Leishmania and dengue), and the pre-registered incidence-rate Spearman is 0.1791 with a 95% interval that includes zero. The published headline instead leads with a post-hoc correlation against absolute incident cases (0.5602, interval [0.1813, 0.8123]) that also tracks a population proxy (0.4425), while the centre-exclusion check leaves every country rank unchanged and the Leishmania interval clears 0.9 by 0.003 only after Belize's 152 runs are dropped. Release-year versus collection-year disagreement is reported honestly, but the confirmatory estimand is not the one in prereg.json.",
+  "strengths": [
+    "Brazil T. cruzi read_runs are 316 under tax_tree and 232 under tax_eq, the split the ENA client documents, and the Leishmania tax_eq total of 0 is correctly treated as a genus-level query rather than a biological absence.",
+    "Country totals, Spearman intervals, window deltas and the Peru residual 7,457 match result.json and the cached ENA and NCBI responses; replication.json reports no key-finding diffs.",
+    "The collection_date sensitivity is reported as a failure (2 of 4 pathogens; M. tuberculosis window 3,751 to 3,363, delta -388), and Chagas and dengue are labelled as trial-registration proxies.",
+    "Trial geography uses AREA[LocationCountry] via Trials.by_country. WHO TB_e_inc_num and MDG_0000000020 are internally consistent with population (Brazil 94,000 cases at 45 per 100,000 implies about 209 million people)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "key_findings[0] is the Spearman correlation of log1p(read_runs) with log1p(WHO incident cases TB_e_inc_num): 0.5602, 95% country-bootstrap interval [0.1813, 0.8123], n=26. prereg.json fixes M. tuberculosis burden as MDG_0000000020, incidence per 100,000. That pre-registered correlation, stored as correlations_mtb_incidence_rate, is 0.1791 [-0.2371, 0.5488] and includes zero. A population proxy (cases / (rate/1e5)) correlates with the same submission vector at 0.4425 [0.0006, 0.7427] (reviewer recomputation, seed 20261017, 4000 country resamples). Submissions per 1,000 incident cases run from 0 in Bolivia (11,000 cases) and Venezuela (14,000) and 0.26 in Haiti (7 runs, 27,000 cases, incidence 239 per 100,000) to 217.5 in Peru and 1,936.8 in Suriname (368 runs versus 190 cases in the 2019 anchor). The task's primary metric, submissions per unit burden, is absent from key_findings. The brief calls the rate result one that 'mis-ranks large-population depositors', which reverses the registered control. decision.spearman_ci_excludes_zero is true for mtb only on the swapped scale.",
+      "fix": "Put the pre-registered MDG_0000000020 Spearman, 0.1791 [-0.2371, 0.5488], in key_findings[0]. Publish submissions per incident case by country, with Haiti, Bolivia, Venezuela and Suriname labelled. Keep the TB_e_inc_num correlation only as an exploratory sensitivity and delete the claim that the rate analysis mis-ranks."
+    },
+    {
+      "severity": "major",
+      "text": "The Leishmania correlation 0.6443 [0.1896, 0.8967] uses n=18 because eight countries have NaN NTD_LEISHCNUM/NTD_LEISHVNUM. One of them is Belize, with 152 of 1,050 tax_tree read_runs (14.5%), the second-largest country total; the other seven missing-burden countries have 0 runs. The upper bound is 0.0033 below the pre-registered 0.9 rule (86 of 4,000 bootstrap draws are at least 0.9). Assigning Belize burden 0 and leaving the other missing countries out drops the correlation to 0.4285 [-0.1442, 0.8486], so the interval includes zero. brief.md states n=18 and that the Leishmania interval excludes zero, and never names Belize.",
+      "fix": "Report Belize as missing WHO burden with 152 deposited runs. Add the Belize-included sensitivity beside the n=18 estimate, and do not count Leishmania toward 'CI excludes zero' or a stable high<0.9 call unless that sensitivity agrees."
+    },
+    {
+      "severity": "major",
+      "text": "The dominant-submitter sensitivity cannot change the headline correlation. Cached ENA counts for Peru and tax_tree(1773) give center_name 'University College London' and 'IMPERIAL COLLEGE LONDON' each 1,897, and center_name!= either token leaves 7,457 = 9,354 - 1,897. The modal string in the 5,000-row slice is 'University College London;IMPERIAL COLLEGE LONDON' (1,438 of 5,000); the exact full-string filter returns 0 and center_name!= that full string returns 9,354. Peru at 7,457 remains above Brazil at 5,854, so every submission rank is unchanged and Spearman stays 0.5602. The same cache still shows University of Oxford / Oxford at 760, Wellcome Sanger Institute at 471 and FORSCHUNGSZENTRUM BORSTEL at 172. ENA country is sample origin. University College London on Peruvian samples is export, and dropping one joint UK label does not test local capacity.",
+      "fix": "State that the published exclusion is rank-invariant and that the matched label is the joint UCL/Imperial string. Group centre tokens that the API matches as substrings, and separate sample country from sequencing-centre country before reading Peru's 9,354 as participation."
+    },
+    {
+      "severity": "major",
+      "text": "The M. tuberculosis Latin American total is an exact sum of 26 enumerated country counts, 21,246, of which Peru and Brazil are 15,208 (71.6%). key_findings quotes a 95% country-bootstrap sum [3716.8, 46536.1]. Resampling the full set of countries produces that interval; it is not uncertainty about a missing count. figures/tcruzi_ena_ncbi_triangulation.png still draws Poisson intervals on the ENA census bars (Brazil 316 maps to about [282.1, 352.8]; Chile 10 to about [4.8, 18.4]). brief.md revision notes say those Poisson intervals were removed. The figure caption in result.json still says 'Poisson on ENA bars only'.",
+      "fix": "Report 21,246 as an exact sum with no percentile interval. Remove the Poisson whiskers from the triangulation figure, or label them as a Poisson model the brief has already rejected for a complete archive count."
+    },
+    {
+      "severity": "minor",
+      "text": "The 2010-2024 first_public series sums to 13,317 of 21,246 M. tuberculosis read_runs (62.7%), 842 of 935 T. cruzi, 991 of 1,050 Leishmania and 1,208 of 1,533 dengue. The pre-registered H2 rule (Theil-Sen slope on the first_public annual totals, year-unit bootstrap CI excluding zero) is met for T. cruzi (slope 5.64, CI [2.56, 14.1]), Leishmania (11.64, [6.57, 19.17]) and M. tuberculosis (92.75, [31.0, 393.9]); dengue's interval includes zero. decision.h2_trend_pathogens is empty because the code also requires a collection_date slope CI excluding zero, which the decision rule does not. The collection_date sign check itself is correctly reported as failed (2 of 4). The routine named block_bootstrap_slope resamples single years independently.",
+      "fix": "Report pre-registered H2 as met on first_public for those three pathogens and not robust under the pre-registered sign check. State the share of read_runs outside the 2010-2024 window."
+    },
+    {
+      "severity": "minor",
+      "text": "related_work relevance for Leite et al. 2022 (DOI 10.1371/journal.pone.0252526, a COVID-19 regional network) and Molina-Mora et al. 2023 (DOI 10.3389/fpubh.2023.1095202, SARS-CoV-2 genotypes in 2021) is 'Regional genomic surveillance capacity and deposit geography in Latin America'. Neither paper measures ENA deposits against burden for these four pathogens. Deng 2016 and Hawkey 2021 are caveated. figures/annual_latam_submissions.png stacks all four pathogens on one absolute axis with a sequential blue palette, so the non-tuberculosis series (935, 1,050, 1,533) are not readable against M. tuberculosis. NCBI 'homonym-excluded' Brazil and Chile SRA counts equal the unexcluded counts (383 and 10) because Entrez returned quotedphrasesnotfound for \"Brazil\"[Organism] and \"Chile\"[Organism] and the translated query omits the NOT clause. Brazil still exceeds Chile on both archives.",
+      "fix": "Rewrite the two COVID relevance strings as contrast papers. Plot the three smaller pathogens on their own scale. Note that the SRA homonym flag did not change the T. cruzi counts."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "M. tuberculosis Spearman versus WHO incident cases is 0.5602, 95% interval [0.1813, 0.8123], n=26.",
+      "verified": true,
+      "note": "Recomputed from data.ena_counts_tax_tree and burden_by_iso2.mtb with seed 20261017 and 4,000 country resamples. This is TB_e_inc_num, not the pre-registered MDG_0000000020 rate."
+    },
+    {
+      "claim": "The same submissions versus incidence per 100,000 give Spearman 0.1791, interval [-0.2371, 0.5488].",
+      "verified": true,
+      "note": "Matches correlations_mtb_incidence_rate. The interval includes zero, so the excludes-zero statement in the headline does not hold for the registered burden."
+    },
+    {
+      "claim": "Latin American M. tuberculosis submitted read_runs total 21,246 with 95% interval [3716.8, 46536.1].",
+      "verified": false,
+      "note": "The sum of the 26 country counts is 21,246, and the bootstrap percentile is what the code emits, but the 26 countries are the whole population. Peru plus Brazil are 71.6% of the sum, which is why the resampled interval runs from about 3,717 to 46,536."
+    },
+    {
+      "claim": "Brazil T. cruzi read_runs are 316 under tax_tree and 232 under tax_eq; Latin American totals are 935, 1,050, 1,533 and 21,246.",
+      "verified": true,
+      "note": "Sums of data.ena_counts_tax_tree and the Brazil tax_eq cell. Leishmania tax_eq sums to 0."
+    },
+    {
+      "claim": "Weak burden tracking (bootstrap upper bound below 0.9) holds for 4 of 4 pathogens.",
+      "verified": false,
+      "note": "The four published upper bounds are 0.6742, 0.8967, 0.8069 and 0.8123, so the arithmetic rule fires. Leishmania's 0.8967 uses n=18 and moves when Belize (152 runs) is kept. T. cruzi and dengue use trial counts; the T. cruzi interval [-0.1436, 0.6742] includes zero. Dengue tax_eq Spearman remains 0.5104 [0.1409, 0.7800]."
+    },
+    {
+      "claim": "Excluding University College London drops Peru from 9,354 to 7,457 and the Latin American total from 21,246 to 19,349, with Spearman unchanged at 0.5602.",
+      "verified": true,
+      "note": "Cached counts: each of the UCL and Imperial tokens is 1,897, and either exclusion leaves 7,457. Ranks are unchanged because 7,457 is still above Brazil's 5,854, so an unchanged Spearman is required by the rank correlation, not evidence the association survived a real leave-out."
+    },
+    {
+      "claim": "Under first_public, M. tuberculosis rises by 11,080 (17 to 11,097) from 2010-2014 to 2020-2024; under collection_date it falls by 388 (3,751 to 3,363).",
+      "verified": true,
+      "note": "Sums of annual_first_public and annual_collection_date match period_window_deltas. The first_public series covers 13,317 of 21,246 records."
+    },
+    {
+      "claim": "Homonym-excluded NCBI SRA has more T. cruzi records for Brazil than Chile (383 versus 10), agreeing with ENA (316 versus 10).",
+      "verified": true,
+      "note": "Cached esearch counts are 383 and 10. The NOT organism clause was dropped (quotedphrasesnotfound), and the unexcluded queries return the same counts, so the homonym filter was not what produced the ordering."
+    }
+  ],
+  "prereg_deviations": [
+    "M. tuberculosis burden in the headline correlation is TB_e_inc_num (incident cases). prereg.json null_model and data_plan specify MDG_0000000020 (incidence per 100,000). Primary metric (A), read_runs divided by burden with a Poisson interval, is not reported.",
+    "H2 is coded as supported only when the collection_date Theil-Sen interval also excludes zero. The registered rule is the first_public annual slope, which excludes zero for T. cruzi, Leishmania and M. tuberculosis. The collection_date sign check was a separate sensitivity and fails (2 of 4).",
+    "Chagas and dengue country counts use AREA[LocationCountry] through Trials.by_country. The data plan specified query.locn. The structured field is the right filter; it is still a change from the registered query.",
+    "tax_eq correlations were evaluated for the lead pathogen only. The plan said to repeat country counts and correlations for each taxid. Dengue tax_eq rho is 0.5104 and was not in the sensitivity table; Leishmania tax_eq is all zeros.",
+    "The centre dropped is the token 'University College London', which matches the same 1,897 runs as 'IMPERIAL COLLEGE LONDON'. The semicolon-joined label in the search slice matches zero records under an equality filter."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.58,
+    "reviewer_confidence": 0.4,
+    "note": "The archive totals, the Brazil tax_tree/tax_eq split, the Brazil-versus-Chile ordering, and the collection_date sign flip are solid. Confidence in the headline as a confirmatory claim that submissions track burden is lower: the registered rate interval includes zero, absolute cases track population, several high-incidence countries have zero M. tuberculosis deposits, and two of the four 'weak tracking' calls use trial counts or a cohort that drops Belize."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T081426-review-pathogen-sequencing-capacity-latam.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=bio: run a scheduler tick every 20 minutes (overlaps skip via lock)
+OnFailure=bio-alert@%n.service
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=20min
+Persistent=true
+Unit=bio-cycle.service
+
+[Install]
+WantedBy=timers.target

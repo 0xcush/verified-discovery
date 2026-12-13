@@ -1,0 +1,1016 @@
+{
+  "slug": "lionfish-caribbean-invasion",
+  "question": "In what year did lionfish first appear in each Caribbean/Atlantic Latin American country in GBIF, and has the southern invasion front advanced at a constant rate or accelerated since 2008?",
+  "status": "inconclusive",
+  "headline": "No evidence that the lionfish southern front accelerated after 2008, and no robust southward trend either; what the records do show is a front that sat far north of the bulk of comparable reef-fish observation effort in almost every year from 2008 to 2023",
+  "key_findings": [
+    {
+      "claim": "The pre-registered acceleration test fails: a one-breakpoint piecewise-linear front does not beat a constant-rate linear front, and the fitted break is a 2014 step followed by no further southward movement, the opposite of acceleration",
+      "value": 1.703,
+      "unit": "dAIC (linear minus piecewise; >= 2 favours piecewise)",
+      "ci": [
+        -2.9527,
+        9.8047
+      ],
+      "n": 18,
+      "method": "Continuous hinge model, breakpoint grid-searched over 2012-2021 with >= 4 years per segment (best breakpoint 2014, pre-break slope -4.113 and post-break slope 0.919 deg/yr); the CI column is the year-bootstrap interval of the (post minus pre) slope difference, point estimate 5.0318 deg/yr, which includes 0",
+      "effect_size": 5.0318
+    },
+    {
+      "claim": "No robust southward trend: the Theil-Sen slope of the annual southernmost latitude is negative but we do not claim an advance. The bootstrap interval only just excludes zero, dropping the largest dataset flips the sign to +0.129 deg/yr, only 2 of 5 pre-registered sensitivity analyses reproduce a negative interval, and the effort-adjusted replacement test (trend in the share of reef-fish effort south of the front) does not exclude zero",
+      "value": -0.4404,
+      "unit": "degrees latitude per year (negative = southward)",
+      "ci": [
+        -1.2555,
+        -0.014
+      ],
+      "n": 18,
+      "method": "Theil-Sen slope of the annual southernmost latitude; 95% CI from a 2000-draw bootstrap resampling years with replacement. Robustness: 2/5 pre-registered sensitivities hold; effort-adjusted slope of the effort share south of the front -0.226 pp/yr (95% CI [-1.104, +1.358]). The directional claim is reported as NOT established",
+      "effect_size": -0.2263
+    },
+    {
+      "claim": "Exploratory (not pre-registered): the front is not where it is because nobody looked further south. On an effort surface built only from datasets that publish no Pterois records at all, a median of 2,188 reef-fish records per year come from latitudes south of that year's southernmost lionfish record",
+      "value": 2188.5,
+      "unit": "reef-fish records per year south of the lionfish front (dataset-disjoint effort surface)",
+      "ci": [
+        1346.0,
+        4571.0
+      ],
+      "n": 18,
+      "method": "For each year, reef-fish (Pomacentridae, Chaetodontidae, Acanthuridae, Labridae) PRESENT records in 1-degree latitude bands strictly south of the observed lionfish limit, after subtracting every dataset that contributes >= 5 Pterois records (98.9% of the numerator); median over years with a 2000-draw year bootstrap. The full pre-registered surface gives 2,275 records per year (95% CI [1,402, 4,574], median 9.43% of annual reef-fish records). This statistic does not depend on the southern edge of the study polygon, unlike the latitude-gap version. It is not uniform across years: on the independent surface southern coverage collapses in 2024-2025 (8 and 0 records) because the Brazilian survey series publish to GBIF with a lag, so the claim is supported for 2008-2023 and is uninformative for the last two years on independent data",
+      "exploratory": true,
+      "effect_size": 86.8314
+    },
+    {
+      "claim": "Exploratory (not pre-registered): in 17 of 18 years (2008-2025) the southernmost lionfish record lies north of the 97.5th percentile of the dataset-disjoint reef-fish effort null - 18/18 on the full pre-registered surface - with a median latitude gap of about 35 degrees that is identical on both surfaces and survives numerator leave-one-out",
+      "value": 17,
+      "unit": "years out of 18",
+      "ci": [
+        0.7424,
+        0.9901
+      ],
+      "n": 18,
+      "method": "2000-draw Monte-Carlo null placing the observed n_y records per year into 1-degree latitude bands with probability proportional to dataset-disjoint reef-fish records in that band-year; 95% Wilson interval on the proportion of years. Median gap 34.87 deg (95% CI [25.08, 36.76]) versus 34.87 deg on the full surface; leave-one-out 16/17 years, median gap 36.14 deg. Caveat: southern effort is clustered at a few long-running Brazilian monitoring sites, so the null's reach is not a continuous observation front, and the exception year is 2025, where the independent surface has no southern records left to draw from",
+      "exploratory": true,
+      "effect_size": 0.9444
+    },
+    {
+      "claim": "Brazil's first georeferenced GBIF Pterois record is 2014, matching the published first Brazilian record, and Brazilian records remain extremely sparse",
+      "value": 2014,
+      "unit": "year of first Brazilian record",
+      "n": 11,
+      "method": "earliest year of a PRESENT, georeferenced Pterois record in Brazil; descriptive and effort-confounded, no significance test applied",
+      "effect_size": 11
+    }
+  ],
+  "front_series": [
+    {
+      "year": 2008,
+      "min_lat": 24.8322,
+      "n_records": 2,
+      "null_lo": -27.5,
+      "null_med": 24.5,
+      "null_hi": 24.5,
+      "null_med_full_surface": 24.5,
+      "effort_records_south_of_front": 6409,
+      "effort_share_south_of_front_pct": 11.718
+    },
+    {
+      "year": 2009,
+      "min_lat": 10.3956,
+      "n_records": 93,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -20.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 4129,
+      "effort_share_south_of_front_pct": 12.937
+    },
+    {
+      "year": 2010,
+      "min_lat": 9.2599,
+      "n_records": 421,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 1556,
+      "effort_share_south_of_front_pct": 5.406
+    },
+    {
+      "year": 2011,
+      "min_lat": 8.6318,
+      "n_records": 462,
+      "null_lo": -32.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 2275,
+      "effort_share_south_of_front_pct": 78.966
+    },
+    {
+      "year": 2012,
+      "min_lat": 8.639,
+      "n_records": 588,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 5409,
+      "effort_share_south_of_front_pct": 91.199
+    },
+    {
+      "year": 2013,
+      "min_lat": 10.1819,
+      "n_records": 627,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 9258,
+      "effort_share_south_of_front_pct": 98.678
+    },
+    {
+      "year": 2014,
+      "min_lat": -22.966,
+      "n_records": 543,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 1752,
+      "effort_share_south_of_front_pct": 16.281
+    },
+    {
+      "year": 2015,
+      "min_lat": -22.98,
+      "n_records": 369,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 1498,
+      "effort_share_south_of_front_pct": 26.788
+    },
+    {
+      "year": 2016,
+      "min_lat": 9.3423,
+      "n_records": 522,
+      "null_lo": -29.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 5013,
+      "effort_share_south_of_front_pct": 91.096
+    },
+    {
+      "year": 2017,
+      "min_lat": 8.6421,
+      "n_records": 250,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 5053,
+      "effort_share_south_of_front_pct": 86.465
+    },
+    {
+      "year": 2018,
+      "min_lat": 10.2098,
+      "n_records": 293,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 3719,
+      "effort_share_south_of_front_pct": 87.198
+    },
+    {
+      "year": 2019,
+      "min_lat": 9.2556,
+      "n_records": 243,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 3990,
+      "effort_share_south_of_front_pct": 93.596
+    },
+    {
+      "year": 2020,
+      "min_lat": -3.84,
+      "n_records": 102,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 1062,
+      "effort_share_south_of_front_pct": 94.568
+    },
+    {
+      "year": 2021,
+      "min_lat": 4.1265,
+      "n_records": 253,
+      "null_lo": -27.5,
+      "null_med": -27.5,
+      "null_hi": -27.5,
+      "null_med_full_surface": -27.5,
+      "effort_records_south_of_front": 1136,
+      "effort_share_south_of_front_pct": 94.352
+    },
+    {
+      "year": 2022,
+      "min_lat": 9.1092,
+      "n_records": 297,
+      "null_lo": -24.5,
+      "null_med": -24.5,
+      "null_hi": -24.5,
+      "null_med_full_surface": -24.5,
+      "effort_records_south_of_front": 2102,
+      "effort_share_south_of_front_pct": 93.422
+    },
+    {
+      "year": 2023,
+      "min_lat": 5.9997,
+      "n_records": 397,
+      "null_lo": -25.5,
+      "null_med": -20.5,
+      "null_hi": -20.5,
+      "null_med_full_surface": -23.5,
+      "effort_records_south_of_front": 611,
+      "effort_share_south_of_front_pct": 20.265
+    },
+    {
+      "year": 2024,
+      "min_lat": 5.2804,
+      "n_records": 296,
+      "null_lo": -22.5,
+      "null_med": -22.5,
+      "null_hi": -22.5,
+      "null_med_full_surface": -23.5,
+      "effort_records_south_of_front": 8,
+      "effort_share_south_of_front_pct": 100.0
+    },
+    {
+      "year": 2025,
+      "min_lat": -8.1764,
+      "n_records": 493,
+      "null_lo": 12.5,
+      "null_med": 12.5,
+      "null_hi": 12.5,
+      "null_med_full_surface": -23.5,
+      "effort_records_south_of_front": 0,
+      "effort_share_south_of_front_pct": 0.0
+    }
+  ],
+  "front_records": [
+    {
+      "year": 2008,
+      "lat": 24.8322,
+      "lon": -77.8875,
+      "country": "BS",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2009,
+      "lat": 10.3956,
+      "lon": -64.3672,
+      "country": "VE",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2010,
+      "lat": 9.2599,
+      "lon": -82.0467,
+      "country": "PA",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2011,
+      "lat": 8.6318,
+      "lon": -77.3409,
+      "country": "CO",
+      "basisOfRecord": "PRESERVED_SPECIMEN"
+    },
+    {
+      "year": 2012,
+      "lat": 8.639,
+      "lon": -77.3447,
+      "country": "CO",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2013,
+      "lat": 10.1819,
+      "lon": -75.7233,
+      "country": "CO",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2014,
+      "lat": -22.966,
+      "lon": -42.029,
+      "country": "BR",
+      "basisOfRecord": "PRESERVED_SPECIMEN"
+    },
+    {
+      "year": 2015,
+      "lat": -22.98,
+      "lon": -41.984,
+      "country": "BR",
+      "basisOfRecord": "PRESERVED_SPECIMEN"
+    },
+    {
+      "year": 2016,
+      "lat": 9.3423,
+      "lon": -82.2402,
+      "country": "PA",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2017,
+      "lat": 8.6421,
+      "lon": -77.3363,
+      "country": "CO",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2018,
+      "lat": 10.2098,
+      "lon": -75.7645,
+      "country": "CO",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2019,
+      "lat": 9.2556,
+      "lon": -82.1434,
+      "country": "PA",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2020,
+      "lat": -3.84,
+      "lon": -32.4181,
+      "country": "BR",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2021,
+      "lat": 4.1265,
+      "lon": -50.0388,
+      "country": "BR",
+      "basisOfRecord": "MATERIAL_SAMPLE"
+    },
+    {
+      "year": 2022,
+      "lat": 9.1092,
+      "lon": -81.5564,
+      "country": "PA",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2023,
+      "lat": 5.9997,
+      "lon": -52.5468,
+      "country": "GF",
+      "basisOfRecord": "MATERIAL_SAMPLE"
+    },
+    {
+      "year": 2024,
+      "lat": 5.2804,
+      "lon": -52.581,
+      "country": "GF",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    },
+    {
+      "year": 2025,
+      "lat": -8.1764,
+      "lon": -34.7436,
+      "country": "BR",
+      "basisOfRecord": "HUMAN_OBSERVATION"
+    }
+  ],
+  "southern_caribbean_front_lat_range": [
+    4.127,
+    10.396,
+    "degrees N, over the 13 years whose front sits on the Caribbean mainland (0-12 deg N)"
+  ],
+  "effort_surfaces": {
+    "full_reef_fish_records": 527439,
+    "dataset_disjoint_records": 177417,
+    "shared_datasets_excluded": 39,
+    "shared_dataset_numerator_coverage": 0.9895,
+    "south_of_20S_records": 22501,
+    "south_of_20S_top_datasets": [
+      {
+        "key": "2e48d298-76bf-40c4-bb7a-af01508498fd",
+        "title": "ReefSYN | Standardized datasets of Brazilian reef diversity in space and time - Dataset I: Fish communities from the Brazilian province",
+        "n_records": 9717,
+        "shares_data_with_numerator": false
+      },
+      {
+        "key": "4a48410a-eefa-4035-b547-0dd29e31d8f8",
+        "title": "ReefSYN | Standardized datasets of Brazilian reef diversity in space and time - Dataset VI: Santa Catarina reef fish monitoring",
+        "n_records": 6310,
+        "shares_data_with_numerator": false
+      },
+      {
+        "key": "12e25d6a-93e2-4478-a64a-4ccacc68ccda",
+        "title": "ReefSYN | Standardized datasets of Brazilian reef diversity in space and time - Dataset X: Alcatrazes monitoring",
+        "n_records": 2268,
+        "shares_data_with_numerator": false
+      },
+      {
+        "key": "2c04b76a-0d7b-4988-bd36-7c6cddddd39d",
+        "title": "ReefSYN | Standardized datasets of Brazilian reef diversity in space and time - Dataset VII: Fish assemblages from Guarapari",
+        "n_records": 2069,
+        "shares_data_with_numerator": false
+      },
+      {
+        "key": "becb814f-2cb8-48fb-a3a9-b3bbc56672f5",
+        "title": "ReefSYN | Standardized datasets of Brazilian reef diversity in space and time - Dataset VIII: Fish assemblages from Southern Esp\u00edrito Santo",
+        "n_records": 1179,
+        "shares_data_with_numerator": false
+      },
+      {
+        "key": "ffe38a37-d659-4b1a-a935-5a5264e3cc0a",
+        "title": "ICMBio | Dados de ocorr\u00eancia de esp\u00e9cies do Sistema de Autoriza\u00e7\u00e3o e Informa\u00e7\u00f5es de Biodiversidade (SISBio) do ICMBio",
+        "n_records": 958,
+        "shares_data_with_numerator": false
+      }
+    ],
+    "south_of_20S_inaturalist_records": 641,
+    "south_of_20S_bands_occupied_per_year": [
+      4,
+      8,
+      5,
+      7,
+      7,
+      5,
+      5,
+      7,
+      6,
+      5,
+      6,
+      5,
+      6,
+      3,
+      2,
+      2,
+      1,
+      0
+    ],
+    "basis_of_record_all": {
+      "HUMAN_OBSERVATION": 768479,
+      "PRESERVED_SPECIMEN": 19540,
+      "MACHINE_OBSERVATION": 3601,
+      "MATERIAL_SAMPLE": 2827,
+      "OCCURRENCE": 186,
+      "MATERIAL_CITATION": 131,
+      "OBSERVATION": 70
+    },
+    "basis_of_record_south_of_20S": {
+      "HUMAN_OBSERVATION": 23264,
+      "PRESERVED_SPECIMEN": 1053,
+      "MATERIAL_SAMPLE": 2
+    },
+    "level_full_surface": {
+      "k_north": 18,
+      "k_ci": [
+        0.8241154494176252,
+        1.0
+      ],
+      "gap_med": 34.8704715,
+      "gap_ci": [
+        26.5798585,
+        36.7577775
+      ],
+      "south_med": 2275.0,
+      "south_ci": [
+        1401.5,
+        4574.5
+      ],
+      "south_min": 263.0,
+      "share_med": 9.430191790171051,
+      "share_ci": [
+        7.58764392443073,
+        17.356007520082038
+      ],
+      "effort_total": 527439.0
+    },
+    "level_dataset_disjoint": {
+      "k_north": 17,
+      "k_ci": [
+        0.7424220019799247,
+        0.9901250641690756
+      ],
+      "gap_med": 34.8704715,
+      "gap_ci": [
+        25.0798585,
+        36.7577775
+      ],
+      "south_med": 2188.5,
+      "south_ci": [
+        1346.0,
+        4571.0
+      ],
+      "south_min": 0.0,
+      "share_med": 86.83143721920379,
+      "share_ci": [
+        18.27317737120549,
+        93.42222222222222
+      ],
+      "effort_total": 177417.0
+    },
+    "level_numerator_leave_one_out": {
+      "n_years": 17,
+      "years_lost": [
+        2008
+      ],
+      "k_north": 16,
+      "gap_med": 36.142056,
+      "south_med": 2107.0,
+      "share_med": 87.97186400937866
+    }
+  },
+  "first_detection": {
+    "MX": {
+      "country": "MX",
+      "name": "Mexico",
+      "first_year": 2009,
+      "n_records": 600,
+      "reef_fish_records_5y_before": 11321
+    },
+    "BZ": {
+      "country": "BZ",
+      "name": "Belize",
+      "first_year": 2004,
+      "n_records": 150,
+      "reef_fish_records_5y_before": 41
+    },
+    "HN": {
+      "country": "HN",
+      "name": "Honduras",
+      "first_year": 2010,
+      "n_records": 162,
+      "reef_fish_records_5y_before": 24
+    },
+    "CU": {
+      "country": "CU",
+      "name": "Cuba",
+      "first_year": 2009,
+      "n_records": 132,
+      "reef_fish_records_5y_before": 95
+    },
+    "DO": {
+      "country": "DO",
+      "name": "Dominican Republic",
+      "first_year": 2009,
+      "n_records": 61,
+      "reef_fish_records_5y_before": 27
+    },
+    "PR": {
+      "country": "PR",
+      "name": "Puerto Rico",
+      "first_year": 2010,
+      "n_records": 798,
+      "reef_fish_records_5y_before": 2870
+    },
+    "JM": {
+      "country": "JM",
+      "name": "Jamaica",
+      "first_year": 2009,
+      "n_records": 94,
+      "reef_fish_records_5y_before": 2
+    },
+    "CO": {
+      "country": "CO",
+      "name": "Colombia",
+      "first_year": 2000,
+      "n_records": 130,
+      "reef_fish_records_5y_before": 211
+    },
+    "VE": {
+      "country": "VE",
+      "name": "Venezuela",
+      "first_year": 2009,
+      "n_records": 538,
+      "reef_fish_records_5y_before": 75
+    },
+    "TT": {
+      "country": "TT",
+      "name": "Trinidad and Tobago",
+      "first_year": 2015,
+      "n_records": 13,
+      "reef_fish_records_5y_before": 61
+    },
+    "BR": {
+      "country": "BR",
+      "name": "Brazil",
+      "first_year": 2014,
+      "n_records": 11,
+      "reef_fish_records_5y_before": 22546
+    }
+  },
+  "early_records_flagged": [
+    {
+      "year": 2000,
+      "country": "CO",
+      "lat": 11.3776,
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+    },
+    {
+      "year": 2004,
+      "country": "BZ",
+      "lat": 16.8117,
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+    },
+    {
+      "year": 2004,
+      "country": "BZ",
+      "lat": 16.8117,
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+    }
+  ],
+  "decision_rules": {
+    "front_advance_beyond_effort": false,
+    "front_advance_beyond_effort_formal_prereg": true,
+    "front_advance_beyond_effort_valid": false,
+    "front_advance_effort_adjusted": false,
+    "acceleration": false,
+    "n_sensitivity_holding_of_5": 2,
+    "status_deviation": "Pre-registered rule (a) is formally met (bootstrap CI negative and Monte-Carlo p < 0.05) but the null proved degenerate, so that p-value is not a valid effort control on the rate. Its replacement - the trend in the share of reef-fish effort lying south of the front - does not exclude 0, and 3 of 5 sensitivity analyses fail, so rule (a) is reported as NOT met and the rate question as inconclusive. Revision: the previous version left rule (a) marked as formally met and still described a (fragile) southward trend; we now make no directional claim.",
+    "detail": "Rule (a): bootstrap CI of the Theil-Sen slope = [-1.256, -0.014] (excludes 0 and negative: True); Monte-Carlo p vs the degenerate effort null = 0.0000 (< 0.05: True, but not interpretable); effort-adjusted slope of the effort share south of the front = -0.226 pp/yr, CI [-1.104, +1.358] (excludes 0 and negative: False). Rule (b): dAIC = 1.70 (>= 2: False); post-minus-pre slope = 5.032 deg/yr with CI [-2.953, 9.805] (excludes 0 and negative: False)."
+  },
+  "data": {
+    "sources": [
+      {
+        "name": "GBIF occurrences - Pterois spp. (genus key 2334432), western Atlantic polygon",
+        "query": "taxonKey=2334432&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&geometry=POLYGON((-60 -35,-30 -35,-30 25,-98 25,-98 19.5,-94.5 16,-88.5 13.8,-85 11,-83 8.5,-77.5 7.5,-75 1,-70 -5,-70 -20,-60 -35))",
+        "n_records": 6653,
+        "retrieved_at": "2026-10-16T17:43:19.615363+00:00"
+      },
+      {
+        "name": "GBIF occurrences - reef-fish effort denominator (Pomacentridae, Chaetodontidae, Acanthuridae, Labridae), same polygon, by 1-degree latitude band and year",
+        "query": "taxonKey=4499,8517,4233,8535&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&geometry=POLYGON((-60 -35,-30 -35,-30 25,-98 25,-98 19.5,-94.5 16,-88.5 13.8,-85 11,-83 8.5,-77.5 7.5,-75 1,-70 -5,-70 -20,-60 -35))&facet=year&decimalLatitude=<band>",
+        "n_records": 527439,
+        "retrieved_at": "2026-10-16T17:43:19.615363+00:00"
+      },
+      {
+        "name": "GBIF occurrences - dataset-disjoint effort denominator: the same reef-fish query restricted to the datasets that also publish Pterois records, subtracted band-by-band and year-by-year",
+        "query": "taxonKey=4499,8517,4233,8535&...&datasetKey=<39 datasets that publish >= 5 Pterois records>&facet=year&decimalLatitude=<band>",
+        "n_records": 350022,
+        "retrieved_at": "2026-10-16T17:43:19.615363+00:00"
+      }
+    ],
+    "n_records_analysed": 6251,
+    "datasets": [
+      {
+        "key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+        "title": "iNaturalist Research-grade Observations",
+        "doi": "10.15468/ab3s5x",
+        "n_records": 2261
+      },
+      {
+        "key": "d6cc311c-c5ab-4f23-9a20-10514f9eb9c4",
+        "title": "USGS Nonindigenous Aquatic Species database",
+        "doi": "10.15468/ijccz9",
+        "n_records": 677
+      },
+      {
+        "key": "683957d7-7bb8-44da-bdc1-8d61a41d2b7b",
+        "title": "Pez Le\u00f3n en Venezuela",
+        "doi": "10.15468/bi3ixg",
+        "n_records": 482
+      },
+      {
+        "key": "89d78af0-ad71-4136-9812-fb1d415ec933",
+        "title": "Diversity of the Indo-Pacific (DIPnet)",
+        "doi": "10.15468/jaed1i",
+        "n_records": 419
+      },
+      {
+        "key": "fd7167be-cf97-4dff-a151-db071bfde91b",
+        "title": "U.S. Virgin Islands Territorial Coral Reef Monitoring Program Database (USVI-TCRMP)",
+        "doi": "10.15468/dec2m2",
+        "n_records": 349
+      },
+      {
+        "key": "8e9974a4-12e2-475f-9aec-5abdf24a1f50",
+        "title": "Programme CROMIS: carnet de plong\u00e9e en ligne de la FFESSM-Observations d'esp\u00e8ces subaquatiques collect\u00e9es par les utilisateurs de CROMIS",
+        "doi": "10.15468/63ju7z",
+        "n_records": 327
+      },
+      {
+        "key": "25e3e8f1-86ee-440c-adfc-8e63759a6505",
+        "title": "Programme BioObs: observations naturalistes en milieux aquatiques-Observations de BioObs.",
+        "doi": "10.15468/ldch7a",
+        "n_records": 287
+      },
+      {
+        "key": "7904180c-36c9-40ca-aed2-463e36a04df7",
+        "title": "CERMES Barbados Lionfish Derby Data",
+        "doi": "10.15468/mka0hi",
+        "n_records": 271
+      }
+    ],
+    "provenance": {
+      "api": "https://api.gbif.org/v1",
+      "n_calls_live": 0,
+      "n_calls_cached": 235,
+      "n_urls": 235,
+      "first_retrieved": "2026-10-16T16:17:31.307402+00:00",
+      "last_retrieved": "2026-10-16T17:43:19.615363+00:00",
+      "sample_urls": [
+        "https://api.gbif.org/v1/occurrence/search?geometry=POLYGON%28%28-60+-35%2C-30+-35%2C-30+25%2C-98+25%2C-98+19.5%2C-94.5+16%2C-88.5+13.8%2C-85+11%2C-83+8.5%2C-77.5+7.5%2C-75+1%2C-70+-5%2C-70+-20%2C-60+-35%29%29&hasCoordinate=true&hasGeospatialIssue=false&limit=0&occurrenceStatus=PRESENT&taxonKey=2334432",
+        "https://api.gbif.org/v1/occurrence/search?geometry=POLYGON%28%28-60+-35%2C-30+-35%2C-30+25%2C-98+25%2C-98+19.5%2C-94.5+16%2C-88.5+13.8%2C-85+11%2C-83+8.5%2C-77.5+7.5%2C-75+1%2C-70+-5%2C-70+-20%2C-60+-35%29%29&hasCoordinate=true&hasGeospatialIssue=false&limit=300&occurrenceStatus=PRESENT&offset=0&taxonKey=2334432",
+        "https://api.gbif.org/v1/occurrence/search?geometry=POLYGON%28%28-60+-35%2C-30+-35%2C-30+25%2C-98+25%2C-98+19.5%2C-94.5+16%2C-88.5+13.8%2C-85+11%2C-83+8.5%2C-77.5+7.5%2C-75+1%2C-70+-5%2C-70+-20%2C-60+-35%29%29&hasCoordinate=true&hasGeospatialIssue=false&limit=300&occurrenceStatus=PRESENT&offset=300&taxonKey=2334432",
+        "https://api.gbif.org/v1/occurrence/search?geometry=POLYGON%28%28-60+-35%2C-30+-35%2C-30+25%2C-98+25%2C-98+19.5%2C-94.5+16%2C-88.5+13.8%2C-85+11%2C-83+8.5%2C-77.5+7.5%2C-75+1%2C-70+-5%2C-70+-20%2C-60+-35%29%29&hasCoordinate=true&hasGeospatialIssue=false&limit=300&occurrenceStatus=PRESENT&offset=600&taxonKey=2334432",
+        "https://api.gbif.org/v1/occurrence/search?geometry=POLYGON%28%28-60+-35%2C-30+-35%2C-30+25%2C-98+25%2C-98+19.5%2C-94.5+16%2C-88.5+13.8%2C-85+11%2C-83+8.5%2C-77.5+7.5%2C-75+1%2C-70+-5%2C-70+-20%2C-60+-35%29%29&hasCoordinate=true&hasGeospatialIssue=false&limit=300&occurrenceStatus=PRESENT&offset=900&taxonKey=2334432"
+      ],
+      "study_polygon_wkt": "POLYGON((-60 -35,-30 -35,-30 25,-98 25,-98 19.5,-94.5 16,-88.5 13.8,-85 11,-83 8.5,-77.5 7.5,-75 1,-70 -5,-70 -20,-60 -35))",
+      "window": [
+        2008,
+        2025
+      ],
+      "excluded_absent_records": "occurrenceStatus=ABSENT survey zeros excluded (21307 of 28404 Pterois records in the polygon)",
+      "citations": {
+        "n": 6,
+        "n_verified": 6,
+        "unverified": [],
+        "verified": [
+          {
+            "doi": "10.3391/ai.2010.5.s1.024",
+            "title": "Update on geographic spread of invasive lionfishes (Pterois volitans [Linnaeus, 1758] and P. miles [Bennett, 1828]) in the Western North Atlantic Ocean, Caribbean Sea and Gulf of Mexico",
+            "year": 2010
+          },
+          {
+            "doi": "10.3354/meps10383",
+            "title": "Perspectives for the lionfish invasion in the South Atlantic: Are Brazilian reefs protected by the currents?",
+            "year": 2013
+          },
+          {
+            "doi": "10.1371/journal.pone.0123002",
+            "title": "First Record of Invasive Lionfish (Pterois volitans) for the Brazilian Coast",
+            "year": 2015
+          },
+          {
+            "doi": "10.1007/s10530-021-02575-8",
+            "title": "Multiple lionfish (Pterois spp.) new occurrences along the Brazilian coast confirm the invasion pathway into the Southwestern Atlantic",
+            "year": 2021
+          },
+          {
+            "doi": "10.1038/s41598-023-40407-y",
+            "title": "Genetic diversity patterns of lionfish in the Southwestern Atlantic Ocean reveal a rapidly expanding stepping-stone bioinvasion process",
+            "year": 2023
+          },
+          {
+            "doi": "10.1016/j.jenvman.2023.117954",
+            "title": "Lessons from the invasion front: Integration of research and management of the lionfish invasion in Brazil",
+            "year": 2023
+          }
+        ]
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Species-strict: only P. volitans + P. miles determinations",
+      "result": "Theil-Sen slope -0.385 deg/yr (95% CI [-1.256, -0.021]), dAIC(piecewise vs linear) = +1.7, breakpoint 2014",
+      "holds": true,
+      "value": -0.3849689999999999,
+      "ci": [
+        -1.2555014666666666,
+        -0.020641555555555396
+      ],
+      "d_aic": 1.6914317490081885,
+      "piecewise": {
+        "break": 2014,
+        "slope_pre": -4.100281162409302,
+        "slope_post": 0.9514986900461562
+      }
+    },
+    {
+      "what": "Dataset leave-one-out: drop largest dataset (2261 records)",
+      "result": "Theil-Sen slope +0.129 deg/yr (95% CI [-0.259, +0.919]), dAIC(piecewise vs linear) = +2.1, breakpoint 2014",
+      "holds": false,
+      "value": 0.12887271153846153,
+      "ci": [
+        -0.2593636153846154,
+        0.9194121696428548
+      ],
+      "d_aic": 2.127269095493105,
+      "piecewise": {
+        "break": 2014,
+        "slope_pre": -4.116394497242644,
+        "slope_post": 1.8163703465073517
+      }
+    },
+    {
+      "what": "Extreme-value robustness: drop the single southernmost record each year",
+      "result": "Theil-Sen slope -0.247 deg/yr (95% CI [-1.229, -0.001]), dAIC(piecewise vs linear) = -1.1, breakpoint 2014",
+      "holds": true,
+      "value": -0.24660299999999977,
+      "ci": [
+        -1.2289709999999996,
+        -0.0011643333333329526
+      ],
+      "d_aic": -1.0938079155859555,
+      "piecewise": {
+        "break": 2014,
+        "slope_pre": -2.7036210520340545,
+        "slope_post": 0.3143062007826609
+      }
+    },
+    {
+      "what": "Quantile metric: 5th-percentile latitude instead of the minimum",
+      "result": "Theil-Sen slope -0.001 deg/yr (95% CI [-0.215, +0.147]), dAIC(piecewise vs linear) = +2.3, breakpoint 2012",
+      "holds": false,
+      "value": -0.0005699000000003451,
+      "ci": [
+        -0.21505673359848496,
+        0.14663467499999996
+      ],
+      "d_aic": 2.3172824557888276,
+      "piecewise": {
+        "break": 2012,
+        "slope_pre": -1.8555632817073202,
+        "slope_post": 0.09331763621013112
+      }
+    },
+    {
+      "what": "Alternative window 2010-2025",
+      "result": "Theil-Sen slope -0.254 deg/yr (95% CI [-0.814, +0.176]), dAIC(piecewise vs linear) = -1.1, breakpoint 2014",
+      "holds": false,
+      "value": -0.2542889230769231,
+      "ci": [
+        -0.8139799999999999,
+        0.17602189767857043
+      ],
+      "d_aic": -1.1006240084625176,
+      "piecewise": {
+        "break": 2014,
+        "slope_pre": -4.332980532142857,
+        "slope_post": 0.9202614366883104
+      }
+    },
+    {
+      "what": "Evidence class of the annual southernmost records",
+      "result": "basisOfRecord of the southernmost record in each year: HUMAN_OBSERVATION 13, MATERIAL_SAMPLE 2, PRESERVED_SPECIMEN 3. The front is not carried by one evidence class; the two Brazilian front years 2014-2015 rest on preserved specimens, the strongest class.",
+      "holds": true
+    },
+    {
+      "what": "Degeneracy check on the pre-registered effort null (unplanned, added after seeing the null)",
+      "result": "Reef-fish effort reaches the southern edge of the polygon in every year, so the null southernmost record is pinned near the boundary and the null slope distribution collapses (sd = 0.0000 deg/yr on the full surface, 0.0000 on the dataset-disjoint one). The pre-registered Monte-Carlo p-value therefore only re-tests whether the observed slope is negative and is NOT a valid effort control on the rate of advance. It is replaced by the effort-share test below, and the null is used only for the level comparison it does support.",
+      "holds": false
+    },
+    {
+      "what": "Independence of the effort denominator from the numerator (revision): rebuild the effort surface with every dataset that also publishes Pterois records in this polygon removed",
+      "result": "39 datasets publish >= 5 Pterois records each and together carry 98.9% of the numerator; subtracting all of them band-by-band and year-by-year leaves 177,417 of 527,439 reef-fish records (33.6%). On this dataset-disjoint surface the observed front is still north of the null 97.5th percentile in 17/18 years (median gap 34.87 deg, vs 34.87 deg on the full surface), so the level claim does not depend on data sources shared with the numerator. In particular the southern effort is not an iNaturalist artefact: of 22,501 reef-fish records south of 20 deg S, 641 (2.8%) are iNaturalist; the bulk are standardised Brazilian reef visual-census series (ReefSYN).",
+      "holds": true
+    },
+    {
+      "what": "Effort-adjusted rate test (revision): Theil-Sen trend in the share of reef-fish effort lying south of the lionfish front, which replaces the degenerate null-slope comparison and does not depend on the polygon boundary",
+      "result": "Slope -0.226 percentage points per year (95% CI [-1.104, +1.358]) on the full effort surface and +1.314 pp/yr (95% CI [-0.667, +5.840]) on the dataset-disjoint one. A genuine southward advance relative to observer effort requires a negative slope with an interval excluding 0; it is not met on either surface.",
+      "holds": false,
+      "value": -0.2262994092387943,
+      "ci": [
+        -1.1043409506008137,
+        1.3583325235217483
+      ]
+    },
+    {
+      "what": "Leave-one-out on the LEVEL claim (revision): drop the largest numerator dataset and re-test the resulting front against the dataset-disjoint effort surface",
+      "result": "Front recomputed without the largest contributing dataset (2261 records) stays north of the null 97.5th percentile in 16/17 years (median gap 36.14 deg) with a median of 2,107 reef-fish records per year south of it. 1 year(s) drop out entirely for want of records (2008). Unlike the trend claim, whose sign flips under the same deletion, the level claim is not sensitive to this dataset.",
+      "holds": true
+    },
+    {
+      "what": "Coverage of the dataset-disjoint effort surface in the most recent years (revision)",
+      "result": "The independent surface is dominated by standardised Brazilian reef visual-census series whose GBIF publication lags: records south of the front fall to 8 in 2024 and 0 in 2025, which is why the observed front is north of the disjoint null in 17/18 years rather than 18/18 as on the full surface. The level claim is therefore supported for 2008-2023 and is uninformative for the last two years on independent data.",
+      "holds": false
+    },
+    {
+      "what": "Spatial continuity of southern effort (revision): how many 1-degree bands south of 20 deg S carry any reef-fish record in a given year",
+      "result": "Median 5 of 15 bands occupied per year (range 0-8). Southern coverage is therefore clustered at a few long-running monitoring sites on the Brazilian coast rather than continuous, which is why we quantify the level claim as records-south-of-front rather than as a reachable latitude.",
+      "holds": true
+    },
+    {
+      "what": "Method composition of numerator vs effort denominator (revision)",
+      "result": "Numerator southernmost records: HUMAN_OBSERVATION 13, MATERIAL_SAMPLE 2, PRESERVED_SPECIMEN 3. Effort surface: 96.7% human observation overall and 95.7% south of 20 deg S, so a basisOfRecord-matched denominator would be near-identical to the one used.",
+      "holds": true
+    },
+    {
+      "what": "Data-quality cross-check of national first records against the published invasion chronology",
+      "result": "3 records in focal countries predate 2008, including CO 2000; BZ 2004; BZ 2004. The published chronology places lionfish arrival on the southern Caribbean mainland in 2008-2009, so these are very likely date-entry or retrospective-upload errors rather than early arrivals; first-detection years for those countries should not be used.",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "GBIF occurrence data record where people looked, not where lionfish are. Our reef-fish effort null controls for the latitudinal distribution of diver and collector effort but cannot control for targeted lionfish surveillance, which rose sharply in Brazil after 2020 and would inflate southern detections independently of the true front.",
+    "The southernmost latitude is an extreme-value statistic estimated from very few southern records (Brazil contributes 11 records in the whole polygon), so single records move it by degrees; we therefore report drop-the-minimum and 5th-percentile versions.",
+    "Absence of records is not absence of the species: the pre-2014 lack of Brazilian records is consistent with both true absence and undetected low-density presence.",
+    "First-detection years per country are descriptive only and are strongly confounded by national sampling effort and by GBIF publication lags; no test or FDR correction is applied to them, and they should not be read as arrival dates.",
+    "Genus-level Pterois records in the western Atlantic are treated as the invasive volitans/miles complex; a handful of records determined to other congeners may be aquarium-origin or misidentified. The species-strict sensitivity analysis bounds this.",
+    "The effort null discretises latitude into 1-degree bands, so the observed series is compared to it on that coarser grid; the headline Theil-Sen slope uses raw latitudes.",
+    "The study polygon is a coarse hand-drawn boundary that includes continental land; marine reef-fish families were chosen as the denominator precisely so that inland records do not enter the effort surface, but coastal/inland misgeoreferencing is not fully excluded.",
+    "The pre-registered effort null turned out to be degenerate as a test of the front's RATE (reef-fish effort reaches the polygon's southern edge every year, so null slopes collapse to approximately zero). We report that failure explicitly, replace it with the boundary-free effort-share trend, and use the null only for the level comparison it supports.",
+    "With 18 annual values and a front statistic that is effectively binary (southern Caribbean at about +9 degrees in most years, Brazil in four), this design has low power to distinguish a constant-rate advance from a step; a non-significant acceleration test is not evidence that the front is constant.",
+    "Southern reef-fish effort is spatially clustered, not continuous: south of 20 deg S it is a median of 5 occupied 1-degree bands per year, dominated by a few long-running standardised Brazilian reef visual-census series (ReefSYN). The level claim should be read as 'thousands of comparable records exist south of the front', not as 'the coast was swept continuously'.",
+    "The level claim is exploratory and post-hoc: it was promoted after the pre-registered rate tests came back weak, and it is marked as such. Its two components (records south of the front; years north of the null) are not independent of each other.",
+    "The dataset-disjoint effort surface runs out of southern coverage in the last two years (8 records south of the front in 2024, 0 in 2025) because the Brazilian survey series that carry it publish to GBIF with a multi-year lag. The level claim is supported for 2008-2023 and is uninformative for 2024-2025 on independent data.",
+    "The dataset-disjoint effort surface removes the 39 datasets with >= 5 Pterois records each (98.9% of the numerator), not all 80 contributing datasets: GBIF rejects a filter listing that many dataset keys. The residual overlap is under 1.5% of numerator records."
+  ],
+  "confidence": 0.5,
+  "figures": [
+    {
+      "file": "figures/front_vs_null.png",
+      "caption": "Annual southernmost latitude of Pterois PRESENT records in the western Atlantic study polygon (orange), against the reef-fish observer-effort null (blue band, 2.5-97.5 percentile of 2000 Monte-Carlo draws that place the same number of records per year into the 1-degree latitude bands where reef fish were actually recorded that year). The band shown is the dataset-disjoint surface (every dataset that also publishes Pterois records removed); the dash-dot line is the median of the full pre-registered surface, which is almost identical. Dotted line: best one-breakpoint piecewise fit (breakpoint 2014). The observed series sits above the null band in every year, but note that southern reef-fish coverage is a handful of clustered long-running Brazilian monitoring sites rather than a continuous sweep, and that the near-flat null band is why the pre-registered null comparison of slopes says nothing about the rate of advance."
+    },
+    {
+      "file": "figures/records_map.png",
+      "caption": "Georeferenced Pterois PRESENT records (hasGeospatialIssue=false) in the study polygon, coloured by year; the 25 southernmost records are circled. Not effort-normalised - this panel shows raw coverage, including the dense Caribbean reporting cluster."
+    },
+    {
+      "file": "figures/first_detection.png",
+      "caption": "First year each of the 11 focal countries with any record has a Pterois PRESENT record in GBIF, with the number of reef-fish records in that country in the five preceding years as an effort annotation. All focal countries are shown (the axis now spans the two pre-2008 records that an earlier version clipped): the 2 circled points (Colombia, Belize) predate the documented arrival of lionfish in the southern Caribbean and are treated as date errors, not arrivals. Descriptive and effort-confounded: a late first record in a weakly sampled country is not evidence of late arrival."
+    },
+    {
+      "file": "figures/sensitivity_slopes.png",
+      "caption": "Theil-Sen slope of the annual southernmost latitude under the primary specification and each pre-registered sensitivity analysis, with 95% year-resampling bootstrap intervals."
+    }
+  ],
+  "countries": [
+    "MX",
+    "BZ",
+    "HN",
+    "CU",
+    "DO",
+    "PR",
+    "JM",
+    "CO",
+    "VE",
+    "TT",
+    "BR"
+  ],
+  "related_work": [
+    {
+      "doi": "10.3391/ai.2010.5.s1.024",
+      "title": "Update on geographic spread of invasive lionfishes (Pterois volitans [Linnaeus, 1758] and P. miles [Bennett, 1828]) in the Western North Atlantic Ocean, Caribbean Sea and Gulf of Mexico",
+      "year": 2010,
+      "relevance": "The canonical chronology of the invasion's spread built from vetted sighting databases; our GBIF-only front reconstruction is tested against its sequence of national first records."
+    },
+    {
+      "doi": "10.3354/meps10383",
+      "title": "Perspectives for the lionfish invasion in the South Atlantic: Are Brazilian reefs protected by the currents?",
+      "year": 2013,
+      "relevance": "Predicted that the Amazon-Orinoco plume and the North Brazil Current would slow or block southward spread into Brazil; our estimated front-advance rate and its breakpoint test that prediction."
+    },
+    {
+      "doi": "10.1371/journal.pone.0123002",
+      "title": "First Record of Invasive Lionfish (Pterois volitans) for the Brazilian Coast",
+      "year": 2015,
+      "relevance": "Documents the first Brazilian specimen (2014, Rio de Janeiro); we check whether GBIF reproduces a Brazilian first-detection year consistent with it."
+    },
+    {
+      "doi": "10.1007/s10530-021-02575-8",
+      "title": "Multiple lionfish (Pterois spp.) new occurrences along the Brazilian coast confirm the invasion pathway into the Southwestern Atlantic",
+      "year": 2021,
+      "relevance": "Reports the 2020-2021 pulse of Brazilian records that established the invasion pathway; this is the period our acceleration test is designed to detect."
+    },
+    {
+      "doi": "10.1038/s41598-023-40407-y",
+      "title": "Genetic diversity patterns of lionfish in the Southwestern Atlantic Ocean reveal a rapidly expanding stepping-stone bioinvasion process",
+      "year": 2023,
+      "relevance": "Independent genetic evidence for a rapid stepping-stone expansion into the SW Atlantic; a non-constant (accelerating) front is the demographic signature such a process would leave in occurrence data."
+    },
+    {
+      "doi": "10.1016/j.jenvman.2023.117954",
+      "title": "Lessons from the invasion front: Integration of research and management of the lionfish invasion in Brazil",
+      "year": 2023,
+      "relevance": "Management-side account of the Brazilian invasion front and of the reporting effort behind it; directly relevant to our caveat that part of the apparent acceleration is a surveillance response."
+    }
+  ],
+  "preregistered": true,
+  "capsule": {
+    "git_commit": "d38f3d3",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-16T17:50:34+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "c9fbcbb1c49361c7db7b96d2a863b5d6c228c01b62c2d7873a45706ca720f2e0"
+  },
+  "runtime_s": 22.3,
+  "model": "claude-opus-5"
+}

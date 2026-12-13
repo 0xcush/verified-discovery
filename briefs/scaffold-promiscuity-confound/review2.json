@@ -1,0 +1,122 @@
+{
+  "slug": "scaffold-promiscuity-confound",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered confirmatory test fails cleanly: Spearman rho is 0.986006 with 95% CI [0.967740, 0.997995] on 303 intersection scaffolds (entirely above the 0.9 bar), decision.met is false, and the top-20 advantage-share estimate 0.030155 has a CI that includes 0 ([-0.001418, 0.135815], n=342). ChEMBL pulls and promiscuity_panel coverage are sound, but the prose overstates shortlist stability relative to fig3 (rank 3 falls 8.85→8.10) and the PubChem triangulation cannot support the ChEMBL target-count filter.",
+  "strengths": [
+    "activities_for_assay_organism for all seven pre-registered species, with explicit refusal of truncated assay/activity pulls and primary retention of phenotypic confidence_score 1 rows (5291 of 6477 IC50/EC50 rows); confidence_score >= 8 is a sensitivity (882 rows, 32 intersection scaffolds).",
+    "promiscuity_panel on 4785 molecules is complete (measured 4785, zero/unknown/unresolved 0, no truncated pages). Primary filter removes 232 of 2202 qualifying-scaffold molecules (145 PAINS, 74 promiscuous, 13 both), matching reported bucket counts.",
+    "Pre-registration, decision block, and replication align: prereg hash matches capsule, replication.json ok with zero key-finding diffs, and worker confidence 0.42 matches a rejected hypothesis plus a wide advantage-share interval."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Results opens with 'The filter does not break the scaffold ranking,' yet fig3 shows the unfiltered rank-3 scaffold dropping from median 8.85 to 8.10 after removal of three promiscuous analogues (n=10, n_clean=7 in cohort.top20). Global Spearman rho 0.986006 is dominated by tie-like stability: review recomputation on stored cohort reports 274 of 303 intersection scaffolds with identical before/after medians, while the Leishmania-only sensitivity still reports rho 0.975669 but empties 7 of 20 top scaffolds and puts 9 of 20 below the size minimum.",
+      "fix": "Lead with top-20 survival (fig3): unfiltered rank, filtered median, n_clean, and post-filter rank among scaffolds still ≥3 molecules. State that global rho is a pre-registered estimand that can miss shortlist reordering when most scaffolds are unchanged."
+    },
+    {
+      "severity": "major",
+      "text": "All 13 sensitivity entries set holds:false only when the Spearman 95% CI is not entirely below 0.9. Brenk (5 of 20 top scaffolds emptied, 8 below minimum) and Leishmania-only (7 emptied, 9 below minimum) are coded the same as minimum-size-5 rho 0.996908 with 0 emptied. The pre-check reported sensitivity_holds all false, so triangulation and shortlist-loss scenarios are not distinguished in the machine-readable result.",
+      "fix": "Split holds into at least two pre-registered bars: Spearman below 0.9 versus top-20 survival (emptied or below minimum). Report the Leishmania and Brenk shortlist counts in Results, not only in sensitivity prose."
+    },
+    {
+      "severity": "major",
+      "text": "PubChem triangulation does not corroborate ChEMBL promiscuity labels: eight single-target molecules all have hit_rate 1.0 on summed denominator 15 (median denominator 2.0), versus promiscuous mean 0.790050 on denominator sum 1459. The 95% CI [-0.445190, -0.021959] lies entirely below 0, opposite the pre-registered direction (entirely above 0). Assay-weighted promiscuous rate is about 437/1459 ≈ 0.30 because six of eight promiscuous molecules are 100% active on tiny panels while CHEMBL528694 and tubercidin dominate assay mass.",
+      "fix": "Mark PubChem holds as not estimable for triangulation when single-target denominators are trivial; report assay- or AID-cluster-weighted rates with a pre-registered minimum denominator. Do not describe this contrast as checking publication artefact in the ChEMBL target count."
+    },
+    {
+      "severity": "major",
+      "text": "key_findings[0–2] method strings say 'resampled by row' (e.g. Spearman finding method line in result.json) while brief.md Method correctly says 'resampling scaffolds rather than activity rows.' bootstrap_ci labels any non-cluster call as 'row' even when each list element is one scaffold pair or scaffold object; this is misleading metadata, not row-level iid resampling of activities.",
+      "fix": "Pass an explicit method string or cluster label in finding_from_boot so key_findings read 'resampled by scaffold.' Optionally add a document-clustered Spearman interval as a reported sensitivity."
+    },
+    {
+      "severity": "minor",
+      "text": "'What would change our mind' lists conditions already observed: decision.entirely_above_bar is true, share_ci_includes_zero is true, and PubChem CI already excludes 0 from below. A reader is told future evidence would overturn a conclusion the brief has already adopted.",
+      "fix": "Rewrite from the stated conclusion (hypothesis not met; mean top-20 advantage not clearly reduced) and name genuinely forward-looking falsifiers (family-collapsed target counts, document-blocked bootstrap crossing 0.9, New World Leishmania stratum with advantage-share CI entirely above 0)."
+    },
+    {
+      "severity": "minor",
+      "text": "Pooled top-20 scaffolds are almost entirely Trypanosoma cruzi chemistry (19 of 20 have only T. cruzi assay rows in stored top20; rank 13 is the exception with Leishmania donovani). Leishmania IC50/EC50 rows are 61.5% L. donovani plus L. major (1776 of 2888), so the LATAM framing rests on Old World Leishmania deposition plus a T. cruzi-heavy shortlist; the T. cruzi-only sensitivity (0 of 20 emptied) is the relevant regional stratum but is not highlighted in Results.",
+      "fix": "State top-20 organism composition in Results and report Leishmania species mix. Add or foreground a pre-registered New World Leishmania subset if LATAM leishmaniasis is the intended reader."
+    },
+    {
+      "severity": "minor",
+      "text": "fig1 plots only the 303 intersection scaffolds (39 lost scaffolds invisible). fig2 uses a 0–1 x-axis so all CIs between 0.94 and 1.0 appear as a tight cluster, and one y-label is truncated ('skeleton inste'). fig3 keeps unfiltered rank labels while rank 3's filtered standing among survivors is ~13th.",
+      "fix": "Annotate lost scaffolds or inset rank-3 movement; zoom fig2 around 0.9; add post-filter rank on fig3."
+    },
+    {
+      "severity": "minor",
+      "text": "related_work relevance strings are identical boilerplate and do not state agree/extend/conflict. PubChem attempt_cap 24 and measured_cap 8 are fixed in analysis.py parameters but absent from prereg.json.",
+      "fix": "Tie each citation to this negative scaffold result; register PubChem sampling caps or move them to limitations with justification."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Spearman rho 0.986006, 95% CI [0.967740, 0.997995], n=303; CI entirely above 0.9",
+      "verified": true,
+      "note": "Matches result.json key_findings[0] and decision block; replication.json ok. Bootstrap resamples scaffold-level pairs, despite 'by row' method text."
+    },
+    {
+      "claim": "Median scaffold pChEMBL change 0.0, CI [-0.025000, 0.025000], n=303",
+      "verified": true,
+      "note": "Point estimate and symmetric interval match key_findings[1]; consistent with median of 303 paired medians unchanged at 0.025 resolution."
+    },
+    {
+      "claim": "Top-20 advantage share 0.030155, CI [-0.001418, 0.135815], n=342; includes 0",
+      "verified": true,
+      "note": "decision.share_ci_includes_zero is true; lower bound below 0 reported honestly."
+    },
+    {
+      "claim": "39 scaffolds lost below minimum; top 20: 0 emptied, 2 below minimum",
+      "verified": true,
+      "note": "cohort.n_lost 39, n_top_empty 0, n_top_below_min 2; ranks 6 (n_clean 2) and 13 (n_clean 1) in cohort.top20."
+    },
+    {
+      "claim": "Rank-3 scaffold median 8.85 before and 8.10 after filter",
+      "verified": true,
+      "note": "cohort.top20[2] score_before 8.85, score_after 8.1, n_clean 7; visible as sole orange off-diagonal point in fig1."
+    },
+    {
+      "claim": "The filter does not break the scaffold ranking",
+      "verified": false,
+      "note": "Pre-registered Spearman supports high global correlation, but fig3 shows material movement at the top (rank 3) and Leishmania-only sensitivity reports 7 of 20 top scaffolds emptied."
+    },
+    {
+      "claim": "PubChem promiscuous minus single-target mean -0.209950, CI [-0.445190, -0.021959]; single-target mean 1.0 on 8 molecules",
+      "verified": true,
+      "note": "Stored pubchem block and sensitivity last entry; numerically correct but not a valid promiscuity check given denominators."
+    },
+    {
+      "claim": "6477 primary IC50/EC50 rows; 7739 total activity rows pulled",
+      "verified": true,
+      "note": "cohort.n_activity_rows_primary 6477, n_activity_rows_all_types 7739; matches brief.md Data."
+    }
+  ],
+  "prereg_deviations": [
+    "PubChem attempt_cap 24 and measured_cap 8 appear in result.json parameters but not in prereg.json planned_sensitivity text.",
+    "key_findings method field auto-labels bootstrap as 'resampled by row' from stats.bootstrap_ci default wording; prereg and brief require scaffold resampling.",
+    "prereg.json PubChem null expects a hit-rate difference with holds when CI lies entirely above 0; observed CI lies entirely below 0 and is correctly marked holds:false, but the contrast was not estimable for corroboration."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.42,
+    "reviewer_confidence": 0.45,
+    "note": "0.42 is appropriate for 'hypothesis not met' plus advantage-share CI covering 0. It is slightly high if read as 'shortlists are safe': rank-3 moves materially and Leishmania stratum loses most of its top 20. PubChem adds no corroborative weight."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T184619-review2-scaffold-promiscuity-confound.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

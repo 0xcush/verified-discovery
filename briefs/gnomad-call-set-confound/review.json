@@ -1,0 +1,106 @@
+{
+  "slug": "gnomad-call-set-confound",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered pooled-minus-exome contrast is 0.000003 (95% CI −0.000002 to 0.000008, n=11,165) and that interval includes zero, but the estimate moves only for 686 genome-only variants whose admixed-American allele frequencies are all below 0.0004. Common missense alleles differ between the exome and genome call sets by a median of about 3 percentage points at AF ≥ 0.05, often by many binomial standard errors, including at non-segdup CPIC sites that this estimand cannot see. Nine sensitivity rows are marked as holding, several of which cannot fail, and figure 3 hides the tail that drives the paired mean.",
+  "strengths": [
+    "The primary arithmetic is exact and reproducible from the cache: unrounded Δ_pool_minus_exome is 3.155e-6, equal to (686/11165)×(genome-only mean 2.457e-6 − exome mean −4.890e-5). Recomputation also matched the paired mean −0.0001990735, flip counts 822/2737, 261/1724, 3/44 and 0/19, and 0/14 gene-level sign flips. replication.json reports no key-finding diffs.",
+    "Identifiers, canonical-transcript drops (525 non-canonical, 0 unparsed HGVS) and the exome-preferred source rule match missense_table (10,479 exome-sourced and 686 genome-sourced rows). The brief states that amr is an admixed-American sample set and that star alleles defined by non-missense variants are outside the estimand.",
+    "The paired section reports the median (0), the 5% trimmed mean (−0.000006) and the segdup-dropped interval that includes zero, rather than stopping at the mean whose CI excludes zero. Related-work sentences keep the 2025 Nature Communications paper on local ancestry and off exome-versus-genome pooling."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Δ_pool_minus_exome cannot detect exome-versus-genome disagreement on any variant that has exome data: d_pooled equals d_exome on all 10,479 such rows. The 686 genome-only rows that do move the mean have maximum amr AF 0.000378 (0/686 at AF ≥ 0.001), so a CI that includes zero is what an unweighted mean of ultra-rare contrasts produces. Among 25 canonical missense variants with max(amr AF) ≥ 0.05, the median |AF_exome − AF_genome| is 0.032 and 24/25 exceed 3 binomial standard errors at amr allele numbers of about 45,000 (exome) and 15,000 (genome). Sites the primary estimand ignores because they have exome coverage include CYP2C9 p.Arg144Cys 0.0722 vs 0.0978 (z ≈ −9.5; AN 44,696 vs 15,266), NUDT15 p.Arg139Cys 0.0563 vs 0.0357 (z ≈ +11.1), DPYD p.Ile543Val 0.2939 vs 0.2373 (z ≈ +13.9, segdup false) and ABCB1 p.Ser893Ala 0.5493 vs 0.6039 (z ≈ −11.8, segdup false). DPYD p.Cys29Arg flips the sign of d (−0.0044 vs +0.0222) at AF ≈ 0.23 and is dropped by the post-hoc max(|d|) ≥ 0.05 floor that yields 0/19. The exploratory five-site mean |gap| of 0.046045 has no interval and omits larger gaps such as CYP2B6 p.Lys262Arg (0.2149 vs 0.3377).",
+      "fix": "Pre-specify a common-allele estimand (mean AF_exome − AF_genome, and sign of d, among canonical missense sites with max amr AF ≥ 0.01) with a variant- or gene-clustered interval and a comparison to binomial sampling error. Keep Δ_pool_minus_exome as a composition diagnostic, and do not treat its near-zero interval as the answer to whether a published pharmacogenomic frequency would change."
+    },
+    {
+      "severity": "major",
+      "text": "The segdup sensitivity deletes whole CPIC genes. CYP2D6 is segdup on 1,205/1,205 rows and CYP2B6 on 793/793; together they contribute 55.1% of the sum of paired (d_exome − d_genome) (−0.300 of −0.545). After the drop, the paired mean is −0.000112 with CI [−0.000239, 0.000004] (n=2,117) and the table marks holds true. Non-segdup variants with amr AF ≥ 0.05 still have median |AF gap| 0.033 (n=15). The limitation only says that several large CYP2D6 gaps occur in segdup regions. Leave-one-gene-out paired means stay between −0.000135 and −0.000219, so the gene-clustered CI [−0.000322, −0.000081] (n=14) is the same tail spread across genes, not agreement of a typical variant.",
+      "fix": "State that the segdup flag covers every CYP2D6 and CYP2B6 row. Report paired differences and AF gaps by gene, with a non-segdup common-allele stratum, and do not score holds on a check that removes those two genes."
+    },
+    {
+      "severity": "major",
+      "text": "Figure 3 plots median 0, mean −1.99e-4 and 5% trimmed mean −5.73e-6 on an axis spanning roughly −0.071 to +0.053. 2,365/2,737 paired differences (86.5%) lie within 1e-4 of zero, so the three lines coincide, while 105 variants with |d_exome − d_genome| ≥ 0.001 contribute 97.2% of the sum. The histogram reads as a spike at zero and does not show the tail behind the variant-clustered mean CI [−0.000320, −0.000077].",
+      "fix": "Restrict the histogram axis to the central mass and show the tail as a labeled strip or table (gene, HGVS, both amr AFs, segdup). Describe the mean CI as a tail-sensitive summary."
+    },
+    {
+      "severity": "minor",
+      "text": "All nine sensitivity rows have holds true, including checks that do not vary the sample. Dropping genome-only rows forces Δ = 0 by the exome-preference identity. Keeping the full panel restates the primary analysis. The ami row does not recompute Δ. AN ≥ 1000 and AN ≥ 5000 remove 0 rows: the minimum of min(AN_amr, AN_nfe) on the source call set is 6,886, so the floor is a group sample size rather than a site-quality filter. The cancer-panel point −0.000001 sits inside [−0.000002, 0.000008] under the pre-registered rule, but that panel has the same ~9.6-fold AN ratio and a genome-only fraction of 835/12,901 (6.5%) against 686/11,165 (6.1%) on the CPIC panel. The text notes the shared gnomAD API; the table still reads as nine confirmations.",
+      "fix": "Mark holds false, or omit the row, when the check cannot change the interval-exclusion call. Triangulate on a panel whose genome-only fraction actually differs, or on an independent frequency source."
+    },
+    {
+      "severity": "minor",
+      "text": "218 protein changes have more than one variant_id (224 extra rows of 11,165). The bootstrap clusters on variant_id, so those rows are treated as independent. The task flagged this because several rows can describe one protein change. Among paired rows only 11 HGVS strings are duplicated, and none of those duplicates has amr AF ≥ 0.01, so the common-allele gaps are unaffected; the rare-variant intervals are slightly narrow.",
+      "fix": "Cluster the primary bootstrap on (gene, hgvsp), or report the duplicate-HGVS count beside n."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Δ_pool_minus_exome = 0.000003, 95% CI [−0.000002, 0.000008], n=11,165, interval includes zero",
+      "verified": true,
+      "note": "Unrounded estimate 3.1552047e-6. It equals (686/11165)×(2.4571648e-6 − (−4.8895402e-5)). Zero rows have d_pooled ≠ d_exome when an exome record exists."
+    },
+    {
+      "claim": "Mean amr–nfe contrast on 686 genome-only variants is 0.000002, CI [0.000000, 0.000005]",
+      "verified": true,
+      "note": "Unrounded mean 2.457e-6. Those 686 variants have maximum amr AF 0.000378 and 0 variants at AF ≥ 0.001, so they are not pharmacogenomic alleles."
+    },
+    {
+      "claim": "Paired mean d_exome − d_genome = −0.000199 (n=2,737), median 0, 5% trimmed mean −0.000006; 822/2737 sign flips",
+      "verified": true,
+      "note": "Matched exactly, including 452/2737 differences exactly zero (16.5% in the finding method). Both-nonzero flips 261/1724, |d|≥0.01 flips 3/44, |d|≥0.05 flips 0/19."
+    },
+    {
+      "claim": "No gene-level mean flipped sign between pooled and exome-only summaries (0 of 14)",
+      "verified": true,
+      "note": "Recomputed gene means; all 14 signs agree. Each gene's pooled mean is a small shift of its exome mean because genome-only rows are a few percent of the gene."
+    },
+    {
+      "claim": "Curated-site mean absolute amr AF gap is 0.046045 (n=5), with the five published gaps and one sign flip",
+      "verified": true,
+      "note": "Provenance AFs match a cache recomputation, including CYP2C9 p.Arg144Cys 0.025600, NAT2 p.Arg197Gln 0.046579, NUDT15 p.Arg139Cys 0.020593, CYP2D6 p.Ser486Thr 0.078448 and CYP2D6 p.Arg296Cys as the segdup sign flip. Larger non-curated gaps exist (issue 1)."
+    },
+    {
+      "claim": "AN ≥ 1000 and AN ≥ 5000 remove zero rows because every analysed variant already has min(AN_amr, AN_nfe) ≥ 1000",
+      "verified": true,
+      "note": "On the source call set, the minimum of min(AN_amr, AN_nfe) across all 11,165 canonical missense rows is 6,886, so the stricter floor also removes zero rows."
+    },
+    {
+      "claim": "Figure 3 separates the paired median, mean and 5% trimmed mean",
+      "verified": false,
+      "note": "The values are correct (0, −1.9907e-4, −5.731e-6) but 86.5% of the 2,737 differences lie within 1e-4 of zero while the axis extends to −0.071 and +0.053, so the three lines are superimposed. 105 variants account for 97.2% of the paired sum."
+    },
+    {
+      "claim": "Cancer-panel Δ = −0.000001 lies inside the CPIC primary CI, so triangulation holds",
+      "verified": true,
+      "note": "−0.000001 is inside [−0.000002, 0.000008]. The cancer genes' genome-only share is 835/12,901 (6.5%), close to the CPIC 6.1%, and the AN ratio remains ~9.6. Inclusion in that CI is a weak holds rule, which the brief does note is the same API."
+    }
+  ],
+  "prereg_deviations": [
+    "Analyses absent from planned_sensitivity: segdup-row exclusion, ABCB1 exclusion, sign-flip floors at max(|d|) ≥ 0.01 and ≥ 0.05, the both-contrasts-nonzero filter, the median and 5% trimmed mean, and the five-site curated AF-gap panel. They do not change the primary call that the Δ interval includes zero.",
+    "The task required a drop-ami versus keep-ami sensitivity. The prereg omitted it. The reported ami row does not recompute Δ; it states that ami is outside the amr–nfe groups and marks holds true."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.45,
+    "reviewer_confidence": 0.4,
+    "note": "0.45 is a fair confidence for the narrow statement that the rare-variant composition Δ includes zero, and that arithmetic is solid. It is too high if the completed decision is read as evidence that exome-versus-genome choice leaves pharmacogenomic amr frequencies unchanged: common-allele gaps of about 0.02–0.06 AF, with |z| often above 8, are outside that estimand."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T161433-review-gnomad-call-set-confound.log",
+  "citations": {
+    "n": 3,
+    "n_verified": 3,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

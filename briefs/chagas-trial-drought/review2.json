@@ -1,0 +1,115 @@
+{
+  "slug": "chagas-trial-drought",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 2,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 8,
+  "verdict": "accept",
+  "summary": "The pre-registered calls check out: pooled trials-per-DALY rate ratio 0.1712 (95% CI 0.127–0.2258) but H1a is not met because the disease-level bootstrap ratio to the median comparator is 0.4417 (0.1094–1.0148), and the 2008–2025 Theil–Sen slope is −0.0 (−0.2 to +0.2). A re-run in `_review` matches all seven key findings, and the GHE band really is those 19 causes. The brief still over-reads that arithmetic as a market split and as a load-bearing pipeline bottleneck.",
+  "strengths": [
+    "The comparator band was re-derived from cached WHO GHE_DALYNUM (both sexes, all ages, 2012). Inside [175,887, 1,582,980] the only exclusions are Other nutritional deficiencies, Other STDs, and Exposure to forces of nature, leaving Chagas plus the same 18 comparators named in the prereg list.",
+    "H1a is reported as not met rather than quietly dropped. Offline recomputation of the cluster bootstrap (4,000 draws, seed 20261016) gives 0.4417 [0.1094, 1.0148], with 5.1% of draws at or above 1, so the failed conjunction is not a percentile-edge fluke.",
+    "Annual Chagas counts sum to the window total of 50, the 2008–2025 platform denominator is 379,322, and the leave-one-out jackknife really is [0.159, 0.207] with multiple sclerosis the most influential drop (RR 0.207).",
+    "Registry under-coverage, low trend power, and the stale GHE denominator are stated as limitations with numbers, not as boilerplate."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The primary figure title states 'Burden-matched causes split by market, not by burden,' and the related-work closer says that versus diseases 'with a commercial market' Chagas is 'roughly six times under-registered.' The sixfold figure is 1/0.171, the DALY-weighted pool of all 18 comparators, not a commercial subset. Restricting to multiple sclerosis, infertility, glaucoma, and macular degeneration gives RR 0.074 (about 14×), a different estimand. The market reading is also contradicted inside the figure: chlamydia, a large commercial market, sits at 9.30 trials per 100,000 DALYs, just below Chagas at 9.48, while vitamin A deficiency (not a drug market) sits at 22.91 and diphtheria at 88.24 is the combination-vaccine artefact the limitations already flag. No market-size variable was measured.",
+      "fix": "Retitle figure 1 as a spread of trials per DALY. Delete the sixfold-versus-market sentence, or replace it with a pre-specified commercial subset whose rate ratio and CI are in result.json. Keep the 336-fold spread labelled exploratory."
+    },
+    {
+      "severity": "major",
+      "text": "The triangulation is called 'load-bearing,' but the Europe PMC queries are not the pre-registered 'same disease terms.' Chagas trials are query.cond='Chagas Disease' while publications are (\"Chagas disease\" OR \"Trypanosoma cruzi\"); parasite comparators similarly gain species synonyms that multiple sclerosis, glaucoma, and infertility do not. A cached undated MEDLINE search for \"Trypanosoma cruzi\" alone is already 40,783 hits, so the added term is a large basic-science corpus, and the dated split was never measured. Extra Chagas papers lower trials per publication (reported rank 3/19 at 1.69 per 1,000) in the direction of the bottleneck claim. The holds flag is also a different rule than the prereg: code sets holds when publication rank exceeds trial rank (12>7), not when Chagas is 'not an extreme low outlier' in publications per DALY.",
+      "fix": "Re-count Europe PMC with the ClinicalTrials.gov condition strings only, put both ranks in a sensitivity row, and set holds from the pre-registered outlier rule. Do not call the expanded-query rank load-bearing until that row exists."
+    },
+    {
+      "severity": "minor",
+      "text": "Acute hepatitis C is mapped to 'Hepatitis C' (1,453 of 10,199 comparator registrations, 14.2%) and diphtheria (197 registrations, 88.2 per 100,000 DALYs) is described as 'almost entirely' DTP/DTaP trials, but intervention type was never tabulated. The one-at-a-time jackknife does not answer the joint worry the brief itself raises. Dropping both from the published per_disease table moves the pooled RR only from 0.171 to 0.188, so the mapping pair does not create the sixfold gap — but the 'almost entirely' clause is still an unchecked empirical claim.",
+      "fix": "Add the joint exclusion as a sensitivity with its own CI, and either classify diphtheria interventions from study records or drop the 'almost entirely' wording."
+    },
+    {
+      "severity": "minor",
+      "text": "The year-2000 denominator sensitivity (RR 0.194 [0.144, 0.256]) barely perturbs the index: Chagas DALYs are 527,660 in 2012 versus 527,809 in 2000 (ratio 1.0003), and 6 of 19 causes in the set, including multiple sclerosis, dengue, acute hepatitis C, urolithiasis, and leprosy, agree within 1%. The check cannot stand in for the GBD revision the limitations correctly flag.",
+      "fix": "State how many causes are numerically flat across the two GHE years, and keep the untested GBD 2021 revision as an open bias rather than as something the 2000 swap has probed."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure chagas_trend.png is titled 'No growth in Chagas trial registrations' while the plotted interval is −0.20 to +0.20 trials/year around a median of 3 per year. The prose correctly says this cannot separate flat from about a twofold drift; the title does not. Figure 1's caption calls the Poisson intervals 'bars.' The opening geographic sentence ('Mexico 1 and Paraguay 0 — a distribution that does not track where the infection is') has no country burden denominator, and query.locn=Mexico can match New Mexico when the count is 1.",
+      "fix": "Retitle the trend figure 'No detectable growth' and include the CI in the title only with that wording. Tie country counts to a burden or prevalence denominator, or move them out of the lead paragraph. Prefer AREA[LocationCountry] over query.locn."
+    },
+    {
+      "severity": "minor",
+      "text": "Related work attributes 10.1080/17512433.2018.1509704 to 'Rial et al. (2018)'; the verified author list begins with Jadel Muller Kratz. Romanha 2010, Chatelain 2014, and Francisco 2017 are about screening models and parasite biology, not about a trials-per-publication ratio, but the brief says that ranking is 'what' those papers argued.",
+      "fix": "Cite Kratz et al. and separate the biological-bottleneck papers from the registry ratio instead of treating them as the same claim."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Pooled rate ratio of Chagas to the 18 burden-matched comparators is 0.1712, 95% CI [0.127, 0.2258], from 50 versus 10,199 registrations (9.48 versus 55.36 per 100,000 DALYs).",
+      "verified": true,
+      "note": "Recomputed from data.per_disease as (50/527660) / (10199/18422585) = 0.1712. _review key findings match exactly."
+    },
+    {
+      "claim": "H1a is not met: ratio to the median comparator is 0.4417, 95% CI [0.1094, 1.0148].",
+      "verified": true,
+      "note": "Median of the 18 rates is the average of gonorrhoea 19.99 and vitamin A deficiency 22.91. Same seed and 4,000 draws reproduce the interval; 5.1% of draws are ≥ 1. decision_rules.H1a_pipeline_gap.met is false."
+    },
+    {
+      "claim": "Chagas ranks 7/19 on trials per DALY and 12/19 on publications per DALY, with six comparators lower on trials per DALY, and 1.69 trials per 1,000 papers (rank 3/19).",
+      "verified": true,
+      "note": "Sorted per_disease rates and 50/29545*1000 = 1.692. The six below are ascariasis 0.59, African trypanosomiasis 1.82, trichuriasis 3.91, onchocerciasis 4.68, chlamydia 9.30, trachoma 9.37."
+    },
+    {
+      "claim": "Theil–Sen slope of annual Chagas registrations, 2008–2025, is −0.0 with block-bootstrap CI [−0.2, +0.2]; the series sums to 50.",
+      "verified": true,
+      "note": "chagas_annual sums to 50 over 2008–2025 and 53 over 2005–2025. scipy.stats.theilslopes on those counts is −0.0; the moving-block bootstrap (L=3, seed 20261016) lands on [−0.2, 0.2]."
+    },
+    {
+      "claim": "Leave-one-comparator-out jackknife keeps the pooled RR in [0.159, 0.207], most influenced by multiple sclerosis.",
+      "verified": true,
+      "note": "Dropping ascariasis gives the minimum, 0.159; dropping multiple sclerosis gives 0.207. Jointly dropping acute hepatitis C and diphtheria, which was not reported, gives 0.188."
+    },
+    {
+      "claim": "Country site counts for 2008–2025 interventional Chagas registrations are BR 22, AR 15, CO 8, BO 7, MX 1, PY 0 (53 pairs).",
+      "verified": true,
+      "note": "Matches cached ClinicalTrials.gov totalCount values for query.locn with the same start-date window. The counts are registrations, not a partition of the 50 trials, and they were not normalised by country burden."
+    },
+    {
+      "claim": "Relative to equally burdensome diseases with a commercial market, Chagas is roughly six times under-registered.",
+      "verified": false,
+      "note": "Sixfold is the pooled ratio 1/0.1712 against all 18 comparators, including neglected infections with lower rates than Chagas. Versus multiple sclerosis, infertility, glaucoma, and macular degeneration the ratio is 0.074 (about 14×). Chlamydia at 9.30 per 100,000 DALYs is below Chagas."
+    },
+    {
+      "claim": "A 50% downward revision of the Chagas DALY denominator would move the pooled rate ratio from 0.171 to roughly 0.34.",
+      "verified": true,
+      "note": "0.1712/0.5 = 0.342, holding comparator DALYs fixed, as the sentence implies."
+    }
+  ],
+  "prereg_deviations": [
+    "Prereg prose says 17 comparators and a 17-fold jackknife; the enumerated list and the analysis both use 18 comparators (19 causes including Chagas). Disclosed; the list was followed.",
+    "Europe PMC queries add synonyms and species names (Chagas: 'Trypanosoma cruzi'; ascariasis, trichuriasis, leprosy, onchocerciasis, urolithiasis likewise). The data plan said the same disease terms as the trial queries.",
+    "Triangulation holds was pre-registered as 'Chagas is not an extreme low outlier in publications per DALY.' analysis.py sets triang_holds to publication rank > trial rank (12 > 7). Both happen to be true here.",
+    "OpenAlex from_year filter errored and the 2010+ cut was applied in Python. Disclosed; the six cited works are all year ≥ 2010.",
+    "Unwindowed interventional counts for dengue (229) and multiple sclerosis (2785) were seen before the prereg was written. Disclosed in the prereg; the comparator set itself was fixed from DALYs, and the analysis uses the windowed counts 192 and 2313."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.58,
+    "note": "0.58 is for the two pre-registered decisions and the pooled descriptive ratio, which reproduce and are caveated. It is not for the market mechanism or for the trials-per-paper bottleneck, both of which are stronger than the queries and the comparator heterogeneity support. Worker confidence 0.72 is a little high given the untested registry-coverage threat the brief itself calls the main risk, but the failed H1a call is calibrated."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261016T205621-review2-chagas-trial-drought.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

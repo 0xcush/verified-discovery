@@ -1,0 +1,124 @@
+{
+  "slug": "ai-biotech-convergence",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 0
+  },
+  "score": 5,
+  "verdict": "revise",
+  "summary": "The Europe PMC and ClinicalTrials.gov series recompute: the AI-term share of MEDLINE rises from 0.83% in 2015 (9,142/1,096,531) to 11.95% in 2025 (199,763/1,670,989), Theil–Sen 0.943 percentage points per year (95% CI [0.614, 1.295]), and 1.94% of 2025 interventional registrations (599/30,950) match the same strings. The interpretations built on those counts do not survive the brief's own sensitivities or the cached term counts: dropping the bare phrase \"artificial intelligence\" returns the 2025 share to 8.14%, the same as 2024; the 6.2× literature-to-trial ratio falls to 1.07 under the title restriction; and a tighter diagnostics query (7,306/9,468 = 77.2%) reverses the sub-field order. The Latin American deficit of −1.48 percentage points is computed on deprecated OpenAlex concepts whose 2024 intersection is 75.7% datasets, while triangulation is still flagged holds true.",
+  "strengths": [
+    "Every literature and trial figure is a same-year share, so growth of MEDLINE or of trial registration cannot by itself produce the rise.",
+    "Wilson intervals and the seeded year-block Theil–Sen bootstrap recompute exactly from the stored series (literature slope 0.943, CI [0.614, 1.295]; trial slope 0.163, CI [0.132, 0.217]).",
+    "The brief is labelled exploratory, names the OpenAlex 2025 reversal in the limitations, and the Europe PMC and ClinicalTrials.gov filters bind: AI counts sit well below the yearly totals and rise year by year.",
+    "Replication of key_findings matches, and the narrow-term (0.37% to 4.62%) and title (0.037% to 2.071%) sensitivities match the cached hit counts."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The lead sentence that the literature 'has crossed into the double digits' at 11.95% (Wilson [11.91, 12.00]) is the OR of four strings. Cached Europe PMC counts put 63,819 of the 199,763 hits in 2025 on \"artificial intelligence\" with none of \"machine learning\", \"deep learning\", or \"neural network\" (31.9% of the numerator). Removing those hits leaves 135,944/1,670,989 = 8.14%, identical to the 2024 all-term share of 8.14% (125,108/1,537,184). The jump drawn in figures/ai_share_literature_vs_trials.png, which also rounds 11.95% to 12.0%, is that phrase. In 2015, 3,013 of 9,142 hits (33%) are \"neural network\" alone. The narrow sensitivity keeps \"neural network\" and drops \"machine learning\", so it tests neither the phrase jump nor the biological-neural-network baseline, and is still marked holds true.",
+      "fix": "Decompose the numerator by term and publish the series that requires a method string. Lead the results with that series, and state 11.95% as an upper bound in the results paragraph."
+    },
+    {
+      "severity": "major",
+      "text": "Drug discovery is called the most saturated sub-field at 27.62% (9,738/35,260, CI [27.15, 28.09]) and clinical/diagnostics the least at 18.27% (100,890/552,340, CI [18.16, 18.37]), with the prose reading that order as depth of convergence away from the patient. The clinical query matches 552,340/1,670,989 = 33.1% of MEDLINE 2025, and the single word \"diagnosis\" is 390,787 of those 552,340. That bucket holds 100,890/199,763 = 50.5% of all AI-term papers. A cached tighter query, \"clinical decision support\" OR \"computer-aided diagnosis\", is 7,306/9,468 = 77.2% in 2025 and would rank first. \"virtual screening\" alone is 1,996/4,628 = 43.1% and \"structure prediction\" alone is 2,674/6,054 = 44.2%. The four Wilson intervals do not overlap, so the rank of these four queries is stable; the queries are not a sub-field comparison. Figure 2 is titled 'Where AI has actually taken over' and shows neither intervals nor denominators.",
+      "fix": "Use a diagnostics vocabulary of similar specificity to the drug-discovery strings, print n beside each share, draw the Wilson intervals, and confine the claim to the queries that were actually run."
+    },
+    {
+      "severity": "major",
+      "text": "The translation headline says the literature share is 6.2× the trial share and that the gap 'cannot be entirely artefact'. The ratio is 11.9548/1.9354 = 6.18, rounded to 6.2, with no interval, and its n of 1,701,939 is the sum of the two denominators. The brief's own title restriction is 2.071% in 2025 (34,608/1,670,989) against the trial share of 1.935% (599/30,950), a ratio of 1.07. Adding TITLE:\"neural network\" (cached 37,141 hits, 2.22%) leaves the ratio near 1.1. The 2023 review (10.1146/annurev-pharmtox-040323-040828) is cited as though 6.2× were its clinical-evidence gap for AI drug discovery; the ratio here is any AI string in any MEDLINE record over any AI string in any interventional registration.",
+      "fix": "Report the ratio under the title query and under method terms, with an interval on each. Delete the sentence that the gap cannot be entirely an artefact. Keep the review as background and drop the claim that 6.2× measures it."
+    },
+    {
+      "severity": "major",
+      "text": "The regional result, 2.84% of 2025 AI∩biology works (2,394/84,350, CI [2.73, 2.95]) versus 4.32% of biology (81,612/1,887,989), uses concepts.id C86803240 (Biology, level 0) and C154945302 (Artificial intelligence). OpenAlex documents concepts as deprecated and frozen, and new works are no longer tagged. Article-only counts under the same concepts fall from 80,071 in 2020 to 48,946 in 2025 while the Europe PMC AI-term count rises from 47,268 to 199,763. The identical filter in 2024 returns 490,095 works, of which 370,970 (75.7%) are type dataset, so the AI share spikes to about 23% and then collapses; the published series is only 2015, 2020 and 2025 and attributes the drop to ordinary incomplete indexing. Cached first hits include the Kaldi speech toolkit (2024) and a flood-mapping paper (2025) with Biology score 0.0, because ancestor concepts are stored at zero score and the filter does not threshold them. There is no type:article cut and no is_paratext exclusion. The triangulation entry still has holds true, defined as the 2015→2020 rise from 6.18% to 7.24%, while its note records full-window direction agrees: False (2025 share 4.47%). An article-only recomputation still shows a negative gap (−1.84 pp in 2015, −2.12 in 2020, −2.78 in 2025), so the sign is not an invention, but −1.48 on the 2025 all-type concept residue is not a measurement of 2025 AI-biotech participation.",
+      "fix": "Set the triangulation holds flag to false. Rebuild the regional comparison on current OpenAlex topics, restrict to type article, and show 2022–2025 so the dataset mass is visible. Quote 2.84% and −1.48 only if they remain on that population, and put a CI on the difference."
+    },
+    {
+      "severity": "major",
+      "text": "countries is [\"all\"], which the validator rejects. The analysis touches 26 country codes in the OpenAlex filter (mx, br, ar, co, cl, pe, ec, bo, py, uy, ve, cr, pa, gt, hn, sv, ni, cu, do, ht, jm, tt, gy, sr, bz, pr), matching the project's LATAM list. The prose also says the region is 'losing ground'. The all-type gaps are already −0.95 percentage points in 2015 (3.48% versus 4.43%) and −1.31 in 2020 (3.93% versus 5.24%), against −1.48 in 2025. The deficit finding has no interval, and no country is reported separately, so concentration in one country is untested. Related work treats the 25.6% protein-structure share as a step change dated to AlphaFold (2021); the measured points are 2.71% in 2015 (448/16,561), 8.02% in 2020 (1,401/17,468) and 25.57% in 2025 (7,177/28,066), with 2020 before that paper and no breakpoint in between.",
+      "fix": "Write the 26 ISO2 codes into countries. Report the 2015 and 2020 gaps with an interval, plus a country breakdown or a Brazil-held-out row, before describing a trend. Delete the AlphaFold step-change sentence or add the annual protein-structure series and test a 2021 break."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure 1 draws a Wilson band for the literature series only; early trial intervals are wide enough to see (2015: 26/18,948, about 0.09–0.20%) and are absent. Figure 3 has three points and no intervals. The limitation that incomplete 2025 indexing 'depresses the most recent year in every series' does not describe the Europe PMC series, whose 2025 total (1,670,989) and AI share (11.95%) are both the maxima. Worker confidence is 0.72.",
+      "fix": "Draw both series' intervals, label the literature point 11.9% or 11.95%, and lower confidence until the term decomposition, the ratio sensitivity, and a non-concept regional denominator are in the results."
+    },
+    {
+      "severity": "critical",
+      "text": "validator errors: countries holds ['all'], which are not ISO2 codes of the region nor the sentinel 'all LATAM'. Use the two-letter codes of the countries the analysis actually touched, or exactly 'all LATAM' when the scope is not country-specific",
+      "fix": "fix result.json"
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "11.95% of 2025 Europe PMC MED records match the four AI/ML strings, up from 0.83% in 2015 (Wilson [11.91, 12.00] and [0.82, 0.85]).",
+      "verified": true,
+      "note": "199,763/1,670,989 and 9,142/1,096,531. The 2025 numerator includes 63,819 phrase-only 'artificial intelligence' hits; without them the share is 8.14%."
+    },
+    {
+      "claim": "Theil–Sen slope of the literature share is 0.943 percentage points per year, 95% CI [0.614, 1.295], n=11, seed 7, 5000 resamples.",
+      "verified": true,
+      "note": "Recomputed from data.series.literature to 0.943 and [0.614, 1.295]. The same check reproduces the trial slope 0.163 [0.132, 0.217]."
+    },
+    {
+      "claim": "Of the four sub-field queries, drug discovery is highest in 2025 at 27.62% and clinical/diagnostics lowest at 18.27%.",
+      "verified": true,
+      "note": "9,738/35,260 versus 100,890/552,340. Intervals [27.15, 28.09], [25.06, 26.09], [20.99, 21.49] and [18.16, 18.37] are disjoint. The clinical denominator is 33.1% of MEDLINE."
+    },
+    {
+      "claim": "The convergence is shallowest where it has to touch a patient, with diagnostics the least AI-saturated sub-field.",
+      "verified": false,
+      "note": "Clinical/diagnostics accounts for 50.5% of AI-term papers (100,890/199,763). 'clinical decision support' OR 'computer-aided diagnosis' is 7,306/9,468 = 77.2%."
+    },
+    {
+      "claim": "1.94% of interventional trials with a 2025 start date mention the AI strings (Wilson [1.79, 2.09], n=30,950).",
+      "verified": true,
+      "note": "599/30,950 = 1.935%. Counts rise from 26/18,948 in 2015, so the study-type and date filters are binding."
+    },
+    {
+      "claim": "The literature share is 6.2× the trial share, and the gap cannot be entirely an artefact of registration text.",
+      "verified": false,
+      "note": "11.95/1.94 rounds to 6.2, but the brief's title share of 2.071% over the trial share of 1.935% is 1.07. No interval is reported on 6.2."
+    },
+    {
+      "claim": "Latin American institutions appear on 2.84% of 2025 AI-biology works versus 4.32% of biology, a deficit of 1.48 percentage points.",
+      "verified": false,
+      "note": "Arithmetic on the concept filter is right: 2,394/84,350 = 2.838% and 81,612/1,887,989 = 4.323%, difference 1.48. The filter is a frozen concept tag; 2024's intersection is 75.7% datasets (370,970/490,095), and 2025 article counts move opposite Europe PMC."
+    },
+    {
+      "claim": "OpenAlex triangulation holds because the AI share of biology rises from 6.18% (2015) to 7.24% (2020).",
+      "verified": false,
+      "note": "Those two percentages match 97,996/1,586,876 and 141,456/1,952,482. The 2025 share is 84,350/1,887,989 = 4.47%, and the sensitivity note says the full window does not agree. holds is still true."
+    },
+    {
+      "claim": "Protein structure at 25.6% of 2025 papers is a step change dated to AlphaFold (2021).",
+      "verified": false,
+      "note": "Shares are 2.71% (2015), 8.02% (2020) and 25.57% (2025). The middle point precedes the paper; no 2021 break is estimated."
+    }
+  ],
+  "prereg_deviations": [
+    "No prereg.json. The brief sets exploratory true and preregistered false and says in the limitations that every threshold was analyst-selected, which the exploratory track allows. There is no locked term list, sub-field set, or decision rule.",
+    "The triangulation holds flag was defined as the 2015–2020 OpenAlex rise after the 2015–2025 comparison disagreed (sensitivity note: full-window direction agrees: False). That window is a post-hoc fork, and the code comment records it as such."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.4,
+    "note": "The MEDLINE term-share rose, and the slope interval is real. Confidence 0.72 covers four further claims — double-digit saturation, a 6.2× translation gap, a drug-discovery-over-diagnostics ordering, and a 2025 regional deficit on OpenAlex concepts — each of which moves under a sensitivity already in the cache or under the brief's own title query. The careful limitations do not match the results voice or the three holds true flags."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T134004-review-ai-biotech-convergence.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": false,
+  "validator_errors": [
+    "countries holds ['all'], which are not ISO2 codes of the region nor the sentinel 'all LATAM'. Use the two-letter codes of the countries the analysis actually touched, or exactly 'all LATAM' when the scope is not country-specific"
+  ]
+}

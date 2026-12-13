@@ -1,0 +1,88 @@
+{
+  "slug": "esm-embeddings-vs-identity",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The core computation is reproducible and the headline confirmatory claim is correctly reported as not supported: rerun outputs match exactly (delta_auc -0.048, 95% CI [-0.1465, 0.0042]). However, the planned independent triangulation could not be executed and the substitutes are mostly annotation layers from the same UniProt records, leaving circularity only partially addressed. The sensitivity narrative also overstates robustness by counting sign agreement (5/7) even when intervals are wide and typically include zero.",
+  "strengths": [
+    "Primary estimate is paired on the same 741 protein pairs and uncertainty is computed by protein-level bootstrap, matching the preregistered independent unit.",
+    "Identifier losses and denominator are explicit (48 ChEMBL targets to 39 analysed proteins; 20 same-family pairs), reducing hidden attrition risk.",
+    "Re-run to briefs/esm-embeddings-vs-identity/_review reproduced key findings and all three figure files byte-for-byte for the scientific content.",
+    "Major preregistration deviations are disclosed rather than hidden, including the infeasible >=4-member sensitivity and within-genus correction."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The pre-registered independent triangulation source (ChEMBL protein classifications) was not realised; replacement checks rely on labels derived from the same UniProt records, and one replacement (Pfam) is non-independent by the brief's own count (741/741 pair agreement with primary labels). This weakens the record-bias control for the headline comparison.",
+      "fix": "Add an actually independent label source for the same proteins (e.g., ChEMBL component-level classification endpoint with robust retry/caching, SCOP/CATH fold labels, or external reaction ontology not transferred from the same UniProt annotation stream), then recompute delta_auc under that label set."
+    },
+    {
+      "severity": "major",
+      "text": "The key finding '5 of 7 evidence-bearing sensitivities hold' uses sign-only agreement even when CIs are broad and often cross zero (e.g., primary CI -0.1465 to 0.0042; EC CI -0.0859 to 0.2239). This can overstate robustness and invites garden-of-forking-paths interpretation.",
+      "fix": "Replace the hold-count framing with interval-aware reporting (for each sensitivity: direction, CI overlap with zero, and whether it changes the decision-rule conclusion), and avoid aggregating binary 'holds' as quasi-evidence without multiplicity control."
+    },
+    {
+      "severity": "minor",
+      "text": "A planned preregistered sensitivity (families with >=4 members) was infeasible at execution time (only 4 proteins qualify), indicating prereg feasibility was not checked against family-size distribution.",
+      "fix": "For future confirmatory briefs, run explicit pre-analysis feasibility counts before locking thresholds or pre-register fallback thresholds/decision logic."
+    },
+    {
+      "severity": "minor",
+      "text": "Calibration is somewhat optimistic: confidence is 0.6 despite only 39 proteins/20 positives and a triangulation check (EC) that reverses the point estimate direction.",
+      "fix": "Lower confidence or explicitly tie confidence to conditions (e.g., confidence applies only to similarity-derived family labels, not function-level grouping)."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Primary paired effect is delta_auc = -0.048 with 95% CI [-0.1465, 0.0042] on 39 proteins and 741 pairs.",
+      "verified": true,
+      "note": "Independent rerun to _review reproduced these values exactly."
+    },
+    {
+      "claim": "The pre-registered superiority decision rule is not met.",
+      "verified": true,
+      "note": "CI includes 0, so the claim 'embeddings beat identity' is correctly rejected."
+    },
+    {
+      "claim": "Triangulation includes a non-independent Pfam check that matches primary labels on all pairs (741/741).",
+      "verified": true,
+      "note": "Confirmed in result counts and sensitivity text; this cannot serve as independent corroboration."
+    },
+    {
+      "claim": "Triangulation as executed provides a fully independent second source for the headline.",
+      "verified": false,
+      "note": "Pre-registered ChEMBL classification source was unavailable; substitutes are largely same-record annotation layers, so independence is partial at best."
+    },
+    {
+      "claim": "5 of 7 evidence-bearing sensitivities hold.",
+      "verified": true,
+      "note": "Arithmetic is correct, but statistical interpretation is weak because sign agreement is counted even when most CIs include zero."
+    }
+  ],
+  "prereg_deviations": [
+    "Planned ChEMBL protein-classification triangulation was not executed; EC/GO/Pfam substitutes were used instead.",
+    "Planned >=4-member family sensitivity was infeasible on observed family sizes and replaced by a post-hoc >=2-member variant.",
+    "Within-genus sensitivity implementation was corrected in revision to match preregistered pooled within-genus definition."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.6,
+    "reviewer_confidence": 0.82,
+    "note": "I am confident in the revise verdict because the reproducibility check passes cleanly, but triangulation independence and sensitivity interpretation remain materially insufficient for acceptance."
+  },
+  "reproducible": true,
+  "reviewer_model": "gpt-5.3-codex-high",
+  "review_run": "runs/logs/20261016T201154-review-esm-embeddings-vs-identity.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

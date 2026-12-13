@@ -1,0 +1,126 @@
+{
+  "slug": "giant-african-snail-spread",
+  "passed": true,
+  "n_critical_failed": 0,
+  "n_major_failed": 0,
+  "ran_at": "2026-10-17T13:44:08+00:00",
+  "checks": [
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all 288 prose numbers trace to result.json",
+      "flagged": [],
+      "advisory": [],
+      "name": "number_provenance"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no key-finding value appears as a typed literal in analysis.py",
+      "flagged": [],
+      "name": "no_hardcoded_results"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all intervals ordered and containing their estimate",
+      "flagged": [],
+      "name": "ci_coherence"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all values within their declared ranges",
+      "flagged": [],
+      "name": "value_ranges"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no interval is narrower than its stated n supports",
+      "flagged": [],
+      "name": "fake_precision"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no failed sensitivity analysis is described in affirmative language",
+      "flagged": [],
+      "name": "sensitivity_language"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "analysis.py hashes to the script the capsule recorded (8d4a5255e9c6)",
+      "name": "result_freshness"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "exploratory brief, declared as not pre-registered",
+      "name": "prereg_fidelity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "8 of 8 DOIs resolved in OpenAlex with matching titles",
+      "flagged": [],
+      "advisory": [],
+      "name": "citations"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "7 sources declared; 23969 cached API responses on disk across 31 source caches",
+      "flagged": [],
+      "name": "source_reality"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "4 figures present, all non-trivial and captioned",
+      "flagged": [],
+      "name": "figure_integrity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "randomness seeded from an integer (bootstrap_paths(seed=...) at line 1666)",
+      "name": "determinism"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "predictive claim detected; no model is fitted, so only the difference interval is required, and it is present",
+      "flagged": [],
+      "name": "predictive_rigour"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "5 of 16 sensitivity analyses did not hold",
+      "name": "sensitivity_majority"
+    },
+    {
+      "passed": true,
+      "severity": "minor",
+      "n_flagged": 0,
+      "detail": "16 sensitivity analyses, all with an explicit holds flag",
+      "name": "sensitivity_present"
+    }
+  ]
+}

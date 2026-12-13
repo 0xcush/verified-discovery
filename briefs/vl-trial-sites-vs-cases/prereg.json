@@ -1,0 +1,22 @@
+{
+  "slug": "vl-trial-sites-vs-cases",
+  "written_at": "2026-10-17T14:30:00Z",
+  "worker_model": "composer (autonomous research worker)",
+  "hypothesis": "Among the 26 Latin American and Caribbean countries with both WHO-reported visceral leishmaniasis case counts and GHO population for the anchor year rule, the share of reported VL cases living in countries with zero deduplicated interventional ClinicalTrials.gov NCT IDs (visceral leishmaniasis, start date 2015-01-01 to 2025-10-17) exceeds the share of population in those same countries.",
+  "primary_metric": "Delta = (sum of included VL cases in countries with zero deduplicated NCTs) / (sum of included VL cases) minus (sum of included population in countries with zero NCTs) / (sum of included population), expressed in percentage points; 95% percentile interval from a country-cluster bootstrap with 5000 draws and fixed seed 20261017.",
+  "null_model": "Population share in no-trial countries is the record-bias control: large countries would host both more cases and more trials if placement followed population alone rather than burden.",
+  "decision_rule": "Pre-registered hypothesis supported if the 95% country-bootstrap interval for Delta excludes 0 and the point estimate is positive (case share exceeds population share among no-trial countries). Refuted or inconclusive if the interval includes 0.",
+  "planned_sensitivity": [
+    "Cutaneous leishmaniasis analogue: WHO NTD_LEISHCNUM burden and ClinicalTrials.gov query.cond Cutaneous Leishmaniasis with the same interventional date window and country rules.",
+    "Leave-Brazil-out: recompute Delta excluding Brazil from the included country set; holds false if the sign of Delta changes versus the primary estimate.",
+    "Industry lead sponsor only: restrict deduplicated NCTs to LeadSponsorClass INDUSTRY before marking countries with trials.",
+    "Multi-country split: assign each deduplicated NCT fractional credit 1/k across its k listed Latin American countries instead of marking all listed countries."
+  ],
+  "data_plan": {
+    "trials": "ClinicalTrials.gov API v2 via lib/bio/trials.py. filter.advanced = AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[2015-01-01,2025-10-17]. query.cond in {Visceral Leishmaniasis, Leishmaniasis, Visceral}; fields NCTId, StartDate, Phase, LeadSponsorClass, LocationCountry, OverallStatus; dedupe on NCTId; country assignment only when location country equals a name in LATAM_COUNTRIES (structured LocationCountry / locations.country, not query.locn).",
+    "burden": "WHO GHO NTD_LEISHVNUM after assert in GHO.codes(); SpatialDim = bio.regions.ISO3; anchor year 2019 else latest non-missing year in 2015-2024; missing dropped from both shares.",
+    "population": "Resolve via GHO.indicators(): primary code WHS9_86 (Population in thousands total) if populated; else ORALHEALTH_DENOMINATOR_TTLPOP (total population in thousands) asserted in GHO.codes(); same year rule as burden; values in thousands used consistently in share denominators.",
+    "triangulation": "Europe PMC count per country: (\"visceral leishmaniasis\") AND (SRC:MED) AND AFF:\"<country name>\" using only AFF from EuropePMC.fields(); Spearman correlation with per-country deduplicated NCT counts; 95% country-bootstrap CI on rho (5000 draws, seed 20261017).",
+    "related_work": "latam.openalex.search_works() for >=3 peer-reviewed works on VL trials or control in Latin America; DOIs verified."
+  }
+}

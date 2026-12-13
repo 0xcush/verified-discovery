@@ -1,0 +1,10 @@
+[Unit]
+Description=bio: record a failed unit (%i) into runs/alerts.jsonl
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/bio
+Environment=HOME=%h
+Environment=PYTHONUNBUFFERED=1
+# This template must not list a failure handler: a failing alert would instantiate another copy.
+ExecStart=%h/bio/ops/alert.sh %i

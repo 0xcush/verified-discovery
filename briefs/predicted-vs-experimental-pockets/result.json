@@ -1,0 +1,366 @@
+{
+  "slug": "predicted-vs-experimental-pockets",
+  "question": "For proteins with both an AlphaFold model and an experimental PDB structure, how well do geometric cavity number, volume and location agree, and does agreement depend on lining pLDDT?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Mean rank-1 cavity centroid distance (\u00c5) after C\u03b1 superposition on the SIFTS-mapped experimental PDB chain only (single chain per accession), proteins with cavities on both structures",
+      "value": 9.380944902886728,
+      "unit": "angstrom",
+      "ci": "[4.3273, 15.5940]",
+      "n": 25,
+      "method": "percentile bootstrap over proteins, 5000 resamples, seed 20261017"
+    },
+    {
+      "claim": "Mean rank-1 centroid distance in proteins whose AlphaFold rank-1 lining mean pLDDT \u2265 70.0",
+      "value": 9.380944902886728,
+      "unit": "angstrom",
+      "ci": "[4.3273, 15.5940]",
+      "n": 25,
+      "method": "percentile bootstrap over proteins, 5000 resamples, seed 20261017",
+      "effect_size": "pre-registered null threshold 5.0 \u00c5"
+    },
+    {
+      "claim": "Proteins with usable rank-1 pairs whose AlphaFold rank-1 lining mean pLDDT < 70.0",
+      "value": 0,
+      "unit": "proteins",
+      "n": 25,
+      "method": "count within usable rank-1 cohort"
+    },
+    {
+      "claim": "Median Jaccard overlap of rank-1 cavity lining residues (residue index) between AlphaFold and experimental",
+      "value": 0.6578947368421053,
+      "unit": "jaccard_index",
+      "ci": "[0.1702, 0.7500]",
+      "n": 25,
+      "method": "percentile bootstrap over proteins, 5000 resamples, seed 20261017"
+    },
+    {
+      "claim": "Share of proteins with rank-1 centroid distance below 5.0 \u00c5 (pooled)",
+      "value": 64.0,
+      "unit": "percent",
+      "ci": "[44.5185, 79.7521]",
+      "n": 25,
+      "method": "Wilson score 95% interval"
+    },
+    {
+      "claim": "Share with rank-1 centroid distance below 5.0 \u00c5 when lining pLDDT \u2265 70.0",
+      "value": 64.0,
+      "unit": "percent",
+      "ci": "[44.5185, 79.7521]",
+      "n": 25,
+      "method": "Wilson score 95% interval"
+    },
+    {
+      "claim": "Spearman correlation between AlphaFold rank-1 lining pLDDT and rank-1 centroid distance",
+      "value": -0.2823076923076923,
+      "unit": "correlation",
+      "ci": "[-0.6793, 0.1524]",
+      "n": 25,
+      "method": "bootstrap over proteins, 5000 resamples, seed 20261018"
+    },
+    {
+      "claim": "Positive control: top cavity centroid distance to bound indinavir in PDB 1HSG",
+      "value": 0.5165555928406158,
+      "unit": "angstrom",
+      "n": 1,
+      "method": "LIGSITE scan spacing 1.0 \u00c5, min_psp 5; ligand MK1 centroid"
+    },
+    {
+      "claim": "Proteins in cohort with at least one detected cavity on both experimental and AlphaFold structures",
+      "value": 80.64516129032258,
+      "unit": "percent",
+      "ci": "[63.7197, 90.8130]",
+      "n": 31,
+      "method": "Wilson score 95% interval"
+    },
+    {
+      "claim": "Cohort size: reviewed parasite proteins with PDB cross-reference and AlphaFold model analysed",
+      "value": 31,
+      "n": 35,
+      "method": "UniProt reviewed search taxa 5693, 5671, 6183"
+    },
+    {
+      "claim": "Cohort entries dropped: no PDB polymer entity with SIFTS UniProt mapping to a chain",
+      "value": 0,
+      "n": 35,
+      "method": "RCSB core/polymer_entity auth_asym_ids vs accession"
+    },
+    {
+      "claim": "Revision sanity check: rank-1 cavity volume (\u00c5\u00b3) on AlphaFold P68871 vs PDB 1HHO chain B (monomer-matched scan)",
+      "value": 187.0,
+      "unit": "cubic_angstrom",
+      "n": 1,
+      "method": "AlphaFold top 192.0 \u00c5\u00b3; chains_scanned exp=['B'] af=['A']"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "UniProtKB",
+        "query": "organism_id:5693|5671|6183 AND reviewed:true with PDB xref and AlphaFold",
+        "n_records": 35,
+        "retrieved_at": "2026-10-17T07:11:20.114304+00:00"
+      },
+      {
+        "name": "RCSB PDB",
+        "query": "core/entry resolution + search_uniprot per accession",
+        "n_records": 31,
+        "retrieved_at": "2026-10-17T07:11:20.114304+00:00"
+      },
+      {
+        "name": "AlphaFold DB",
+        "query": "prediction API + model mmCIF per accession",
+        "n_records": 31,
+        "retrieved_at": "2026-10-17T07:11:20.114304+00:00"
+      }
+    ],
+    "n_records_analysed": 25,
+    "datasets": [
+      {
+        "key": "uniprot",
+        "title": "UniProtKB",
+        "doi_display": "https://www.uniprot.org/",
+        "n_records": 35
+      },
+      {
+        "key": "pdb",
+        "title": "RCSB Protein Data Bank",
+        "doi_display": "https://www.rcsb.org/",
+        "n_records": 31
+      },
+      {
+        "key": "alphafold",
+        "title": "AlphaFold Protein Structure Database",
+        "doi_display": "https://alphafold.ebi.ac.uk/",
+        "n_records": 31
+      }
+    ],
+    "provenance": {
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 3,
+        "n_urls": 3,
+        "first_retrieved": "2026-10-17T00:21:54+00:00",
+        "last_retrieved": "2026-10-17T00:21:56+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cxref_pdb&format=json&query=organism_id%3A5693+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cxref_pdb&format=json&query=organism_id%3A5671+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cxref_pdb&format=json&query=organism_id%3A6183+AND+reviewed%3Atrue&size=500"
+        ]
+      },
+      "pdb": {
+        "base": "https://data.rcsb.org/rest/v1",
+        "n_calls_live": 0,
+        "n_calls_cached": 276,
+        "n_urls": 276,
+        "first_retrieved": "2026-10-16T18:34:34+00:00",
+        "last_retrieved": "2026-10-17T07:02:41+00:00",
+        "sample_urls": [
+          "https://data.rcsb.org/rest/v1/core/entry/1AOG",
+          "https://data.rcsb.org/rest/v1/core/entry/1BZL",
+          "https://data.rcsb.org/rest/v1/core/entry/1GXF",
+          "https://data.rcsb.org/rest/v1/core/entry/1NDA",
+          "https://data.rcsb.org/rest/v1/core/entry/4NEW"
+        ],
+        "search": {
+          "base": "https://search.rcsb.org/rcsbsearch/v2",
+          "n_calls_live": 0,
+          "n_calls_cached": 35,
+          "n_urls": 35,
+          "first_retrieved": "2026-10-16T17:04:57+00:00",
+          "last_retrieved": "2026-10-17T00:30:23+00:00",
+          "sample_urls": [
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query"
+          ]
+        }
+      },
+      "alphafold": {
+        "base": "https://alphafold.ebi.ac.uk/api",
+        "n_calls_live": 0,
+        "n_calls_cached": 35,
+        "n_urls": 35,
+        "first_retrieved": "2026-10-16T17:04:56+00:00",
+        "last_retrieved": "2026-10-17T00:22:02+00:00",
+        "sample_urls": [
+          "https://alphafold.ebi.ac.uk/api/prediction/P28593",
+          "https://alphafold.ebi.ac.uk/api/prediction/P25779",
+          "https://alphafold.ebi.ac.uk/api/prediction/Q27793",
+          "https://alphafold.ebi.ac.uk/api/prediction/Q966X9",
+          "https://alphafold.ebi.ac.uk/api/prediction/P22513"
+        ]
+      },
+      "struct_cache": "data/cache/struct"
+    },
+    "pocket_scan_chains": {
+      "experimental_chain_selection": "RCSB core/polymer_entity SIFTS reference_sequence_identifiers \u2192 auth_asym_ids; first lexicographic chain when multiple map to the same accession",
+      "n_dropped_no_mapped_chain": 0,
+      "experimental_n_chains_scanned": 1,
+      "alphafold_n_chains_scanned": 1,
+      "all_pairs_experimental_chains_scanned_one": true
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "min_psp 7 instead of 5",
+      "result": "mean rank-1 centroid distance 8.8858 \u00c5 (95% CI [1.3810, 22.6318], n=7); 1HSG control 0.8990 \u00c5",
+      "holds": false
+    },
+    {
+      "what": "plddt_min 70.0 gating on AlphaFold pocket detection",
+      "result": "mean rank-1 centroid distance 9.3809 \u00c5 (95% CI [4.3273, 15.5940], n=25)",
+      "holds": false
+    },
+    {
+      "what": "experimental resolution \u2264 2.5 \u00c5 vs > 2.5 \u00c5",
+      "result": "high-res mean 9.4696 \u00c5 (CI [3.8482, 16.4976], n=22); lower-res mean 8.7306 \u00c5 (CI [2.1210, 19.2637], n=3)",
+      "holds": false
+    },
+    {
+      "what": "Triangulation: both structures yield \u22651 cavity (detection concordance)",
+      "result": "80.6452% of pairs (Wilson CI [63.7197, 90.8130], n=31)",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "4 of 35 cohort accessions failed structure download, superposition or pocket detection; 0 were dropped because RCSB polymer entities had no SIFTS UniProt chain for the accession.",
+    "Three of four pre-registered sensitivity analyses did not hold (spatial metrics); only cavity-detection concordance held.",
+    "Experimental pockets are scanned on one author chain per accession (first lexicographic SIFTS match); homodimers with two mapped chains use one chain only.",
+    "Earlier headline spatial disagreement was inflated by scanning whole crystallographic assemblies against AlphaFold monomers; this revision restricts the experimental scan to the mapped chain.",
+    "Cohort is small (reviewed kinetoplastid and schistosome proteins only); results do not generalise to human drug targets or disordered regions.",
+    "Cavities are geometric volumes from a single conformation; cryptic pockets and induced-fit sites are invisible.",
+    "A cavity is not a druggable binding site: no scoring of chemistry, electrostatics or ligandability.",
+    "Rank-1 cavities on predicted and experimental models need not be the same physical pocket; centroid distance to rank-1 is a strict but pre-registered comparison.",
+    "Experimental B-factors were not used; pLDDT gating applies only to AlphaFold coordinates."
+  ],
+  "confidence": 0.62,
+  "figures": [
+    {
+      "file": "figures/centroid_vs_plddt.png",
+      "caption": "Rank-1 cavity centroid distance after C\u03b1 superposition versus AlphaFold lining pLDDT."
+    },
+    {
+      "file": "figures/distance_by_plddt_stratum.png",
+      "caption": "Distribution of rank-1 centroid distances stratified by AlphaFold lining pLDDT."
+    },
+    {
+      "file": "figures/positive_control_1hsg.png",
+      "caption": "Detector positive control: top cavity centroid distance to bound indinavir in HIV-1 protease (1HSG)."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CO",
+    "VE",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1038/s41586-021-03819-2",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "year": 2021,
+      "authors": [
+        "John Jumper",
+        "Richard Evans",
+        "Alexander Pritzel",
+        "Tim Green"
+      ],
+      "relevance": "context on AlphaFold accuracy, pocket geometry and structure-based drug discovery"
+    },
+    {
+      "doi": "10.1093/nar/gkac250",
+      "title": "3DLigandSite: structure-based prediction of protein\u2013ligand binding sites",
+      "year": 2022,
+      "authors": [
+        "Jake E McGreig",
+        "Hannah Uri",
+        "Magdalena Antczak",
+        "Michael J.E. Sternberg"
+      ],
+      "relevance": "context on AlphaFold accuracy, pocket geometry and structure-based drug discovery"
+    },
+    {
+      "doi": "10.1002/pro.4379",
+      "title": "Benchmarking AlphaFold for protein complex modeling reveals accuracy determinants",
+      "year": 2022,
+      "authors": [
+        "Rui Ming Yin",
+        "Brandon Y. Feng",
+        "Amitabh Varshney",
+        "Brian G. Pierce"
+      ],
+      "relevance": "context on AlphaFold accuracy, pocket geometry and structure-based drug discovery"
+    },
+    {
+      "doi": "10.1016/j.jmb.2021.167208",
+      "title": "AlphaFold and Implications for Intrinsically Disordered Proteins",
+      "year": 2021,
+      "authors": [
+        "Kiersten M. Ruff",
+        "Rohit V. Pappu"
+      ],
+      "relevance": "context on AlphaFold accuracy, pocket geometry and structure-based drug discovery"
+    },
+    {
+      "doi": "10.3390/inorganics10010002",
+      "title": "Prediction of the Iron\u2013Sulfur Binding Sites in Proteins Using the Highly Accurate Three-Dimensional Models Calculated by AlphaFold and RoseTTAFold",
+      "year": 2021,
+      "authors": [
+        "B\u00e9atrice Golinelli\u2010Pimpaneau"
+      ],
+      "relevance": "context on AlphaFold accuracy, pocket geometry and structure-based drug discovery"
+    },
+    {
+      "doi": "10.3389/fmolb.2022.877000",
+      "title": "AlphaFold Models of Small Proteins Rival the Accuracy of Solution NMR Structures",
+      "year": 2022,
+      "authors": [
+        "Roberto Tejero",
+        "Yuanpeng Janet Huang",
+        "Theresa A. Ramelot",
+        "Gaetano Thomas Montelione"
+      ],
+      "relevance": "context on AlphaFold accuracy, pocket geometry and structure-based drug discovery"
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "a1395e7",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T07:11:20+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "2b9026c4567a2c806578c4b78f266d05ff5fe7db4077eded20e63d3113e6e9ae"
+  },
+  "runtime_s": 477.3,
+  "model": "composer-2.5 (autonomous research worker)"
+}

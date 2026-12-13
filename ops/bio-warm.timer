@@ -1,0 +1,12 @@
+[Unit]
+Description=bio: warm caches every 30 minutes, load permitting
+OnFailure=bio-alert@%n.service
+
+[Timer]
+OnBootSec=8min
+OnUnitActiveSec=30min
+Persistent=true
+Unit=bio-warm.service
+
+[Install]
+WantedBy=timers.target

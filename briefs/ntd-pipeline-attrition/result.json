@@ -1,0 +1,1808 @@
+{
+  "slug": "ntd-pipeline-attrition",
+  "question": "For compounds with reported activity at pchembl >= 6 against Trypanosoma cruzi or Leishmania spp. in ChEMBL, what is the distribution across max_phase, and how does that attrition profile compare with Human immunodeficiency virus 1?",
+  "status": "completed",
+  "decision": "falsified",
+  "hypothesis": "Among distinct parent compounds with at least one potent reported activity (pchembl_value >= 6) against a Trypanosoma cruzi or Leishmania spp. target in ChEMBL, the proportion that has ever entered clinical development (ChEMBL max_phase >= 1) is LOWER than the corresponding proportion for compounds with potent reported activity against Human immunodeficiency virus 1 targets, a commercially-developed infectious-disease target class. The hypothesis is falsified if the 95% CI of the difference (NTD minus HIV-1) includes or lies above 0.",
+  "key_findings": [
+    {
+      "id": "difference",
+      "claim": "Difference in the clinical-entry proportion (max_phase at least 1, any indication) between distinct parent compounds with potent reported activity against Trypanosoma cruzi or Leishmania and compounds with potent reported activity against Human immunodeficiency virus 1, NTD minus HIV-1",
+      "value": 0.6996477005917133,
+      "unit": "percentage points",
+      "ci": "[0.16870137, 1.41265574]",
+      "ci_low": 0.16870136695095822,
+      "ci_high": 1.4126557381080767,
+      "n": 24414,
+      "method": "document-cluster percentile bootstrap, 10000 resamples, seed 0; one-sided lower-tail document permutation probability 0.9996 and descriptive upper-tail probability 0.0005 from 10000 permutations",
+      "effect_size": "ratio of proportions 1.973",
+      "n_clusters_ntd": 526,
+      "n_clusters_hiv": 1621,
+      "permutation_p": 0.9996000399960004,
+      "permutation_p_high": 0.0004999500049995
+    },
+    {
+      "id": "ntd_clinical_entry",
+      "claim": "Percent of distinct parent compounds with potent (pchembl at least 6) reported activity against a Trypanosoma cruzi or Leishmania target that reached clinical development (max_phase at least 1, any indication)",
+      "value": 1.4184397163120568,
+      "unit": "percent",
+      "ci": "[0.90504060, 2.11188829]",
+      "ci_low": 0.9050405975119614,
+      "ci_high": 2.1118882930578207,
+      "n": 5076,
+      "method": "document-cluster percentile bootstrap, 10000 resamples, seed 0",
+      "effect_size": "72/5076 compounds",
+      "wilson_low": 1.1279273242342795,
+      "wilson_high": 1.7824284421643066,
+      "n_boot_valid": 10000,
+      "ci_expanded": false
+    },
+    {
+      "id": "hiv_clinical_entry",
+      "claim": "Percent of distinct parent compounds with potent reported activity against Human immunodeficiency virus 1 that reached clinical development (max_phase at least 1, any indication)",
+      "value": 0.7187920157203433,
+      "unit": "percent",
+      "ci": "[0.57957628, 0.87507562]",
+      "ci_low": 0.5795762848226891,
+      "ci_high": 0.8750756185782936,
+      "n": 19338,
+      "method": "document-cluster percentile bootstrap, 10000 resamples, seed 0",
+      "effect_size": "139/19338 compounds",
+      "wilson_low": 0.6091266788372884,
+      "wilson_high": 0.8480327101523392,
+      "n_boot_valid": 10000,
+      "ci_expanded": false
+    },
+    {
+      "id": "ntd_approved",
+      "claim": "Percent of distinct NTD-active parent compounds that are approved (max_phase 4, any indication)",
+      "value": 0.8668242710795903,
+      "unit": "percent",
+      "ci": "[0.48573493, 1.39105688]",
+      "ci_low": 0.48573492637466603,
+      "ci_high": 1.39105687619179,
+      "n": 5076,
+      "method": "document-cluster percentile bootstrap, 10000 resamples, seed 0",
+      "effect_size": "44/5076 compounds",
+      "wilson_low": 0.6463694650947016,
+      "wilson_high": 1.1615896920010298,
+      "n_boot_valid": 10000,
+      "ci_expanded": false
+    },
+    {
+      "id": "hiv_approved",
+      "claim": "Percent of distinct HIV-1-active parent compounds that are approved (max_phase 4, any indication)",
+      "value": 0.3309545971662013,
+      "unit": "percent",
+      "ci": "[0.23925812, 0.43656567]",
+      "ci_low": 0.23925811803260827,
+      "ci_high": 0.4365656681827556,
+      "n": 19338,
+      "method": "document-cluster percentile bootstrap, 10000 resamples, seed 0",
+      "effect_size": "64/19338 compounds",
+      "wilson_low": 0.25928031752409675,
+      "wilson_high": 0.4223582901616717,
+      "n_boot_valid": 10000,
+      "ci_expanded": false
+    },
+    {
+      "id": "ntd_on_disease",
+      "claim": "Secondary: percent of clinical-stage NTD compounds with a ChEMBL drug indication for Chagas disease, American trypanosomiasis or leishmaniasis",
+      "value": 20.833333333333336,
+      "unit": "percent",
+      "ci": "[12.34567901, 31.48148148]",
+      "ci_low": 12.345679012345679,
+      "ci_high": 31.48148148148148,
+      "n": 72,
+      "method": "document-cluster percentile bootstrap among clinical-stage compounds, 10000 resamples, seed 0",
+      "effect_size": "15/72 clinical compounds",
+      "wilson_low": 13.052054982100708,
+      "wilson_high": 31.569263419359334,
+      "n_boot_valid": 10000,
+      "ci_expanded": false,
+      "k": 15
+    },
+    {
+      "id": "hiv_on_disease",
+      "claim": "Secondary: percent of clinical-stage HIV-1 compounds with a ChEMBL drug indication for HIV infection or AIDS",
+      "value": 57.55395683453237,
+      "unit": "percent",
+      "ci": "[48.14814815, 67.22891080]",
+      "ci_low": 48.148148148148145,
+      "ci_high": 67.22891079508724,
+      "n": 139,
+      "method": "document-cluster percentile bootstrap among clinical-stage compounds, 10000 resamples, seed 0",
+      "effect_size": "80/139 clinical compounds",
+      "wilson_low": 49.24281124101804,
+      "wilson_high": 65.45880282353787,
+      "n_boot_valid": 10000,
+      "ci_expanded": false,
+      "k": 80
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL activities, Trypanosoma cruzi and Leishmania spp.",
+        "query": "activity.json target_organism for each resolved organism string, pchembl_value__isnull=false, pchembl_value__gte=6",
+        "n_records": 8036,
+        "retrieved_at": "2026-10-17T01:20:56+00:00"
+      },
+      {
+        "name": "ChEMBL activities, Human immunodeficiency virus 1",
+        "query": "activity.json target_organism for each resolved HIV-1 organism string, pchembl_value__isnull=false, pchembl_value__gte=6",
+        "n_records": 46884,
+        "retrieved_at": "2026-10-17T01:20:56+00:00"
+      },
+      {
+        "name": "ChEMBL molecules with a clinical max_phase",
+        "query": "molecule.json max_phase in {0.5, 1, 2, 3, 4}",
+        "n_records": 16809,
+        "retrieved_at": "2026-10-17T01:20:56+00:00"
+      },
+      {
+        "name": "ChEMBL drug indications",
+        "query": "drug_indication.json mesh_heading__icontains and efo_term__icontains for chagas, trypanosom, leishman, hiv, immunodeficiency",
+        "n_records": 765,
+        "retrieved_at": "2026-10-17T01:20:56+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov interventional studies",
+        "query": "studies?query.cond in {Chagas Disease, Leishmaniasis, HIV Infections}&filter.advanced=AREA[StudyType]INTERVENTIONAL",
+        "n_records": 8435,
+        "retrieved_at": "2026-10-17T01:20:56+00:00"
+      }
+    ],
+    "n_records_analysed": 24414,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL ChEMBL_37",
+        "version": "ChEMBL_37",
+        "release_date": "2026-05-01",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "doi_display": "ChEMBL_37",
+        "n_records": 54920
+      },
+      {
+        "key": "clinicaltrials",
+        "title": "ClinicalTrials.gov API v2",
+        "version": "v2",
+        "url": "https://clinicaltrials.gov/api/v2",
+        "doi_display": "v2",
+        "n_records": 8435
+      },
+      {
+        "key": "openalex",
+        "title": "OpenAlex works",
+        "version": "api",
+        "url": "https://api.openalex.org",
+        "doi_display": "openalex",
+        "n_records": 6
+      }
+    ],
+    "provenance": {
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 453,
+        "n_urls": 453,
+        "first_retrieved": "2026-10-16T20:40:21+00:00",
+        "last_retrieved": "2026-10-16T23:33:02+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/status.json",
+          "https://www.ebi.ac.uk/chembl/api/data/target/search.json?limit=1000&offset=0&q=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/target/search.json?limit=1000&offset=0&q=Leishmania",
+          "https://www.ebi.ac.uk/chembl/api/data/target/search.json?limit=1000&offset=0&q=Human+immunodeficiency+virus+1",
+          "https://www.ebi.ac.uk/chembl/api/data/target/search.json?limit=1000&offset=1000&q=Human+immunodeficiency+virus+1"
+        ]
+      },
+      "chembl_version": "ChEMBL_37",
+      "chembl_release_date": "2026-05-01"
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "S1 potency threshold: pchembl >= 7",
+      "result": "NTD 1.79% (33/1845) versus HIV-1 0.81% (109/13536); difference 0.98 percentage points (interval 0.15 to 2.28). The interval lies entirely above zero, so this check did not hold.",
+      "holds": false
+    },
+    {
+      "what": "S2 assay mix: binding assays only (assay_type B)",
+      "result": "NTD 1.93% (14/724) versus HIV-1 0.73% (78/10710); difference 1.21 percentage points (interval 0.15 to 2.52). The interval lies entirely above zero, so this check did not hold.",
+      "holds": false
+    },
+    {
+      "what": "S2 assay mix: functional assays only (assay_type F)",
+      "result": "NTD 1.35% (60/4447) versus HIV-1 0.99% (114/11476); difference 0.36 percentage points (interval -0.24 to 1.18). The interval includes zero, so this check did not hold.",
+      "holds": false
+    },
+    {
+      "what": "S3 promiscuity: frequent hitters removed",
+      "result": "Screened 72 of 72 clinical NTD compounds and 120 of 139 clinical HIV-1 compounds; flagged 36 and 40 with more than 10 targets; truncated lookups left unresolved 0 and 0. Flagged compounds were removed from the numerator and the denominator. Unresolved compounds were kept. NTD 0.71% (36/5040) versus HIV-1 0.51% (99/19298); difference 0.20 percentage points (interval -0.12 to 0.60). The interval includes zero, so this check did not hold.",
+      "holds": false
+    },
+    {
+      "what": "S4 dominant-document exclusion",
+      "result": "Document CHEMBL1862790 has activity rows for 611 NTD compounds; dropping those rows removes 489 NTD compounds that have no remaining row and leaves 4587 (72 clinical). Document CHEMBL5725834 has activity rows for 302 HIV-1 compounds; dropping those rows removes 302 HIV-1 compounds and leaves 19036 (139 clinical). NTD 1.57% (72/4587) versus HIV-1 0.73% (139/19036); difference 0.84 percentage points (interval 0.26 to 1.53). The interval lies entirely above zero, so this check did not hold.",
+      "holds": false
+    },
+    {
+      "what": "S5 triangulation against ClinicalTrials.gov",
+      "result": "Chagas disease plus leishmaniasis: 194 distinct drug or biological intervention names across 220 interventional registrations; HIV infection: 4854 names across 8215 registrations; ratio 0.040. The NTD name count is under the ratio cutoff of 0.5.",
+      "holds": true
+    },
+    {
+      "what": "Additional: year-block bootstrap of the primary difference",
+      "result": "Resampled 31 NTD publication years and 39 HIV-1 publication years. 1499 NTD compounds had no document year and 1 HIV-1 compound had no document year. Each of those groups is one cluster in its set. The point estimate matches the primary contrast; only the resampling unit changes. NTD 1.42% (72/5076) versus HIV-1 0.72% (139/19338); difference 0.70 percentage points (interval 0.27 to 1.43). The interval lies entirely above zero, so this check did not hold.",
+      "holds": false
+    },
+    {
+      "what": "Additional: compounds with max_phase 4 removed",
+      "result": "Removed 44 NTD compounds and 64 HIV-1 compounds with max_phase of 4 or higher, then recomputed clinical entry on the compounds that remain. This cut is not part of the pre-registered decision rule. NTD 0.56% (28/5032) versus HIV-1 0.39% (75/19274); difference 0.17 percentage points (interval -0.07 to 0.45). The interval includes zero, so this check did not hold.",
+      "holds": false
+    }
+  ],
+  "sensitivity_read": "Of 5 pre-registered ChEMBL difference checks, 0 have an interval entirely below zero, 3 lie entirely above zero, and 2 include zero. Of 2 additional checks, 0 lie entirely below zero, 1 lies entirely above zero, and 1 includes zero. An interval entirely below zero is the only result counted as support for the pre-registered hypothesis.",
+  "sensitivity_directions": {
+    "preregistered_chembl": {
+      "n": 5,
+      "below": 0,
+      "above": 3,
+      "includes_zero": 2,
+      "degenerate": 0
+    },
+    "additional": {
+      "n": 2,
+      "below": 0,
+      "above": 1,
+      "includes_zero": 1,
+      "degenerate": 0
+    }
+  },
+  "additional_flags": {
+    "year_block_includes_zero": false,
+    "approved_removed_includes_zero": true
+  },
+  "limitations": [
+    "ChEMBL max_phase is the highest phase a compound reached for any indication, not for Chagas disease or leishmaniasis. The NTD clinical-entry proportion is an upper bound on disease-specific progress, and the primary comparison is biased toward no difference. The indication-matched secondary quantity is the check on that bias.",
+    "Counts are counts of curated ChEMBL records. The database holds published activity, so negative results are largely missing, and the NTD and HIV-1 corpora were built by different communities. This is not a causal estimate of development funding.",
+    "Compounds were not filtered on target confidence_score. A score of 1 means the assay was never assigned to a molecular target, which is the correct code for a whole-organism phenotypic screen, not a mark of bad data. Applying a score of at least 8 would have deleted that phenotypic corpus.",
+    "The complement assumption (absence from the clinical-phase molecule list means preclinical) was spot-checked on 20 compounds and contradicted for 0. Phase was copied from salts onto parent ids, but a clinical compound whose phase lives on an unlinked id would still be counted as preclinical.",
+    "The frequent-hitter screen covered at most 120 clinical-stage compounds per set, in ChEMBL-id order, and removed flagged compounds from both the numerator and the denominator. Preclinical frequent hitters stayed in the denominator. Truncated target lists were not treated as clean.",
+    "10 parent compounds are in both sets and are counted in both proportions, so the sets are not independent. The document bootstrap resamples the sets separately and does not model that overlap.",
+    "ClinicalTrials.gov intervention names are free text. Distinct-name counts over-count one drug written two ways and miss trials that exist only in ReBEC or WHO ICTRP. Registration counts are counts of registrations.",
+    "A phenotypic screen of an existing drug library marks approved medicines as NTD-active and inflates max_phase. That is a property of the published corpus, not evidence that those medicines were developed for the parasite.",
+    "Support for a lower NTD clinical-entry rate did not hold in any pre-registered ChEMBL difference check. The sensitivity section counts how many of those intervals lie above zero and how many include zero.",
+    "After compounds at max_phase 4 are removed, the difference in clinical-entry proportion has an interval that includes zero. The falsifying primary result is then not evidence that non-approved compounds active on these parasites reach the clinic more often than non-approved HIV-1 compounds.",
+    "1499 NTD compounds and 1 HIV-1 compound have no document year, so the year-block bootstrap places each of those groups in a single cluster."
+  ],
+  "confidence": 0.36,
+  "figures": [
+    {
+      "file": "figures/fig1_phase_distribution.png",
+      "caption": "Percent of distinct parent compounds in each max_phase bucket, with document-cluster bootstrap 95% intervals. NTD n=5076, HIV-1 n=19338. The axis is symlog so the clinical tail is visible beside the preclinical majority."
+    },
+    {
+      "file": "figures/fig2_difference_forest.png",
+      "caption": "Bootstrap intervals for the difference in clinical-entry proportion. Every row resamples documents except the year-block row, which resamples calendar years. The dashed line is zero difference. A negative value means the NTD share is lower."
+    },
+    {
+      "file": "figures/fig3_on_disease.png",
+      "caption": "Clinical-stage compounds per 1,000 distinct potent parents, split by whether a ChEMBL drug_indication record names the disease class. Error bars are the 95% interval on the total clinical-stage rate, scaled per 1,000."
+    },
+    {
+      "file": "figures/fig4_trials_triangulation.png",
+      "caption": "Distinct free-text drug or biological intervention names in ClinicalTrials.gov interventional registrations. This is a census of one registry, so no sampling interval is drawn. Names are not ingredient-resolved."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "GT",
+    "GY",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PY",
+    "SR",
+    "SV",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.2147/dddt.s16381",
+      "title": "Drug discovery and development for neglected diseases: the DNDi model",
+      "year": 2011,
+      "authors": [
+        "Jean\u2010Robert Ioset",
+        "Chatelain"
+      ],
+      "relevance": "Describes the DNDi product-development partnership, built because commercial development does not follow neglected-disease chemistry."
+    },
+    {
+      "doi": "10.1016/j.ijpddr.2019.05.002",
+      "title": "Novel chemical starting points for drug discovery in leishmaniasis and Chagas disease",
+      "year": 2019,
+      "authors": [
+        "Irene Roquero",
+        "Juan Cantizani",
+        "Ignacio Cotillo",
+        "M. Pilar Manzano"
+      ],
+      "relevance": "Reports phenotypic-screen starting points for leishmaniasis and Chagas disease, the kind of chemistry this ChEMBL cohort counts."
+    },
+    {
+      "doi": "10.1038/s41586-018-0327-4",
+      "title": "Challenges and recent progress in drug discovery for tropical diseases",
+      "year": 2018,
+      "authors": [
+        "Manu De Rycker",
+        "Beatriz Baraga\u00f1a",
+        "Suzanne Duce",
+        "Ian Hugh Gilbert"
+      ],
+      "relevance": "Reviews why tropical-disease drug discovery stalls between a chemical starting point and a medicine, the claim tested here."
+    },
+    {
+      "doi": "10.1371/journal.pmed.0010006",
+      "title": "New Drugs for Neglected Diseases: From Pipeline to Patients",
+      "year": 2004,
+      "authors": [
+        "Bernard P\u00e9coul"
+      ],
+      "relevance": "States the neglected-disease pipeline gap from discovery through to patients, which this brief measures against an HIV-1 comparator."
+    },
+    {
+      "doi": "10.1038/nrmicro.2016.193",
+      "title": "Anti-trypanosomatid drug discovery: an ongoing challenge and a continuing need",
+      "year": 2017,
+      "authors": [
+        "Mark C. Field",
+        "David Horn",
+        "Alan H. Fairlamb",
+        "Michael A. J. Ferguson"
+      ],
+      "relevance": "Argues that anti-trypanosomatid chemistry exists and that clinical translation remains the scarce step."
+    },
+    {
+      "doi": "10.1590/0074-02760200501",
+      "title": "The translational challenge in Chagas disease drug development",
+      "year": 2022,
+      "authors": [
+        "Jadel Muller Kratz",
+        "Karolina Ribeiro Gon\u00e7alves",
+        "Lav\u00ednia Maria Dal\u2019Mas Romera",
+        "Carolina Borsoi Moraes"
+      ],
+      "relevance": "A Latin American account of the translational bottleneck specific to Chagas disease drug development."
+    }
+  ],
+  "capability_gaps": [
+    "No public WHO ICTRP or ReBEC API, so the trial triangulation counts ClinicalTrials.gov registrations only."
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "prereg_deviations": [
+    "S1 filters the complete pchembl>=6 activity table at pchembl>=7 instead of issuing a second download. The subset is the same.",
+    "Frequent-hitter counts use distinct targets at pchembl>=6 on parent_molecule_chembl_id, the same definition as ChEMBL.promiscuity, with a restricted field list.",
+    "Indication rows that mention only African trypanosomiasis were excluded from the on-disease set so the secondary endpoint stays on Chagas disease, American trypanosomiasis and leishmaniasis.",
+    "The hypothesis sentence treats an interval that includes zero as falsifying, while the decision rule calls that case inconclusive. The analysis follows the decision rule.",
+    "A year-block bootstrap and a cut that removes compounds with max_phase of 4 or higher are reported as additional sensitivities and are not part of the pre-registered decision.",
+    "The upper-tail document-permutation probability is reported beside the pre-registered lower-tail probability and is not used in the decision rule."
+  ],
+  "parameters": {
+    "pchembl_min": 6,
+    "pchembl_sensitivity": 7,
+    "seed": 0,
+    "n_boot": 10000,
+    "n_perm": 10000,
+    "alpha": 0.05,
+    "ci_level": 0.95,
+    "promiscuity_cap": 120,
+    "promiscuity_min_targets": 10,
+    "far_smaller_ratio": 0.5,
+    "percentile_low": 2.5,
+    "percentile_high": 97.5
+  },
+  "identifier_resolution": {
+    "trypanosoma_cruzi": {
+      "query": "Trypanosoma cruzi",
+      "n_search_hits": 30,
+      "n_search_total": 30,
+      "n_dropped_other_organism": 10,
+      "dropped_organisms": [
+        "Trypanosoma",
+        "Trypanosoma brucei",
+        "Trypanosoma brucei brucei",
+        "Trypanosoma brucei gambiense",
+        "Trypanosoma brucei rhodesiense",
+        "Trypanosoma congolense",
+        "Trypanosoma equiperdum",
+        "Trypanosoma evansi",
+        "Trypanosoma lewisi",
+        "Trypanosoma vivax"
+      ],
+      "n_organism_strings": 1,
+      "n_targets": 20
+    },
+    "leishmania": {
+      "query": "Leishmania",
+      "n_search_hits": 60,
+      "n_search_total": 60,
+      "n_dropped_other_organism": 0,
+      "dropped_organisms": [],
+      "n_organism_strings": 25,
+      "n_targets": 60
+    },
+    "hiv": {
+      "query": "Human immunodeficiency virus 1",
+      "n_search_hits": 5000,
+      "n_search_total": 5035,
+      "n_dropped_other_organism": 4970,
+      "dropped_organisms": [
+        "(blank)",
+        "Acinetobacter baumannii",
+        "Acinetobacter pittii",
+        "Acyrthosiphon pisum",
+        "Aedes aegypti",
+        "African swine fever virus",
+        "Agaricus bisporus",
+        "Agrobacterium tumefaciens",
+        "Amphotropic murine leukemia virus",
+        "Amycolatopsis orientalis",
+        "Anthonomus grandis",
+        "Apis mellifera",
+        "Arabidopsis thaliana",
+        "Aspergillus",
+        "Aspergillus aculeatus",
+        "Avian myeloblastosis virus",
+        "Bacillus cereus",
+        "Bacteria",
+        "Bacteroides thetaiotaomicron",
+        "Banzi virus",
+        "Betapolyomavirus macacae",
+        "Betula pendula",
+        "Blattella germanica",
+        "Bombyx mori",
+        "Bordetella pertussis",
+        "Borna disease virus",
+        "Bos taurus",
+        "Bothrops asper",
+        "Bovine viral diarrhea virus 1",
+        "Brugia malayi",
+        "Buffalopox virus",
+        "Bundibugyo virus",
+        "Caenorhabditis elegans",
+        "California encephalitis virus",
+        "Callithrix jacchus",
+        "Camelpox virus",
+        "Candida albicans",
+        "Candida albicans (strain SC5314 / ATCC MYA-2876) (Yeast)",
+        "Candida glabrata (strain ATCC 2001 / BCRC 20586 / JCM 3761 / NBRC 0622 /NRRL Y-65 / CBS 138) (Yeast) (Nakaseomyces glabratus)",
+        "Candida tropicalis",
+        "Canine parainfluenza virus",
+        "Canis lupus familiaris",
+        "Cantagalo virus",
+        "Carassius auratus",
+        "Carica papaya",
+        "Carnation Italian ringspot virus",
+        "Carnation etched ring virus",
+        "Carnation latent virus",
+        "Carnation mottle virus",
+        "Carnation ringspot virus",
+        "Carnation vein mottle virus",
+        "Caulobacter vibrioides",
+        "Cavia porcellus",
+        "Chikungunya virus",
+        "Chikungunya virus (strain S27-African prototype) (CHIKV)",
+        "Chilo suppressalis",
+        "Chironomus tentans",
+        "Chlorocebus aethiops",
+        "Choristoneura fumiferana",
+        "Citrobacter gillenii",
+        "Classical swine fever virus",
+        "Cowpox virus",
+        "Cricetulus griseus",
+        "Cricetulus longicaudatus",
+        "Crithidia fasciculata",
+        "Cryphonectria parasitica",
+        "Cryptosporidium parvum",
+        "Danio rerio",
+        "Deinococcus radiodurans (strain ATCC 13939 / DSM 20539 / JCM 16871 /LMG 4051 / NBRC 15346 / NCIMB 9279 / R1 / VKM B-1422)",
+        "Dengue virus",
+        "Dermatophagoides farinae",
+        "Dermatophagoides pteronyssinus",
+        "Drosophila melanogaster",
+        "Duck hepatitis B virus",
+        "Eastern equine encephalitis virus",
+        "Echovirus E30",
+        "Echovirus E4",
+        "Echovirus E7",
+        "Ectromelia virus",
+        "Ectromelia virus Moscow",
+        "Elizabethkingia meningoseptica",
+        "Encephalomyocarditis virus",
+        "Entamoeba histolytica",
+        "Enterobacter cloacae",
+        "Enterobacteria phage T3",
+        "Epstein-Barr virus (strain B95-8) (HHV-4) (Human herpesvirus 4)",
+        "Equid alphaherpesvirus 1",
+        "Equine infectious anemia virus",
+        "Equus caballus",
+        "Escherichia coli",
+        "Escherichia coli (strain K12)",
+        "Escherichia coli K-12",
+        "Escherichia coli O127:H6 (strain E2348/69 / EPEC)",
+        "Escherichia coli O157:H7",
+        "Felid alphaherpesvirus 1",
+        "Feline coronavirus (strain FIPV WSU-79/1146) (FCoV)",
+        "Feline immunodeficiency virus",
+        "Feline infectious peritonitis virus",
+        "Feline leukemia virus",
+        "Felis catus",
+        "Flavobacterium meningosepticum",
+        "Fluoribacter gormanii",
+        "Fort Morgan virus",
+        "Fowl plague virus",
+        "Friend murine leukemia virus",
+        "Fungi",
+        "Fusarium vanettenii",
+        "Gallus gallus",
+        "Getah virus",
+        "Glycine max",
+        "Goatpox virus",
+        "Guanarito virus",
+        "HIV-1 M:B_Lai",
+        "Haemophilus influenzae (strain 86-028NP)",
+        "Heartland virus",
+        "Heliothis virescens",
+        "Henipavirus nipahense",
+        "Hepacivirus hominis",
+        "Hepatitis B virus",
+        "Hepatitis C virus",
+        "Hepatitis E virus",
+        "Hepatitis delta virus",
+        "Homo sapiens",
+        "Human T-cell leukemia virus type I",
+        "Human adenovirus 2",
+        "Human adenovirus 5",
+        "Human adenovirus 7",
+        "Human adenovirus D37",
+        "Human adenovirus sp.",
+        "Human alphaherpesvirus 1",
+        "Human alphaherpesvirus 2",
+        "Human alphaherpesvirus 3",
+        "Human betaherpesvirus 5",
+        "Human betaherpesvirus 6",
+        "Human coronavirus 229E",
+        "Human coronavirus NL63",
+        "Human coronavirus OC43",
+        "Human cytomegalovirus (strain AD169) (HHV-5) (Human herpesvirus 5)",
+        "Human gammaherpesvirus 8",
+        "Human herpesvirus 1",
+        "Human herpesvirus 2 strain G",
+        "Human herpesvirus 3",
+        "Human herpesvirus 3 strain Oka vaccine",
+        "Human herpesvirus 4 (strain B95-8)",
+        "Human herpesvirus 5 strain AD169",
+        "Human immunodeficiency virus",
+        "Human immunodeficiency virus 2",
+        "Human immunodeficiency virus 3",
+        "Human orthorubulavirus 2",
+        "Human papillomavirus",
+        "Human papillomavirus 16",
+        "Human poliovirus 1 Mahoney",
+        "Human poliovirus 1 strain Sabin",
+        "Human respiratory syncytial virus A (strain A2)",
+        "Human respirovirus 1",
+        "Human respirovirus 3",
+        "Human rhinovirus 1A",
+        "Human rhinovirus sp.",
+        "Infectious bronchitis virus",
+        "Infectious hematopoietic necrosis virus",
+        "Influenza A virus",
+        "Influenza A virus (A/Puerto Rico/8/1934(H1N1))",
+        "Influenza A virus (H1N1)",
+        "Influenza A virus (strain A/Puerto Rico/8/1934 H1N1)",
+        "Influenza A virus (strain A/Wilson-Smith/1933 H1N1)",
+        "Influenza A virus H3N2",
+        "Influenza B virus",
+        "Influenza C virus",
+        "Japanese encephalitis virus",
+        "Klebsiella pneumoniae",
+        "Kunjin virus",
+        "La Crosse virus",
+        "Leishmania amazonensis",
+        "Leishmania donovani",
+        "Leishmania donovani (strain BPK282A1)",
+        "Leishmania donovani donovani",
+        "Leishmania infantum",
+        "Leishmania major",
+        "Leptinotarsa decemlineata",
+        "Leuconostoc mesenteroides",
+        "Listeria monocytogenes serotype 4b (strain F2365)",
+        "Listeria monocytogenes serovar 1/2a (strain ATCC BAA-679 / EGD-e)",
+        "Locusta migratoria",
+        "Lucilia cuprina",
+        "Macaca fascicularis",
+        "Macaca mulatta",
+        "Macacine alphaherpesvirus 1",
+        "Maize chlorotic mottle virus",
+        "Maize streak virus",
+        "Mammalian orthoreovirus 1",
+        "Mammarenavirus juninense",
+        "Mammarenavirus lassaense",
+        "Mammarenavirus tacaribeense",
+        "Mayaro virus",
+        "Measles virus genotype A",
+        "Measles virus genotype D6",
+        "Measles virus genotype D7",
+        "Megathura crenulata",
+        "Meleagris gallopavo",
+        "Mengo virus",
+        "Meriones unguiculatus",
+        "Mesocricetus auratus",
+        "Modoc virus",
+        "Molluscum contagiosum virus",
+        "Moloney murine leukemia virus",
+        "Moloney murine sarcoma virus",
+        "Monkeypox virus",
+        "Moraxella catarrhalis",
+        "Mucorales",
+        "Mumps orthorubulavirus",
+        "Murid betaherpesvirus 1",
+        "Murine adenovirus 1",
+        "Murine hepatitis virus",
+        "Murine hepatitis virus strain A59",
+        "Murine leukemia virus",
+        "Mus caroli",
+        "Mus musculus",
+        "Mycobacterium smegmatis (strain ATCC 700084 / mc(2)155)",
+        "Mycobacterium tuberculosis",
+        "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+        "Mycobacterium tuberculosis (strain CDC 1551 / Oshkosh)",
+        "Mycolicibacterium smegmatis (strain ATCC 700084 / mc(2)155) (Mycobacteriumsmegmatis)",
+        "Mycosarcoma maydis",
+        "Myzus persicae",
+        "Naja kaouthia",
+        "Naja melanoleuca",
+        "Neosartorya fumigata (Aspergillus fumigatus)",
+        "Neurospora crassa OR74A",
+        "Nezara viridula",
+        "Norwalk virus",
+        "Omsk hemorrhagic fever virus",
+        "Onchocerca volvulus",
+        "Onyong-nyong virus",
+        "Orf virus",
+        "Oropouche virus",
+        "Orthohantavirus prospectense",
+        "Orthopoxvirus vaccinia",
+        "Oryctolagus cuniculus",
+        "Oryza sativa subsp. japonica",
+        "Oryzias latipes",
+        "Ovis aries",
+        "Pediculus humanus capitis",
+        "Penicillium digitatum",
+        "Penicillium janthinellum",
+        "Periplaneta americana",
+        "Phocaeicola dorei",
+        "Pichinde virus",
+        "Plasmodium falciparum",
+        "Plasmodium falciparum (isolate 3D7)",
+        "Plasmodium falciparum 3D7",
+        "Plodia interpunctella",
+        "Pneumonia virus of mice 15",
+        "Poliovirus 1",
+        "Porcine epidemic diarrhea virus",
+        "Porcine reproductive and respiratory syndrome virus",
+        "Porphyromonas gingivalis",
+        "Potato virus X",
+        "Potato virus Y",
+        "Powassan virus",
+        "Pseudomonas aeruginosa",
+        "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+        "Pseudomonas aeruginosa (strain ATCC 15692 / PAO1 / 1C / PRS 101 / LMG12228)",
+        "Pseudomonas aeruginosa (strain LESB58)",
+        "Pseudomonas fluorescens",
+        "Pseudomonas putida",
+        "Pseudomonas stutzeri",
+        "Punta Toro virus",
+        "Rattus norvegicus",
+        "Rauscher murine leukemia virus",
+        "Red clover mottle virus",
+        "Respiratory syncytial virus",
+        "Rhizopus oryzae",
+        "Rhodobacter capsulatus",
+        "Rift Valley fever virus",
+        "Ross River virus",
+        "Rous sarcoma virus",
+        "Rous sarcoma virus (strain Prague C) (RSV-PrC)",
+        "Rubella virus",
+        "Sabia virus",
+        "Saccharomyces cerevisiae",
+        "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "Saccharomyces cerevisiae S288c",
+        "Salmonella choleraesuis (strain SC-B67)",
+        "Salmonella typhi",
+        "Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)",
+        "San Angelo virus",
+        "Sandfly fever Naples virus",
+        "Schistosoma mansoni",
+        "Semliki Forest virus",
+        "Serratia fonticola",
+        "Serratia marcescens",
+        "Severe acute respiratory syndrome-related coronavirus",
+        "Severe fever with thrombocytopenia syndrome virus",
+        "Simian immunodeficiency virus",
+        "Simian-Human immunodeficiency virus",
+        "Sindbis virus",
+        "Spinacia oleracea",
+        "Spodoptera frugiperda",
+        "Spodoptera littoralis",
+        "Staphylococcus aureus",
+        "Staphylococcus aureus (strain COL)",
+        "Staphylococcus aureus (strain NCTC 8325 / PS 47)",
+        "Staphylococcus aureus (strain NCTC 8325)",
+        "Staphylococcus aureus subsp. aureus N315",
+        "Streptococcus pneumoniae serotype 4 (strain ATCC BAA-334 / TIGR4)",
+        "Suid alphaherpesvirus 1",
+        "Sus scrofa",
+        "Synechocystis sp. (strain PCC 6803 / Kazusa)",
+        "Taeniidae",
+        "Tenuivirus oryzaclavatae",
+        "Thermotoga maritima (strain ATCC 43589 / MSB8 / DSM 3109 / JCM 10099)",
+        "Thermus aquaticus",
+        "Thermus thermophilus",
+        "Thlaspi arvense",
+        "Tick-borne encephalitis virus",
+        "Tobacco mosaic virus",
+        "Toxoplasma gondii",
+        "Transmissible gastroenteritis virus",
+        "Tribolium castaneum",
+        "Trichophyton rubrum (strain ATCC MYA-4607 / CBS 118892) (Athlete'sfoot fungus)",
+        "Trypanosoma brucei",
+        "Trypanosoma brucei brucei",
+        "Trypanosoma brucei brucei (strain 927/4 GUTat10.1)",
+        "Trypanosoma congolense",
+        "Trypanosoma cruzi",
+        "Tulane virus",
+        "Una virus",
+        "Usutu virus",
+        "Vaccinia virus WR",
+        "Variola major virus",
+        "Variola virus",
+        "Venezuelan equine encephalitis virus",
+        "Vesicular stomatitis Indiana virus",
+        "Vesicular stomatitis virus",
+        "Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)",
+        "Vibrio harveyi",
+        "Visna-maedi virus",
+        "West Nile virus",
+        "Western equine encephalitis virus",
+        "Woodchuck hepatitis virus",
+        "Xenopus laevis",
+        "Yellow fever virus",
+        "Yersinia pestis",
+        "Zea mays",
+        "Zika virus",
+        "avian paramyxovirus 1",
+        "bovine alphaherpesvirus 1",
+        "dengue virus type 1",
+        "dengue virus type 2",
+        "dengue virus type 3",
+        "dengue virus type 4",
+        "enterovirus D70",
+        "human gammaherpesvirus 4",
+        "human metapneumovirus",
+        "human papillomavirus 11",
+        "human respiratory syncytial virus",
+        "parainfluenza virus 5",
+        "rhinovirus A16",
+        "sandfly fever Sicilian virus",
+        "unidentified human coronavirus",
+        "unidentified influenza virus"
+      ],
+      "n_organism_strings": 7,
+      "n_targets": 30
+    },
+    "n_organisms_ntd": 26,
+    "n_organisms_hiv": 7,
+    "n_targets_ntd": 80,
+    "n_targets_hiv": 30,
+    "n_search_dropped": 4980
+  },
+  "organism_activity": [
+    {
+      "group": "NTD",
+      "organism": "Trypanosoma cruzi",
+      "n_activities": 4931,
+      "total_count": 4931,
+      "n_targets_resolved": 20
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania",
+      "n_activities": 1,
+      "total_count": 1,
+      "n_targets_resolved": 2
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania aethiopica",
+      "n_activities": 7,
+      "total_count": 7,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania amazonensis",
+      "n_activities": 237,
+      "total_count": 237,
+      "n_targets_resolved": 3
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania aristidesi",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania braziliensis",
+      "n_activities": 46,
+      "total_count": 46,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania chagasi",
+      "n_activities": 12,
+      "total_count": 12,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania donovani",
+      "n_activities": 1461,
+      "total_count": 1461,
+      "n_targets_resolved": 6
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania donovani (strain BPK282A1)",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 4
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania donovani donovani",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 2
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania enriettii",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania garnhami",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania guyanensis",
+      "n_activities": 1,
+      "total_count": 1,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania infantum",
+      "n_activities": 543,
+      "total_count": 543,
+      "n_targets_resolved": 5
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania major",
+      "n_activities": 472,
+      "total_count": 472,
+      "n_targets_resolved": 15
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania martiniquensis",
+      "n_activities": 8,
+      "total_count": 8,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania mexicana",
+      "n_activities": 238,
+      "total_count": 238,
+      "n_targets_resolved": 6
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania mexicana mexicana",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania mexicana venezuelensis",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania orientalis",
+      "n_activities": 21,
+      "total_count": 21,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania panamensis",
+      "n_activities": 5,
+      "total_count": 5,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania peruviana",
+      "n_activities": 3,
+      "total_count": 3,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania pifanoi",
+      "n_activities": 3,
+      "total_count": 3,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania sp.",
+      "n_activities": 1,
+      "total_count": 1,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania tarentolae",
+      "n_activities": 5,
+      "total_count": 5,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "NTD",
+      "organism": "Leishmania tropica",
+      "n_activities": 41,
+      "total_count": 41,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "HIV-1",
+      "organism": "Human immunodeficiency virus 1",
+      "n_activities": 46536,
+      "total_count": 46536,
+      "n_targets_resolved": 24
+    },
+    {
+      "group": "HIV-1",
+      "organism": "Human immunodeficiency virus type 1 (RF/HAT ISOLATE)",
+      "n_activities": 14,
+      "total_count": 14,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "HIV-1",
+      "organism": "Human immunodeficiency virus type 1 group M subtype A (isolate U455)(HIV-1)",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "HIV-1",
+      "organism": "Human immunodeficiency virus type 1 group M subtype B (isolate BH10)(HIV-1)",
+      "n_activities": 0,
+      "total_count": 0,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "HIV-1",
+      "organism": "Human immunodeficiency virus type 1 group M subtype B (isolate HXB2)(HIV-1)",
+      "n_activities": 278,
+      "total_count": 278,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "HIV-1",
+      "organism": "Human immunodeficiency virus type 1 group M subtype B (isolateARV2/SF2) (HIV-1)",
+      "n_activities": 20,
+      "total_count": 20,
+      "n_targets_resolved": 1
+    },
+    {
+      "group": "HIV-1",
+      "organism": "Human immunodeficiency virus type 1 group M subtype B (isolateBRU/LAI) (HIV-1)",
+      "n_activities": 36,
+      "total_count": 36,
+      "n_targets_resolved": 1
+    }
+  ],
+  "phase_map": {
+    "per_phase": {
+      "0.5": {
+        "n_returned": 25,
+        "total_count": 25
+      },
+      "1": {
+        "n_returned": 1613,
+        "total_count": 1613
+      },
+      "2": {
+        "n_returned": 9054,
+        "total_count": 9054
+      },
+      "3": {
+        "n_returned": 1892,
+        "total_count": 1892
+      },
+      "4": {
+        "n_returned": 4225,
+        "total_count": 4225
+      }
+    },
+    "n_ids": 16809,
+    "n_mismatch": 0
+  },
+  "phase_spotcheck": {
+    "n_checked": 20,
+    "n_contradicting": 0,
+    "detail": [],
+    "ntd": {
+      "n_checked": 10,
+      "n_contradicting": 0,
+      "detail": [],
+      "n_missing_from_phase_map": 5004
+    },
+    "hiv": {
+      "n_checked": 10,
+      "n_contradicting": 0,
+      "detail": [],
+      "n_missing_from_phase_map": 19199
+    }
+  },
+  "known_drugs": [
+    {
+      "name": "benznidazole",
+      "molecule_chembl_id": "CHEMBL110",
+      "parent_chembl_id": "CHEMBL110",
+      "record_max_phase": 4.0,
+      "in_ntd_set": true,
+      "assigned_phase": 4.0
+    },
+    {
+      "name": "nifurtimox",
+      "molecule_chembl_id": "CHEMBL290960",
+      "parent_chembl_id": "CHEMBL290960",
+      "record_max_phase": 4.0,
+      "in_ntd_set": true,
+      "assigned_phase": 4.0
+    },
+    {
+      "name": "miltefosine",
+      "molecule_chembl_id": "CHEMBL125",
+      "parent_chembl_id": "CHEMBL125",
+      "record_max_phase": 4.0,
+      "in_ntd_set": true,
+      "assigned_phase": 4.0
+    }
+  ],
+  "phase_distribution": {
+    "ntd": [
+      {
+        "bucket": "0 preclinical",
+        "n": 5004,
+        "n_compounds": 5076,
+        "percent": 98.58156028368793,
+        "ci_low": 97.88811170694218,
+        "ci_high": 99.09495940248804,
+        "ci": "[97.88811171, 99.09495940]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 98.2175715578357,
+        "wilson_high": 98.87207267576572,
+        "bootstrap_low": 97.88811170694218,
+        "bootstrap_high": 99.09495940248804,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      },
+      {
+        "bucket": "0.5-1",
+        "n": 2,
+        "n_compounds": 5076,
+        "percent": 0.039401103230890466,
+        "ci_low": 0.0,
+        "ci_high": 0.10573171680411494,
+        "ci": "[0.00000000, 0.10573172]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 0.010805868738883504,
+        "wilson_high": 0.14355837440256586,
+        "bootstrap_low": 0.0,
+        "bootstrap_high": 0.10573171680411494,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      },
+      {
+        "bucket": "2",
+        "n": 18,
+        "n_compounds": 5076,
+        "percent": 0.3546099290780142,
+        "ci_low": 0.1977403281602082,
+        "ci_high": 0.5699968147240132,
+        "ci": "[0.19774033, 0.56999681]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 0.22443097240814172,
+        "wilson_high": 0.559874190334939,
+        "bootstrap_low": 0.1977403281602082,
+        "bootstrap_high": 0.5699968147240132,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      },
+      {
+        "bucket": "3",
+        "n": 8,
+        "n_compounds": 5076,
+        "percent": 0.15760441292356187,
+        "ci_low": 0.04237243268078019,
+        "ci_high": 0.295704360470666,
+        "ci": "[0.04237243, 0.29570436]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 0.07988297022224376,
+        "wilson_high": 0.3107091177698174,
+        "bootstrap_low": 0.04237243268078019,
+        "bootstrap_high": 0.295704360470666,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      },
+      {
+        "bucket": "4 approved",
+        "n": 44,
+        "n_compounds": 5076,
+        "percent": 0.8668242710795903,
+        "ci_low": 0.48573492637466603,
+        "ci_high": 1.39105687619179,
+        "ci": "[0.48573493, 1.39105688]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 0.6463694650947016,
+        "wilson_high": 1.1615896920010298,
+        "bootstrap_low": 0.48573492637466603,
+        "bootstrap_high": 1.39105687619179,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      }
+    ],
+    "hiv": [
+      {
+        "bucket": "0 preclinical",
+        "n": 19199,
+        "n_compounds": 19338,
+        "percent": 99.28120798427965,
+        "ci_low": 99.1249243814217,
+        "ci_high": 99.42042371517732,
+        "ci": "[99.12492438, 99.42042372]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 99.15196728984765,
+        "wilson_high": 99.3908733211627,
+        "bootstrap_low": 99.1249243814217,
+        "bootstrap_high": 99.42042371517732,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      },
+      {
+        "bucket": "0.5-1",
+        "n": 10,
+        "n_compounds": 19338,
+        "percent": 0.05171165580721895,
+        "ci_low": 0.02116953757768862,
+        "ci_high": 0.08717955010177628,
+        "ci": "[0.02116954, 0.08717955]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 0.0280920356612015,
+        "wilson_high": 0.09517160948578844,
+        "bootstrap_low": 0.02116953757768862,
+        "bootstrap_high": 0.08717955010177628,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      },
+      {
+        "bucket": "2",
+        "n": 48,
+        "n_compounds": 19338,
+        "percent": 0.24821594787465093,
+        "ci_low": 0.17810798432649738,
+        "ci_high": 0.3265848938458829,
+        "ci": "[0.17810798, 0.32658489]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 0.18727910823166202,
+        "wilson_high": 0.32891506610928317,
+        "bootstrap_low": 0.17810798432649738,
+        "bootstrap_high": 0.3265848938458829,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      },
+      {
+        "bucket": "3",
+        "n": 17,
+        "n_compounds": 19338,
+        "percent": 0.08790981487227222,
+        "ci_low": 0.04824296517321196,
+        "ci_high": 0.13280267606313909,
+        "ci": "[0.04824297, 0.13280268]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 0.05489613362255387,
+        "wilson_high": 0.14074945111279627,
+        "bootstrap_low": 0.04824296517321196,
+        "bootstrap_high": 0.13280267606313909,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      },
+      {
+        "bucket": "4 approved",
+        "n": 64,
+        "n_compounds": 19338,
+        "percent": 0.3309545971662013,
+        "ci_low": 0.23925811803260827,
+        "ci_high": 0.4365656681827556,
+        "ci": "[0.23925812, 0.43656567]",
+        "ci_method": "document-cluster percentile bootstrap",
+        "wilson_low": 0.25928031752409675,
+        "wilson_high": 0.4223582901616717,
+        "bootstrap_low": 0.23925811803260827,
+        "bootstrap_high": 0.4365656681827556,
+        "n_boot_valid": 10000,
+        "ci_expanded": false
+      }
+    ]
+  },
+  "primary": {
+    "diff": 0.006996477005917133,
+    "diff_pp": 0.6996477005917133,
+    "diff_lo": 0.0016870136695095821,
+    "diff_hi": 0.014126557381080766,
+    "diff_lo_pp": 0.16870136695095822,
+    "diff_hi_pp": 1.4126557381080767,
+    "ntd_percent": 1.4184397163120568,
+    "hiv_percent": 0.7187920157203433,
+    "ntd_k": 72,
+    "ntd_n": 5076,
+    "hiv_k": 139,
+    "hiv_n": 19338,
+    "ratio": 1.9733659880606151,
+    "permutation_p": 0.9996000399960004,
+    "permutation_hits": 9996,
+    "permutation_p_high": 0.0004999500049995,
+    "permutation_hits_high": 4,
+    "n_boot_valid": 10000,
+    "ci_expanded": false,
+    "n_intervals_expanded": 0,
+    "rule_interval_below_zero": false,
+    "rule_permutation": false
+  },
+  "indications": {
+    "ntd": {
+      "n_clinical": 72,
+      "n_on_disease": 15,
+      "n_compounds": 5076,
+      "k_on_of_all": 15
+    },
+    "hiv": {
+      "n_clinical": 139,
+      "n_on_disease": 80,
+      "n_compounds": 19338,
+      "k_on_of_all": 80
+    },
+    "n_ntd_indication_rows": 96,
+    "n_hiv_indication_rows": 669,
+    "n_african_only_ids": 20,
+    "n_ntd_indication_ids_on_disease": 54,
+    "n_hiv_indication_ids_on_disease": 461,
+    "n_hiv_indication_ids_other": 22,
+    "query_meta_ntd": [
+      {
+        "term": "chagas",
+        "field": "mesh_heading__icontains",
+        "total_count": 15,
+        "n_returned": 15,
+        "n_text_match": 15
+      },
+      {
+        "term": "chagas",
+        "field": "efo_term__icontains",
+        "total_count": 12,
+        "n_returned": 12,
+        "n_text_match": 12
+      },
+      {
+        "term": "trypanosom",
+        "field": "mesh_heading__icontains",
+        "total_count": 21,
+        "n_returned": 21,
+        "n_text_match": 21
+      },
+      {
+        "term": "trypanosom",
+        "field": "efo_term__icontains",
+        "total_count": 24,
+        "n_returned": 24,
+        "n_text_match": 24
+      },
+      {
+        "term": "leishman",
+        "field": "mesh_heading__icontains",
+        "total_count": 60,
+        "n_returned": 60,
+        "n_text_match": 60
+      },
+      {
+        "term": "leishman",
+        "field": "efo_term__icontains",
+        "total_count": 60,
+        "n_returned": 60,
+        "n_text_match": 60
+      }
+    ],
+    "query_meta_hiv": [
+      {
+        "term": "hiv",
+        "field": "mesh_heading__icontains",
+        "total_count": 530,
+        "n_returned": 530,
+        "n_text_match": 530
+      },
+      {
+        "term": "hiv",
+        "field": "efo_term__icontains",
+        "total_count": 535,
+        "n_returned": 535,
+        "n_text_match": 535
+      },
+      {
+        "term": "immunodeficiency",
+        "field": "mesh_heading__icontains",
+        "total_count": 113,
+        "n_returned": 113,
+        "n_text_match": 113
+      },
+      {
+        "term": "immunodeficiency",
+        "field": "efo_term__icontains",
+        "total_count": 46,
+        "n_returned": 46,
+        "n_text_match": 46
+      }
+    ]
+  },
+  "on_disease_findings": {
+    "ntd_of_clinical_percent": 20.833333333333336,
+    "ntd_of_clinical_lo": 12.345679012345679,
+    "ntd_of_clinical_hi": 31.48148148148148,
+    "hiv_of_clinical_percent": 57.55395683453237,
+    "hiv_of_clinical_lo": 48.148148148148145,
+    "hiv_of_clinical_hi": 67.22891079508724,
+    "ntd_yield_percent": 0.29550827423167847,
+    "hiv_yield_percent": 0.4136932464577516
+  },
+  "promiscuity": {
+    "ntd": {
+      "n_clinical": 72,
+      "n_screened": 72,
+      "n_flagged": 36,
+      "n_unresolved_truncated": 0,
+      "threshold_targets": 10,
+      "cap": 120
+    },
+    "hiv": {
+      "n_clinical": 139,
+      "n_screened": 120,
+      "n_flagged": 40,
+      "n_unresolved_truncated": 0,
+      "threshold_targets": 10,
+      "cap": 120
+    },
+    "ntd_flagged_ids": [
+      "CHEMBL104",
+      "CHEMBL119",
+      "CHEMBL123292",
+      "CHEMBL1262",
+      "CHEMBL1356238",
+      "CHEMBL1397",
+      "CHEMBL1448",
+      "CHEMBL15192",
+      "CHEMBL157101",
+      "CHEMBL159",
+      "CHEMBL178",
+      "CHEMBL22",
+      "CHEMBL23330",
+      "CHEMBL265502",
+      "CHEMBL267345",
+      "CHEMBL269538",
+      "CHEMBL269671",
+      "CHEMBL289228",
+      "CHEMBL296588",
+      "CHEMBL34259",
+      "CHEMBL36",
+      "CHEMBL428647",
+      "CHEMBL50588",
+      "CHEMBL51483",
+      "CHEMBL55",
+      "CHEMBL564829",
+      "CHEMBL6067487",
+      "CHEMBL61",
+      "CHEMBL633",
+      "CHEMBL639",
+      "CHEMBL64391",
+      "CHEMBL808",
+      "CHEMBL91",
+      "CHEMBL91704",
+      "CHEMBL92",
+      "CHEMBL924"
+    ],
+    "hiv_flagged_ids": [
+      "CHEMBL107",
+      "CHEMBL114",
+      "CHEMBL115",
+      "CHEMBL116",
+      "CHEMBL1163",
+      "CHEMBL129",
+      "CHEMBL1336",
+      "CHEMBL140",
+      "CHEMBL141",
+      "CHEMBL14762",
+      "CHEMBL151",
+      "CHEMBL160",
+      "CHEMBL163",
+      "CHEMBL1651956",
+      "CHEMBL169",
+      "CHEMBL1789941",
+      "CHEMBL18442",
+      "CHEMBL189963",
+      "CHEMBL221959",
+      "CHEMBL222813",
+      "CHEMBL223228",
+      "CHEMBL252164",
+      "CHEMBL267345",
+      "CHEMBL269277",
+      "CHEMBL269538",
+      "CHEMBL279115",
+      "CHEMBL295124",
+      "CHEMBL296588",
+      "CHEMBL297453",
+      "CHEMBL308954",
+      "CHEMBL343448",
+      "CHEMBL413",
+      "CHEMBL428690",
+      "CHEMBL483254",
+      "CHEMBL50",
+      "CHEMBL51085",
+      "CHEMBL53463",
+      "CHEMBL54",
+      "CHEMBL57",
+      "CHEMBL584"
+    ]
+  },
+  "triangulation": {
+    "chagas": {
+      "condition": "Chagas Disease",
+      "n_interventional_registrations": 58,
+      "n_studies_paged": 58,
+      "truncated": false
+    },
+    "leishmaniasis": {
+      "condition": "Leishmaniasis",
+      "n_interventional_registrations": 162,
+      "n_studies_paged": 162,
+      "truncated": false
+    },
+    "hiv": {
+      "condition": "HIV Infections",
+      "n_interventional_registrations": 8215,
+      "n_studies_paged": 8215,
+      "truncated": false
+    },
+    "n_ntd_distinct_drug_names": 194,
+    "n_hiv_distinct_drug_names": 4854,
+    "n_name_overlap_chagas_leish": 4,
+    "n_ntd_interventional_registrations": 220,
+    "n_hiv_interventional_registrations": 8215,
+    "ratio_ntd_over_hiv": 0.03996703749484961,
+    "truncated": false
+  },
+  "assay_mix": {
+    "ntd": {
+      "only_binding": 629,
+      "only_functional": 4352,
+      "both": 95,
+      "neither_binding_nor_functional": 0,
+      "n": 5076
+    },
+    "hiv": {
+      "only_binding": 7862,
+      "only_functional": 8628,
+      "both": 2848,
+      "neither_binding_nor_functional": 0,
+      "n": 19338
+    }
+  },
+  "clusters": {
+    "ntd": {
+      "n_clusters": 526,
+      "median_compounds": 3.0,
+      "max_compounds": 489,
+      "max_share": 0.09633569739952719,
+      "max_document": "CHEMBL1862790",
+      "max_share_percent": 9.63356973995272
+    },
+    "hiv": {
+      "n_clusters": 1621,
+      "median_compounds": 7.0,
+      "max_compounds": 302,
+      "max_share": 0.015616920053780122,
+      "max_document": "CHEMBL5725834",
+      "max_share_percent": 1.5616920053780121
+    }
+  },
+  "confidence_summary": {
+    "ntd": {
+      "label": "ntd",
+      "n_assays_in_set": 1335,
+      "n_scored": 1335,
+      "sampled": false,
+      "n_joined": 1335,
+      "n_score_9": 158,
+      "n_score_8": 14,
+      "n_score_le_1": 1163,
+      "n_other": 0,
+      "n_missing": 0
+    },
+    "hiv": {
+      "label": "hiv",
+      "n_assays_in_set": 6581,
+      "n_scored": 4000,
+      "sampled": true,
+      "n_joined": 4000,
+      "n_score_9": 923,
+      "n_score_8": 308,
+      "n_score_le_1": 2766,
+      "n_other": 3,
+      "n_missing": 0
+    }
+  },
+  "variants": [
+    {
+      "label": "primary (pchembl>=6)",
+      "diff_pp": 0.6996477005917133,
+      "lo_pp": 0.16870136695095822,
+      "hi_pp": 1.4126557381080767,
+      "ntd_percent": 1.4184397163120568,
+      "hiv_percent": 0.7187920157203433,
+      "k_ntd": 72,
+      "n_ntd": 5076,
+      "k_hiv": 139,
+      "n_hiv": 19338,
+      "n_valid": 10000,
+      "expanded": false,
+      "empty": false
+    },
+    {
+      "label": "S1 pchembl>=7",
+      "diff_pp": 0.983357838897538,
+      "lo_pp": 0.1494407188286167,
+      "hi_pp": 2.2766040903871856,
+      "ntd_percent": 1.788617886178862,
+      "hiv_percent": 0.8052600472813238,
+      "k_ntd": 33,
+      "n_ntd": 1845,
+      "k_hiv": 109,
+      "n_hiv": 13536,
+      "n_valid": 10000,
+      "expanded": false,
+      "empty": false
+    },
+    {
+      "label": "S2 binding",
+      "diff_pp": 1.2054103409319528,
+      "lo_pp": 0.14750810292546307,
+      "hi_pp": 2.517129846982552,
+      "ntd_percent": 1.9337016574585635,
+      "hiv_percent": 0.7282913165266106,
+      "k_ntd": 14,
+      "n_ntd": 724,
+      "k_hiv": 78,
+      "n_hiv": 10710,
+      "n_valid": 10000,
+      "expanded": false,
+      "empty": false
+    },
+    {
+      "label": "S2 functional",
+      "diff_pp": 0.3558467126435412,
+      "lo_pp": -0.23621665448170884,
+      "hi_pp": 1.1806887218096338,
+      "ntd_percent": 1.3492241960872497,
+      "hiv_percent": 0.9933774834437087,
+      "k_ntd": 60,
+      "n_ntd": 4447,
+      "k_hiv": 114,
+      "n_hiv": 11476,
+      "n_valid": 10000,
+      "expanded": false,
+      "empty": false
+    },
+    {
+      "label": "S4 drop dominant document",
+      "diff_pp": 0.8394579490088039,
+      "lo_pp": 0.26324055561929044,
+      "hi_pp": 1.5301182431753608,
+      "ntd_percent": 1.5696533682145193,
+      "hiv_percent": 0.7301954192057155,
+      "k_ntd": 72,
+      "n_ntd": 4587,
+      "k_hiv": 139,
+      "n_hiv": 19036,
+      "n_valid": 10000,
+      "expanded": false,
+      "empty": false
+    },
+    {
+      "label": "Year-block bootstrap",
+      "diff_pp": 0.6996477005917133,
+      "lo_pp": 0.26721831074715474,
+      "hi_pp": 1.4348412912327773,
+      "ntd_percent": 1.4184397163120568,
+      "hiv_percent": 0.7187920157203433,
+      "k_ntd": 72,
+      "n_ntd": 5076,
+      "k_hiv": 139,
+      "n_hiv": 19338,
+      "n_valid": 10000,
+      "expanded": false,
+      "empty": false
+    },
+    {
+      "label": "Approved compounds removed",
+      "diff_pp": 0.1673135452869199,
+      "lo_pp": -0.07396136200055481,
+      "hi_pp": 0.45312314810429183,
+      "ntd_percent": 0.5564387917329093,
+      "hiv_percent": 0.3891252464459894,
+      "k_ntd": 28,
+      "n_ntd": 5032,
+      "k_hiv": 75,
+      "n_hiv": 19274,
+      "n_valid": 10000,
+      "expanded": false,
+      "empty": false
+    },
+    {
+      "label": "S3 frequent hitters removed",
+      "diff_pp": 0.20127918511170656,
+      "lo_pp": -0.12330011001510092,
+      "hi_pp": 0.601476394405427,
+      "ntd_percent": 0.7142857142857143,
+      "hiv_percent": 0.5130065291740077,
+      "k_ntd": 36,
+      "n_ntd": 5040,
+      "k_hiv": 99,
+      "n_hiv": 19298,
+      "n_valid": 10000,
+      "expanded": false,
+      "empty": false
+    }
+  ],
+  "cohort": {
+    "ntd_compounds": 5076,
+    "hiv_compounds": 19338,
+    "ntd_activities": 8036,
+    "hiv_activities": 46884,
+    "ntd_clusters": 526,
+    "hiv_clusters": 1621,
+    "n_in_both": 10,
+    "ntd_no_doc": 0,
+    "hiv_no_doc": 0,
+    "ntd_phase_0_5": 0,
+    "hiv_phase_0_5": 0,
+    "ntd_clinical": 72,
+    "hiv_clinical": 139
+  },
+  "chembl_version": "ChEMBL_37",
+  "chembl_release_date": "2026-05-01",
+  "literature_stance": "The papers argue that clinical translation is the scarce step. On the pre-registered any-indication endpoint this comparison conflicts with a simple reading of that claim, because the NTD clinical-entry proportion is not lower. The indication-matched secondary quantity is the relevant description of development for the disease itself.",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": [],
+    "verified": [
+      {
+        "doi": "10.2147/dddt.s16381",
+        "title": "Drug discovery and development for neglected diseases: the DNDi model",
+        "year": 2011
+      },
+      {
+        "doi": "10.1016/j.ijpddr.2019.05.002",
+        "title": "Novel chemical starting points for drug discovery in leishmaniasis and Chagas disease",
+        "year": 2019
+      },
+      {
+        "doi": "10.1038/s41586-018-0327-4",
+        "title": "Challenges and recent progress in drug discovery for tropical diseases",
+        "year": 2018
+      },
+      {
+        "doi": "10.1371/journal.pmed.0010006",
+        "title": "New Drugs for Neglected Diseases: From Pipeline to Patients",
+        "year": 2004
+      },
+      {
+        "doi": "10.1038/nrmicro.2016.193",
+        "title": "Anti-trypanosomatid drug discovery: an ongoing challenge and a continuing need",
+        "year": 2017
+      },
+      {
+        "doi": "10.1590/0074-02760200501",
+        "title": "The translational challenge in Chagas disease drug development",
+        "year": 2022
+      }
+    ],
+    "unchecked": [],
+    "n_unchecked": 0
+  },
+  "n_unmapped_identifiers": 0,
+  "capsule": {
+    "git_commit": "1fce261",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T01:21:08+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "8bce818b4845d67577f5f5c1f0385c8f8bcbb0e78b1874426a331cf57681f1bb",
+    "chembl_api": "data",
+    "chembl_db_version": "ChEMBL_37",
+    "clinicaltrials_api": "v2",
+    "seed": 0,
+    "n_boot": 10000,
+    "n_perm": 10000
+  },
+  "runtime_s": 12.0,
+  "model": "grok-4.7"
+}

@@ -1,0 +1,891 @@
+{
+  "generated_at": "2026-10-17T08:19:23+00:00",
+  "summary": {
+    "n_briefs": 28,
+    "mean_score": 6.98,
+    "mean_score_ci": [
+      6.46,
+      7.46
+    ],
+    "verifier_pass_rate": 0.89,
+    "n_verified": 25,
+    "n_with_verification": 28,
+    "replication_rate": 0.89,
+    "n_replicated": 24,
+    "n_with_replication": 27,
+    "confidence_score_correlation": -0.08
+  },
+  "score_trend": [
+    {
+      "date": "2026-10-16",
+      "mean_score": 7.58,
+      "n": 12,
+      "ci": [
+        6.58,
+        8.29
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "mean_score": 6.46,
+      "n": 14,
+      "ci": [
+        6.07,
+        6.79
+      ]
+    }
+  ],
+  "by_model": [
+    {
+      "model": "grok-4.7-xhigh",
+      "role": "review",
+      "n": 26,
+      "ok_rate": 0.88,
+      "mean_duration_ms": 1144522,
+      "out_tokens": 1074696,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "composer-2.5",
+      "role": "review2",
+      "n": 26,
+      "ok_rate": 1.0,
+      "mean_duration_ms": 262139,
+      "out_tokens": 190795,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "claude-opus-5-thinking-high",
+      "role": "research",
+      "n": 17,
+      "ok_rate": 0.53,
+      "mean_duration_ms": 2260873,
+      "out_tokens": 480205,
+      "mean_score": 7.77,
+      "n_scored": 11
+    },
+    {
+      "model": "gpt-5.3-codex-high",
+      "role": "review",
+      "n": 14,
+      "ok_rate": 1.0,
+      "mean_duration_ms": 282637,
+      "out_tokens": 105000,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "claude-sonnet-5-thinking-high",
+      "role": "review2",
+      "n": 14,
+      "ok_rate": 0.93,
+      "mean_duration_ms": 390442,
+      "out_tokens": 322822,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "composer-2.5",
+      "role": "revise",
+      "n": 11,
+      "ok_rate": 1.0,
+      "mean_duration_ms": 595903,
+      "out_tokens": 184286,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "composer-2.5",
+      "role": "research",
+      "n": 9,
+      "ok_rate": 0.89,
+      "mean_duration_ms": 2982236,
+      "out_tokens": 181605,
+      "mean_score": 6.5,
+      "n_scored": 8
+    },
+    {
+      "model": "grok-4.7-xhigh",
+      "role": "research",
+      "n": 8,
+      "ok_rate": 0.25,
+      "mean_duration_ms": 3824473,
+      "out_tokens": 139994,
+      "mean_score": 6.25,
+      "n_scored": 6
+    },
+    {
+      "model": "grok-4.7-xhigh",
+      "role": "revise",
+      "n": 8,
+      "ok_rate": 0.5,
+      "mean_duration_ms": 1961903,
+      "out_tokens": 272067,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "composer-2.5",
+      "role": "review",
+      "n": 7,
+      "ok_rate": 1.0,
+      "mean_duration_ms": 145925,
+      "out_tokens": 45459,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "grok-4.7-xhigh",
+      "role": "review2",
+      "n": 7,
+      "ok_rate": 1.0,
+      "mean_duration_ms": 816612,
+      "out_tokens": 379280,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "claude-opus-5-thinking-high",
+      "role": "revise",
+      "n": 4,
+      "ok_rate": 0.75,
+      "mean_duration_ms": 1400994,
+      "out_tokens": 115440,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "grok-4.7-xhigh",
+      "role": "plan",
+      "n": 3,
+      "ok_rate": 0.67,
+      "mean_duration_ms": 681877,
+      "out_tokens": 72099,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "claude-sonnet-5-thinking-high",
+      "role": "plan",
+      "n": 2,
+      "ok_rate": 1.0,
+      "mean_duration_ms": 237134,
+      "out_tokens": 43569,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "claude-opus-5-thinking-high",
+      "role": "finish",
+      "n": 2,
+      "ok_rate": 1.0,
+      "mean_duration_ms": 227715,
+      "out_tokens": 28688,
+      "mean_score": null,
+      "n_scored": 0
+    },
+    {
+      "model": "claude-opus-5 (orchestrator-authored)",
+      "role": "revise",
+      "n": 1,
+      "ok_rate": 0.0,
+      "mean_duration_ms": 16367,
+      "out_tokens": 0,
+      "mean_score": null,
+      "n_scored": 0
+    }
+  ],
+  "reviewer_reliability": {
+    "n_pairs": 23,
+    "inter_reviewer_mae": 0.83,
+    "inter_reviewer_agreement_rate": 0.74,
+    "verifier_vs_reviewer_agreement": 0.29,
+    "n_verifier_compared": 24,
+    "note": "Inter-reviewer MAE is on the 0-10 rubric. Verifier agreement is the fraction of briefs where the first reviewer's accept/not-accept matches the deterministic verifier's pass/fail. Low agreement means the reviewers are not tracking mechanical correctness, which is why the verifier, not the reviewer, gates acceptance."
+  },
+  "calibration": [
+    {
+      "slug": "plddt-predicts-ligandability",
+      "worker_confidence": 0.6,
+      "review_score": 9.0,
+      "replicated": true,
+      "verified": true,
+      "status": "accepted",
+      "domain": "biotech"
+    },
+    {
+      "slug": "esm-embeddings-vs-identity",
+      "worker_confidence": 0.6,
+      "review_score": 8.0,
+      "replicated": true,
+      "verified": true,
+      "status": "accepted",
+      "domain": "biotech"
+    },
+    {
+      "slug": "ntd-chemical-space-quality",
+      "worker_confidence": 0.48,
+      "review_score": 6.5,
+      "replicated": false,
+      "verified": false,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "antiparasitic-activity-cliffs",
+      "worker_confidence": 0.42,
+      "review_score": 6.0,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "scaffold-novelty-over-time",
+      "worker_confidence": 0.35,
+      "review_score": 7.5,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "structure-coverage-shift",
+      "worker_confidence": 0.78,
+      "review_score": 8.5,
+      "replicated": true,
+      "verified": true,
+      "status": "accepted",
+      "domain": "biotech"
+    },
+    {
+      "slug": "repurposing-structural-similarity",
+      "worker_confidence": 0.3,
+      "review_score": 7.0,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "sampling-gaps-latam",
+      "worker_confidence": 0.55,
+      "review_score": null,
+      "replicated": false,
+      "verified": false,
+      "status": "rejected",
+      "domain": "biodiversity"
+    },
+    {
+      "slug": "citizen-science-share",
+      "worker_confidence": 0.72,
+      "review_score": 3.0,
+      "replicated": false,
+      "verified": true,
+      "status": "rejected",
+      "domain": "biodiversity"
+    },
+    {
+      "slug": "giant-african-snail-spread",
+      "worker_confidence": 0.38,
+      "review_score": 9.0,
+      "replicated": true,
+      "verified": true,
+      "status": "finalizing",
+      "domain": "biodiversity"
+    },
+    {
+      "slug": "lionfish-caribbean-invasion",
+      "worker_confidence": 0.5,
+      "review_score": 8.0,
+      "replicated": true,
+      "verified": true,
+      "status": "accepted",
+      "domain": "biodiversity"
+    },
+    {
+      "slug": "andean-hummingbird-elevation",
+      "worker_confidence": 0.42,
+      "review_score": 7.5,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biodiversity"
+    },
+    {
+      "slug": "chagas-trial-drought",
+      "worker_confidence": 0.72,
+      "review_score": 8.5,
+      "replicated": true,
+      "verified": true,
+      "status": "accepted",
+      "domain": "biotech"
+    },
+    {
+      "slug": "latam-trial-share",
+      "worker_confidence": 0.68,
+      "review_score": 7.0,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "ntd-pipeline-attrition",
+      "worker_confidence": 0.36,
+      "review_score": 6.0,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "tcruzi-dark-tractable",
+      "worker_confidence": 0.72,
+      "review_score": 8.5,
+      "replicated": true,
+      "verified": true,
+      "status": "accepted",
+      "domain": "biotech"
+    },
+    {
+      "slug": "antiparasitic-frequent-hitters",
+      "worker_confidence": 0.25,
+      "review_score": null,
+      "replicated": false,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "approved-drug-repurposing-ntd",
+      "worker_confidence": 0.72,
+      "review_score": 4.5,
+      "replicated": true,
+      "verified": true,
+      "status": "rejected",
+      "domain": "biotech"
+    },
+    {
+      "slug": "pharmacogene-ancestry-divergence",
+      "worker_confidence": 0.38,
+      "review_score": 7.5,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "gwas-ancestry-representation",
+      "worker_confidence": 0.59,
+      "review_score": 7.0,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "ai-biotech-convergence",
+      "worker_confidence": 0.72,
+      "review_score": 6.5,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "plm-variant-ancestry-bias",
+      "worker_confidence": 0.35,
+      "review_score": 6.5,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "scaffold-split-ai-premium",
+      "worker_confidence": 0.5,
+      "review_score": 6.5,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "pocket-volume-vs-effort",
+      "worker_confidence": 0.45,
+      "review_score": 6.5,
+      "replicated": true,
+      "verified": true,
+      "status": "revising",
+      "domain": "biotech"
+    },
+    {
+      "slug": "conformal-coverage-under-shift",
+      "worker_confidence": 0.5700000000000001,
+      "review_score": 7.0,
+      "replicated": true,
+      "verified": false,
+      "status": "revising",
+      "domain": "biotech"
+    },
+    {
+      "slug": "predicted-vs-experimental-pockets",
+      "worker_confidence": 0.62,
+      "review_score": 6.5,
+      "replicated": true,
+      "verified": true,
+      "status": "revising",
+      "domain": "biotech"
+    },
+    {
+      "slug": "ntd-interaction-evidence-gap",
+      "worker_confidence": 0.45,
+      "review_score": 7.0,
+      "replicated": true,
+      "verified": true,
+      "status": "revise",
+      "domain": "biotech"
+    },
+    {
+      "slug": "pathogen-sequencing-capacity-latam",
+      "worker_confidence": 0.58,
+      "review_score": 6.0,
+      "replicated": true,
+      "verified": true,
+      "status": "revising",
+      "domain": "biotech"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "name": "number_provenance",
+      "n": 28,
+      "failed": 3,
+      "severity": "critical",
+      "pass_rate": 0.89
+    },
+    {
+      "name": "prereg_fidelity",
+      "n": 28,
+      "failed": 2,
+      "severity": "major",
+      "pass_rate": 0.93
+    },
+    {
+      "name": "citations",
+      "n": 28,
+      "failed": 2,
+      "severity": "major",
+      "pass_rate": 0.93
+    },
+    {
+      "name": "result_freshness",
+      "n": 26,
+      "failed": 2,
+      "severity": "critical",
+      "pass_rate": 0.92
+    },
+    {
+      "name": "sensitivity_present",
+      "n": 28,
+      "failed": 2,
+      "severity": "minor",
+      "pass_rate": 0.93
+    },
+    {
+      "name": "ci_coherence",
+      "n": 28,
+      "failed": 1,
+      "severity": "critical",
+      "pass_rate": 0.96
+    },
+    {
+      "name": "predictive_rigour",
+      "n": 26,
+      "failed": 1,
+      "severity": "major",
+      "pass_rate": 0.96
+    },
+    {
+      "name": "no_hardcoded_results",
+      "n": 28,
+      "failed": 0,
+      "severity": "critical",
+      "pass_rate": 1.0
+    },
+    {
+      "name": "value_ranges",
+      "n": 28,
+      "failed": 0,
+      "severity": "critical",
+      "pass_rate": 1.0
+    },
+    {
+      "name": "sensitivity_language",
+      "n": 28,
+      "failed": 0,
+      "severity": "critical",
+      "pass_rate": 1.0
+    },
+    {
+      "name": "fake_precision",
+      "n": 28,
+      "failed": 0,
+      "severity": "major",
+      "pass_rate": 1.0
+    },
+    {
+      "name": "source_reality",
+      "n": 28,
+      "failed": 0,
+      "severity": "major",
+      "pass_rate": 1.0
+    },
+    {
+      "name": "figure_integrity",
+      "n": 28,
+      "failed": 0,
+      "severity": "major",
+      "pass_rate": 1.0
+    },
+    {
+      "name": "determinism",
+      "n": 28,
+      "failed": 0,
+      "severity": "major",
+      "pass_rate": 1.0
+    },
+    {
+      "name": "sensitivity_majority",
+      "n": 26,
+      "failed": 0,
+      "severity": "major",
+      "pass_rate": 1.0
+    }
+  ],
+  "capability_gaps": [
+    {
+      "gap": "no geometric pocket detector (fpocket or equivalent) in the venv, so ligandability could only be proxied by global pLDDT rather than by pocket-level confidence ",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no offline ChEMBL snapshot or SQL dump, so the live count endpoint's HTTP 500 on numeric-range filters (pchembl_value__gte, confidence_score__gte) for large tar",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no sequence-similarity clustering (no MMseqs2/CD-HIT or an all-against-all identity helper), so protein families for the clustered bootstrap had to be approxima",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "bio.chembl.ChEMBL.targets_for_organism sends target_organism=, which the ChEMBL target endpoint ignores, so it returns all ~18.5k targets instead of the organis",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no HMM/profile search (HMMER, Pfam scan) in lib, so the only non-embedding homology baseline available is pairwise alignment identity, which is weaker than a pr",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no orthology assignment source (OrthoDB, OMA, TriTrypDB) in lib, so the cross-genus orthologue confound could only be handled by dropping cross-genus pairs whol",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no ground-truth protein grouping in lib that is independent of sequence similarity (SCOP/CATH folds, Rhea/MetaCyc reactions, or ChEMBL component protein_classif",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no bulk ChEMBL assay-metadata join: confidence_score lives on the assay record and the assay endpoint is too slow and unreliable to join across the activity set",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no aggregate promiscuity endpoint: the target-count cut uses a 200-molecule subsample",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no second compound database client used to re-score the same molecules outside ChEMBL",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no PubChem BioAssay client, so a ChEMBL cliff rate cannot be checked against an independently curated bioactivity source",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no matched-molecular-pair transform, so a cliff is a fingerprint neighbourhood rather than a single chemical substitution",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no inter-laboratory potency-variance table, so the noise floor under a 1-log cliff cut is only partly visible from within-assay replicates",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no deposition timestamp on undated ChEMBL screening-set activities, so those rows cannot be placed on a year axis",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no patent-text source (PatentsView needs a key); patent documents are counted via ChEMBL doc_type but their claims are not read",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no compound-screening-library catalogue (vendor or open-screening-set composition) to test the screening-library-access explanation directly",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no cavity-detection tool (fpocket or equivalent) in the venv, so structural coverage cannot be turned into a ligandable-pocket count",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no AlphaFold DB bulk per-accession pLDDT summary endpoint in lib/bio, so every model had to be downloaded and parsed to get the confident-residue fraction",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "UniProt client paging stops after one page, so the full-census pull had to go through the stream endpoint directly",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "latam.openalex.search_works(from_year=...) sends the retired OpenAlex from_publication_year filter and fails with HTTP 400; year filtering had to be done client",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "biotech.struct.fetch_alphafold has no backoff, so a proteome-scale pull hits AlphaFold DB HTTP 429 and the retry loop had to be written in the brief",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "ESM-2 models larger than 150M parameters are refused by biotech.embed on this machine, so the model-size check cannot reach the 650M-scale models used in publis",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "The ChEMBL activity endpoint does not honour assay_organism, so phenotypic T. cruzi assays that were not assigned to a Trypanosoma cruzi target could not be add",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no DEM/raster elevation tool to derive elevation from record coordinates independently of publisher-reported elevation (would remove the 1-5% elevation-coverage",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no bird trait/range database (e.g. AVONET or BirdLife range polygons) in lib/ to define a montane species pool from an independent source rather than from the o",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no gridded climate/isotherm series in lib/ to compare an observed elevational shift against the velocity a warming-tracking expectation would require",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "No public WHO ICTRP API from this machine, so the net bias from national registries could not be signed or sized.",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "Registration records do not include enrolment by country, so site counts are not participant counts.",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "No public WHO ICTRP or ReBEC API, so the trial triangulation counts ClinicalTrials.gov registrations only.",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no pocket-detection or ligandability scoring tool (fpocket/P2Rank equivalent), so structural readiness could not be upgraded to a druggability claim",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no docking or pose-prediction tool to test whether the dark shortlist has tractable binding sites",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "bio.chembl has no accession-batched target lookup helper; the reverse mapping had to be built from target_components__accession__in by hand, and single-accessio",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "bio.targets.PDB.search_uniprot raises on HTTP 204 (an empty RCSB result set) instead of returning an empty list, so every caller must wrap it in a try/except",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no TriTrypDB or TDR Targets client, which would give parasite-specific essentiality and phenotype evidence that UniProt and ChEMBL do not carry",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "No database of assay-negative results, so the unrelated-target tally cannot be conditioned on how many targets each molecule was tested against",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "ChEMBL protein-classification identifiers are not on activity rows, so unrelated targets are collapsed by normalized pref_name rather than by a formal protein f",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "PharmGKB clinical-annotation API was unreachable from this environment; variant panel relies on CPIC allele-definition tables instead of live PharmGKB pulls",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no local star-allele haplotype caller, so diplotype-level dosing prevalence is not estimated",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no ESM-1v or ESM-2 650M checkpoint available locally, so the zero-shot scores come from a 35M model whose absolute performance is far below the published method",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no local cache of ProteinGym or ClinVar labels, so the score could not be benchmarked against an external variant-effect ground truth alongside the allele-frequ",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "no gnomAD per-sample or sub-continental ancestry breakdown through the public API, so 'Admixed American' cannot be resolved to country-level or ancestry-proport",
+      "n_requests": 1,
+      "status": "open"
+    },
+    {
+      "gap": "No WHO GHO country-level DALY or incidence series for Chagas disease or dengue in the OData API used here.",
+      "n_requests": 1,
+      "status": "open"
+    }
+  ],
+  "process_versions": [
+    {
+      "version": "v18",
+      "commit": "a573824",
+      "date": "2026-10-17",
+      "note": "AGENTS.md: the traps found today, in the listing workers actually read"
+    },
+    {
+      "version": "v17",
+      "commit": "7927bf1",
+      "date": "2026-10-17",
+      "note": "verify: fake_precision is critical, and a zero-width 95% interval fails it"
+    },
+    {
+      "version": "v16",
+      "commit": "605b15f",
+      "date": "2026-10-17",
+      "note": "chem: matched molecular pairs, with the non-independence made visible"
+    },
+    {
+      "version": "v15",
+      "commit": "7440e0b",
+      "date": "2026-10-17",
+      "note": "gates: tell an infrastructure failure apart from a scientific one"
+    },
+    {
+      "version": "v14",
+      "commit": "972d82c",
+      "date": "2026-10-17",
+      "note": "correct the STRING evidence-gap claim: two proteins are a hypothesis, not a result"
+    },
+    {
+      "version": "v13",
+      "commit": "332c324",
+      "date": "2026-10-17",
+      "note": "struct: pockets() can be restricted to a chain, and always says which it scanned"
+    },
+    {
+      "version": "v12",
+      "commit": "bea1023",
+      "date": "2026-10-17",
+      "note": "data: four new public sources, and the evidence-base questions they make askable"
+    },
+    {
+      "version": "v11",
+      "commit": "638660c",
+      "date": "2026-10-17",
+      "note": "dash: measured routing and the three loops, visible on the Improving page"
+    },
+    {
+      "version": "v10",
+      "commit": "c5fa7d5",
+      "date": "2026-10-16",
+      "note": "feat(cluster): homology grouping, so a protein split can be honest"
+    },
+    {
+      "version": "v9",
+      "commit": "852d680",
+      "date": "2026-10-16",
+      "note": "feat(ml): split-conformal intervals and an applicability domain"
+    },
+    {
+      "version": "v8",
+      "commit": "f4f45ba",
+      "date": "2026-10-16",
+      "note": "perf(embed): one torch thread by default, and a scratch directory for workers"
+    },
+    {
+      "version": "v7",
+      "commit": "1712bd7",
+      "date": "2026-10-16",
+      "note": "fix(verify): catch a result that its own code cannot reproduce, before review"
+    },
+    {
+      "version": "v6",
+      "commit": "d27ad21",
+      "date": "2026-10-16",
+      "note": "feat(struct): geometric cavity detection, client fixes from worker-reported gaps, Stack page"
+    },
+    {
+      "version": "v5",
+      "commit": "15cf422",
+      "date": "2026-10-16",
+      "note": "feat(biotech): protein language model variant scoring + honest evaluation harness"
+    },
+    {
+      "version": "v4",
+      "commit": "6f9a366",
+      "date": "2026-10-16",
+      "note": "Self-improving loop: deterministic verifier, lessons mining, meta-evaluation, biotech compute layer"
+    },
+    {
+      "version": "v3",
+      "commit": "ef5f72c",
+      "date": "2026-10-16",
+      "note": "docs+validator: biotech record-bias standard, triangulation rubric item, dataset citation wording"
+    },
+    {
+      "version": "v2",
+      "commit": "3ba938e",
+      "date": "2026-10-16",
+      "note": "Robustness protocol v2: preregistration, rubric-scored dual review with automated citation/prereg checks, meth"
+    },
+    {
+      "version": "v1",
+      "commit": "7ae6009",
+      "date": "2026-10-16",
+      "note": "Autonomous LATAM scientific discovery system: orchestrator, worker contract, seed backlog"
+    }
+  ]
+}

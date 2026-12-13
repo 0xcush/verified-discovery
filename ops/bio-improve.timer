@@ -1,0 +1,12 @@
+[Unit]
+Description=bio: run the improvement tail hourly
+OnFailure=bio-alert@%n.service
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=60min
+Persistent=true
+Unit=bio-improve.service
+
+[Install]
+WantedBy=timers.target

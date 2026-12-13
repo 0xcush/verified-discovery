@@ -1,0 +1,1139 @@
+{
+  "slug": "pubchem-chembl-activity-concordance",
+  "question": "For compounds tested against the same protein targets in both ChEMBL and PubChem BioAssay, how often do the two sources agree on whether a compound is active, and does disagreement concentrate in particular assay types, potency ranges or compound classes?",
+  "status": "completed",
+  "decision": "supported",
+  "key_findings": [
+    {
+      "claim": "Pooled excess agreement of observed ChEMBL and PubChem calls over chance agreement on paired compound-target assay rows",
+      "value": 2.79066131913146,
+      "unit": "percentage points",
+      "n": 973,
+      "n_clusters": 114,
+      "method": "AID-cluster percentile bootstrap, 2000 resamples, seed 7",
+      "ci": "[0.5504, 5.8933] 95%"
+    },
+    {
+      "claim": "Observed agreement between ChEMBL and PubChem active or inactive calls on paired rows",
+      "value": 75.84789311408016,
+      "unit": "percent",
+      "n": 973,
+      "n_clusters": 114,
+      "method": "AID-cluster percentile bootstrap, 2000 resamples, seed 7",
+      "ci": "[68.5838, 82.0050] 95%"
+    },
+    {
+      "claim": "Chance agreement from the two marginal active rates on the same paired rows",
+      "value": 73.0572317949487,
+      "unit": "percent",
+      "n": 973,
+      "n_clusters": 114,
+      "method": "AID-cluster percentile bootstrap, 2000 resamples, seed 7",
+      "ci": "[65.3617, 79.4732] 95%"
+    },
+    {
+      "claim": "Cohen kappa of ChEMBL and PubChem calls on the paired compound-target assay rows",
+      "value": 0.10357737920219573,
+      "unit": "kappa",
+      "n": 973,
+      "n_clusters": 114,
+      "method": "AID-cluster percentile bootstrap, 2000 resamples, seed 7",
+      "ci": "[0.0211, 0.2047] 95%"
+    },
+    {
+      "claim": "Excess agreement over chance for Cruzipain (T. cruzi) on paired ChEMBL and PubChem calls",
+      "value": 2.768166089965396,
+      "unit": "percentage points",
+      "n": 17,
+      "n_clusters": 2,
+      "method": "AID-cluster percentile bootstrap, 2000 resamples, seed 7",
+      "ci": "[0.0000, 3.1250] 95%"
+    },
+    {
+      "claim": "Excess agreement over chance for Cathepsin B (human) on paired ChEMBL and PubChem calls",
+      "value": 1.9204389574760117,
+      "unit": "percentage points",
+      "n": 216,
+      "n_clusters": 22,
+      "method": "AID-cluster percentile bootstrap, 2000 resamples, seed 7",
+      "ci": "[0.0000, 6.6678] 95%"
+    },
+    {
+      "claim": "Excess agreement over chance for Carbonic anhydrase 2 (human) on paired ChEMBL and PubChem calls",
+      "value": 3.0825420014609195,
+      "unit": "percentage points",
+      "n": 740,
+      "n_clusters": 91,
+      "method": "AID-cluster percentile bootstrap, 2000 resamples, seed 7",
+      "ci": "[0.3270, 7.4021] 95%"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL",
+        "query": "activities target_chembl_id=CHEMBL3563 standard_type in IC50,Ki,EC50,Kd pchembl present",
+        "n_records": 1028,
+        "retrieved_at": "2026-10-17T11:14:16+00:00"
+      },
+      {
+        "name": "PubChem BioAssay",
+        "query": "aids_for_accession P25779 excluding source_db ChEMBL, concise tables with CIDCountAll <= 80000",
+        "n_records": 46,
+        "retrieved_at": "2026-10-17T11:14:16+00:00"
+      },
+      {
+        "name": "ChEMBL",
+        "query": "activities target_chembl_id=CHEMBL4072 standard_type in IC50,Ki,EC50,Kd pchembl present",
+        "n_records": 1551,
+        "retrieved_at": "2026-10-17T11:14:16+00:00"
+      },
+      {
+        "name": "PubChem BioAssay",
+        "query": "aids_for_accession P07858 excluding source_db ChEMBL, concise tables with CIDCountAll <= 80000",
+        "n_records": 126107,
+        "retrieved_at": "2026-10-17T11:14:16+00:00"
+      },
+      {
+        "name": "ChEMBL",
+        "query": "activities target_chembl_id=CHEMBL1939 standard_type in IC50,Ki,EC50,Kd pchembl present",
+        "n_records": 1074,
+        "retrieved_at": "2026-10-17T11:14:16+00:00"
+      },
+      {
+        "name": "PubChem BioAssay",
+        "query": "aids_for_accession P13922 excluding source_db ChEMBL, concise tables with CIDCountAll <= 80000",
+        "n_records": 9,
+        "retrieved_at": "2026-10-17T11:14:16+00:00"
+      },
+      {
+        "name": "ChEMBL",
+        "query": "activities target_chembl_id=CHEMBL205 standard_type in IC50,Ki,EC50,Kd pchembl present",
+        "n_records": 13051,
+        "retrieved_at": "2026-10-17T11:14:16+00:00"
+      },
+      {
+        "name": "PubChem BioAssay",
+        "query": "aids_for_accession P00918 excluding source_db ChEMBL, concise tables with CIDCountAll <= 80000",
+        "n_records": 13588,
+        "retrieved_at": "2026-10-17T11:14:16+00:00"
+      }
+    ],
+    "n_records_analysed": 973,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL ChEMBL_37",
+        "version": "ChEMBL_37",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "doi_display": "ChEMBL_37",
+        "n_records": 16704
+      },
+      {
+        "key": "pubchem",
+        "title": "PubChem PUG-REST BioAssay",
+        "version": "PUG-REST",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+        "doi_display": "PUG-REST",
+        "n_records": 139750
+      }
+    ],
+    "provenance": {
+      "chembl_db_version": "ChEMBL_37",
+      "chembl_release_date": "2026-05-01",
+      "pubchem": "PUG-REST",
+      "retrieved_at": "2026-10-17T11:14:16+00:00",
+      "activity_pulls_truncated": false
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "pChEMBL active threshold 5 instead of 6",
+      "result": "Excess agreement is 2.4662 percentage points on 973 paired rows and 114 clusters, interval [0.3141, 5.4939] 95%. The interval lies entirely above zero.",
+      "holds": true,
+      "n_rows": 973,
+      "n_clusters": 114,
+      "estimate": 2.466175642660151,
+      "ci": "[0.3141, 5.4939] 95%"
+    },
+    {
+      "what": "pChEMBL active threshold 7 instead of 6",
+      "result": "Excess agreement is 2.5034 percentage points on 973 paired rows and 114 clusters, interval [0.7721, 4.8181] 95%. The interval lies entirely above zero.",
+      "holds": true,
+      "n_rows": 973,
+      "n_clusters": 114,
+      "estimate": 2.5033562930891593,
+      "ci": "[0.7721, 4.8181] 95%"
+    },
+    {
+      "what": "no confidence_score filter instead of confidence_score 9",
+      "result": "Excess agreement is 2.7587 percentage points on 1170 paired rows and 119 clusters, interval [0.7581, 5.6841] 95%. The interval lies entirely above zero.",
+      "holds": true,
+      "n_rows": 1170,
+      "n_clusters": 119,
+      "estimate": 2.758711374096001,
+      "ci": "[0.7581, 5.6841] 95%"
+    },
+    {
+      "what": "ChEMBL assay_type B binding only",
+      "result": "Excess agreement is 2.8289 percentage points on 962 paired rows and 113 clusters, interval [0.5802, 5.7745] 95%. The interval lies entirely above zero.",
+      "holds": true,
+      "n_rows": 962,
+      "n_clusters": 113,
+      "estimate": 2.828912392321936,
+      "ci": "[0.5802, 5.7745] 95%"
+    },
+    {
+      "what": "PubChem confirmatory assays only",
+      "result": "Excess agreement is 3.4076 percentage points on 816 paired rows and 108 clusters, interval [0.7570, 7.0054] 95%. The interval lies entirely above zero.",
+      "holds": true,
+      "n_rows": 816,
+      "n_clusters": 108,
+      "estimate": 3.4076436947328093,
+      "ci": "[0.7570, 7.0054] 95%"
+    },
+    {
+      "what": "exclude BindingDB depositions",
+      "result": "No interval. bootstrap interval has zero width. Point estimate 0.0000 percentage points. Paired rows 175, clusters 9.",
+      "holds": false,
+      "n_rows": 175,
+      "n_clusters": 9,
+      "estimate": 0.0,
+      "ci": null
+    },
+    {
+      "what": "connectivity InChIKey (first 14 characters) instead of the full standard InChIKey",
+      "result": "Excess agreement is 2.7439 percentage points on 1108 paired rows and 114 clusters, interval [0.5997, 5.5583] 95%. The interval lies entirely above zero.",
+      "holds": true,
+      "n_rows": 1108,
+      "n_clusters": 114,
+      "estimate": 2.7439103859036362,
+      "ci": "[0.5997, 5.5583] 95%"
+    },
+    {
+      "what": "treat a missing PubChem row as inactive",
+      "result": "Excess agreement is -0.0758 percentage points on 9284 paired rows and 8425 clusters, interval [-1.2577, 1.1618] 95%. The interval does not lie entirely above zero.",
+      "holds": false,
+      "n_rows": 9284,
+      "n_clusters": 8425,
+      "estimate": -0.07577443720959143,
+      "ci": "[-1.2577, 1.1618] 95%"
+    },
+    {
+      "what": "compounds with ChEMBL median pChEMBL between 5 and 7",
+      "result": "Excess agreement is 0.6651 percentage points on 464 paired rows and 75 clusters, interval [-1.4882, 3.7885] 95%. The interval does not lie entirely above zero.",
+      "holds": false,
+      "n_rows": 464,
+      "n_clusters": 75,
+      "estimate": 0.6651307966706321,
+      "ci": "[-1.4882, 3.7885] 95%"
+    },
+    {
+      "what": "PAINS-flagged compounds versus the primary paired set",
+      "result": "Excess agreement is 9.3333 percentage points on 30 paired rows and 16 clusters, interval [0.0000, 20.1600] 95%. The interval does not lie entirely above zero.",
+      "holds": false,
+      "n_rows": 30,
+      "n_clusters": 16,
+      "estimate": 9.333333333333337,
+      "ci": "[0.0000, 20.1600] 95%"
+    },
+    {
+      "what": "ChEMBL cross-document agreement at the same threshold as a reproducibility ceiling",
+      "result": "ChEMBL cross-document observed agreement is 72.1353 percent, interval [69.6727, 79.6463] 95%, on 1597 document pairs and 222 compound clusters. Pooled PubChem-ChEMBL observed agreement (75.8479 percent) is greater than or equal to the lower endpoint 69.6727.",
+      "holds": true,
+      "n_rows": 1597,
+      "n_clusters": 222,
+      "estimate": 72.13525360050095,
+      "ci": "[69.6727, 79.6463] 95%",
+      "primary_observed_percent": 75.84789311408016,
+      "lower_endpoint": 69.67265983274886
+    }
+  ],
+  "limitations": [
+    "PubChem AIDs whose depositor is ChEMBL were excluded. What remains is dominated by BindingDB, which curates the journal literature, as ChEMBL does. Agreement can mean two curators read the same paper, not two laboratories measured the same compound.",
+    "A compound with no row in the downloaded PubChem assays is not called inactive in the primary analysis. The paired set is compounds tested in both sources, which is a selected subset of each source.",
+    "ChEMBL active means median pChEMBL at least 6 on IC50, Ki, EC50 or Kd. PubChem active means the depositor's own Activity Outcome. Those cuts are not the same concentration, and the concise table does not state the depositor's cutoff.",
+    "Independent assays with more than 80000 CIDs were not downloaded (0 AIDs). A prefix of a qHTS is not a sample, so those assays are absent rather than truncated. The cathepsin B primary screen sits under this cap; a larger campaign would not.",
+    "Full InChIKey resolution failed for 527 of 8937 primary ChEMBL compounds. SMILES that RDKit could not turn into an InChIKey: 17. Salts were not stripped, so a salt form that PubChem indexes only as the parent is counted as unresolved.",
+    "The bootstrap resamples PubChem AIDs. Two AIDs from the same screening campaign remain two clusters, so the interval can be too narrow when a campaign was deposited as several AIDs.",
+    "confidence_score 9 keeps direct single-protein assignments. A whole-organism phenotypic assay is legitimately scored 1 and is not in the primary set; the sensitivity that lifts the filter is the place that question is answered.",
+    "The four proteins were a pre-registered shortlist chosen because both databases can name them, not a draw from kinetoplastid or Latin American chemical space. Cruzipain and PfDHFR-TS are the disease-relevant members; carbonic anhydrase 2 and cathepsin B are human comparators.",
+    "No third bioactivity database with deposited inactive outcomes was available, so the triangulation is ChEMBL's own cross-document agreement rather than an independent archive.",
+    "Every InChIKey-bearing ChEMBL row for P. falciparum DHFR-TS has confidence_score 8 (1003 rows), not 9. Score 8 is a homologous assignment, here because the ChEMBL target is the K1 strain protein. The primary rule therefore contributes 0 compounds from that target. Those rows are in the sensitivity that drops the confidence filter."
+  ],
+  "confidence": 0.4,
+  "figures": [
+    {
+      "file": "figures/fig1_excess_agreement.png",
+      "caption": "Excess agreement over chance, percentage points, by target and pooled. Bars are AID-cluster bootstrap intervals. Diamonds have no interval (fewer than 2 AIDs, or a withheld bootstrap)."
+    },
+    {
+      "file": "figures/fig2_assay_type_counts.png",
+      "caption": "Paired rows whose ChEMBL and PubChem calls match or differ, by the PubChem concise assay-type field."
+    },
+    {
+      "file": "figures/fig3_disagreement_by_potency.png",
+      "caption": "Percent of paired rows whose calls differ, by the ChEMBL median pChEMBL bin. Error bars are AID-cluster bootstrap intervals where at least 2 AIDs are present."
+    }
+  ],
+  "countries": [
+    "all LATAM"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1093/nar/gkv951",
+      "title": "PubChem Substance and Compound databases",
+      "year": 2015,
+      "authors": [
+        "Sunghwan Kim",
+        "Paul A Thiessen",
+        "Evan Bolton",
+        "Jie Chen"
+      ],
+      "relevance": "Peer-reviewed work on public bioactivity resources, retrieved as context for how deposited assay outcomes are curated."
+    },
+    {
+      "doi": "10.1093/nar/gkad1004",
+      "title": "The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods",
+      "year": 2023,
+      "authors": [
+        "Barbara Zdrazil",
+        "Eloy F\u00e9lix",
+        "Fiona M. I. Hunter",
+        "Emma J. Manners"
+      ],
+      "relevance": "Peer-reviewed work on public bioactivity resources, retrieved as context for how deposited assay outcomes are curated."
+    },
+    {
+      "doi": "10.1007/s10822-015-9860-5",
+      "title": "Activity, assay and target data curation and quality in the ChEMBL database",
+      "year": 2015,
+      "authors": [
+        "George Papadatos",
+        "Anna Gaulton",
+        "Anne Hersey",
+        "John P. Overington"
+      ],
+      "relevance": "Peer-reviewed work on public bioactivity resources, retrieved as context for how deposited assay outcomes are curated."
+    },
+    {
+      "doi": "10.1093/nar/gky1075",
+      "title": "ChEMBL: towards direct deposition of bioassay data",
+      "year": 2018,
+      "authors": [
+        "David M\u00e9ndez",
+        "Anna Gaulton",
+        "A. Patr\u00edcia Bento",
+        "Jon K. Chambers"
+      ],
+      "relevance": "Peer-reviewed work on public bioactivity resources, retrieved as context for how deposited assay outcomes are curated."
+    }
+  ],
+  "capability_gaps": [
+    "No third bioactivity archive with deposited Inactive outcomes was available to triangulate the paired calls.",
+    "PubChem concise rows do not state the concentration cutoff a depositor used to call Active."
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "parameters": {
+    "hypothesis": "For compounds with a determinate activity call against the same protein in both ChEMBL and an independently deposited PubChem BioAssay, observed agreement exceeds chance agreement given the two sources' active rates.",
+    "primary_metric": "excess agreement in percentage points: observed active/inactive agreement minus chance agreement p_chembl*p_pubchem + (1-p_chembl)*(1-p_pubchem), on paired compound-by-PubChem-AID rows, pooled across the pre-registered target panel",
+    "null_model": "chance agreement computed from the two marginal active rates on the same paired rows. The null is excess agreement equal to zero. Agreement equal to zero is not the null, because both sources can be mostly active or mostly inactive.",
+    "decision_rule": "The pre-registered alternative is excess agreement greater than zero. It is supported only when the PubChem-AID cluster percentile bootstrap 95 percent interval for excess agreement lies entirely above zero (2000 resamples, seed 7). An interval containing zero does not support the hypothesis. An interval entirely below zero is systematic disagreement beyond chance. The primary estimand is reported as inconclusive when fewer than 30 paired rows or fewer than 5 PubChem AIDs are available, or when the bootstrap interval is degenerate (zero width).",
+    "seed": 7,
+    "n_boot": 2000,
+    "max_cids": 80000,
+    "min_rows": 30,
+    "min_aids": 5,
+    "active_threshold": 6.0,
+    "connectivity_block_length": 14,
+    "standard_types": [
+      "IC50",
+      "Ki",
+      "EC50",
+      "Kd"
+    ],
+    "panel": [
+      {
+        "key": "cruzipain",
+        "label": "Cruzipain (T. cruzi)",
+        "organism": "Trypanosoma cruzi",
+        "accession": "P25779",
+        "chembl_id": "CHEMBL3563"
+      },
+      {
+        "key": "cathepsin_b",
+        "label": "Cathepsin B (human)",
+        "organism": "Homo sapiens",
+        "accession": "P07858",
+        "chembl_id": "CHEMBL4072"
+      },
+      {
+        "key": "pfdhfr",
+        "label": "PfDHFR-TS (P. falciparum)",
+        "organism": "Plasmodium falciparum K1",
+        "accession": "P13922",
+        "chembl_id": "CHEMBL1939"
+      },
+      {
+        "key": "ca2",
+        "label": "Carbonic anhydrase 2 (human)",
+        "organism": "Homo sapiens",
+        "accession": "P00918",
+        "chembl_id": "CHEMBL205"
+      }
+    ]
+  },
+  "primary": {
+    "n_rows": 973,
+    "n_clusters": 114,
+    "n_agree": 738,
+    "n_chembl_active": 723,
+    "n_pubchem_active": 948,
+    "estimable": true,
+    "holds_above_zero": true,
+    "interval_withheld": null,
+    "estimate": 2.79066131913146,
+    "ci": [
+      0.5504120884928353,
+      5.893334273839957
+    ],
+    "ci_text": "[0.5504, 5.8933] 95%",
+    "n_valid": 2000,
+    "n_units": 114,
+    "lies_below_zero": false
+  },
+  "observed": {
+    "n_rows": 973,
+    "n_clusters": 114,
+    "n_agree": 738,
+    "n_chembl_active": 723,
+    "n_pubchem_active": 948,
+    "estimable": true,
+    "holds_above_zero": true,
+    "interval_withheld": null,
+    "estimate": 75.84789311408016,
+    "ci": [
+      68.58383830993036,
+      82.00495164467226
+    ],
+    "ci_text": "[68.5838, 82.0050] 95%",
+    "n_valid": 2000,
+    "n_units": 114,
+    "lies_below_zero": false
+  },
+  "chance": {
+    "n_rows": 973,
+    "n_clusters": 114,
+    "n_agree": 738,
+    "n_chembl_active": 723,
+    "n_pubchem_active": 948,
+    "estimable": true,
+    "holds_above_zero": true,
+    "interval_withheld": null,
+    "estimate": 73.0572317949487,
+    "ci": [
+      65.36169314274206,
+      79.47315247568378
+    ],
+    "ci_text": "[65.3617, 79.4732] 95%",
+    "n_valid": 2000,
+    "n_units": 114,
+    "lies_below_zero": false
+  },
+  "kappa": 0.10357737920219573,
+  "kappa_detail": {
+    "estimate": 0.10357737920219573,
+    "ci_text": "[0.0211, 0.2047] 95%",
+    "n_rows": 973,
+    "n_clusters": 114,
+    "estimable": true,
+    "interval_withheld": null
+  },
+  "rates": {
+    "p_chembl": 0.7430626927029804,
+    "p_pubchem": 0.9743062692702981,
+    "n_chembl_active": 723,
+    "n_pubchem_active": 948,
+    "n_agree": 738
+  },
+  "by_target": [
+    {
+      "key": "cruzipain",
+      "label": "Cruzipain (T. cruzi)",
+      "accession": "P25779",
+      "chembl_id": "CHEMBL3563",
+      "n_chembl_compounds": 735,
+      "n_with_pubchem_call": 17,
+      "excess": {
+        "n_rows": 17,
+        "n_clusters": 2,
+        "n_agree": 5,
+        "n_chembl_active": 4,
+        "n_pubchem_active": 16,
+        "estimable": true,
+        "holds_above_zero": false,
+        "interval_withheld": null,
+        "estimate": 2.768166089965396,
+        "ci": [
+          0.0,
+          3.125
+        ],
+        "ci_text": "[0.0000, 3.1250] 95%",
+        "n_valid": 2000,
+        "n_units": 2,
+        "lies_below_zero": false
+      },
+      "pull": {
+        "n_api_rows": 1028,
+        "truncated": false,
+        "n_assays_requested": 116,
+        "n_assays_joined": 116,
+        "n_rows_with_inchikey": 885
+      },
+      "pubchem": {
+        "n_aids_indexed": 342,
+        "n_descriptions": 342,
+        "n_description_failures": 0,
+        "descriptions_truncated": false,
+        "n_mirror": 337,
+        "n_no_source": 0,
+        "n_independent_listed": 5,
+        "n_no_summary": 0,
+        "n_summary_source_chembl": 0,
+        "n_empty_cid_count": 0,
+        "n_over_cap": 0,
+        "n_downloaded": 5,
+        "n_concise_failed": 0,
+        "n_determinate_cid_aid_rows": 46,
+        "source_counts": {
+          "ChEMBL": 337,
+          "Broad Institute": 2,
+          "BindingDB": 3
+        },
+        "cap": 80000
+      }
+    },
+    {
+      "key": "cathepsin_b",
+      "label": "Cathepsin B (human)",
+      "accession": "P07858",
+      "chembl_id": "CHEMBL4072",
+      "n_chembl_compounds": 1081,
+      "n_with_pubchem_call": 182,
+      "excess": {
+        "n_rows": 216,
+        "n_clusters": 22,
+        "n_agree": 116,
+        "n_chembl_active": 112,
+        "n_pubchem_active": 212,
+        "estimable": true,
+        "holds_above_zero": false,
+        "interval_withheld": null,
+        "estimate": 1.9204389574760117,
+        "ci": [
+          0.0,
+          6.667787441041872
+        ],
+        "ci_text": "[0.0000, 6.6678] 95%",
+        "n_valid": 2000,
+        "n_units": 22,
+        "lies_below_zero": false
+      },
+      "pull": {
+        "n_api_rows": 1551,
+        "truncated": false,
+        "n_assays_requested": 249,
+        "n_assays_joined": 249,
+        "n_rows_with_inchikey": 1497
+      },
+      "pubchem": {
+        "n_aids_indexed": 624,
+        "n_descriptions": 624,
+        "n_description_failures": 0,
+        "descriptions_truncated": false,
+        "n_mirror": 592,
+        "n_no_source": 0,
+        "n_independent_listed": 32,
+        "n_no_summary": 0,
+        "n_summary_source_chembl": 0,
+        "n_empty_cid_count": 0,
+        "n_over_cap": 0,
+        "n_downloaded": 32,
+        "n_concise_failed": 0,
+        "n_determinate_cid_aid_rows": 126107,
+        "source_counts": {
+          "PCMD": 5,
+          "ChEMBL": 592,
+          "BindingDB": 27
+        },
+        "cap": 80000
+      }
+    },
+    {
+      "key": "pfdhfr",
+      "label": "PfDHFR-TS (P. falciparum)",
+      "accession": "P13922",
+      "chembl_id": "CHEMBL1939",
+      "n_chembl_compounds": 0,
+      "n_with_pubchem_call": 0,
+      "excess": {
+        "n_rows": 0,
+        "n_clusters": 0,
+        "n_agree": 0,
+        "n_chembl_active": 0,
+        "n_pubchem_active": 0,
+        "estimable": false,
+        "holds_above_zero": false,
+        "interval_withheld": "no paired rows",
+        "estimate": null,
+        "ci": null,
+        "ci_text": null,
+        "n_valid": null,
+        "n_units": null
+      },
+      "pull": {
+        "n_api_rows": 1074,
+        "truncated": false,
+        "n_assays_requested": 54,
+        "n_assays_joined": 54,
+        "n_rows_with_inchikey": 1003
+      },
+      "pubchem": {
+        "n_aids_indexed": 118,
+        "n_descriptions": 118,
+        "n_description_failures": 0,
+        "descriptions_truncated": false,
+        "n_mirror": 116,
+        "n_no_source": 0,
+        "n_independent_listed": 2,
+        "n_no_summary": 0,
+        "n_summary_source_chembl": 0,
+        "n_empty_cid_count": 0,
+        "n_over_cap": 0,
+        "n_downloaded": 2,
+        "n_concise_failed": 0,
+        "n_determinate_cid_aid_rows": 9,
+        "source_counts": {
+          "ChEMBL": 116,
+          "BindingDB": 2
+        },
+        "cap": 80000
+      }
+    },
+    {
+      "key": "ca2",
+      "label": "Carbonic anhydrase 2 (human)",
+      "accession": "P00918",
+      "chembl_id": "CHEMBL205",
+      "n_chembl_compounds": 7121,
+      "n_with_pubchem_call": 427,
+      "excess": {
+        "n_rows": 740,
+        "n_clusters": 91,
+        "n_agree": 617,
+        "n_chembl_active": 607,
+        "n_pubchem_active": 720,
+        "estimable": true,
+        "holds_above_zero": true,
+        "interval_withheld": null,
+        "estimate": 3.0825420014609195,
+        "ci": [
+          0.32695009586589746,
+          7.402144303411163
+        ],
+        "ci_text": "[0.3270, 7.4021] 95%",
+        "n_valid": 2000,
+        "n_units": 91,
+        "lies_below_zero": false
+      },
+      "pull": {
+        "n_api_rows": 13051,
+        "truncated": false,
+        "n_assays_requested": 884,
+        "n_assays_joined": 884,
+        "n_rows_with_inchikey": 9941
+      },
+      "pubchem": {
+        "n_aids_indexed": 1317,
+        "n_descriptions": 1317,
+        "n_description_failures": 0,
+        "descriptions_truncated": false,
+        "n_mirror": 1202,
+        "n_no_source": 0,
+        "n_independent_listed": 115,
+        "n_no_summary": 0,
+        "n_summary_source_chembl": 0,
+        "n_empty_cid_count": 0,
+        "n_over_cap": 0,
+        "n_downloaded": 115,
+        "n_concise_failed": 0,
+        "n_determinate_cid_aid_rows": 13588,
+        "source_counts": {
+          "Shanghai Institute of Organic Chemistry": 4,
+          "ChEMBL": 1202,
+          "BindingDB": 111
+        },
+        "cap": 80000
+      }
+    }
+  ],
+  "assay_types": [
+    {
+      "assay_type": "Confirmatory",
+      "n_rows": 816,
+      "n_agree": 632,
+      "excess": {
+        "n_rows": 816,
+        "n_clusters": 108,
+        "n_agree": 632,
+        "n_chembl_active": 617,
+        "n_pubchem_active": 791,
+        "estimable": true,
+        "holds_above_zero": true,
+        "interval_withheld": null,
+        "estimate": 3.4076436947328093,
+        "ci": [
+          0.7570210123631592,
+          7.005358007423165
+        ],
+        "ci_text": "[0.7570, 7.0054] 95%",
+        "n_valid": 2000,
+        "n_units": 108,
+        "lies_below_zero": false
+      }
+    },
+    {
+      "assay_type": "Other",
+      "n_rows": 145,
+      "n_agree": 102,
+      "excess": {
+        "n_rows": 145,
+        "n_clusters": 4,
+        "n_agree": 102,
+        "n_chembl_active": 102,
+        "n_pubchem_active": 145,
+        "estimable": false,
+        "holds_above_zero": false,
+        "interval_withheld": "bootstrap interval has zero width",
+        "estimate": 0.0,
+        "ci": null,
+        "ci_text": null,
+        "n_valid": 2000,
+        "n_units": 4
+      }
+    },
+    {
+      "assay_type": "Screening",
+      "n_rows": 12,
+      "n_agree": 4,
+      "excess": {
+        "n_rows": 12,
+        "n_clusters": 2,
+        "n_agree": 4,
+        "n_chembl_active": 4,
+        "n_pubchem_active": 12,
+        "estimable": false,
+        "holds_above_zero": false,
+        "interval_withheld": "bootstrap interval has zero width",
+        "estimate": 0.0,
+        "ci": null,
+        "ci_text": null,
+        "n_valid": 2000,
+        "n_units": 2
+      }
+    }
+  ],
+  "potency_bins": [
+    {
+      "bin": "below 5",
+      "n_rows": 39,
+      "disagreement_percent": 66.66666666666667,
+      "disagreement": {
+        "n_rows": 39,
+        "n_clusters": 16,
+        "n_agree": 26,
+        "n_chembl_active": 0,
+        "n_pubchem_active": 26,
+        "estimable": true,
+        "holds_above_zero": true,
+        "interval_withheld": null,
+        "estimate": 66.66666666666667,
+        "ci": [
+          41.301150895140665,
+          92.59485094850947
+        ],
+        "ci_text": "[41.3012, 92.5949] 95%",
+        "n_valid": 2000,
+        "n_units": 16,
+        "lies_below_zero": false
+      },
+      "excess": {
+        "n_rows": 39,
+        "n_clusters": 16,
+        "n_agree": 13,
+        "n_chembl_active": 0,
+        "n_pubchem_active": 26,
+        "estimable": false,
+        "holds_above_zero": false,
+        "interval_withheld": "bootstrap interval has zero width",
+        "estimate": -5.551115123125783e-15,
+        "ci": null,
+        "ci_text": null,
+        "n_valid": 2000,
+        "n_units": 16
+      }
+    },
+    {
+      "bin": "5 to 6",
+      "n_rows": 211,
+      "disagreement_percent": 96.6824644549763,
+      "disagreement": {
+        "n_rows": 211,
+        "n_clusters": 50,
+        "n_agree": 204,
+        "n_chembl_active": 0,
+        "n_pubchem_active": 204,
+        "estimable": true,
+        "holds_above_zero": true,
+        "interval_withheld": null,
+        "estimate": 96.6824644549763,
+        "ci": [
+          89.47295321637426,
+          100.0
+        ],
+        "ci_text": "[89.4730, 100.0000] 95%",
+        "n_valid": 2000,
+        "n_units": 50,
+        "lies_below_zero": false
+      },
+      "excess": {
+        "n_rows": 211,
+        "n_clusters": 50,
+        "n_agree": 7,
+        "n_chembl_active": 0,
+        "n_pubchem_active": 204,
+        "estimable": false,
+        "holds_above_zero": false,
+        "interval_withheld": "bootstrap interval has zero width",
+        "estimate": -6.938893903907228e-16,
+        "ci": null,
+        "ci_text": null,
+        "n_valid": 2000,
+        "n_units": 50
+      }
+    },
+    {
+      "bin": "6 to 7",
+      "n_rows": 249,
+      "disagreement_percent": 2.0080321285140563,
+      "disagreement": {
+        "n_rows": 249,
+        "n_clusters": 62,
+        "n_agree": 5,
+        "n_chembl_active": 249,
+        "n_pubchem_active": 244,
+        "estimable": true,
+        "holds_above_zero": true,
+        "interval_withheld": null,
+        "estimate": 2.0080321285140563,
+        "ci": [
+          0.33554241206706925,
+          4.831112669471715
+        ],
+        "ci_text": "[0.3355, 4.8311] 95%",
+        "n_valid": 2000,
+        "n_units": 62,
+        "lies_below_zero": false
+      },
+      "excess": {
+        "n_rows": 249,
+        "n_clusters": 62,
+        "n_agree": 244,
+        "n_chembl_active": 249,
+        "n_pubchem_active": 244,
+        "estimable": false,
+        "holds_above_zero": false,
+        "interval_withheld": "bootstrap interval has zero width",
+        "estimate": 0.0,
+        "ci": null,
+        "ci_text": null,
+        "n_valid": 2000,
+        "n_units": 62
+      }
+    },
+    {
+      "bin": "at least 7",
+      "n_rows": 474,
+      "disagreement_percent": 0.0,
+      "disagreement": {
+        "n_rows": 474,
+        "n_clusters": 88,
+        "n_agree": 0,
+        "n_chembl_active": 474,
+        "n_pubchem_active": 474,
+        "estimable": false,
+        "holds_above_zero": false,
+        "interval_withheld": "bootstrap interval has zero width",
+        "estimate": 0.0,
+        "ci": null,
+        "ci_text": null,
+        "n_valid": 2000,
+        "n_units": 88
+      },
+      "excess": {
+        "n_rows": 474,
+        "n_clusters": 88,
+        "n_agree": 474,
+        "n_chembl_active": 474,
+        "n_pubchem_active": 474,
+        "estimable": false,
+        "holds_above_zero": false,
+        "interval_withheld": "bootstrap interval has zero width",
+        "estimate": 0.0,
+        "ci": null,
+        "ci_text": null,
+        "n_valid": 2000,
+        "n_units": 88
+      }
+    }
+  ],
+  "coverage": {
+    "n_activity_rows_api": 16704,
+    "dropped": {
+      "potential_duplicate": 3354,
+      "inchikey_failed": 17,
+      "inchikey_failed_cathepsin_b": 2,
+      "inchikey_failed_ca2": 15,
+      "data_validity_comment": 7
+    },
+    "per_target_pull": {
+      "cruzipain": {
+        "n_api_rows": 1028,
+        "truncated": false,
+        "n_assays_requested": 116,
+        "n_assays_joined": 116,
+        "n_rows_with_inchikey": 885
+      },
+      "cathepsin_b": {
+        "n_api_rows": 1551,
+        "truncated": false,
+        "n_assays_requested": 249,
+        "n_assays_joined": 249,
+        "n_rows_with_inchikey": 1497
+      },
+      "pfdhfr": {
+        "n_api_rows": 1074,
+        "truncated": false,
+        "n_assays_requested": 54,
+        "n_assays_joined": 54,
+        "n_rows_with_inchikey": 1003
+      },
+      "ca2": {
+        "n_api_rows": 13051,
+        "truncated": false,
+        "n_assays_requested": 884,
+        "n_assays_joined": 884,
+        "n_rows_with_inchikey": 9941
+      }
+    },
+    "pubchem_audit": {
+      "cruzipain": {
+        "n_aids_indexed": 342,
+        "n_descriptions": 342,
+        "n_description_failures": 0,
+        "descriptions_truncated": false,
+        "n_mirror": 337,
+        "n_no_source": 0,
+        "n_independent_listed": 5,
+        "n_no_summary": 0,
+        "n_summary_source_chembl": 0,
+        "n_empty_cid_count": 0,
+        "n_over_cap": 0,
+        "n_downloaded": 5,
+        "n_concise_failed": 0,
+        "n_determinate_cid_aid_rows": 46,
+        "source_counts": {
+          "ChEMBL": 337,
+          "Broad Institute": 2,
+          "BindingDB": 3
+        },
+        "cap": 80000
+      },
+      "cathepsin_b": {
+        "n_aids_indexed": 624,
+        "n_descriptions": 624,
+        "n_description_failures": 0,
+        "descriptions_truncated": false,
+        "n_mirror": 592,
+        "n_no_source": 0,
+        "n_independent_listed": 32,
+        "n_no_summary": 0,
+        "n_summary_source_chembl": 0,
+        "n_empty_cid_count": 0,
+        "n_over_cap": 0,
+        "n_downloaded": 32,
+        "n_concise_failed": 0,
+        "n_determinate_cid_aid_rows": 126107,
+        "source_counts": {
+          "PCMD": 5,
+          "ChEMBL": 592,
+          "BindingDB": 27
+        },
+        "cap": 80000
+      },
+      "pfdhfr": {
+        "n_aids_indexed": 118,
+        "n_descriptions": 118,
+        "n_description_failures": 0,
+        "descriptions_truncated": false,
+        "n_mirror": 116,
+        "n_no_source": 0,
+        "n_independent_listed": 2,
+        "n_no_summary": 0,
+        "n_summary_source_chembl": 0,
+        "n_empty_cid_count": 0,
+        "n_over_cap": 0,
+        "n_downloaded": 2,
+        "n_concise_failed": 0,
+        "n_determinate_cid_aid_rows": 9,
+        "source_counts": {
+          "ChEMBL": 116,
+          "BindingDB": 2
+        },
+        "cap": 80000
+      },
+      "ca2": {
+        "n_aids_indexed": 1317,
+        "n_descriptions": 1317,
+        "n_description_failures": 0,
+        "descriptions_truncated": false,
+        "n_mirror": 1202,
+        "n_no_source": 0,
+        "n_independent_listed": 115,
+        "n_no_summary": 0,
+        "n_summary_source_chembl": 0,
+        "n_empty_cid_count": 0,
+        "n_over_cap": 0,
+        "n_downloaded": 115,
+        "n_concise_failed": 0,
+        "n_determinate_cid_aid_rows": 13588,
+        "source_counts": {
+          "Shanghai Institute of Organic Chemistry": 4,
+          "ChEMBL": 1202,
+          "BindingDB": 111
+        },
+        "cap": 80000
+      }
+    },
+    "n_mirror_aids": 2247,
+    "n_independent_listed": 154,
+    "n_over_cap": 0,
+    "n_aids_in_meta": 153,
+    "primary_filter": {
+      "n_censored_relation": 0,
+      "n_confidence_dropped": 3250,
+      "n_not_binding": 0,
+      "n_unjoined_excluded": 0,
+      "n_compounds": 8937,
+      "threshold": 6.0,
+      "require_confidence": true,
+      "binding_only": false
+    },
+    "loose_filter": {
+      "n_censored_relation": 0,
+      "n_confidence_dropped": 0,
+      "n_not_binding": 0,
+      "n_unjoined_excluded": 0,
+      "n_compounds": 11110,
+      "threshold": 6.0,
+      "require_confidence": false,
+      "binding_only": false
+    },
+    "binding_filter": {
+      "n_censored_relation": 0,
+      "n_confidence_dropped": 2916,
+      "n_not_binding": 684,
+      "n_unjoined_excluded": 0,
+      "n_compounds": 8616,
+      "threshold": 6.0,
+      "require_confidence": true,
+      "binding_only": true
+    },
+    "pair_info": {
+      "n_resolved": 8410,
+      "n_unresolved": 527,
+      "n_with_pubchem_call": 626,
+      "n_multi_fragment_compounds": 262,
+      "n_paired_rows": 973
+    },
+    "n_inchikey_unresolved_full": 572,
+    "n_inchikey_unresolved_connectivity": 228,
+    "n_pubchem_requests_full": 441,
+    "n_pubchem_requests_connectivity": 1068,
+    "n_assay_cids": 74829,
+    "map_rate": 0.9410316661071948,
+    "sources": [
+      "BindingDB",
+      "Broad Institute",
+      "PCMD",
+      "Shanghai Institute of Organic Chemistry"
+    ],
+    "confidence_histogram": {
+      "cruzipain": {
+        "9": 868,
+        "8": 17
+      },
+      "cathepsin_b": {
+        "8": 303,
+        "9": 1194
+      },
+      "pfdhfr": {
+        "8": 1003
+      },
+      "ca2": {
+        "8": 1927,
+        "9": 8014
+      }
+    }
+  },
+  "cross_document": {
+    "n_rows": 1597,
+    "n_clusters": 222,
+    "n_agree": 1152,
+    "n_chembl_active": 1268,
+    "n_pubchem_active": 1335,
+    "estimable": true,
+    "holds_above_zero": true,
+    "interval_withheld": null,
+    "estimate": 72.13525360050095,
+    "ci": [
+      69.67265983274886,
+      79.64628882526462
+    ],
+    "ci_text": "[69.6727, 79.6463] 95%",
+    "n_valid": 2000,
+    "n_units": 222,
+    "lies_below_zero": false
+  },
+  "runtime_s": 106.5,
+  "model": "Cursor Agent (Auto)",
+  "capsule": {
+    "git_commit": "9ad88d6",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T11:14:17+00:00",
+    "prereg_sha256": "a89b24e138f93d9c819b046b8c7c96041876b45ffe28ccdfbd8f64bac50cbecb",
+    "analysis_sha256": "82299a7faae8aa12faaa27044e4db10a98dbe8a50b9c64cb9d70de57755f66ab",
+    "analysis_path": "briefs/pubchem-chembl-activity-concordance/analysis.py"
+  }
+}

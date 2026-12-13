@@ -1,0 +1,12 @@
+{
+  "slug": "repurposing-structural-similarity",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T05:31:14+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 3.14,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 155.2
+}

@@ -1,0 +1,225 @@
+{
+  "slug": "cruzi-falciparum-target-assignment",
+  "question": "Among ChEMBL assays with assay_organism Trypanosoma cruzi, is the proportion with confidence_score >= 8 lower than among assays with assay_organism Plasmodium falciparum?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Pre-registered hypothesis NOT supported: T. cruzi assays are more often assigned to a high-confidence molecular target than P. falciparum assays; the document-clustered bootstrap 95% CI on the cruzi-minus-falciparum difference in proportion with confidence_score >= 8 lies entirely above zero, not below",
+      "value": 0.08955478845602423,
+      "unit": "proportion difference (cruzi \u2212 falciparum)",
+      "ci": [
+        0.055916999994903696,
+        0.126907798974075
+      ],
+      "n": 15101,
+      "method": "Assay-level proportions; stats.bootstrap_ci with cluster=document_chembl_id, n_boot=2000, seed=20261017",
+      "effect_size": "T. cruzi 726/4384 = 0.1656 (Wilson 95% CI [0.1549, 0.1769]); P. falciparum 815/10717 = 0.0760 (Wilson [0.0712, 0.0812]); decision_rule_met=False"
+    },
+    {
+      "claim": "T. cruzi assay share with confidence_score >= 8",
+      "value": 0.1656021897810219,
+      "unit": "proportion of assays",
+      "ci": [
+        0.1548923297254211,
+        0.17689756571259135
+      ],
+      "n": 4384,
+      "method": "Wilson score 95% CI (assay denominator, all confidence scores retained)"
+    },
+    {
+      "claim": "P. falciparum assay share with confidence_score >= 8",
+      "value": 0.07604740132499767,
+      "unit": "proportion of assays",
+      "ci": [
+        0.07117935796214668,
+        0.08121926346102833
+      ],
+      "n": 10717,
+      "method": "Wilson score 95% CI"
+    },
+    {
+      "claim": "Europe PMC triangulation: phenotypic-or-whole-cell keyword share among MEDLINE hits is slightly lower for T. cruzi than for P. falciparum, opposite in sign to the ChEMBL high-confidence assignment gap",
+      "value": -0.011552629515343138,
+      "unit": "fraction difference (cruzi \u2212 falciparum)",
+      "ci": [
+        -0.01827496461399014,
+        -0.004802130457707554
+      ],
+      "n": 132792,
+      "method": "Europe PMC search_meta hit_count ratios with Wilson intervals per organism",
+      "effect_size": "cruzi 9373/42026 = 0.2230; falciparum 21292/90766 = 0.2346"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL REST API",
+        "query": "assay.json assay_organism=Trypanosoma cruzi",
+        "n_records": 4384,
+        "retrieved_at": "2026-10-17T18:32:09+00:00"
+      },
+      {
+        "name": "ChEMBL REST API",
+        "query": "assay.json assay_organism=Plasmodium falciparum",
+        "n_records": 10717,
+        "retrieved_at": "2026-10-17T18:32:09+00:00"
+      },
+      {
+        "name": "ChEMBL REST API",
+        "query": "assay.json assay_organism=Leishmania infantum (sensitivity)",
+        "n_records": 843,
+        "retrieved_at": "2026-10-17T18:32:09+00:00"
+      },
+      {
+        "name": "Europe PMC REST search",
+        "query": "phenotypic/whole-cell fraction vs all MED for T. cruzi and P. falciparum",
+        "n_records": 132792,
+        "retrieved_at": "2026-10-17T18:32:09+00:00"
+      }
+    ],
+    "n_records_analysed": 15101,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL bioactivity database",
+        "version": "36 (live API)",
+        "url": "https://www.ebi.ac.uk/chembl/",
+        "n_records": 15101
+      }
+    ],
+    "provenance": {
+      "assertion_rows_checked": 200,
+      "falciparum_total_count": 10717,
+      "subsample_trigger": 20000,
+      "subsample_used": false,
+      "largest_document_dropped": {
+        "document_chembl_id": "CHEMBL1255382",
+        "n_assays": 89
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Numerator threshold confidence_score >= 9",
+      "result": "Difference 0.0912, 95% CI [0.0612, 0.1237]",
+      "holds": true
+    },
+    {
+      "what": "Drop largest document_chembl_id (CHEMBL1255382, 89 assays)",
+      "result": "Difference 0.0889, 95% CI [0.0580, 0.1272]",
+      "holds": true
+    },
+    {
+      "what": "Leishmania infantum instead of Trypanosoma cruzi",
+      "result": "Difference -0.0108, 95% CI [-0.0546, 0.0409]",
+      "holds": false
+    },
+    {
+      "what": "assay_type B (binding) only",
+      "result": "Difference 0.2693, 95% CI [0.1805, 0.3502] (n=2522 assays)",
+      "holds": true
+    },
+    {
+      "what": "Europe PMC phenotypic-keyword fraction triangulation",
+      "result": "ChEMBL difference sign positive; literature fraction difference -0.0116; signs match=False",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "ChEMBL holds published assays only; absence of target assignment in the database is not proof that no target exists in the lab.",
+    "confidence_score encodes ChEMBL curation of assay-to-target linkage, not measurement quality; whole-organism phenotypic assays legitimately score 0\u20131.",
+    "Assay counts are not activity counts; a single high-throughput document can still contribute many assays, which is why intervals cluster on document_chembl_id.",
+    "Europe PMC keyword triangulation is a coarse literature proxy and under-indexes non-English regional journals.",
+    "Largest document in the pooled set is CHEMBL1255382 (89 assays); sensitivity removing it changes the point estimate but not the direction versus falciparum."
+  ],
+  "confidence": 0.84,
+  "figures": [
+    {
+      "file": "figures/fig1_proportions.png",
+      "caption": "Share of assays with confidence_score \u2265 8 for T. cruzi and P. falciparum, with Wilson 95% intervals. Title states the document-clustered bootstrap difference."
+    },
+    {
+      "file": "figures/fig2_confidence_histogram.png",
+      "caption": "Distribution of confidence_score values across all assays for each parasite."
+    },
+    {
+      "file": "figures/fig3_sensitivity_forest.png",
+      "caption": "Document-clustered 95% CIs for the case-minus-falciparum difference under pre-registered sensitivity analyses."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "GT",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PY",
+    "SV",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1093/nar/gkw1074",
+      "title": "The ChEMBL database in 2017",
+      "year": 2017,
+      "authors": [
+        "Anna Gaulton",
+        "Anne Hersey",
+        "Micha\u0142 Nowotka",
+        "A. Patr\u00edcia Bento"
+      ],
+      "relevance": "Documents ChEMBL target-assignment confidence scores (9 direct, 8 homologous, low scores for phenotypic assays)."
+    },
+    {
+      "doi": "10.1016/j.chembiol.2012.01.004",
+      "title": "Global Phenotypic Screening for Antimalarials",
+      "year": 2012,
+      "authors": [
+        "Elizabeth A. Winzeler"
+      ],
+      "relevance": "Describes whole-cell antimalarial screening that precedes target deconvolution \u2014 the assay type that stays at low confidence_score in ChEMBL."
+    },
+    {
+      "doi": "10.1080/17460441.2018.1417380",
+      "title": "Phenotypic screening approaches for Chagas disease drug discovery",
+      "year": 2018,
+      "authors": [
+        "Marcelo S. Silva",
+        "Maria de Nazar\u00e9 C. Soeiro"
+      ],
+      "relevance": "Reviews phenotypic Chagas discovery, the modality expected to dominate low-confidence assay records."
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "c3417ba",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T18:33:13+00:00",
+    "prereg_sha256": "1d75afca5ae4781510206f1adc7fac1c6583510aeb96fb6480401826823e7af0",
+    "analysis_sha256": "a3ab4a2e1aa459d300e74fb39265e48ae6d0601fbfaf34b95d8eae0930ba94f0",
+    "analysis_path": "briefs/cruzi-falciparum-target-assignment/analysis.py"
+  },
+  "runtime_s": 63.3,
+  "model": "composer-2.5"
+}

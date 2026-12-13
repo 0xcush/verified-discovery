@@ -1,0 +1,292 @@
+{
+  "slug": "pharmacogene-ancestry-divergence",
+  "question": "For a pre-registered panel of pharmacogenes, how much do gnomAD allele frequencies in the admixed American (amr) sample set diverge from non-Finnish European (nfe) on CPIC-defining SNPs matched by GRCh38 nucleotide, and what fraction show >=5 pp gaps with Newcombe uncertainty excluding zero (SNP-level, not diplotype transfer)?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Pre-registered p_actionable on full mapped panel (Wilson null test vs 0.15)",
+      "value": 0.0358,
+      "unit": "proportion",
+      "ci": "[0.0210, 0.0603] 95%",
+      "n": 363,
+      "method": "Wilson 95% CI on binomial p_actionable; gene-cluster bootstrap [0.0147, 0.0528] 95% as secondary; decision=vacuous_null_denominator",
+      "effect_size": "13 of 363 variants"
+    },
+    {
+      "claim": "Exploratory: p_actionable among SNPs with max(AF_amr, AF_nfe) >= 5%",
+      "value": 0.5417,
+      "unit": "proportion",
+      "ci": "[0.3507, 0.7211] 95%",
+      "n": 24,
+      "method": "Wilson 95% CI (exploratory denominator; not in prereg.json)",
+      "effect_size": "13 of 24 variants"
+    },
+    {
+      "claim": "Mean absolute allele-frequency difference |AF_amr - AF_nfe| across the panel",
+      "value": 0.0048,
+      "unit": "allele frequency (0-1 scale)",
+      "ci": "[0.0021, 0.0066] 95%",
+      "n": 363,
+      "method": "percentile bootstrap, 2000 resamples, resampled by cluster"
+    },
+    {
+      "claim": "Actionable variants after excluding segdup/lcr and CPIC normal-function landmarks",
+      "value": 2,
+      "unit": "variants",
+      "n": 363,
+      "method": "Subset of actionable panel SNPs with gnomAD flags filtered and landmark CPIC function",
+      "effect_size": "CYP2C19 rs12248560, NUDT15 rs116855232"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "gnomAD v4 GraphQL",
+        "query": "genes=['CYP2C19', 'CYP2D6', 'DPYD', 'TPMT', 'NUDT15', 'VKORC1', 'SLCO1B1', 'G6PD']; groups amr,nfe; dataset=gnomad_r4",
+        "n_records": 23384,
+        "retrieved_at": "2026-10-17T05:33:17+00:00"
+      },
+      {
+        "name": "CPIC allele-definition tables",
+        "query": "https://files.cpicpgx.org/data/report/current/allele_definition/<GENE>_allele_definition_table.xlsx",
+        "n_records": 432,
+        "retrieved_at": "2026-10-17T05:33:17+00:00"
+      },
+      {
+        "name": "GWAS Catalog v2",
+        "query": "reportedTrait in ['warfarin', 'clopidogrel', 'fluorouracil', 'capecitabine', 'azathioprine', 'mercaptopurine', 'thioguanine', 'simvastatin', 'irinotecan', 'codeine', 'tamoxifen', 'abacavir']",
+        "n_records": 132,
+        "retrieved_at": "2026-10-17T05:33:17+00:00"
+      },
+      {
+        "name": "Ensembl REST variation",
+        "query": "1000 Genomes phase 3 AMR AF for [('G6PD', 'rs1050828', 'G6PD A-'), ('CYP2D6', 'rs28371706', 'CYP2D6*17'), ('NUDT15', 'rs116855232', 'NUDT15*3')]",
+        "n_records": 3,
+        "retrieved_at": "2026-10-17T05:33:17+00:00"
+      }
+    ],
+    "n_records_analysed": 363,
+    "datasets": [
+      {
+        "key": "gnomad_r4",
+        "title": "gnomAD v4.1 (exomes + genomes)",
+        "url": "https://gnomad.broadinstitute.org/api",
+        "n_records": 363,
+        "doi_display": "10.1038/s41586-023-06045-0"
+      },
+      {
+        "key": "cpic",
+        "title": "CPIC allele definition tables (current release)",
+        "url": "https://files.cpicpgx.org/",
+        "n_records": 432,
+        "doi_display": null
+      },
+      {
+        "key": "gwas_catalog",
+        "title": "NHGRI-EBI GWAS Catalog API v2",
+        "url": "https://www.ebi.ac.uk/gwas/api/v2",
+        "n_records": 132,
+        "doi_display": null
+      }
+    ],
+    "provenance": {
+      "seed": 20261017,
+      "min_an_primary": 1000,
+      "af_threshold": 0.05,
+      "null_p": 0.15,
+      "decision": "vacuous_null_denominator",
+      "n_cpic_rsids": 432,
+      "n_mapped_panel_rows": 363,
+      "n_unmapped_rsid": 69,
+      "n_coord_fetch": 3,
+      "n_multiallelic_rsids": 116,
+      "n_rare_both_groups_below_5pct": 339,
+      "n_common_max_af_ge_0.01": 35,
+      "n_actionable_common": 13,
+      "wilson_p_actionable_ci": [
+        0.021,
+        0.0603
+      ],
+      "rs_per_gene": {
+        "CYP2C19": 43,
+        "CYP2D6": 146,
+        "DPYD": 83,
+        "TPMT": 38,
+        "NUDT15": 18,
+        "VKORC1": 1,
+        "SLCO1B1": 35,
+        "G6PD": 68
+      },
+      "gnomad_amr_an_share": 0.0387,
+      "gwas_la_cohort_fraction": 0.0779,
+      "gwas_la_accessions": 6,
+      "gwas_unique_cohorts": 77,
+      "n_eligible_max_af_ge_5pct": 24,
+      "n_actionable_eligible": 13,
+      "eligible_wilson_ci": [
+        0.3507,
+        0.7211
+      ],
+      "n_actionable_clinical_subset": 2,
+      "unmapped_breakdown": {
+        "snv_absent_from_gnomad_gene_window": 43,
+        "indel_or_sv": 22,
+        "other_unmapped": 4
+      },
+      "n_segdup_lcr_actionable": 7
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Coverage floor AN >= 5000 in both amr and nfe",
+      "result": "0 variants removed (min AN amr=15214, nfe=67808); p_actionable=13/363; Wilson 95% CI [0.021, 0.060]",
+      "holds": true
+    },
+    {
+      "what": "Exclude CYP2D6 (short-read copy-number limitations)",
+      "result": "p_actionable=6/241; Wilson 95% CI [0.011, 0.053]",
+      "holds": true
+    },
+    {
+      "what": "GWAS Catalog pharmacogenomics traits vs gnomAD amr allele-number share",
+      "result": "Deduplicated LA-inclusive GWAS cohorts 6/77 (7.8% of unique cohorts); gnomAD amr AN share 3.9%",
+      "holds": false
+    },
+    {
+      "what": "Exploratory: max(AF_amr, AF_nfe) >= 0.05 (variants that can reach 5 pp)",
+      "result": "p_actionable=13/24; Wilson 95% CI [0.351, 0.721]",
+      "holds": true
+    },
+    {
+      "what": "Exploratory: max(AF_amr, AF_nfe) >= 0.01",
+      "result": "p_actionable=13/35 among defining SNPs with AF >= 1%; Wilson 95% CI [0.232, 0.537]",
+      "holds": true
+    },
+    {
+      "what": "Exclude gnomAD segdup/lcr flagged sites",
+      "result": "p_actionable=6/234; Wilson 95% CI [0.012, 0.055]",
+      "holds": true
+    },
+    {
+      "what": "Landmark CPIC alleles: |Δ| at 3, 4, and 5 pp thresholds",
+      "result": "rs4244285 |Δ|=0.042 (3pp=yes, 4pp=yes, 5pp=no); rs4149056 |Δ|=0.032 (3pp=yes, 4pp=no, 5pp=no); rs12248560 |Δ|=0.087 (3pp=yes, 4pp=yes, 5pp=yes); rs116855232 |Δ|=0.054 (3pp=yes, 4pp=yes, 5pp=yes)",
+      "holds": true
+    },
+    {
+      "what": "Triangulation: gnomAD amr vs 1000 Genomes phase 3 AMR (Ensembl) on landmark alleles",
+      "result": "G6PD A- gnomAD amr AF 0.0049 vs 1KG AMR 0.0134; CYP2D6*17 gnomAD amr AF 0.0039 vs 1KG AMR 0.0086; NUDT15*3 gnomAD amr AF 0.0563 vs 1KG AMR 0.0447",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "gnomAD 'amr' is an Admixed American genetic-ancestry sample set, not a Latin American national population; frequencies do not map to any country.",
+    "CPIC star alleles are haplotypes; each defining SNP is analysed independently, so correlated variants within a gene are not collapsed into haplotype frequencies.",
+    "CYP2D6 copy-number and structural variation are poorly captured in short-read callsets; allele frequencies for CYP2D6 SNPs can misrepresent diplotype prevalence.",
+    "The 5 percentage-point divergence threshold and the 15% null ceiling are operational choices for this brief, not CPIC prescribing rules.",
+    "69 CPIC defining SNPs did not map: 22 indel/SV, 43 SNVs absent from gnomAD (incl. CYP2D6*5 deletion rs5030655), 0 repeat/complex, 4 other unmapped.",
+    "339 of 363 mapped SNPs have both amr and nfe AF below 5%, so only 24 can reach the 5 pp rule; the pre-registered Wilson test against p<=0.15 is vacuous on the full panel.",
+    "gnomAD amr skews toward lower African ancestry than many Latin American cohorts (e.g. G6PD A- rs1050828 amr AF is low); amr is not a national Latin American population.",
+    "Multiallelic rsIDs are resolved by matching the CPIC GRCh38 change (not maximum allele number).",
+    "GWAS Catalog ancestry strings are semi-structured free text; cohort deduplication uses PubMed ID plus sample description."
+  ],
+  "confidence": 0.38,
+  "figures": [
+    {
+      "file": "figures/fig1_af_scatter.png",
+      "caption": "Allele frequency in nfe versus amr for CPIC-defining nucleotides; colours are genes. Diagonal line marks equal frequency."
+    },
+    {
+      "file": "figures/fig2_gene_means.png",
+      "caption": "Mean absolute amr–nfe difference per gene among SNPs with max AF ≥ 5%; error bars are within-gene iid bootstraps when n≥2 (omitted for n=1)."
+    },
+    {
+      "file": "figures/fig3_top_forest.png",
+      "caption": "Largest gaps among variants excluding gnomAD segdup/lcr and CPIC normal-function landmarks; asterisk marks segdup if shown in fallback set. Newcombe 95% CIs; ±5 pp dotted."
+    },
+    {
+      "file": "figures/fig4_representation.png",
+      "caption": "Separate panels: GWAS PGx cohorts with Hispanic/Latin American ancestry text (Wilson 95% CI) versus gnomAD amr share of panel allele numbers (gene bootstrap). Metrics are not directly comparable."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "DO",
+    "EC",
+    "GT",
+    "HN",
+    "HT",
+    "JM",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PR",
+    "PY",
+    "SV",
+    "TT",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1038/s41586-023-06045-0",
+      "title": "A genomic mutational constraint map using variation in 76,156 human genomes",
+      "year": 2023,
+      "relevance": "gnomAD v4 release defining genetic-ancestry groups (including amr) used for all allele counts."
+    },
+    {
+      "doi": "10.1016/j.cell.2019.02.048",
+      "title": "The Missing Diversity in Human Genetic Studies",
+      "year": 2019,
+      "relevance": "Review of under-representation of non-European ancestry in human genetics discovery cohorts."
+    },
+    {
+      "doi": "10.1038/538161a",
+      "title": "Genomics is failing on diversity",
+      "year": 2016,
+      "relevance": "Commentary on European skew in genomic databases affecting variant interpretation."
+    },
+    {
+      "doi": "10.1038/clpt.2012.57",
+      "title": "The Clinical Pharmacogenomics Implementation Consortium: CPIC Guideline for SLCO1B1 and Simvastatin-Induced Myopathy",
+      "year": 2012,
+      "relevance": "CPIC SLCO1B1–simvastatin guideline; defines c.521T>C (rs4149056) as the simvastatin myopathy allele."
+    },
+    {
+      "doi": "10.3389/fphar.2026.1721828",
+      "title": "Addressing genetic diversity and health inequities: RELIVAF’s proposal for Latin American pharmacogenomic guidelines",
+      "year": 2026,
+      "relevance": "Latin American proposal for local pharmacogenomic guidelines (RELIVAF consortium)."
+    }
+  ],
+  "capability_gaps": [
+    "PharmGKB clinical-annotation API was unreachable from this environment; variant panel relies on CPIC allele-definition tables instead of live PharmGKB pulls",
+    "no local star-allele haplotype caller, so diplotype-level dosing prevalence is not estimated"
+  ],
+  "preregistered": true,
+  "exploratory": true,
+  "capsule": {
+    "git_commit": "f71650a",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T05:33:17+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "6bda99b49a46137f9a34e56e3fff011a77ff0569bd3045cc07178c1741690681"
+  },
+  "runtime_s": 6.8,
+  "model": "claude-opus-5-5"
+}

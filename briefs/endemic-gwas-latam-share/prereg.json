@@ -1,0 +1,17 @@
+{
+  "slug": "endemic-gwas-latam-share",
+  "written_at": "2026-10-17T18:32:00Z",
+  "worker_model": "composer-2.5",
+  "hypothesis": "Among GWAS Catalog studies published 2010–2025, the discovery-participant share labelled exactly 'Hispanic or Latin American' in endemic-infection traits (tuberculosis, dengue, Chagas disease, leishmaniasis, leprosy) is higher than in type 2 diabetes studies matched to the same publication-year multiset.",
+  "primary_metric": "Difference in pooled discovery-participant share (Hispanic or Latin American participants / all participants with numeric single-label discovery ancestry counts) between the combined endemic panel and year-matched type 2 diabetes studies, with a 95% bootstrap interval resampling studies (5000 draws, seed 20261017).",
+  "null_model": "Year-matched type 2 diabetes GWAS from the same Catalog release absorb catalog-wide secular trends in ancestry reporting; the endemic minus diabetes difference is zero if disease area does not shift Hispanic/Latin American discovery sampling beyond what diabetes studies of the same vintage report.",
+  "decision_rule": "Primary hypothesis supported if the 95% study-bootstrap CI on (endemic share − matched diabetes share) excludes 0. If fewer than 20 distinct endemic PubMed IDs remain after filters, status is inconclusive but all counts are still reported.",
+  "planned_sensitivity": [
+    "Expanded ancestry labels: add catalog strings naming a lib/bio/regions.COUNTRIES country, plus Brazilian, Mexican, admixed American and Native American; African American remains non-Latin-American.",
+    "Large studies only: discovery numeric participant sum > 1000 per PMID row.",
+    "Exclude tuberculosis from the endemic panel and repeat primary contrast with re-matched diabetes.",
+    "Triangulation: Europe PMC EXT_ID:{pmid} → DOI, latam.openalex.work_by_doi; fraction of studies with ≥1 authorship institution country_code in bio.regions.ISO2; bootstrap the authorship-share difference with the same study resampling.",
+    "gnomAD v4 missense_table on gene CYP2C9 (exome rows only): report amr allele-number share (amr AN / sum of AN over ancestry groups on each exome row, then median across rows) as a separate estimand — amr is admixed American, not a national Latin American census."
+  ],
+  "data_plan": "GWAS Catalog REST v2 via lib/bio/genomics.GWASCatalog.studies(reportedTrait=..., size=1000), cached. One query each for tuberculosis, dengue, Chagas disease, leishmaniasis, leprosy, and type 2 diabetes. Filter publicationDate year 2010–2025; one row per pubmedId (keep accession with largest discovery participant denominator, tie-break accessionId). Parse discoverySampleAncestry only with ^(\\d+|NA)\\s+(.+)$; NA excluded from sums. Primary Latin-American attribution: single parsed label equals 'Hispanic or Latin American' (case-insensitive, collapsed whitespace). Multi-label entries contribute to the denominator total only when all labels are single-token entries — same rule as gwas-ancestry-representation: exactly one label per entry for numerator/denominator split. Year matching: multiset of endemic publication years → sample without replacement from diabetes studies in each year (seed 20261017); record per-year shortfall when diabetes pool is smaller than endemic count. Bootstrap: resample endemic PMIDs with replacement, re-match diabetes each draw, recompute shares and difference."
+}

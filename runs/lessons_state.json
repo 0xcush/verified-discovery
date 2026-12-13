@@ -1,0 +1,221 @@
+{
+  "generated_at": "2026-10-16T22:12:52+00:00",
+  "min_briefs": 2,
+  "evidence": [
+    {
+      "kind": "review",
+      "name": "uncertainty",
+      "n_briefs": 11,
+      "briefs": [
+        "ai-biotech-convergence",
+        "andean-hummingbird-elevation",
+        "chagas-trial-drought",
+        "citizen-science-share",
+        "esm-embeddings-vs-identity",
+        "giant-african-snail-spread",
+        "latam-trial-share",
+        "lionfish-caribbean-invasion",
+        "scaffold-novelty-over-time",
+        "structure-coverage-shift",
+        "tcruzi-dark-tractable"
+      ],
+      "mean_score": 6.84,
+      "severity": "critical",
+      "examples": [
+        "[esm-embeddings-vs-identity] The key finding '5 of 7 evidence-bearing sensitivities hold' uses sign-only agreement even when CIs are broad and often cross zero (e.g., primary CI -0.1465 to 0.0042; EC CI -0.0859 to 0.2239). This can overstate robustness and in",
+        "[scaffold-novelty-over-time] The pre-registered estimand (full-window slope of D(t)) is a poor summary of the actual time structure: within-window gap slopes are -0.2550 pp/yr (2005-2016, CI [-2.2176, 0.9360]) and -0.9884 pp/yr (2017-2025, CI [-5.3378, 4.6202",
+        "[scaffold-novelty-over-time] Interval exclusion for the primary slope depends on the dated-document series including patents: PUBLICATION-only gap slope is +0.7827 pp/yr with 95% CI [-0.1816, 1.5826] (includes zero). The motivating Latin America framing is ab",
+        "[scaffold-novelty-over-time] key_findings[0] and the revision notes call the post-hoc late-minus-early gap the lead result: +18.4061 percentage points, 95% CI [10.1117, 27.2544], from an early mean of +1.4188 (2005-2016, n=12) to a late mean of +19.8249 (2017"
+      ]
+    },
+    {
+      "kind": "review",
+      "name": "denominator/bias",
+      "n_briefs": 7,
+      "briefs": [
+        "ai-biotech-convergence",
+        "esm-embeddings-vs-identity",
+        "giant-african-snail-spread",
+        "latam-trial-share",
+        "lionfish-caribbean-invasion",
+        "structure-coverage-shift",
+        "tcruzi-dark-tractable"
+      ],
+      "mean_score": 7.75,
+      "severity": "major",
+      "examples": [
+        "[esm-embeddings-vs-identity] The triangulation is still not independent of sequence similarity in the way the pre-registration intended. The brief's own limitations say it clearly: 'EC and GO annotations in UniProt are themselves frequently transferred betwee",
+        "[structure-coverage-shift] The denominator is every reviewed UniProt entry under taxonomy_id 5693/5671/6183, which is not one reference proteome, and the unreviewed draw inherits child taxa. Of 115 T. cruzi entries, 58 are taxid 353153 (CL Brener; newly cov",
+        "[giant-african-snail-spread] Effort/dataset dependence is substantial: 96.66% of scoped records are iNaturalist, and excluding iNaturalist leaves only 140 georeferenced points in BR/CO/EC with 7 countries dropping out of the front geometry.",
+        "[lionfish-caribbean-invasion] The pre-registered null model used for the primary rate claim is structurally degenerate: `result.json.sensitivity` reports null slope SD = 0.0000 on both full and disjoint effort surfaces, while `decision_rules.front_advance_beyo"
+      ]
+    },
+    {
+      "kind": "review",
+      "name": "identifiers",
+      "n_briefs": 4,
+      "briefs": [
+        "esm-embeddings-vs-identity",
+        "plddt-predicts-ligandability",
+        "structure-coverage-shift",
+        "tcruzi-dark-tractable"
+      ],
+      "mean_score": 8.5,
+      "severity": "major",
+      "examples": [
+        "[plddt-predicts-ligandability] One key finding text is endpoint-inconsistent: it claims a \"Group mean ... for proteins carrying a ChEMBL target cross-reference\" with value 93.73 (n=9), but the analysis label for n=9 is the ChEMBL assay-filtered label, while the",
+        "[esm-embeddings-vs-identity] The pre-registered independent triangulation source (ChEMBL protein classifications) was not realised; replacement checks rely on labels derived from the same UniProt records, and one replacement (Pfam) is non-independent by the b",
+        "[structure-coverage-shift] Family labels are systematically wrong wherever a SIMILARITY comment leads with a superfamily. analysis.py line 82 uses re.search(r\"belongs to the (.+?) family\"), and the non-greedy match stops at the \"family\" inside \"superfamily\"",
+        "[tcruzi-dark-tractable] Among the 88 \u2018chemically dark\u2019 proteins, all 88 have zero mapped ChEMBL targets (`shortlist_full.json`: 0/88 with `chembl_targets`). The headline proportion is therefore driven almost entirely by missing protein-level ChEMBL annot"
+      ]
+    },
+    {
+      "kind": "review",
+      "name": "provenance/citation",
+      "n_briefs": 4,
+      "briefs": [
+        "ai-biotech-convergence",
+        "andean-hummingbird-elevation",
+        "citizen-science-share",
+        "latam-trial-share"
+      ],
+      "mean_score": 5.07,
+      "severity": "critical",
+      "examples": [
+        "[citizen-science-share] Reproducibility is currently broken. Running `.venv/bin/python briefs/citizen-science-share/analysis.py --out briefs/citizen-science-share/_review` fails with `KeyError: 'doi_display'` in `render_brief`, so the brief cannot be reg",
+        "[citizen-science-share] Validator-blocking evidence/provenance fields are missing: `related_work` has 0 entries (needs >=3 DOI-verified peer-reviewed works) and `data.datasets` has 0 entries (needs top contributing GBIF datasets with citation metadata).",
+        "[citizen-science-share] result.json has no related_work (0 entries; AGENTS.md and docs/METHODS.md require >=3 DOI-verified peer-reviewed works for a status=completed brief) and no data.datasets (the CONTRACT key the validator checks); a `top_datasets` li",
+        "[andean-hummingbird-elevation] The 'in practice overwhelmingly Colombia' framing is correct but still lets a four-country title and `countries: [CO, EC, PE, BO]` field stand. The matched/relaxed-threshold Ecuador estimate (+305.8 m [104.1, 410.5]) rests on a si"
+      ]
+    },
+    {
+      "kind": "review",
+      "name": "preregistration",
+      "n_briefs": 3,
+      "briefs": [
+        "chagas-trial-drought",
+        "citizen-science-share",
+        "giant-african-snail-spread"
+      ],
+      "mean_score": 6.1,
+      "severity": "critical",
+      "examples": [
+        "[citizen-science-share] Sensitivity reporting is incomplete and non-auditable: all `sensitivity[*].holds` are null, and only 5 sensitivities are reported versus 7 planned in preregistration.",
+        "[citizen-science-share] The sensitivity labelled 'Event years 2019-2025 instead of 2015-2025' (sensitivity[0]) does not match any single planned_sensitivity item. prereg.json's planned_sensitivity[1] specifies 'Alternative window 2019-2024' (not 2019-202",
+        "[giant-african-snail-spread] validator errors: prereg.json missing: pre-register before analysing",
+        "[giant-african-snail-spread] validator errors: prereg.json missing: pre-register before analysing"
+      ]
+    },
+    {
+      "kind": "review",
+      "name": "sensitivity",
+      "n_briefs": 3,
+      "briefs": [
+        "ai-biotech-convergence",
+        "andean-hummingbird-elevation",
+        "citizen-science-share"
+      ],
+      "mean_score": 4.88,
+      "severity": "critical",
+      "examples": [
+        "[citizen-science-share] validator errors: related_work must list >=3 peer-reviewed works with DOIs (verified against OpenAlex); capsule missing: set result['capsule'] = capsule(prereg_path=...); data.datasets must cite the top contributing GBIF datasets ",
+        "[citizen-science-share] validator errors: related_work must list >=3 peer-reviewed works with DOIs (verified against OpenAlex); capsule missing: set result['capsule'] = capsule(prereg_path=...); data.datasets must cite the top contributing GBIF datasets ",
+        "[andean-hummingbird-elevation] The post hoc montane-pool, band-matched excess shift (+96.1 m [13.4, 158.0], n=25) is called 'the best available estimate' in one key finding, but the brief's own evidence-class control on the identical species/band flips it to -5",
+        "[ai-biotech-convergence] Triangulation is misreported: the sensitivity text says OpenAlex is in \"the same direction as Europe PMC\" while the reported values are 6.18% (2015) to 4.47% (2025), opposite Europe PMC's 0.83% to 11.95%, and the same object alrea"
+      ]
+    },
+    {
+      "kind": "review",
+      "name": "prose/data mismatch",
+      "n_briefs": 3,
+      "briefs": [
+        "ai-biotech-convergence",
+        "citizen-science-share",
+        "latam-trial-share"
+      ],
+      "mean_score": 6.0,
+      "severity": "critical",
+      "examples": [
+        "[citizen-science-share] The brief is not reproducible from the files currently in the repo. Running `.venv/bin/python briefs/citizen-science-share/analysis.py --out /tmp/review2_check` crashes: `KeyError: 'doi_display'` inside render_brief() at analysis.",
+        "[latam-trial-share] brief.md line 3 states confidence **0.82**; result.json and the analysis script set **0.68** (`confidence = 0.68 if site_below else 0.58`). This is a prose\u2013artifact mismatch on a field the brief presents as a headline metadata num",
+        "[latam-trial-share] brief.md Results claims industry Phase 3 inclusion 25.67% is \"about three times its population share\" (line 46). Arithmetic gives 25.667/8.152 = 3.15 only if each trial lists one country; among the 2,664 included industry Phase 3 ",
+        "[latam-trial-share] brief.md line 3 states confidence 0.82; result.json and analysis.py set 0.68 when the site-share interval lies below the population benchmark (0.58 otherwise). Limitation 1 says the 3.99% \"is therefore a lower bound on regional tr"
+      ]
+    },
+    {
+      "kind": "verifier",
+      "name": "number_provenance",
+      "n_briefs": 2,
+      "briefs": [
+        "latam-trial-share",
+        "sampling-gaps-latam"
+      ],
+      "mean_score": 7.0,
+      "severity": "critical",
+      "examples": [
+        "[sampling-gaps-latam] brief.md missing",
+        "[latam-trial-share] 2 computed value(s) in the prose are absent from result.json: 4.89%; 5.10"
+      ]
+    },
+    {
+      "kind": "verifier",
+      "name": "prereg_fidelity",
+      "n_briefs": 2,
+      "briefs": [
+        "citizen-science-share",
+        "sampling-gaps-latam"
+      ],
+      "mean_score": 3.0,
+      "severity": "major",
+      "examples": [
+        "[sampling-gaps-latam] no prereg.json and the brief is not declared exploratory",
+        "[citizen-science-share] prereg.json hash feeda4ece1e0 does not match the hash stamped in the capsule (None); the plan may have been edited after the run"
+      ]
+    },
+    {
+      "kind": "verifier",
+      "name": "citations",
+      "n_briefs": 2,
+      "briefs": [
+        "citizen-science-share",
+        "sampling-gaps-latam"
+      ],
+      "mean_score": 3.0,
+      "severity": "major",
+      "examples": [
+        "[sampling-gaps-latam] no related work listed; a completed brief needs >=3 verified DOIs",
+        "[citizen-science-share] no related work listed; a completed brief needs >=3 verified DOIs"
+      ]
+    },
+    {
+      "kind": "verifier",
+      "name": "sensitivity_present",
+      "n_briefs": 2,
+      "briefs": [
+        "citizen-science-share",
+        "sampling-gaps-latam"
+      ],
+      "mean_score": 3.0,
+      "severity": "minor",
+      "examples": [
+        "[sampling-gaps-latam] 6 sensitivity entries lack a holds flag",
+        "[citizen-science-share] 5 sensitivity entries lack a holds flag"
+      ]
+    },
+    {
+      "kind": "review",
+      "name": "other",
+      "n_briefs": 2,
+      "briefs": [
+        "andean-hummingbird-elevation",
+        "giant-african-snail-spread"
+      ],
+      "mean_score": 7.75,
+      "severity": "major",
+      "examples": [
+        "[giant-african-snail-spread] The OLS-on-cumulative-maximum statistic is highly path-dependent: one isolated 1969 Colombia record shifts the slope from 269.5 to 120.0 km/yr (scenario width 149.5), indicating weak stability for a single-rate interpretation.",
+        "[andean-hummingbird-elevation] The stated geographic scope is four Andean countries, but pre-registered country stratification is estimable only for CO; revised matching yields CO +3.2 m [-92.0, 77.9] and EC +305.8 m [104.1, 410.5] from just 1 species (21 recor"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "ntd-interaction-evidence-gap",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered primary contrast is implemented correctly and reproducibly: Δ = −5.52 percentage points (95% CI −15.52 to 4.15; n = 125), so the hypothesis of a positive human excess in curated STRING partner support is not met and status inconclusive is appropriate. The literature-effort sensitivity cannot support or refute a co-mention story—only 2 of 7 joint bins pass the ≥2-proteins-per-species rule, yet sensitivity still reports delta_curated_matched = −0.2943 as the unweighted mean over all seven bins—and the negative protein-mean Δ is fragile to a few high-curated conserved proteins while medians and edge-pooled fractions point the other way.",
+  "strengths": [
+    "Primary estimand, bootstrap (N_BOOT = 2000, seed 20261017, resample within species), and decision_rule_met = false align with prereg.json; independent re-run to _review reproduced key_findings exactly (runtime_s = 4.7).",
+    "STRING and UniProt pitfalls are handled transparently: required_score = 0 (minimum combined 0.15), 68/193 mapping losses, strain resolution (T. cruzi → 353153, T. brucei → 185431), 89 proteins truncated at 200 partners, and uniprot_taxon_tabulation documents sampled-vs-mapped taxa.",
+    "Calibration on the headline is cautious: confidence 0.45, explicit rejection of the TP53–cruzipain anecdote, threshold-0.5 row correctly interpreted (negative interval, holds = false), and brief.md states the matched analysis is not an effort-controlled effect estimate.",
+    "Robustness summaries beyond the mean (per-species medians, edge-pooled curated fractions on 20,611 edges, tscore-dominance among non-curated partners) help readers see mean skew."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The pre-registered literature-effort control is not estimable (estimable = false, usable_bins = 2/7), but result.json sensitivity still prints delta_curated_matched = −0.2943. That value equals estimate_all_bins: the unweighted mean of bin-level deltas across all seven bins that have any human and NTD presence, including five bins that fail the authors' own min_per_species = 2 gate (e.g. bin 0_3: one human vs T. cruzi and L. infantum proteins with curated fractions near 1.0). Europe PMC mention quintiles collapse at zero for 59/125 proteins, so 27 human proteins with 6–40 hits occupy mention strata with no parasite proteins. The brief correctly warns in prose, but the sensitivity row keeps a numeric matched delta that reads like an effort-adjusted effect.",
+      "fix": "When estimable is false, omit delta_curated_matched from the sensitivity result string and key_findings; export only per_bin counts/means already in matched_delta.per_bin. Pre-specify coarser mention strata or a minimum common-support rule before any point estimate."
+    },
+    {
+      "severity": "major",
+      "text": "The primary mean Δ = −5.52 pp is driven by a right tail of proteins with curated partner fractions ≥ 0.8 (conserved ribosomal neighbourhoods, duplicated L. infantum paralogs with ~199/200 shared partners, high escore with zero Europe PMC hits). Species medians are 16.0% (human) vs 23.0%, 10.8%, 11.0% (NTD), and the median contrast is +1.06 pp; edge-pooled curated fractions are higher in all three kinetoplastids (32.61–36.71%) than human (23.33%). Protein-level bootstrap treats those tails as independent replicates. Figure curated_fraction_distribution.png shows the skew but Results still lead with the mean contrast.",
+      "fix": "Add a pre-registered sensitivity that clusters bootstrap units (shared partner sets / orthology groups) or trims the ≥0.8 curated-fraction tail with an interval; report a bootstrap interval for the median contrast or lead with medians and edge-pooled estimates in the primary narrative."
+    },
+    {
+      "severity": "minor",
+      "text": "Question and task.md ask about 'matched protein panels' and a human–NTD curated gap, but panels are independent Swiss-Prot subsamples (human 47/50 mapped vs L. infantum nearly the whole reviewed proteome at 32 mapped). The framing overstates matching; only the failed joint-bin analysis attempted effort alignment.",
+      "fix": "Rephrase the question to 'seeded Swiss-Prot panels' and separate the effort-matching estimand from the primary panel contrast."
+    },
+    {
+      "severity": "minor",
+      "text": "brief.md Related work cites STRING channel methods DOI 10.1093/nar/gky1131, which is not in result.json related_work (only five DOIs there, all verified). Prereg planned length × Europe PMC deciles; analysis uses quintiles (joint_deciles, n_quantile_bins = 5). An extra sensitivity 'New World NTD only' is not in planned_sensitivity. Panel cap n = 30 for T. brucei is a no-op when only 21 proteins map.",
+      "fix": "Add the STRING methods paper to related_work or drop the inline citation; either amend prereg for quintiles or implement deciles; register exploratory contrasts or move New World to limitations; note effective n for the panel-cap sensitivity per species."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Primary Δ = −5.52 percentage points, 95% CI −15.52 to 4.15, n = 125, decision_rule_met false.",
+      "verified": true,
+      "note": "Matches key_findings; _review replication identical."
+    },
+    {
+      "claim": "Human mean curated partner fraction 22.53% (n = 47); NTD species means 27.86%, 28.21%, 28.07% with stated CIs.",
+      "verified": true,
+      "note": "Unweighted NTD mean 28.05% in effect_size is consistent with the three species means."
+    },
+    {
+      "claim": "Edge-pooled curated fractions 23.33%, 32.61%, 36.71%, 31.45% on 20,611 partner edges.",
+      "verified": true,
+      "note": "Recomputed from per_species edge_pooled_curated_fraction in result.json."
+    },
+    {
+      "claim": "Median contrast human 16.0% minus mean of species medians 14.94% = +1.06 percentage points.",
+      "verified": true,
+      "note": "Arithmetic matches data.median_contrast; no uncertainty interval reported."
+    },
+    {
+      "claim": "Among non-curated partners, tscore is largest channel for 75.62% (human) and 27.03% (T. brucei) of edges.",
+      "verified": true,
+      "note": "Values in run_meta.tscore_dominant_non_curated_pct_rounded."
+    },
+    {
+      "claim": "Length × Europe PMC quintile matching yields delta_curated_matched = −0.2943 with estimable = false and 2/7 usable bins.",
+      "verified": true,
+      "note": "Point estimate is mean over all contrast bins, not the two usable bins alone; CI omitted per ci_note."
+    },
+    {
+      "claim": "Triangulation Spearman rho positive in all four species while primary gap is established.",
+      "verified": false,
+      "note": "L. infantum rho = −0.078; primary CI includes 0 (holds = false)."
+    },
+    {
+      "claim": "Panels are 'matched' across species for the primary estimand.",
+      "verified": false,
+      "note": "Independent seeded draws; joint effort matching lacks common support for high-mention human proteins."
+    }
+  ],
+  "prereg_deviations": [
+    "Joint effort bins use quintiles (joint_deciles, n_quantile_bins = 5) rather than pre-registered length and Europe PMC deciles.",
+    "matched_delta adds gates not in prereg: min_per_species = 2 per bin and estimable only when ≥3 usable bins; when estimable is false the published estimate is estimate_all_bins over all contrast bins.",
+    "Added sensitivity 'New World NTD only: human minus mean(T. cruzi, L. infantum)' not listed in planned_sensitivity.",
+    "interaction_partners uses required_score = 0 explicitly; prereg said 'required_score omitted'—functionally correct to avoid STRING default floor but wording differs.",
+    "Panel cap n = 30 for human and T. brucei does not reduce T. brucei because mapped n = 21 ≤ 30."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.45,
+    "reviewer_confidence": 0.72,
+    "note": "0.45 fits an inconclusive primary interval. It would be too high for any directional claim that parasites lack curated PPI evidence: means, medians, and edge-pooled fractions disagree, and the effort match has almost no overlapping mention support."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T074303-review2-ntd-interaction-evidence-gap.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

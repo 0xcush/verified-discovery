@@ -1,0 +1,102 @@
+{
+  "slug": "structure-coverage-shift",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 2,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 8,
+  "verdict": "accept",
+  "summary": "The pre-registered newly covered fraction is a real census of the Swiss-Prot query: 189/266 = 71.1% (Wilson 65.3–76.2), and a recount from cached PDB release dates plus AlphaFold's own pLDDT bands matches it, including the pLDDT ≥ 90 sensitivity (144/266 = 54.1%). The family scan and the proteome-wide reading do not. The similarity regex treats the letters \"family\" inside \"superfamily\" as the family boundary, so one of the three Benjamini–Hochberg groups is not a family, and the claim that the unreviewed sample shows a larger gain contradicts the brief's own 63.3% versus 71.1%.",
+  "strengths": [
+    "The reviewed pull is a full UniProt stream census, not a first page: 115, 46 and 105 entries, matching the pre-registered expected counts, with mapping failures counted (5 accessions with no AlphaFold model, 0 undated PDB ids, 34 proteins with no SIMILARITY comment).",
+    "The primary definition, Wilson intervals, 10000-resample bootstrap (seed 20261016) and Benjamini–Hochberg scan follow the pre-registration, and H2 and H3 are reported as not supported rather than spun into uniformity or a significant attention effect.",
+    "All five planned sensitivities were run. Re-executing analysis.py into _review reproduced every key finding (runtime 140.6 s versus 148.3 s). AlphaFold metadata bands reproduce the headline exactly, so the mmCIF pLDDT parse is not an independent source of error.",
+    "The brief does not turn pLDDT ≥ 70 into a ligandability or pocket claim, and it states that a null family result is low power."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Family labels are systematically wrong wherever a SIMILARITY comment leads with a superfamily. analysis.py line 82 uses re.search(r\"belongs to the (.+?) family\"), and the non-greedy match stops at the \"family\" inside \"superfamily\". Q4D9P2's comment is \"Belongs to the class I-like SAM-binding methyltransferase superfamily. DOT1 family\" and is stored as \"class i-like sam-binding methyltransferase superfamily family\". That artifact is one of the three groups in the Benjamini–Hochberg scan (n=5, 5/5 newly covered, p_BH=0.326) and is the second bar in figures/gain_by_family.png; \"radical sam superfamily family\" (n=4) is on the same figure. Twenty-nine of 232 annotated proteins change label under a parse that requires the word family not preceded by \"super\". The corrected n≥5 set is 2 families (elo n=6, eukaryotic ribosomal protein P1/P2 n=5), not the reported 3. H2 stays unsupported — the spurious group was not the one driving a rejection — but \"only 3 of which hold 5 or more proteins\" and the family figure are not UniProt families.",
+      "fix": "Parse the sentence that ends in \"family\" and does not end in \"superfamily\" (DOT1, not the class I-like SAM superfamily). Recompute the n≥5 Benjamini–Hochberg table and redraw gain_by_family.png from those labels. Report that the corrected scan still has no rejection."
+    },
+    {
+      "severity": "major",
+      "text": "The sensitivity is described in the wrong direction. brief.md says the unreviewed sample confirms \"that the measured gain is a lower bound for these proteomes as a whole\", and result.json limitations say the sample \"shows how much larger the gain is outside\" the reviewed set. The numbers in the same files are 63.3% (190/300, Wilson 57.7–68.6) unreviewed versus 71.1% (189/266, 65.3–76.2) reviewed. Pre-AlphaFold experimental coverage is higher in the reviewed set (42/266 = 15.8% versus 1/300 = 0.33%), so that half of the sentence is right; the newly covered fraction, which is the pre-registered gain, is smaller outside Swiss-Prot, not larger. holds:true only means the H1 threshold (lower bound > 0.20) did not flip.",
+      "fix": "Replace the lower-bound sentence with the comparison that was actually estimated: the unreviewed newly covered fraction is 63.3%, below 71.1%, while experimental coverage falls from 15.8% to 0.33%. Keep holds tied to the pre-registered H1 rule."
+    },
+    {
+      "severity": "major",
+      "text": "The denominator is every reviewed UniProt entry under taxonomy_id 5693/5671/6183, which is not one reference proteome, and the unreviewed draw inherits child taxa. Of 115 T. cruzi entries, 58 are taxid 353153 (CL Brener; newly covered 51/58 = 87.9%, pre-AlphaFold experimental 7/58) and 57 are taxid 5693 (species node, not the reference proteome; newly covered 31/57 = 54.4%, experimental 13/57). AlphaFold's isUniProtReferenceProteome flag is false for those 57 species-node records, including cruzipain (P25779) and trypanothione reductase (P28593). The pooled T. cruzi figure of 71.3% (82/115) averages those two strata. In the unreviewed sensitivity, 29 of the 100 taxonomy_id:5693 draws are taxid 85056, Trypanosoma cruzi marinkellei, not the human-disease reference strain. Dropping them moves the unreviewed newly covered fraction only from 0.633 to 0.627 (n=271), so it does not create the missing lower bound, but it is an undisclosed taxonomic mixture.",
+      "fix": "Stratify the reviewed census by organism.taxonId and by reference-proteome membership, and state the CL Brener versus species-node newly covered fractions next to the pooled 71.3%. Draw the unreviewed sample from the reference-proteome taxid, or report the child-taxon composition (29/100 marinkellei) in the sensitivity result."
+    },
+    {
+      "severity": "minor",
+      "text": "data.datasets labels the pull \"UniProtKB release 2025_04\". That string is a literal in analysis.py. The cache was retrieved 2026-10-16 from rest.uniprot.org, and the live response header on that API is X-UniProt-Release 2026_03 (release date 02 September 2026). The records used are the cached 2026-10-16 responses, not release 2025_04.",
+      "fix": "Read X-UniProt-Release from the response actually cached and write that version into data.datasets."
+    },
+    {
+      "severity": "minor",
+      "text": "The RCSB triangulation swaps the presence bit and keeps UniProt cross-reference dates, and empty searches are not stored. pdb_search has 44 cached responses, all non-empty, matching the 44 proteins with a UniProt PDB cross-reference; HTTP 204 empties are returned by lib/bio/http.py without being written, so the 222 negatives cannot be audited from disk. Among the 44, identifier sets differ for 2 proteins and one search is truncated (rows=50 versus total_count 58). The pre-AlphaFold flag does not flip for any of those 44, and the _review re-run still reports 0 disagreements, so the published 71.1% is not an artifact of this. The generic related_work relevance string also attaches 10.64898/2026.03.27.714458 (AlphaFold quaternary models) to \"structure-based target selection for parasitic disease\", which that paper does not measure.",
+      "fix": "Cache empty RCSB responses, compare earliest release dates on the RCSB identifier list rather than only the boolean, and set each paper's relevance from what that paper reports. The quaternary-structure preprint should not be cited as parasite-target evidence."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Newly covered fraction is 71.1% (95% CI 65.3–76.2, n=266), i.e. 189/266 reviewed proteins.",
+      "verified": true,
+      "note": "Recount using RCSB initial_release_date on UniProt PDB cross-references and AlphaFold metadata fractionPlddtVeryHigh + fractionPlddtConfident ≥ 0.50 gives 189/266, pre-AlphaFold experimental 42/266, experimental today 44/266, confident models 230/266, any model 261/266. The pLDDT ≥ 90 sensitivity matches 144/266 = 54.135%."
+    },
+    {
+      "claim": "Per-species newly covered fractions are 71.3% (T. cruzi, n=115), 89.1% (L. infantum, n=46) and 62.9% (S. mansoni, n=105).",
+      "verified": true,
+      "note": "Recount: 82/115, 41/46 and 66/105. Pre-AlphaFold baselines 20/115, 2/46 and 20/105 match 17.4%, 4.3% and 19.0%."
+    },
+    {
+      "claim": "No-mention versus mention newly covered fractions are 75.2% (n=145) and 66.1% (n=121), difference 9.06 percentage points, bootstrap CI −1.86 to 20.08.",
+      "verified": true,
+      "note": "109/145 − 80/121 = 0.09057. Pre-AlphaFold baselines 12/145 = 8.3% and 30/121 = 24.8% also match. The interval includes 0, so leaving H3 unsupported is correct. Europe PMC hit counts for this set top out at 13 (cruzipain, P25779), so the mention flag is a thin proxy, which the limitations already state."
+    },
+    {
+      "claim": "Only 3 annotated families have n≥5, and none differs after Benjamini–Hochberg (smallest adjusted p = 0.279).",
+      "verified": false,
+      "note": "Those p-values are the Fisher/BH output for the labels the regex produced, but the n=5 \"class i-like sam-binding methyltransferase superfamily\" group is a parse error. A superfamily-aware parse leaves 2 families with n≥5, not 3. Neither remaining family is a significant rejection, so the H2 decision (not supported) still stands."
+    },
+    {
+      "claim": "The unreviewed newly covered fraction of 63.3% shows that the reviewed gain is a lower bound for these proteomes.",
+      "verified": false,
+      "note": "190/300 = 63.3% is the right sample estimate, and it is smaller than 189/266 = 71.1%, not larger. Excluding 29 T. cruzi marinkellei draws leaves 0.627 (n=271)."
+    },
+    {
+      "claim": "RCSB search and UniProt PDB cross-references agree on experimental-structure presence for all 266 proteins.",
+      "verified": true,
+      "note": "The 44 proteins with a cross-reference each have a non-empty cached RCSB search. Identifier sets differ for 2 of them and one result is capped at 50 of 58 entries, but the pre-2021-07-15 flag does not flip. The 222 empty searches are not on disk; the later _review re-run still reports 0 disagreements."
+    },
+    {
+      "claim": "The UniProt pull is release 2025_04.",
+      "verified": false,
+      "note": "Cached retrieval is 2026-10-16. The same REST host responds with X-UniProt-Release 2026_03."
+    }
+  ],
+  "prereg_deviations": [
+    "Family label: prereg says the first UniProt \"family\" phrase. The regex matches the substring family inside superfamily, so the BH scan includes a superfamily bin (n=5) and drops the following family sentence (for example DOT1, TRM5/TYW2). A corrected parse does not change the H2 decision (still no BH rejection; n≥5 families fall from 3 to 2).",
+    "RCSB triangulation: prereg says experimental coverage recomputed from the search API. The code replaces only has_experimental and keeps UniProt cross-reference dates. On this run the before/after flag did not flip for the 44 proteins with structures, so the newly covered fraction stayed 71.1%."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.78,
+    "reviewer_confidence": 0.67,
+    "note": "0.67 is for the headline census of the pre-registered Swiss-Prot query, which an independent band-and-date recount reproduces and which stays above 0.20 under every planned sensitivity. It is not a confidence for the family figure or for reading 71.1% as a lower bound on the reference proteomes: those two sentences are contradicted by the brief's own inputs."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261016T203805-review2-structure-coverage-shift.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

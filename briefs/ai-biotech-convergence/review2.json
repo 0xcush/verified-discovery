@@ -1,0 +1,114 @@
+{
+  "slug": "ai-biotech-convergence",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 6,
+  "verdict": "revise",
+  "summary": "The Europe PMC and ClinicalTrials.gov count pipelines re-run identically: MEDLINE AI-term share is 0.83% in 2015 (9,142/1,096,531) and 11.95% in 2025 (199,763/1,670,989), with Theil–Sen slope 0.943 pp/year (95% CI [0.614, 1.295]). Those arithmetic results are sound, but the narrative treats them as saturation and regional under-participation while cached decompositions show 63,819/199,763 (31.9%) of the 2025 numerator is the bare phrase \"artificial intelligence\" alone—removing it yields 8.14%, matching 2024's all-term share—and the 6.2× literature-to-trial ratio collapses to 1.07 under the brief's own title restriction (2.071% vs 1.94% trials). OpenAlex LATAM gaps use deprecated concept filters without `type:article`, amid a 2024 intersection that is 75.7% datasets.",
+  "strengths": [
+    "Every literature and trial metric is a same-year share, so denominator growth cannot mechanically create the rise.",
+    "Wilson intervals on proportions and a seeded year-block Theil–Sen bootstrap (5000, seed 7) are implemented consistently and replication of `key_findings` is exact.",
+    "The brief is explicitly exploratory (`exploratory: true`, `preregistered: false`), cites three independent indexes, and the limitations section honestly flags term-matching, registration-text bias, and the OpenAlex 2015→2025 direction reversal.",
+    "All four related-work DOIs verify; ClinicalTrials.gov uses structured `AREA[StudyType]INTERVENTIONAL` and start-date filters rather than free-text country search."
+  ],
+  "issues": [
+    {
+      "severity": "critical",
+      "text": "Validator failure: `countries` is `[\"all\"]`, not the 26 ISO2 codes used in the OpenAlex LATAM filter (mx, br, ar, …) nor the sentinel `all LATAM` (per pre-check and `lib/latam/brief.py`).",
+      "fix": "Set `countries` to the explicit ISO2 list from `LATAM_OA` in `analysis.py`, or `all LATAM` if documenting full-region scope."
+    },
+    {
+      "severity": "major",
+      "text": "The headline \"crossed into the double digits\" at 11.95% (brief.md line 39; figure annotates \"12.0%\") leans on an OR of four strings. Cached 2025 counts: 63,819 hits match only \"artificial intelligence\" without ML/DL/NN; excluding them gives 135,944/1,670,989 = 8.14%, equal to the 2024 all-term share (125,108/1,537,184 = 8.14%). The narrow sensitivity still includes \"neural network\" and does not test removal of the phrase-only bucket.",
+      "fix": "Publish term-decomposed series, lead with method-bearing strings or title-restricted shares, and treat 11.95% as an upper bound in Results."
+    },
+    {
+      "severity": "major",
+      "text": "The 6.2× translation gap (11.95%/1.94%, `key_findings` value 6.2, no CI) is compared in prose to Paul et al. (2023) clinical-evidence lag, but the title sensitivity already in `result.json` gives 2.071% literature vs 1.94% trials—a ratio of 1.07. The sentence that the gap \"cannot be entirely artefact\" (brief.md line 51) contradicts the stated limitation that registration text understates AI use.",
+      "fix": "Report ratios under title and method-focused queries with uncertainty; drop the \"cannot be entirely artefact\" claim and narrow the review citation to qualitative background."
+    },
+    {
+      "severity": "major",
+      "text": "Sub-field ordering is defined only by four analyst-chosen Europe PMC queries. \"clinical/diagnostics\" matches 552,340/1,670,989 (33.1%) of 2025 MEDLINE and holds 50.5% of all AI-term papers (100,890/199,763), yet brief.md calls it \"shallowest where it has to touch a patient.\" A tighter cached query (\"clinical decision support\" OR \"computer-aided diagnosis\") is 7,306/9,468 = 77.2% in 2025 and would rank first. Figure 2 title \"Where AI has actually taken over\" shows no Wilson bars or denominators.",
+      "fix": "Match diagnostic string specificity to drug-discovery strings, show n and CIs on the chart, and confine claims to the queries actually run."
+    },
+    {
+      "severity": "major",
+      "text": "Latin American deficit −1.48 pp (2.84% of AI∩biology vs 4.32% of biology) uses OpenAlex `concepts.id` C86803240 and C154945302 on all work types. Cached 2024: 370,970/490,095 (75.7%) of the AI∩biology intersection are `type:dataset`; 2025 article-only gap is −0.79 pp, not −1.48. Triangulation sensitivity has `holds: true` while `note` records `full-window direction agrees: False` (2025 concept share 4.47% vs 6.18% in 2015).",
+      "fix": "Restrict to `type:article`, migrate off deprecated concepts or use topics, show 2022–2024 to expose dataset mass, set triangulation `holds` to false when full-window disagrees, and bootstrap the share difference."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure 1 Wilson band covers literature only (trials have wide early CIs, e.g. 2015 26/18,948). Figure 3 has three points without intervals. `key_findings` gap −1.48 pp has no CI. Worker `confidence` 0.72 is high given OpenAlex–Europe PMC disagreement on 2025 direction and phrase-driven numerator growth.",
+      "fix": "Add trial CIs to the main figure, interval on the LATAM gap, and lower confidence until phrase decomposition and article-only OpenAlex are in the headline results."
+    },
+    {
+      "severity": "critical",
+      "text": "validator errors: countries holds ['all'], which are not ISO2 codes of the region nor the sentinel 'all LATAM'. Use the two-letter codes of the countries the analysis actually touched, or exactly 'all LATAM' when the scope is not country-specific",
+      "fix": "fix result.json"
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "11.95% of 2025 Europe PMC MED records match the four AI/ML strings (Wilson [11.91, 12.00]), up from 0.83% in 2015.",
+      "verified": true,
+      "note": "199,763/1,670,989 and 9,142/1,096,531 from cached counts; 63,819 are phrase-only \"artificial intelligence\", leaving 8.14% without them."
+    },
+    {
+      "claim": "Theil–Sen literature slope 0.943 pp/year, 95% CI [0.614, 1.295], n=11 years.",
+      "verified": true,
+      "note": "Re-run of `analysis.py` to `_review` reproduces slope and shares; trial slope 0.163 [0.132, 0.217]."
+    },
+    {
+      "claim": "Drug discovery (27.6%) is highest and clinical/diagnostics (18.3%) lowest among the four 2025 sub-field queries.",
+      "verified": true,
+      "note": "Ordering among the four defined queries is correct (27.62%, 25.57%, 21.24%, 18.27% in series). Interpretation as biological depth of convergence is not supported."
+    },
+    {
+      "claim": "Literature AI share is 6.2× the 2025 interventional trial share and the gap cannot be entirely artefact.",
+      "verified": false,
+      "note": "11.9548/1.9354 ≈ 6.18 rounds to 6.2; title-restricted 2.071%/1.94% ≈ 1.07. No CI on the ratio."
+    },
+    {
+      "claim": "Latin America is under-represented at the AI∩biology intersection by 1.48 pp in 2025 and \"losing ground\".",
+      "verified": false,
+      "note": "Arithmetic on published OpenAlex counts is correct (2,394/84,350 vs 81,612/1,887,989). Deficit was already −0.95 pp (2015) and −1.31 pp (2020) on the same filter; article-only 2025 gap is −0.79 pp. Concept tagging is deprecated and dataset-heavy in 2024."
+    },
+    {
+      "claim": "OpenAlex triangulation sensitivity holds (direction agrees with Europe PMC).",
+      "verified": false,
+      "note": "2015→2020 OpenAlex AI/biology share rises 6.18% to 7.24% while 2015→2025 falls to 4.47%; `holds: true` uses only the shorter window after full-window failure."
+    },
+    {
+      "claim": "Protein structure 25.6% reflects a step change dated to AlphaFold (2021).",
+      "verified": false,
+      "note": "Measured points are 2.71% (2015), 8.02% (2020), 25.57% (2025); 2020 precedes the cited paper and no breakpoint is tested."
+    }
+  ],
+  "prereg_deviations": [
+    "No `prereg.json`; allowed for `exploratory: true` but every sub-field string, concept ID, and sensitivity window is analyst-selected with no locked decision rule.",
+    "Triangulation `holds` is defined on 2015→2020 OpenAlex only after 2015→2025 disagrees (`analysis.py` lines 286–295; sensitivity `note`: full-window direction agrees: False)—a post-hoc fork not pre-specified."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.55,
+    "note": "High confidence that MEDLINE and trial term-share numerators recompute and that the trend slope interval is real. Low confidence that 11.95% means methodological saturation, that 6.2× measures translation, or that −1.48 pp on frozen OpenAlex concepts measures 2025 LATAM AI-biology participation; limitations acknowledge several of these but Results and three `holds: true` flags outrun them."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T135805-review2-ai-biotech-convergence.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": false,
+  "validator_errors": [
+    "countries holds ['all'], which are not ISO2 codes of the region nor the sentinel 'all LATAM'. Use the two-letter codes of the countries the analysis actually touched, or exactly 'all LATAM' when the scope is not country-specific"
+  ]
+}

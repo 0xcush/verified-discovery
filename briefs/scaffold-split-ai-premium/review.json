@@ -1,0 +1,112 @@
+{
+  "slug": "scaffold-split-ai-premium",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 6,
+  "verdict": "revise",
+  "summary": "On CHEMBL368 the pre-registered scaffold-split comparisons are real paired results: constant minus gbt is 0.2029 (95% CI 0.1719 to 0.2340) and ridge minus gbt is 0.1501 (0.1200 to 0.1799), so the hypothesis is falsified on its own RMSE rule. The random-split premium of 0.1631 is mostly a change in the constant baseline's test labels, not a leakage-driven gain for the tree, and the two target-based sign checks are one shared PubChem qHTS document rather than independent replications. Confidence 0.5 is reasonable for the primary within-split RMSE gaps and too trusting of the premium and of S1.",
+  "strengths": [
+    "The decision rule was applied as written, and the brief reports the hypothesis as falsified when the scaffold-split ridge-minus-gbt interval lay above zero.",
+    "The primary evaluation has a scaffold split with zero shared scaffolds, a constant baseline, a ridge baseline, and paired bootstrap intervals on the same test molecules.",
+    "Whole-organism assays were not deleted with a confidence-score floor; confidence counts, standard-type counts, and within-molecule pChEMBL ranges are reported.",
+    "Single-document dominance of CHEMBL3563 and CHEMBL6110 is stated in the results, conformal coverage is the measured 0.9055 rather than the nominal 90%, and the absolute RMSE figure shows the tree's random-split and scaffold-split intervals overlapping."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The headline premium of 0.1631 pChEMBL (conservative interval 0.0711 to 0.2562) is a difference of two constant-minus-gbt deltas, and 0.1321 of that 0.1631 is the constant baseline moving from RMSE 0.9584 on the scaffold test set to 1.0905 on the random test set. The tree itself moves only from 0.7554 to 0.7245 (0.0309), and those two gbt RMSE intervals overlap: scaffold [0.7258, 0.7850], random [0.6884, 0.7606]. Replaying the cached CHEMBL368 pull with the same filters and seed 20261016, the scaffold test labels have SD 0.944 and mean 5.452 against a training mean of 5.618, while the random test labels have SD 1.091 and almost no mean shift. Largest-scaffold-first assignment puts the broad, higher-potency series in training, so the constant model faces an easier test distribution under the scaffold split. Non-overlapping delta intervals therefore do not identify analogue leakage as the cause of the premium.",
+      "fix": "Decompose the premium into the change in gbt RMSE and the change in constant RMSE, and report the test-set label mean and SD under each split. Keep a leakage claim only for a contrast in which the tree's own error, or a scale-free metric such as Spearman, worsens under the scaffold split by an interval that excludes zero."
+    },
+    {
+      "severity": "major",
+      "text": "Every scaffold-split test set in the result is one molecule per scaffold: CHEMBL368 1588 scaffolds and 1588 molecules, CHEMBL367 1025/1025, CHEMBL3563 5906/5906, CHEMBL6110 5676/5676. A replay confirmed that each CHEMBL368 test scaffold has size 1 in the full 7938-molecule set (max size 1). The split never holds out a multi-member series; it scores molecules whose Murcko core appears once. The 'scaffold-clustered' bootstrap is then an ordinary row bootstrap, including the primary interval [0.1719, 0.2340]. On that same test set 280 documents remain, and document CHEMBL3430912 alone contributes 233 of 1588 test molecules (14.7%), so the interval still treats a paper cluster as independent.",
+      "fix": "State that the test set is entirely singleton scaffolds. Report a second split that places some scaffolds of size greater than 1 wholly in the test set, and resample document identifiers when giving the interval for the publication split and for the primary test set."
+    },
+    {
+      "severity": "major",
+      "text": "S1 scores a matching positive sign as replication, but the two target-based sets are the same ChEMBL document CHEMBL1201862 ('PubChem BioAssay data set', no DOI). CHEMBL3563 has 28800 of 29531 molecules from one document; 27983 molecules sit in assay CHEMBL1613769, whose description is 'qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (without detergent)', standard type Potency. CHEMBL6110 has 28335 of 28380 molecules from that same document; 28336 molecules sit in assay CHEMBL1614161, titled as a peroxiredoxin qHTS and described as a Prx2/TGR coupled assay, while the target is named thioredoxin glutathione reductase at confidence 9. The CHEMBL6110 scaffold delta is 0.0111 (0.0077 to 0.0147) on a label SD of 0.561. A sign match on one shared deposition is not three replications, and S6's 'two regimes' comparison is not two independently produced bodies of evidence.",
+      "fix": "Identify the dominant assay and the shared document in the sensitivity text. Refit both targets after dropping CHEMBL1201862, as the brief already says would change the authors' mind, and stop scoring S1/S6 as held on the sign of these two rows."
+    },
+    {
+      "severity": "major",
+      "text": "Primary labels pool host-cell counterscreens into the molecule median. Assay CHEMBL3431449 (244 records, 244 molecules) is 'pIC50 H9c2 Host Cardiomyocytes', and 241 of those molecules have no activity whose assay_organism is Trypanosoma cruzi. The same GSK document, CHEMBL3430912 (1854 records, 563 molecules), is the largest block in the scaffold test set (233 molecules). Assay CHEMBL3431446 (552 records) states that it 'was run at single shot at 5uM'. Assay organism was never reported; the brief's organism target therefore mixes parasite readouts with host toxicity and at least one single-concentration format. The same pattern appears on CHEMBL367: CHEMBL3431453 is a THP-1 host-macrophage pIC50 (297 records).",
+      "fix": "Drop assays whose description is a host counterscreen, report the sensitivity of both decision rules to that exclusion, and separate single-shot GSK rows from multi-point IC50/EC50."
+    },
+    {
+      "severity": "major",
+      "text": "Rule (2) does not survive the other comparisons the analysis already computed. On the CHEMBL368 random split, ridge minus gbt is 0.0218 with interval [-0.0039, 0.0483], so the tree does not beat ridge where analogues leak. On the publication split, gbt Spearman is 0.225 against ridge 0.266, and the paired difference is -0.041 [-0.107, 0.020]; k-nearest neighbours also has the lower RMSE (0.856 versus gbt 0.868). On CHEMBL367's scaffold split, ridge RMSE 0.890 is worse than the constant 0.786, and the Spearman difference gbt minus ridge is -0.032 [-0.091, 0.023]. S3 only checks Spearman on the primary scaffold split, where the difference is 0.0867 [0.0516, 0.1218], and then says the verdict matches.",
+      "fix": "Put the publication-split Spearman comparison and the CHEMBL367 Spearman comparison next to rule (2). Limit the falsifying sentence to RMSE on the primary scaffold split, which is the comparison that actually excludes zero in the tree's favour."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure error_vs_similarity.png does not show the extrapolation penalty that S4 marks as held. Bin mean absolute errors run 0.632, 0.604, 0.583, 0.631, 0.556, 0.618, and the bin intervals overlap; the highest-similarity bin (n=180, Tanimoto 0.70 to 1.01, MAE 0.618) is not the lowest error. S4's held result is a median split of Spearman (0.594 versus 0.379), which is a different estimand from the plotted MAE.",
+      "fix": "Plot the pre-registered near/far Spearman contrast with its intervals, or state in the caption that binned MAE is flat and is not the S4 test."
+    },
+    {
+      "severity": "minor",
+      "text": "The premium key finding sets n=3176, the sum of the two test-set sizes, and tags the conservative bound [0.0711, 0.2562] as a 95% interval. The two test sets are different partitions of the same 7938 molecules, and an interval built as [random_lo - scaffold_hi, random_hi - scaffold_lo] is wider than a 95% interval for an independent difference. The forest plot likewise draws CHEMBL3563 (n=5906) and CHEMBL6110 (n=5676) as if those n's were independent cohorts; the CHEMBL6110 interval is only 0.007 wide because singleton scaffolds from one assay were resampled as independent rows.",
+      "fix": "Drop n=3176 or define it as two test sets. Label the premium interval as a conservative bound. Annotate the forest rows for the two qHTS sets as one document."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Scaffold-split constant minus gbt on CHEMBL368 is 0.2029 with interval [0.171921, 0.234031], from RMSE 0.9584 versus 0.7554, n=1588.",
+      "verified": true,
+      "note": "0.9583699388181719 - 0.7554275978586245 equals the reported delta. Replaying the split on the cached pull reproduced the constant RMSE 0.9584. The gbt predictions were not refit."
+    },
+    {
+      "claim": "The random-split premium is 0.1631 and shows that the random split inflates the tree's advantage over the constant baseline.",
+      "verified": false,
+      "note": "0.366006282202615 - 0.20294234095954744 equals 0.1631, and the conservative interval matches [0.305087 - 0.234031, 0.428155 - 0.171921]. Of that 0.1631, 0.1321 is constant RMSE 1.0905 versus 0.9584 and 0.0309 is gbt RMSE 0.7554 versus 0.7245. The gbt intervals overlap."
+    },
+    {
+      "claim": "Under the scaffold split, 0 of 1588 test molecules share a training scaffold.",
+      "verified": true,
+      "note": "Replay: 1588 test molecules, 1588 scaffolds, and every test scaffold has size 1 in the full set. The same equality holds for CHEMBL367, CHEMBL3563 and CHEMBL6110 in result.json."
+    },
+    {
+      "claim": "S1 holds because the scaffold-split constant-minus-gbt sign is positive on CHEMBL367 (0.0683), CHEMBL3563 (0.0503) and CHEMBL6110 (0.0111).",
+      "verified": false,
+      "note": "The three signs are positive and the intervals exclude zero. Both target-based sets are document CHEMBL1201862, and the CHEMBL6110 effect is 0.011 on a label SD of 0.561. Sign agreement is not an independent replication."
+    },
+    {
+      "claim": "Under the scaffold split the tree beats ridge on the primary set (rule 2): delta 0.1501, interval [0.119965, 0.179904].",
+      "verified": true,
+      "note": "The RMSE interval lies above zero, and the primary Spearman difference 0.0867 [0.0516, 0.1218] agrees. The same claim is false for the random-split RMSE interval [-0.0039, 0.0483] and for the publication-split Spearman interval [-0.107, 0.020]."
+    },
+    {
+      "claim": "Measured conformal coverage is 0.9055 [0.8912, 0.9199] at nominal 0.90, mean width 2.6179, n_cal=1588.",
+      "verified": true,
+      "note": "The reported coverage, width and n match result.json, and the interval contains 0.9055. The S5 bar of 0.80 is cleared by intervals ±1.31 pChEMBL wide, which is larger than the primary label SD of 1.092."
+    },
+    {
+      "claim": "1036 of 1588 random-split test molecules (65.2%) share a training scaffold.",
+      "verified": true,
+      "note": "1036/1588 = 0.6524, matching the reported 65.2% and the Wilson interval 62.9 to 67.5. Not re-counted molecule by molecule in this review."
+    }
+  ],
+  "prereg_deviations": [
+    "The decision thresholds were not changed after the run: a premium required non-overlapping paired intervals, and rule (2) required the scaffold-split ridge-minus-gbt interval to lie above zero. Both calls match the computed intervals.",
+    "S6 was pre-registered as a comparison of independently produced phenotypic and target-based bodies of evidence. The two target-based sets are the same PubChem document, CHEMBL1201862. The analysis still marked S6 held because the signs agreed, which is the written hold rule, and the brief later says the comparison is not an independent curation."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.5,
+    "reviewer_confidence": 0.4,
+    "note": "0.5 matches the primary scaffold-split RMSE gaps, which are paired and clear of zero on CHEMBL368. It is high for the premium, which is a test-set variance shift, and for S1, which treats one PubChem deposition as two target-based replications."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T051059-review-scaffold-split-ai-premium.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

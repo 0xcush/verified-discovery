@@ -1,0 +1,434 @@
+{
+  "slug": "vl-trial-sites-vs-cases",
+  "question": "Across 26 Latin American and Caribbean countries, does the share of WHO-reported visceral leishmaniasis cases in countries with no deduplicated interventional VL trial (2015\u20132025) exceed the share of population in those countries?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Deduplicated interventional visceral-leishmaniasis registrations in the window with at least one Latin American site",
+      "value": 0,
+      "unit": "trials",
+      "n": 11,
+      "method": "ClinicalTrials.gov structured location countries; exact LATAM name match",
+      "effect_size": "11 unique NCT IDs; 4 patient VL treatment studies (0 with a LATAM site)"
+    },
+    {
+      "claim": "Brazil share of included WHO-reported VL cases (NTD_LEISHVNUM anchor year)",
+      "value": 97.529,
+      "unit": "percent",
+      "n": 13,
+      "method": "anchor year 2019 for cases; population year 2020 for included countries",
+      "effect_size": "2526 of 2590 included cases"
+    },
+    {
+      "claim": "Share of included WHO-reported visceral leishmaniasis cases in countries with zero deduplicated interventional VL NCTs (2015\u20132025)",
+      "value": 100.0,
+      "unit": "percent",
+      "n": 13,
+      "method": "census under universal non-exposure (all included countries lack a registered site); pre-registered \u0394 vs population share is non-identified",
+      "effect_size": "2590 of 2590 included cases; population share in the same countries 100.0000%"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ClinicalTrials.gov API v2",
+        "query": "query.cond in ('Visceral Leishmaniasis', 'Leishmaniasis, Visceral'), filter.advanced=AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[2015-01-01,2025-10-17]",
+        "n_records": 11,
+        "retrieved_at": "2026-10-17T16:16:56Z"
+      },
+      {
+        "name": "WHO GHO OData",
+        "query": "NTD_LEISHVNUM, ORALHEALTH_DENOMINATOR_TTLPOP by SpatialDim ISO3",
+        "n_records": 13,
+        "retrieved_at": "2026-10-17T16:16:56Z"
+      },
+      {
+        "name": "Europe PMC REST search",
+        "query": "(\"visceral leishmaniasis\") AND (SRC:MED) AND AFF:\"<country>\" (26 overlapping queries, summed)",
+        "n_records": 4915,
+        "retrieved_at": "2026-10-17T16:16:56Z"
+      }
+    ],
+    "n_records_analysed": 13,
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 20261017,
+    "case_anchor_year": 2019,
+    "population_year_mode": 2020,
+    "brazil_cases_included": 2526.0,
+    "brazil_cases_2017": 4098.0,
+    "brazil_cases_2024": 1245.0,
+    "brazil_share_multi_year_burden_pct": 95.464,
+    "multi_year_case_sum_total": 25419.0,
+    "primary_estimand": {
+      "delta_pp": null,
+      "saturated": true,
+      "bootstrap_ci_pp": null,
+      "decision_rule_met": false,
+      "note": "degenerate country bootstrap (every included country lacks a registered site, so \u0394 is fixed at 0)"
+    },
+    "cutaneous_analogue": {
+      "delta_pp": -18.0175,
+      "bootstrap_ci_pp": [
+        -42.5419,
+        6.1693
+      ],
+      "n_countries": 18
+    },
+    "epmc_aff_audit": {
+      "sum_of_26_country_queries": 4915,
+      "brazil_english_aff": 3631,
+      "brazil_portuguese_brasil_token": 848,
+      "mexico_new_mexico_aff_hits": 13
+    },
+    "trial_enrollment_categories": {
+      "patient_vl_treatment": 4,
+      "healthy_volunteer_or_bioequivalence": 5,
+      "prevention_or_vector_control": 1,
+      "other_non_patient": 1
+    },
+    "country_inclusion": [
+      {
+        "iso2": "AR",
+        "cases": 6.0,
+        "case_year": 2019,
+        "population_thousands": 45036.032,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "BO",
+        "cases": 1.0,
+        "case_year": 2019,
+        "population_thousands": 11936.162,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "BR",
+        "cases": 2526.0,
+        "case_year": 2019,
+        "population_thousands": 213196.304,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "CO",
+        "cases": 7.0,
+        "case_year": 2019,
+        "population_thousands": 50930.662,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "CR",
+        "cases": 0.0,
+        "case_year": 2019,
+        "population_thousands": 5123.105,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "GT",
+        "cases": 1.0,
+        "case_year": 2019,
+        "population_thousands": 17362.718,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "HN",
+        "cases": 3.0,
+        "case_year": 2019,
+        "population_thousands": 10121.763,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "MX",
+        "cases": 1.0,
+        "case_year": 2019,
+        "population_thousands": 125998.302,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "NI",
+        "cases": 0.0,
+        "case_year": 2019,
+        "population_thousands": 6755.895,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "PY",
+        "cases": 22.0,
+        "case_year": 2019,
+        "population_thousands": 6618.695,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "SV",
+        "cases": 0.0,
+        "case_year": 2019,
+        "population_thousands": 6292.731,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "UY",
+        "cases": 0.0,
+        "case_year": 2019,
+        "population_thousands": 3429.086,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      },
+      {
+        "iso2": "VE",
+        "cases": 23.0,
+        "case_year": 2019,
+        "population_thousands": 28490.453,
+        "population_year": 2020,
+        "n_vl_nct_sites": 0
+      }
+    ],
+    "datasets": [
+      {
+        "key": "clinicaltrials_v2",
+        "title": "ClinicalTrials.gov study registry, API v2",
+        "url": "https://clinicaltrials.gov/api/v2",
+        "version": "live snapshot 2026-10-17",
+        "n_records": 11
+      },
+      {
+        "key": "who_gho",
+        "title": "WHO Global Health Observatory OData",
+        "url": "https://ghoapi.azureedge.net/api",
+        "version": "indicators NTD_LEISHVNUM, ORALHEALTH_DENOMINATOR_TTLPOP",
+        "n_records": 13
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC REST search",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "version": "live snapshot 2026-10-17",
+        "n_records": 4915
+      }
+    ],
+    "provenance": {
+      "clinicaltrials": {
+        "base": "https://clinicaltrials.gov/api/v2",
+        "n_calls_live": 0,
+        "n_calls_cached": 3,
+        "n_urls": 3,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T14:58:09+00:00",
+        "last_retrieved": "2026-10-17T14:58:57+00:00",
+        "sample_urls": [
+          "https://clinicaltrials.gov/api/v2/studies?fields=NCTId%7CStartDate%7CPhase%7CLeadSponsorClass%7CLocationCountry%7COverallStatus%7CBriefTitle%7CDesignModule&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2025-10-17%5D&pageSize=500&query.cond=Visceral+Leishmaniasis",
+          "https://clinicaltrials.gov/api/v2/studies?fields=NCTId%7CStartDate%7CPhase%7CLeadSponsorClass%7CLocationCountry%7COverallStatus%7CBriefTitle%7CDesignModule&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2025-10-17%5D&pageSize=500&query.cond=Leishmaniasis%2C+Visceral",
+          "https://clinicaltrials.gov/api/v2/studies?fields=NCTId%7CStartDate%7CPhase%7CLeadSponsorClass%7CLocationCountry%7COverallStatus%7CBriefTitle%7CDesignModule&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2025-10-17%5D&pageSize=500&query.cond=Cutaneous+Leishmaniasis"
+        ]
+      },
+      "who_gho": {
+        "base": "https://ghoapi.azureedge.net/api",
+        "n_calls_live": 0,
+        "n_calls_cached": 108,
+        "n_urls": 108,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:05:26+00:00",
+        "last_retrieved": "2026-10-17T14:25:34+00:00",
+        "sample_urls": [
+          "https://ghoapi.azureedge.net/api/Indicator",
+          "https://ghoapi.azureedge.net/api/WHS9_86?%24filter=SpatialDim+eq+%27BRA%27",
+          "https://ghoapi.azureedge.net/api/NTD_LEISHVNUM?%24filter=SpatialDim+eq+%27MEX%27",
+          "https://ghoapi.azureedge.net/api/NTD_LEISHVNUM?%24filter=SpatialDim+eq+%27GTM%27",
+          "https://ghoapi.azureedge.net/api/NTD_LEISHVNUM?%24filter=SpatialDim+eq+%27BLZ%27"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 29,
+        "n_urls": 29,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T07:53:21+00:00",
+        "last_retrieved": "2026-10-17T14:51:33+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/fields?format=json",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22visceral+leishmaniasis%22%29+AND+%28SRC%3AMED%29+AND+%28AFF%3A%22Mexico%22%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22visceral+leishmaniasis%22%29+AND+%28SRC%3AMED%29+AND+%28AFF%3A%22Guatemala%22%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22visceral+leishmaniasis%22%29+AND+%28SRC%3AMED%29+AND+%28AFF%3A%22Belize%22%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22visceral+leishmaniasis%22%29+AND+%28SRC%3AMED%29+AND+%28AFF%3A%22Honduras%22%29"
+        ]
+      }
+    },
+    "population_indicator": {
+      "code": "ORALHEALTH_DENOMINATOR_TTLPOP",
+      "label": "Total population in thousands (oral-health denominator series)"
+    },
+    "n_missing_burden": 13,
+    "n_missing_population": 1,
+    "decision_rule_met": false
+  },
+  "sensitivity": [
+    {
+      "what": "Cutaneous leishmaniasis analogue (NTD_LEISHCNUM + Cutaneous Leishmaniasis trials)",
+      "result": "\u0394 = -18.0175 pp (case share 28.3513%, pop share 46.3687%, n=18; bootstrap [-42.5419, 6.1693] includes 0, 5000 draws, seed 20261017)",
+      "holds": false
+    },
+    {
+      "what": "Sum NTD_LEISHVNUM over 2015\u20132024 (multi-year burden)",
+      "result": "not estimable for \u0394: degenerate bootstrap (no LATAM trial sites); 25419 summed cases 2015\u20132024; Brazil share 95.4640% (24266 of 25419)",
+      "holds": false
+    },
+    {
+      "what": "Leave-Brazil-out",
+      "result": "not estimable for sign test: no LATAM trial sites (primary and leave-Brazil-out \u0394 both 0.0 pp)",
+      "holds": true
+    },
+    {
+      "what": "Industry lead sponsor only",
+      "result": "not estimable: no LATAM trial sites in registry pull",
+      "holds": false
+    },
+    {
+      "what": "Fractional multi-country NCT split across listed LATAM countries",
+      "result": "not estimable: no LATAM trial sites in registry pull",
+      "holds": false
+    },
+    {
+      "what": "Triangulation: Spearman(Europe PMC AFF counts, NCT site counts)",
+      "result": "not estimable: \u03c1 undefined (zero variance in NCT site counts); summed AFF queries = 4915; Brasil token 848, New Mexico homonym 13",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "ClinicalTrials.gov counts registrations with structured LocationCountry fields, not trials conducted only on national registries (ReBEC, RPCEC). Several historically important Brazilian VL trials started before 2015 and therefore fall outside the pre-registered window.",
+    "WHO NTD_LEISHVNUM is missing for 13 countries and population (ORALHEALTH_DENOMINATOR_TTLPOP) for 1; those countries are dropped rather than imputed as zero.",
+    "WHS9_86 total population was empty in GHO for these countries; ORALHEALTH_DENOMINATOR_TTLPOP (thousands) was used with the same 2019/2015\u20132024 year rule.",
+    "When no included country lists a VL trial site, \u0394 equals 0 by construction and the country bootstrap interval is degenerate; the pre-registered decision rule is therefore not met. The informative result is the registry census (0 LATAM sites) plus burden concentration (Brazil 2526/2590 cases in 2019), not a confirmatory placement-gap test.",
+    "Europe PMC AFF strings under-count non-English regional journals (e.g. AFF:\"Brasil\" vs \"Brazil\") and over-count homonyms (e.g. New Mexico vs Mexico); literature hits are summed across 26 overlapping country queries, not deduplicated papers.",
+    "WHO case years are a single anchor snapshot (2019) while population resolves to 2020 for included countries; multi-year case summing is reported as a sensitivity."
+  ],
+  "confidence": 0.58,
+  "figures": [
+    {
+      "file": "figures/cases_by_country.png",
+      "caption": "WHO NTD_LEISHVNUM cases (anchor-year rule) for included countries; left panel uses a symlog x-axis so non-Brazil counts are visible; right panel excludes Brazil on a linear scale."
+    },
+    {
+      "file": "figures/pubs_vs_trials.png",
+      "caption": "Top Europe PMC visceral-leishmaniasis MEDLINE hits by country (AFF field); Mexico bar annotated with New Mexico homonym hits; VL NCT site counts are 0 in every included country."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CU",
+    "DO",
+    "HT",
+    "JM",
+    "PR",
+    "TT",
+    "CO",
+    "VE",
+    "GY",
+    "SR",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1371/journal.pntd.0003136",
+      "title": "Visceral Leishmaniasis and HIV Coinfection in Latin America",
+      "year": 2014,
+      "authors": [
+        "Jos\u00e9 \u00c2ngelo Lauletta Lindoso",
+        "Gl\u00e1ucia Cota",
+        "Alda Maria da Cruz",
+        "Hiro Goto"
+      ],
+      "relevance": "HIV\u2013VL coinfection burden and management in Latin America; contextualises where patients are treated, not ClinicalTrials.gov site geography."
+    },
+    {
+      "doi": "10.1371/journal.pntd.0000584",
+      "title": "Control of Visceral Leishmaniasis in Latin America\u2014A Systematic Review",
+      "year": 2010,
+      "authors": [
+        "Gustavo Adolfo Sierra Romero",
+        "Marleen Boelaert"
+      ],
+      "relevance": "Systematic review of VL control in the Americas documenting thin interventional evidence before late-phase Brazilian trials; the 2015\u20132025 registry census extends that picture for this API window."
+    },
+    {
+      "doi": "10.1590/s0036-46652006000300007",
+      "title": "Visceral leishmaniasis in Brazil: revisiting paradigms of epidemiology and control",
+      "year": 2006,
+      "authors": [
+        "Filipe Dantas\u2010Torres",
+        "Sinval Pinto Brand\u00e3o-Filho"
+      ],
+      "relevance": "Brazilian VL epidemiology and control paradigms; explains concentration of regional burden."
+    },
+    {
+      "doi": "10.2147/clep.s44267",
+      "title": "Epidemiology of visceral leishmaniasis",
+      "year": 2014,
+      "authors": [
+        "Paul Donald Ready"
+      ],
+      "relevance": "Global VL epidemiology review; background on case distribution, not trial-site placement."
+    },
+    {
+      "doi": "10.1590/s0074-02762005000800001",
+      "title": "Lutzomyia longipalpis and the eco-epidemiology of American visceral leishmaniasis, with particular reference to Brazil: a review",
+      "year": 2005,
+      "authors": [
+        "R. Lainson",
+        "Elizabeth Ferreira Rangel"
+      ],
+      "relevance": "Sandfly eco-epidemiology review for American VL; vector ecology rather than trial registries."
+    }
+  ],
+  "capability_gaps": [
+    "No automated pull from ReBEC or RPCEC national registries; ICTRP linkage would be needed to test whether trials run in Brazil without ClinicalTrials.gov LATAM location fields."
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "ac3e444",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T16:16:58+00:00",
+    "prereg_sha256": "90ad230465d43c71c5dab44ac29376b0217f57b28a6176f5c5df15831873ce02",
+    "analysis_sha256": "075cd63d3535352e4c999d22a08ebbafd375782faaeaa86e8ca25b2a1c902e97",
+    "analysis_path": "briefs/vl-trial-sites-vs-cases/analysis.py"
+  },
+  "runtime_s": 2.16,
+  "model": "composer (autonomous research worker)"
+}

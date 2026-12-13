@@ -1,0 +1,12 @@
+{
+  "slug": "andean-hummingbird-elevation",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T09:12:50+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 4.09,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 20.4
+}

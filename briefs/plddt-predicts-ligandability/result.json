@@ -1,0 +1,767 @@
+{
+  "slug": "plddt-predicts-ligandability",
+  "question": "Across the reviewed proteomes of Trypanosoma cruzi and Leishmania infantum, does a protein's mean AlphaFold pLDDT and its confident fraction (pLDDT >= 70) predict whether ChEMBL holds a target record against it, after controlling for how long the protein has been annotated and how well studied it is?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Mean AlphaFold pLDDT ranks reviewed kinetoplastid proteins with assay-filtered ChEMBL bioactivity above those without, and the 95% bootstrap CI of the AUC, resampled over protein families, excludes the no-information value of 0.5",
+      "value": 0.8425,
+      "unit": "AUC",
+      "ci": "[0.7316, 0.9356] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by cluster; Mann-Whitney form of the ROC AUC; cluster = protein family",
+      "effect_size": "Cliff's delta 0.685 (large); iid (unclustered) interval would be [0.7413, 0.9321]"
+    },
+    {
+      "claim": "Paired difference in AUC between the confident fraction (pLDDT >= 70) and mean pLDDT on the same proteins: the interval contains zero, so the two scores cannot be ranked against each other and neither can be called the better discriminator",
+      "value": -0.0316,
+      "unit": "AUC difference (confident fraction minus mean pLDDT)",
+      "ci": "[-0.1132, 0.0295] 95%",
+      "n": 160,
+      "method": "paired bootstrap of the AUC difference, 4998 resamples of protein families (biotech.ml.compare), seed 20261016",
+      "effect_size": "confident fraction AUC 0.8109 against mean pLDDT 0.8425"
+    },
+    {
+      "claim": "Paired difference in AUC between study effort (log Europe PMC hits) and mean pLDDT on the same proteins: the interval contains zero, so study effort discriminates the label at least as well as AlphaFold confidence and the two cannot be separated here",
+      "value": 0.0316,
+      "unit": "AUC difference (Europe PMC hits minus mean pLDDT)",
+      "ci": "[-0.1139, 0.1729] 95%",
+      "n": 160,
+      "method": "paired bootstrap of the AUC difference, 4998 resamples of protein families (biotech.ml.compare), seed 20261016",
+      "effect_size": "Europe PMC AUC 0.8742; UniProt annotation score minus mean pLDDT +0.0210 [-0.1338, 0.1665]"
+    },
+    {
+      "claim": "Difference in mean pLDDT between proteins with and without assay-filtered ChEMBL bioactivity",
+      "value": 10.493,
+      "unit": "pLDDT points",
+      "ci": "[7.295, 13.690] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by cluster; label permutation p = 1.00e-04 over 10000 permutations (resolution floor 1.00e-04)"
+    },
+    {
+      "claim": "Standardised log-odds coefficient of mean pLDDT after adjustment for UniProt annotation score, Europe PMC hits, sequence length and years since the entry was first public; the interval excludes zero, so the association is not wholly explained by these effort proxies",
+      "value": 1.2994,
+      "unit": "log-odds per SD",
+      "ci": "[0.7030, 1.9786] 95%",
+      "n": 160,
+      "method": "L2-penalised logistic regression on standardised predictors, 2000 bootstrap resamples of protein families, seed 20261016",
+      "effect_size": "unadjusted coefficient 1.5332 [0.9303, 2.2223]"
+    },
+    {
+      "claim": "Out-of-sample on a family-grouped split (no protein family on both sides), the paired difference in test AUC between a pLDDT-only logistic model and the mandatory constant baseline",
+      "value": 0.2979,
+      "unit": "AUC difference (pLDDT model minus constant)",
+      "ci": "[0.1372, 0.4286] 95%",
+      "n": 48,
+      "method": "family-grouped split (frac_train=0.7, biotech.ml.grouped_split), paired bootstrap of the test-AUC difference resampling test families, seed 20261016",
+      "effect_size": "test AUC: pLDDT-only 0.7979 against constant 0.5000 on 7 test positives of 48 proteins"
+    },
+    {
+      "claim": "Out-of-sample on the same family-grouped split, the paired difference in test AUC between the effort-plus-pLDDT model and the study-effort-only model, i.e. what AlphaFold confidence adds once study effort is already in the model",
+      "value": 0.0348,
+      "unit": "AUC difference (effort + pLDDT minus effort only)",
+      "ci": "[0.0000, 0.0903] 95%",
+      "n": 48,
+      "method": "family-grouped split, paired bootstrap of the test-AUC difference resampling test families, seed 20261016",
+      "effect_size": "test AUC: effort + pLDDT 0.9164 against effort only 0.8815"
+    },
+    {
+      "claim": "Prevalence of assay-filtered ChEMBL bioactivity among reviewed proteins with an AlphaFold model, i.e. the positive class this analysis had to work with",
+      "value": 5.625,
+      "unit": "percent",
+      "ci": "[2.987, 10.344] 95%",
+      "n": 160,
+      "method": "Wilson score 95% CI",
+      "effect_size": "9 positives of 160 proteins"
+    },
+    {
+      "claim": "Mean pLDDT also ranks proteins that have an experimental PDB structure above those that do not, an independently produced label used as the cross-source triangulation check",
+      "value": 0.8175,
+      "unit": "AUC",
+      "ci": "[0.7028, 0.9126] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by cluster",
+      "effect_size": "23 proteins with >=1 PDB entry"
+    },
+    {
+      "claim": "Group mean AlphaFold pLDDT for proteins with assay-filtered ChEMBL bioactivity, against the mean for the unlabelled proteins of the same two reviewed proteomes",
+      "value": 93.73,
+      "unit": "pLDDT points",
+      "ci": "[91.58, 95.82] 95%",
+      "n": 9,
+      "method": "percentile bootstrap, 5000 resamples, resampled by cluster",
+      "effect_size": "unlabelled mean 83.23 [80.80, 85.45]"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "UniProtKB (reviewed, Swiss-Prot)",
+        "query": "Trypanosoma cruzi: taxonomy_id:5693 AND reviewed:true (n=115); Leishmania infantum: taxonomy_id:5671 AND reviewed:true (n=46)",
+        "n_records": 161,
+        "retrieved_at": "2026-10-16T20:05:14+00:00"
+      },
+      {
+        "name": "AlphaFold Protein Structure Database",
+        "query": "prediction/{accession} then mmCIF download for 161 reviewed accessions; per-residue pLDDT from the B-factor column",
+        "n_records": 160,
+        "retrieved_at": "2026-10-16T20:05:14+00:00"
+      },
+      {
+        "name": "Europe PMC",
+        "query": "search count for \"<UniProt protein name>\" AND \"<genus species>\", one query per protein",
+        "n_records": 66,
+        "retrieved_at": "2026-10-16T20:05:14+00:00"
+      },
+      {
+        "name": "ChEMBL",
+        "query": "target?target_components__accession__in=<accessions, batches of 20> for 160 accessions, then activity count per target with pchembl_value__isnull=false and assay_type=B",
+        "n_records": 9,
+        "retrieved_at": "2026-10-16T20:05:14+00:00"
+      },
+      {
+        "name": "RCSB PDB (via UniProtKB cross-reference)",
+        "query": "UniProtKB DR PDB lines for the reviewed accessions",
+        "n_records": 23,
+        "retrieved_at": "2026-10-16T20:05:14+00:00"
+      }
+    ],
+    "n_records_analysed": 160,
+    "datasets": [
+      {
+        "key": "uniprotkb",
+        "title": "UniProtKB reviewed (Swiss-Prot), release 2026_04 as served by the REST API on the retrieval date",
+        "n_records": 161,
+        "url": "https://rest.uniprot.org"
+      },
+      {
+        "key": "alphafold",
+        "title": "AlphaFold Protein Structure Database, model version v6",
+        "n_records": 160,
+        "url": "https://alphafold.ebi.ac.uk/api"
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC RESTful search API",
+        "n_records": 160,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest"
+      },
+      {
+        "key": "chembl",
+        "title": "ChEMBL target and activity records, REST API, as served on the retrieval date",
+        "n_records": 9,
+        "url": "https://www.ebi.ac.uk/chembl/api/data"
+      },
+      {
+        "key": "pdb",
+        "title": "RCSB PDB entry identifiers as cross-referenced from UniProtKB",
+        "n_records": 23,
+        "url": "https://data.rcsb.org/rest/v1"
+      }
+    ],
+    "provenance": {
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 4,
+        "n_urls": 4,
+        "first_retrieved": "2026-10-16T19:36:25+00:00",
+        "last_retrieved": "2026-10-16T19:37:54+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cid%2Cprotein_name%2Cannotation_score%2Clength%2Cxref_pdb%2Cxref_chembl%2Cdate_created%2Corganism_name%2Cgene_names%2Ccc_similarity%2Cxref_pfam&format=json&query=taxonomy_id%3A5693+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&query=taxonomy_id%3A5693&size=0",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cid%2Cprotein_name%2Cannotation_score%2Clength%2Cxref_pdb%2Cxref_chembl%2Cdate_created%2Corganism_name%2Cgene_names%2Ccc_similarity%2Cxref_pfam&format=json&query=taxonomy_id%3A5671+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&query=taxonomy_id%3A5671&size=0"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 161,
+        "n_urls": 161,
+        "first_retrieved": "2026-10-16T18:03:13+00:00",
+        "last_retrieved": "2026-10-16T18:04:14+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Formimidoylglutamase%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Trypanothione+reductase%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Cruzipain%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Bifunctional+dihydrofolate+reductase-thymidylate+synthase%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Metacaspase-3%22+AND+%22Trypanosoma+cruzi%22"
+        ]
+      },
+      "n_reviewed_entries": 161,
+      "n_without_alphafold_model": 1,
+      "n_alphafold_unparsed": 0,
+      "n_without_recommended_protein_name": 0,
+      "n_positive_chembl": 9,
+      "n_positive_chembl_any_target": 9,
+      "n_positive_uniprot_xref_as_preregistered": 8,
+      "n_label_discordant_vs_preregistered": 1,
+      "label_discordant_accessions": [
+        "Q09734"
+      ],
+      "n_positive_pdb": 23,
+      "chembl_label": {
+        "n_accessions_queried": 160,
+        "n_mapped_to_target": 9,
+        "n_unmapped": 151,
+        "n_targets_distinct": 9,
+        "label_definition": "at least one ChEMBL activity with a pchembl value from a binding assay (assay_type=B) against a target whose components include the accession",
+        "validity_filters_best_effort": {
+          "pchembl_value__gte": 5.0,
+          "confidence_score__gte": 7,
+          "n_api_failures": 0,
+          "n_positive_with_potent_activity": 9,
+          "n_positive_with_high_confidence_assay": 9,
+          "n_positive_unresolved": 0
+        },
+        "per_target": {
+          "CHEMBL5131": {
+            "n_act_pchembl": 322,
+            "n_act_binding": 322,
+            "n_act_potent": 169,
+            "n_assay_conf": 175
+          },
+          "CHEMBL3563": {
+            "n_act_pchembl": 31596,
+            "n_act_binding": 1030,
+            "n_act_potent": 803,
+            "n_assay_conf": 341
+          },
+          "CHEMBL1163130": {
+            "n_act_pchembl": 31,
+            "n_act_binding": 31,
+            "n_act_potent": 31,
+            "n_assay_conf": 7
+          },
+          "CHEMBL3108659": {
+            "n_act_pchembl": 37,
+            "n_act_binding": 37,
+            "n_act_potent": 26,
+            "n_assay_conf": 2
+          },
+          "CHEMBL5926": {
+            "n_act_pchembl": 29,
+            "n_act_binding": 29,
+            "n_act_potent": 8,
+            "n_assay_conf": 13
+          },
+          "CHEMBL3988589": {
+            "n_act_pchembl": 4,
+            "n_act_binding": 4,
+            "n_act_potent": 3,
+            "n_assay_conf": 1
+          },
+          "CHEMBL1075110": {
+            "n_act_pchembl": 444,
+            "n_act_binding": 71,
+            "n_act_potent": 68,
+            "n_assay_conf": 81
+          },
+          "CHEMBL5834": {
+            "n_act_pchembl": 20,
+            "n_act_binding": 20,
+            "n_act_potent": 9,
+            "n_assay_conf": 13
+          },
+          "CHEMBL6196084": {
+            "n_act_pchembl": 4,
+            "n_act_binding": 4,
+            "n_act_potent": 4,
+            "n_assay_conf": 6
+          }
+        },
+        "provenance": {
+          "base": "https://www.ebi.ac.uk/chembl/api/data",
+          "n_calls_live": 0,
+          "n_calls_cached": 44,
+          "n_urls": 44,
+          "first_retrieved": "2026-10-16T18:07:50+00:00",
+          "last_retrieved": "2026-10-16T19:54:25+00:00",
+          "sample_urls": [
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=Q4DSA0%2CP28593%2CP25779%2CQ27793%2CQ2VLK6%2CQ2VLK8%2CQ4CUJ8%2CQ4D3W2%2CQ4DA80%2CQ9GT49%2CP23632%2CP30190%2CQ4E657%2CQ4D9P2%2CQ4E409%2CQ966X9%2CP22513%2CQ27352%2CO76240%2CP07749",
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=P23253%2CP33447%2CQ4DUK7%2CQ7Z1V1%2CP08562%2CP18269%2CP26795%2CP26796%2CP98023%2CQ4D3E8%2CQ4DBW3%2CQ4DBX5%2CQ4DHY2%2CQ4E162%2CQ5J7P3%2CP20583%2CQ4CWX1%2CQ4D6B2%2CQ4DPN8%2CQ4DTX9",
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=Q4DUK4%2CQ4DZ91%2CP0CH27%2CP14795%2CP34715%2CP92188%2CQ03877%2CQ4CNH2%2CQ4D321%2CQ4D5J7%2CQ4DC43%2CQ4DHA1%2CQ4DHY3%2CQ868H8%2CP18061%2CP34827%2CP52270%2CP90597%2CQ4CQJ5%2CQ4DBV7",
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=Q4DJ07%2CQ4DKF7%2CQ4DLX9%2CQ4DPQ9%2CQ4E123%2CQ4E4I4%2CQ95046%2CP18270%2CP26643%2CP27795%2CP35066%2CQ09734%2CQ4CNL4%2CQ4CTY5%2CQ4CY36%2CQ4D7L5%2CQ4DCH3%2CQ4DKQ5%2CQ4DLT6%2CQ4DLX3",
+            "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&target_components__accession__in=Q4DRX4%2CQ4DYL7%2CQ9U6Z1%2CO15886%2CP40270%2CQ26327%2CQ4CUM2%2CQ4DZ41%2CO00822%2CO96507%2CP40273%2CP40274%2CP51058%2CQ4DZP2%2CO15885%2CP05456%2CP06660%2CQ4D248%2CQ4DER6%2CQ4DW94"
+          ]
+        }
+      },
+      "n_protein_families": 98,
+      "n_families_with_a_positive": 9,
+      "permutation_p_value": 9.999000099990002e-05,
+      "permutation_method": "permutation test, 10000 permutations, two-sided",
+      "auc_annotation_score": {
+        "estimate": 0.8635025754231053,
+        "ci": [
+          0.7440031611074777,
+          0.9583400974025973
+        ]
+      },
+      "auc_europepmc": {
+        "estimate": 0.8741721854304636,
+        "ci": [
+          0.7924139118457301,
+          0.9411785521002456
+        ]
+      },
+      "auc_confident_fraction_70": {
+        "estimate": 0.8108903605592347,
+        "ci": [
+          0.6651790691192866,
+          0.9261908703878903
+        ]
+      },
+      "auc_confident_fraction_90": {
+        "estimate": 0.8013245033112583,
+        "ci": [
+          0.6743222768222769,
+          0.9064364035087719
+        ]
+      },
+      "auc_mean_plddt_iid_reference": {
+        "estimate": 0.8425312729948492,
+        "ci": [
+          0.7412976828150836,
+          0.9320752694757469
+        ]
+      },
+      "paired_auc_comparisons": {
+        "confident_fraction_vs_mean_plddt": {
+          "delta": -0.0316409124356144,
+          "ci": [
+            -0.11323526651651648,
+            0.029530394170578952
+          ],
+          "metric_a": 0.8425312729948492,
+          "metric_b": 0.8108903605592348,
+          "metric": "auc",
+          "p_two_sided": 0.3589435774309724,
+          "n_test": 160,
+          "n_boot": 4998,
+          "conf": 0.95,
+          "clustered": true,
+          "excludes_zero": false,
+          "comparison": "confident fraction (pLDDT >= 70) minus mean pLDDT"
+        },
+        "europepmc_vs_mean_plddt": {
+          "delta": 0.0316409124356144,
+          "ci": [
+            -0.11389026857983794,
+            0.17290452717811985
+          ],
+          "metric_a": 0.8425312729948492,
+          "metric_b": 0.8741721854304636,
+          "metric": "auc",
+          "p_two_sided": 0.6934773909563825,
+          "n_test": 160,
+          "n_boot": 4998,
+          "conf": 0.95,
+          "clustered": true,
+          "excludes_zero": false,
+          "comparison": "log Europe PMC hits minus mean pLDDT"
+        },
+        "annotation_score_vs_mean_plddt": {
+          "delta": 0.020971302428256067,
+          "ci": [
+            -0.13375639512003148,
+            0.16647865853658528
+          ],
+          "metric_a": 0.8425312729948492,
+          "metric_b": 0.8635025754231053,
+          "metric": "auc",
+          "p_two_sided": 0.7843137254901961,
+          "n_test": 160,
+          "n_boot": 4998,
+          "conf": 0.95,
+          "clustered": true,
+          "excludes_zero": false,
+          "comparison": "UniProt annotation score minus mean pLDDT"
+        }
+      },
+      "out_of_sample": {
+        "family_grouped": {
+          "split": {
+            "split": "grouped",
+            "n_groups": 98,
+            "n_train_groups": 50,
+            "n_test_groups": 48,
+            "n_train": 112,
+            "n_test": 48,
+            "frac_train_actual": 0.7
+          },
+          "n_test": 48,
+          "n_test_positive": 7,
+          "n_train_positive": 2,
+          "evaluable": true,
+          "auc": {
+            "constant": 0.5,
+            "effort only": 0.8815331010452961,
+            "mean pLDDT only": 0.7979094076655052,
+            "pLDDT + effort": 0.9163763066202091
+          },
+          "paired": {
+            "pLDDT only minus constant": {
+              "delta": 0.2979094076655052,
+              "ci": [
+                0.13720930232558137,
+                0.4285714285714286
+              ],
+              "metric_a": 0.5,
+              "metric_b": 0.7979094076655052,
+              "metric": "auc",
+              "p_two_sided": 0.0008004802881729037,
+              "n_test": 48,
+              "n_boot": 4997,
+              "conf": 0.95,
+              "clustered": true,
+              "excludes_zero": true
+            },
+            "pLDDT + effort minus effort only": {
+              "delta": 0.03484320557491294,
+              "ci": [
+                0.0,
+                0.0903092334494772
+              ],
+              "metric_a": 0.8815331010452961,
+              "metric_b": 0.9163763066202091,
+              "metric": "auc",
+              "p_two_sided": 0.056433860316189716,
+              "n_test": 48,
+              "n_boot": 4997,
+              "conf": 0.95,
+              "clustered": true,
+              "excludes_zero": false
+            }
+          }
+        },
+        "random_optimistic": {
+          "split": {
+            "split": "random",
+            "n_train": 112,
+            "n_test": 48,
+            "frac_train_actual": 0.7,
+            "seed": 20261016
+          },
+          "n_test": 48,
+          "n_test_positive": 5,
+          "n_train_positive": 4,
+          "evaluable": true,
+          "auc": {
+            "constant": 0.5,
+            "effort only": 0.8651162790697675,
+            "mean pLDDT only": 0.7534883720930232,
+            "pLDDT + effort": 0.9116279069767441
+          },
+          "paired": {
+            "pLDDT only minus constant": {
+              "delta": 0.2534883720930232,
+              "ci": [
+                0.04672619047619067,
+                0.4266034327009937
+              ],
+              "metric_a": 0.5,
+              "metric_b": 0.7534883720930232,
+              "metric": "auc",
+              "p_two_sided": 0.02051901025950513,
+              "n_test": 48,
+              "n_boot": 4971,
+              "conf": 0.95,
+              "clustered": true,
+              "excludes_zero": true
+            },
+            "pLDDT + effort minus effort only": {
+              "delta": 0.046511627906976605,
+              "ci": [
+                -0.01388888888888884,
+                0.15608026293028884
+              ],
+              "metric_a": 0.8651162790697675,
+              "metric_b": 0.9116279069767441,
+              "metric": "auc",
+              "p_two_sided": 0.2864614765640716,
+              "n_test": 48,
+              "n_boot": 4971,
+              "conf": 0.95,
+              "clustered": true,
+              "excludes_zero": false
+            }
+          }
+        },
+        "cross_organism": {
+          "split": {
+            "split": "grouped by organism",
+            "train": "Trypanosoma cruzi",
+            "test": "Leishmania infantum"
+          },
+          "n_test": 46,
+          "n_test_positive": 0,
+          "n_train_positive": 9,
+          "evaluable": false,
+          "note": "no positive in the test side (or no positive in training), so test AUC is undefined; reported as unevaluable rather than as a number"
+        }
+      },
+      "auc_holdout_test": {
+        "estimate": 0.9037037037037037,
+        "ci": [
+          0.7810639880952381,
+          1.0
+        ],
+        "n": 48,
+        "n_positive": 3
+      },
+      "coefficient_unadjusted_plddt": {
+        "estimate": 1.5331901585803567,
+        "ci": [
+          0.9303330737644004,
+          2.2223161840982786
+        ],
+        "n_valid": 2000
+      },
+      "coefficients_adjusted": {
+        "mean pLDDT": {
+          "estimate": 1.2993956277597427,
+          "ci": [
+            0.7030385178195669,
+            1.9786276091219235
+          ],
+          "n_valid": 2000
+        },
+        "UniProt annotation score": {
+          "estimate": 0.9655443271878545,
+          "ci": [
+            0.5344364676895941,
+            1.4850183192568394
+          ],
+          "n_valid": 2000
+        },
+        "log Europe PMC hits": {
+          "estimate": 0.3425686395777338,
+          "ci": [
+            -0.18476782274016035,
+            0.9586513392502402
+          ],
+          "n_valid": 2000
+        },
+        "log sequence length": {
+          "estimate": 0.21787441344325423,
+          "ci": [
+            -0.2964124438620027,
+            0.8306368432263302
+          ],
+          "n_valid": 2000
+        },
+        "years since first public": {
+          "estimate": 0.7170943400988126,
+          "ci": [
+            -0.033126718239959906,
+            1.410426568651644
+          ],
+          "n_valid": 2000
+        }
+      },
+      "decision_rule_a_auc_excludes_half": true,
+      "decision_rule_b_coefficient_excludes_zero": true,
+      "hypothesis_supported": true,
+      "underpowered_below_15_positives": true,
+      "seed": 20261016,
+      "citations_verified": {
+        "n": 5,
+        "n_verified": 5
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Label as pre-registered (presence of a UniProtKB ChEMBL cross-reference) instead of the ChEMBL-derived assay-filtered label used here",
+      "result": "AUC 0.860 [0.745, 0.953] on n=160 proteins with 8 positives, against 0.843 for the ChEMBL-derived label with 9 positives; the two labels disagree on 1 protein(s), so the change of endpoint moves the estimate but not the conclusion",
+      "holds": true
+    },
+    {
+      "what": "Uncertainty resampled over protein families rather than over proteins (homologues share both their fold confidence and the attention paid to them)",
+      "result": "the family-clustered interval is [0.732, 0.936] against the iid interval [0.741, 0.932] over 98 families (9 containing a positive); the clustered interval is the one reported, and it still excludes 0.5",
+      "holds": true
+    },
+    {
+      "what": "Out-of-sample on a family-grouped split, against the mandatory constant baseline and against a study-effort-only model (METHODS 3b)",
+      "result": "on 48 held-out proteins from unseen families with 7 positives, the pLDDT-only model reaches test AUC 0.798 against 0.500 for the constant baseline (paired delta +0.298 [0.137, 0.429]), while adding pLDDT to the effort-only model moves test AUC by +0.035 [0.000, 0.090]",
+      "holds": true
+    },
+    {
+      "what": "Cross-organism split (train on T. cruzi, test on L. infantum), the strictest externalisation this sample allows",
+      "result": "L. infantum contributes 0 positives of 46 proteins, so the test side has no positive class and the split is unevaluable by construction; this is a property of the data, not a choice, and it means nothing here generalises beyond T. cruzi",
+      "holds": false
+    },
+    {
+      "what": "Confident-fraction threshold raised from 70 to 90",
+      "result": "AUC 0.801 [0.674, 0.906] on n=160 proteins; the interval stays above 0.5, so the discrimination does not depend on where the confidence threshold is drawn",
+      "holds": true
+    },
+    {
+      "what": "Restricted to proteins with no PDB cross-reference (never experimentally solved)",
+      "result": "AUC 0.870 [0.748, 0.969] on n=137 proteins with 2 positives; the interval stays above 0.5, so the ranking is not an artefact of proteins that already have a crystal structure, but it rests on very few positives",
+      "holds": true
+    },
+    {
+      "what": "Restricted to Trypanosoma cruzi only",
+      "result": "AUC 0.842 [0.732, 0.934] on n=114 proteins with 9 positives; L. infantum contributed 0 positives, so the pooled estimate is entirely a T. cruzi result and says nothing about L. infantum",
+      "holds": true
+    },
+    {
+      "what": "Triangulation against an independently produced label: presence of >=1 experimental PDB structure instead of the ChEMBL bioactivity label",
+      "result": "AUC 0.818 [0.703, 0.913] on n=160 proteins with 23 positives; the second source moves the same way and with a similar magnitude as the ChEMBL label (AUC 0.843), which is what a study-effort explanation also predicts",
+      "holds": true
+    },
+    {
+      "what": "Pre-registered random 30% stratified hold-out, reported as the optimistic reference beside the family-grouped split and never on its own",
+      "result": "AUC 0.904 [0.781, 1.000] on n=48 held-out proteins with 3 positives; a random split of a proteome leaks homologues across the boundary, so this number is an upper bound on what a prospective user would see",
+      "holds": true
+    },
+    {
+      "what": "Label permutation as the explicit null model",
+      "result": "permuting the ChEMBL label 10000 times gives p = 1.00e-04 for the observed AUC against a resolution floor of 1.00e-04, so a separation this large is not what the null produces",
+      "holds": true
+    },
+    {
+      "what": "Stricter assay filters on the positive class: binding activities at pchembl >= 5 and assays at target confidence_score >= 7",
+      "result": "of the 9 positives, 9 carry at least one binding activity at pchembl >= 5 and 9 carry at least one assay at confidence_score >= 7; 0 could not be checked because the ChEMBL count endpoint returns HTTP 500 on numeric-range filters for the larger targets (0 failed calls), so the label itself uses only the filters the endpoint answers",
+      "holds": true
+    },
+    {
+      "what": "Reverse identifier mapping: how many of the reviewed accessions ChEMBL itself matches to a target, which is what makes a negative a real negative rather than a missing cross-reference",
+      "result": "9 of 160 accessions map to at least one ChEMBL target (9 distinct targets); the remaining 151 are negatives by ChEMBL's own mapping, not by absence of a UniProt cross-reference",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "The positive class is tiny: 9 of 160 reviewed proteins with an AlphaFold model have assay-filtered ChEMBL bioactivity, spread over 9 protein families. The pre-registration declared the analysis underpowered below 15 positives, so the status is inconclusive even though both arms of the decision rule were met; a result that rests on 9 proteins can be moved by one or two curation decisions.",
+    "Confidence and curation effort cannot be separated here. On a paired bootstrap of the same proteins, study effort measured as Europe PMC hits differs from mean pLDDT by +0.032 AUC [-0.114, 0.173] and the UniProt annotation score by +0.021 [-0.134, 0.166]: both intervals contain zero, so an effort proxy discriminates the label at least as well as AlphaFold confidence does. The adjusted logistic coefficient for pLDDT keeps its interval away from zero, but with four crude and mutually correlated effort proxies and this few positives, residual confounding is the most likely explanation for part of the effect.",
+    "The label now comes from ChEMBL itself (at least one ChEMBL activity with a pchembl value from a binding assay (assay_type=B) against a target whose components include the accession), which removes the false-negative risk of the pre-registered cross-reference label: ChEMBL's own reverse mapping finds targets for 9 of 160 accessions. But only two of the three filters METHODS asks for are applied, because the ChEMBL count endpoint returns HTTP 500 on numeric-range filters for the larger targets (0 failed calls). Potency (pchembl >= 5) and target confidence_score >= 7 are therefore reported as a validity check on the positives rather than built into the label, and 0 positive(s) could not be checked at all.",
+    "Reviewed (Swiss-Prot) coverage of these genomes is a curation artefact, not a biological sample: 115 of 31643 T. cruzi and 46 of 8317 L. infantum UniProtKB entries are reviewed, and the reviewed ones are precisely the proteins someone chose to study. The finding therefore describes which already-curated proteins have been drugged, and does not license ranking an unreviewed proteome by pLDDT.",
+    "Leishmania infantum contributed 0 positives, so the headline is a T. cruzi result that the pooled framing makes look broader than it is, and the cross-organism split that would test generalisation is unevaluable for want of a positive class.",
+    "Protein families are approximated from the curated SIMILARITY comment, falling back to the Pfam domain set and then to a singleton: 98 families over 160 proteins. A coarser true homology clustering would merge more proteins and widen the intervals further, so the clustered intervals reported here are a lower bound on the clustering correction, not an upper one.",
+    "Europe PMC hit counts matched on the UniProt recommended protein name are a noisy effort proxy: generic enzyme names over-count, and 0 entries had no recommended name and were assigned zero hits.",
+    "AlphaFold pLDDT is read from the mmCIF B-factor column of the current model release (v6); a future release would shift the numbers. 1 accession(s) had no model at all, and absence of a model is not random.",
+    "This is an association between a global confidence score and a record of past drug-discovery attention. It is not pocket-level evidence and not causal: nothing here says a high-pLDDT protein is ligandable, only that the proteins people have already assayed tend to be the ones AlphaFold models confidently.",
+    "The head-to-head comparisons (pLDDT against the confident fraction, against Europe PMC hits, against the annotation score) and the family-grouped out-of-sample evaluation were added after review and were not pre-registered. They argue against this brief's own headline rather than for it, but they are post-hoc and should be read as such."
+  ],
+  "confidence": 0.6,
+  "figures": [
+    {
+      "file": "figures/fig1_roc.png",
+      "caption": "ROC curves for ranking reviewed T. cruzi and L. infantum proteins by mean AlphaFold pLDDT, by confident fraction (pLDDT >= 70) and by Europe PMC hit count, against the ChEMBL assay-filtered bioactivity label. Shaded band is the 95% family-clustered bootstrap envelope for the mean-pLDDT curve; the study-effort curve sits as high as the two structural ones."
+    },
+    {
+      "file": "figures/fig2_groups.png",
+      "caption": "Mean AlphaFold pLDDT per protein, split by whether ChEMBL holds assay-filtered bioactivity against it. Black markers are group means with 95% family-clustered bootstrap CIs; the dotted line marks pLDDT 70."
+    },
+    {
+      "file": "figures/fig3_coefficients.png",
+      "caption": "Standardised log-odds coefficients (per 1 SD) from the L2-penalised logistic model, with 95% bootstrap CIs resampling protein families. The mean-pLDDT coefficient is shown unadjusted and adjusted for four study-effort covariates."
+    },
+    {
+      "file": "figures/fig4_sensitivity.png",
+      "caption": "AUC of mean pLDDT with 95% family-clustered bootstrap CI under each variant of the question, including the pre-registered cross-reference label, the independently produced PDB-structure label and the random hold-out shown only as the optimistic reference."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CO",
+    "VE",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1016/j.jmb.2021.167208",
+      "title": "AlphaFold and Implications for Intrinsically Disordered Proteins",
+      "year": 2021,
+      "authors": [
+        "Kiersten M. Ruff",
+        "Rohit V. Pappu"
+      ],
+      "relevance": "matched the query 'AlphaFold druggability target assessment proteome'"
+    },
+    {
+      "doi": "10.1038/s41467-025-56572-9",
+      "title": "AlphaFold prediction of structural ensembles of disordered proteins",
+      "year": 2025,
+      "authors": [
+        "Z. Faidon Brotzakis",
+        "Shengyu Zhang",
+        "Mhd Hussein Murtada"
+      ],
+      "relevance": "matched the query 'pLDDT intrinsic disorder prediction AlphaFold confidence'"
+    },
+    {
+      "doi": "10.1371/journal.pntd.0000651",
+      "title": "Structural Characterization of CYP51 from Trypanosoma cruzi and Trypanosoma brucei Bound to the Antifungal Drugs Posaconazole and Fluconazole",
+      "year": 2010,
+      "authors": [
+        "Chiung-Kuang Chen",
+        "Siegfried S. F. Leung",
+        "Christophe Guilbert"
+      ],
+      "relevance": "matched the query 'Trypanosoma cruzi drug target structural genomics'"
+    },
+    {
+      "doi": "10.1186/s13321-018-0285-8",
+      "title": "P2Rank: machine learning based tool for rapid and accurate prediction of ligand binding sites from protein structure",
+      "year": 2018,
+      "authors": [
+        "Radoslav Krivák",
+        "David Hoksza"
+      ],
+      "relevance": "matched the query 'ligandability prediction protein structure machine learning'"
+    },
+    {
+      "doi": "10.1186/s12864-025-11652-4",
+      "title": "Bioinformatics-guided decoding of the Ancylostoma duodenale genome for the identification of potential vaccine targets",
+      "year": 2025,
+      "authors": [
+        "Mohibullah Shah",
+        "Hira Anum",
+        "Asifa Sarfraz"
+      ],
+      "relevance": "matched the query 'neglected tropical disease target prioritisation structural bioinformatics'"
+    }
+  ],
+  "capability_gaps": [
+    "no geometric pocket detector (fpocket or equivalent) in the venv, so ligandability could only be proxied by global pLDDT rather than by pocket-level confidence or cavity volume",
+    "no offline ChEMBL snapshot or SQL dump, so the live count endpoint's HTTP 500 on numeric-range filters (pchembl_value__gte, confidence_score__gte) for large targets cannot be worked around, and the potency and target-confidence filters METHODS asks for could not enter the label",
+    "no sequence-similarity clustering (no MMseqs2/CD-HIT or an all-against-all identity helper), so protein families for the clustered bootstrap had to be approximated from UniProt SIMILARITY comments and Pfam domain sets rather than from sequence identity"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "c5fa7d5",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-16T20:19:26+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "ab3bddedf3856756921fc357363d7e3dfe8a207802967d44ae61c004370ea150"
+  },
+  "runtime_s": 852.2,
+  "model": "claude-opus-4.5 (autonomous research worker)"
+}

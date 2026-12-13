@@ -1,0 +1,105 @@
+{
+  "slug": "gwas-ancestry-representation",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The Catalog pull and classification are sound: 14,022/199,020 trait accessions (7.046%) and 770/7,199 papers (10.696%) carry the controlled label “Hispanic or Latin American,” the de-duplicated participant ratio is 8,669,407/827,837,698 (1.047%, paper-cluster bootstrap [0.775, 1.366]), and pre-registered H2 on accession-level annual inclusion is not falsified (slope +0.176 pp/yr, CI [−0.1266, 0.4720]). Uncertainty and sensitivity narratives still mix estimands: Wilson intervals on nested accessions, summed-trait ratios (0.336% leave-one-out, 2.446% multi-label bound, 5.215% in 2024) are compared to the primary one-accession-per-paper share without matching the primary definition.",
+  "strengths": [
+    "Full cached GWAS Catalog extract (231,865 rows; 199,020 in 2010–2025); 0/261,092 ancestry strings failed the numeric-prefix parser; all 16,061 latam label hits normalize to “hispanic or latin american,” so substring country rules did not drive the headline.",
+    "Pre-registered H2 is implemented on accession-level annual inclusion shares with year-block bootstrap; exploratory paper-level trends are labeled and 2025 exclusion yields a CI that includes zero (+0.5167 pp/yr [−0.1064, 0.8658]).",
+    "Primary participant share uses one max-denominator accession per PubMed ID with paper-cluster bootstrap; gnomAD v4 HFE exome triangulation (median AMR 3.060%, reference variant 3.294%) lies above the primary upper bound 1.366% on both pre-registered-style checks.",
+    "Independent re-run to `_review/` passes `validate_result`; key_findings values match the published `result.json` (runtime timestamp only differs)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Key finding A reports Wilson 95% CI [6.934, 7.159] on n = 199,020 trait accessions nested in 7,199 papers (one PMID contributes thousands of rows). That interval treats correlated rows as independent; a paper-cluster bootstrap on the same 7.046% point estimate is far wider ([3.253, 12.072] pp, 5,000 draws, seed 20261017). Discovery/replication/associationCount>0 participant intervals also bootstrap accessions, not papers.",
+      "fix": "Report a paper-cluster interval for accession-level inclusion (or move the Wilson interval to paper-level 10.696% only with explicit unit). Recompute field-specific participant CIs by resampling PubMed IDs."
+    },
+    {
+      "severity": "major",
+      "text": "figures/annual_participant_share.png and several sensitivities use `aggregate_by_pmid` sums (trait rows stacked per paper), not the primary estimand. Verified: 2024 summed share 5.215% vs 1.303% on one-accession-per-paper; leave-one-out 0.336% [0.193, 0.618] removes PMID 39024449 from summed totals while primary LOO stays 1.041%; multi-label “upper bound” 2.446% is summed-row ratio vs 4.482% on the same rule applied to primary-selected accessions. brief.md contrasts 1.047% with 2.446% and says LOO “drops below the primary estimate.”",
+      "fix": "Plot annual and sensitivity metrics on the primary one-accession-per-paper series (with paper-cluster CIs). Keep summed trait totals, MVP leverage, and LOO on that series in a clearly separated block; align `holds` rules to one estimand."
+    },
+    {
+      "severity": "major",
+      "text": "827,837,698 in the primary denominator is the sum of Catalog sample-size fields across 7,199 publications (mega-analyses such as UK Biobank recur in many papers), not a census of distinct participants. Limitations note Catalog deposition bias but not that the participant share weights repeatedly published cohorts.",
+      "fix": "State explicitly in Results that B is a sum of reported N fields per selected accession; report concentration (e.g. top papers’ share of denominator) and a pre-registered-style sensitivity capping or de-duplicating obvious repeat cohorts."
+    },
+    {
+      "severity": "minor",
+      "text": "Pre-registered participant metric B was a study-row sum with study-cluster bootstrap; the published primary is post-hoc one max-N accession per PMID (documented in revision notes, prereg.json unchanged). `slope_part` for annual participant share is computed in analysis.py but not reported (+0.015 pp/yr on summed annual series, CI includes zero). 2,395 “other admixed ancestry” and 289 “native american” labels are forced non-latam without discussion.",
+      "fix": "Update prereg or mark exploratory; publish the participant-share trend beside H2; note unused controlled labels as a classification lower bound."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "7.046% accession inclusion, Wilson [6.934, 7.159], n = 199,020.",
+      "verified": true,
+      "note": "14,022/199,020 recomputes; Wilson bounds match. Interval ignores paper nesting."
+    },
+    {
+      "claim": "Primary participant share 1.047%, bootstrap [0.775, 1.366], 8,669,407/827,837,698, n = 7,199 papers.",
+      "verified": true,
+      "note": "Point ratio 1.0472% from one max-total accession per PMID; code and cached data agree."
+    },
+    {
+      "claim": "Accession-level Theil–Sen +0.176 pp/yr, CI [−0.1266, 0.4720]; H2 not falsified.",
+      "verified": true,
+      "note": "Matches `decision.h2_trend_detectable_study_share: false`; annual accession counts swing with deposition (62,307 accessions in 2025 vs 254 papers)."
+    },
+    {
+      "claim": "10.696% paper inclusion, Wilson [10.003, 11.431], n = 7,199.",
+      "verified": true,
+      "note": "770/7,199 = 10.696%."
+    },
+    {
+      "claim": "Leave-one-out excluding PMID 39024449 yields 0.336%, below primary 1.047%.",
+      "verified": false,
+      "note": "0.336% is summed-trait LOO; primary LOO is 1.041% (59,506 latam N on the selected MVP accession vs 145,369,796 summed)."
+    },
+    {
+      "claim": "Multi-label-inclusive 2.446% brackets uncertainty versus primary 1.047%.",
+      "verified": false,
+      "note": "2.446% uses summed accession rows; same rule on primary accessions is 4.482% (37,102,269/827,837,698)."
+    },
+    {
+      "claim": "gnomAD median AMR 3.060% and reference variant 3.294% exceed primary upper bound 1.366%.",
+      "verified": true,
+      "note": "Triangulation sensitivities `holds: true` on both definitions."
+    },
+    {
+      "claim": "figures/annual_participant_share.png depicts the primary participant estimand.",
+      "verified": false,
+      "note": "Series uses per-paper sums across trait accessions; 2024 point 5.215% vs 1.303% primary."
+    }
+  ],
+  "prereg_deviations": [
+    "Metric B pre-registered as participant sum across Catalog study rows with study-cluster bootstrap; headline primary is one max-participant accession per PubMed ID with paper-cluster bootstrap.",
+    "gnomAD triangulation headline uses median AMR share across 1,387 HFE variants (AN ≥ 1e6); prereg data_plan cited a single reference gene ratio (reference-variant sensitivity added).",
+    "Large-study (>1,000 participants) sensitivity uses aggregated paper totals, not per-accession sums as in the data_plan wording.",
+    "Several sensitivity `holds` flags (interval overlap, LOO < primary, replication > discovery) are not in the pre-registered decision rule.",
+    "Secondary Theil–Sen slope on annual participant share is computed but omitted from result.json and brief.md."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.59,
+    "reviewer_confidence": 0.52,
+    "note": "0.59 fits the directional story (low Catalog Hispanic/Latin American labeling, ~1% de-duplicated participant attribution, gnomAD AMR ~3%, no accession-level H2 rejection). It is slightly high for the published uncertainty package because Wilson/nested mixing and summed-vs-primary sensitivities can mislead readers about precision and leverage."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T060616-review2-gwas-ancestry-representation.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

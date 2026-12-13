@@ -1,0 +1,25 @@
+{
+  "slug": "scaffold-promiscuity-confound",
+  "hypothesis": "Among Bemis-Murcko scaffolds with at least 3 distinct canonical SMILES whose median IC50 or EC50 pChEMBL is built from ChEMBL assays performed on Trypanosoma cruzi or a pre-registered Leishmania species (rows with pChEMBL >= 6), removing molecules that carry a PAINS alert or are active at pChEMBL >= 6 against 5 or more distinct ChEMBL targets lowers the Spearman rank correlation of scaffold median pChEMBL, on the intersection of scaffolds that still have at least 3 molecules, so that the scaffold-resampled 95% CI lies entirely below 0.9.",
+  "primary_metric": "Spearman rank correlation of scaffold median pChEMBL before versus after the PAINS-or-promiscuity filter, plus the change in median scaffold pChEMBL on that same intersection, plus the share of the top-20 scaffold potency advantage (mean of scaffold median pChEMBL minus the median of all qualifying scaffolds) that disappears after the filter.",
+  "null_model": "The scaffold ranking is largely preserved: Spearman rho is 0.9 or higher. The null for the advantage share is that the share equals 0. Promiscuity is a count of published targets, so the PubChem assay hit-rate contrast (promiscuous minus single-target molecules) is the independent check that the ChEMBL target count is not only a publication artefact; its null is a mean hit-rate difference of 0.",
+  "decision_rule": "The hypothesis is met only if the percentile bootstrap 95% CI for Spearman rho, resampling scaffolds with replacement (2000 resamples, seed 7), lies entirely below 0.9. A CI that lies entirely above 0.9 also excludes 0.9 but answers the opposite question and does not meet this rule. The advantage share is reported with its own scaffold-resampled 95% CI and is not the decision statistic.",
+  "planned_sensitivity": [
+    "Promiscuity threshold 10 targets at pChEMBL >= 6",
+    "Promiscuity threshold 3 targets at pChEMBL >= 6",
+    "Brenk alerts instead of PAINS, same promiscuity rule",
+    "PAINS only, no promiscuity filter",
+    "Promiscuity only, no PAINS filter",
+    "Minimum scaffold size 5 molecules",
+    "confidence_score >= 8 only",
+    "Trypanosoma cruzi assays only",
+    "Leishmania species assays only",
+    "Drop the single largest document",
+    "Include Ki with IC50 and EC50",
+    "Generic Bemis-Murcko carbon skeleton instead of the atom-typed scaffold",
+    "PubChem assay hit-rate contrast of promiscuous versus single-target molecules"
+  ],
+  "data_plan": "ChEMBL activities_for_assay_organism for Trypanosoma cruzi, Leishmania donovani, Leishmania infantum, Leishmania major, Leishmania amazonensis, Leishmania braziliensis and Leishmania mexicana, require_pchembl true, pchembl_value >= 6, max_assays high enough that the assay pull is not truncated. Primary rows are standard_type IC50 or EC50. confidence_score is reported and is not a primary filter, because whole-organism phenotypic assays are legitimately confidence_score 1. Molecule potency is the median pChEMBL of its rows. One canonical SMILES is one molecule. Scaffolds are atom-typed Bemis-Murcko; empty scaffolds (acyclic) are excluded and counted. Promiscuity is ChEMBL.promiscuity_panel at pChEMBL >= 6 across all targets, not only the parasite assays. A molecule whose promiscuity status is not measured is removed by any filter that uses the promiscuity rule and is counted as unclassified, not as selective. PAINS from RDKit FilterCatalog. The bare assay_organism string Leishmania is not queried. No country filter: the scope is the regional disease chemistry, not a national cohort.",
+  "written_at": "2026-10-17T10:36:00+00:00",
+  "worker_model": "cursor-composer"
+}

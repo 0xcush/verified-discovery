@@ -1,0 +1,12 @@
+{
+  "slug": "gwas-ancestry-representation",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T05:46:50+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 3.8,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 81.3
+}

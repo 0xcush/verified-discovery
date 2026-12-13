@@ -1,0 +1,105 @@
+{
+  "slug": "chagas-trial-drought",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 2,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "Replication to `_review` reproduced all seven key findings exactly (e.g. pooled RR 0.1712 [0.127, 0.2258]; median-disease RR 0.4417 [0.1094, 1.0148]; trend slope −0.0 [−0.2, 0.2]). The brief is unusually honest about pre-registered H1a failing its conjunctive rule while still reporting the pooled gap and the heterogeneous comparator landscape. Remaining weaknesses are registry coverage, lossy condition mapping, and a slightly assertive figure title—not numeric errors.",
+  "strengths": [
+    "Pre-registration is followed in substance: comparator band is re-derived and asserted against the fixed disease list; decision rules for H1a/H1b are reported as met/not met in both `result.json` and `brief.md`.",
+    "Record-bias controls are strong for ClinicalTrials.gov work: ICMJE-era window sensitivity (2008 vs 2005), platform-wide registration denominator for trends, and Europe PMC triangulation with asymmetric query expansion disclosed.",
+    "Uncertainty is everywhere it should be: exact Poisson/binomial interval on the pooled rate ratio, cluster bootstrap on comparator diseases, block bootstrap on Theil–Sen slopes, and per-disease Poisson CIs on rates.",
+    "Calibration on the main inferential surprise is good: the brief states H1a is not met because the median-comparator interval touches 1.015, reframes the story toward bimodal burden-matched heterogeneity (336× spread), and keeps trend claims at 'no detectable growth' with an explicit power caveat."
+  ],
+  "issues": [
+    {
+      "severity": "minor",
+      "text": "Pre-registration prose inconsistently says '17 comparators' (hypothesis and jackknife line) while the enumerated list and analysis use 18 comparators (19 diseases including Chagas); `data.comparator_band.n_comparators` is 18.",
+      "fix": "Correct the prereg count to 18 everywhere; no reanalysis needed."
+    },
+    {
+      "severity": "minor",
+      "text": "The Results section still opens with the pooled rate ratio 0.171 ('about one sixth') before the cluster-level failure; a hurried reader could treat the pooled test as the confirmatory outcome even though H1a required both intervals.",
+      "fix": "Lead Results with 'H1a not met' and place the pooled RR immediately under a label such as 'pooled Poisson test (one of two pre-registered criteria)'."
+    },
+    {
+      "severity": "minor",
+      "text": "Comparator mapping inflates the pooled comparator rate in directions that exaggerate Chagas shortfall: 'Acute hepatitis C' → 'Hepatitis C' (chronic-dominated) and Diphtheria (197 trials, mostly combination vaccines). Jackknife bounds single-disease influence but simultaneous exclusion was not tested.",
+      "fix": "Report a pre-specified sensitivity excluding these two mappings, or move the pooled RR to secondary status when discussing policy headlines."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure `chagas_trend.png` title states 'No growth in Chagas trial registrations' while the 95% slope CI [−0.20, +0.20] only supports 'no detectable growth' (stated correctly in prose).",
+      "fix": "Retitle the figure to match the interval interpretation."
+    },
+    {
+      "severity": "minor",
+      "text": "Latin America site counts sum to 53 country–trial pairs versus 50 windowed Chagas trials because multi-country studies double-count; the brief explains this but the 'Why it matters' sentence could be misread as implying 22+15+… ≤ 50.",
+      "fix": "Add '(pairs; multi-site trials counted per country)' beside the country breakdown in the opening paragraph."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Pooled trials-per-DALY rate ratio Chagas vs all comparators: 0.1712, 95% CI [0.127, 0.2258] (50 vs 10,199 registrations).",
+      "verified": true,
+      "note": "Re-run to `_review` printed RR=0.171 [0.127,0.226] with n_chagas=50, n_comp=10199; matches `result.json`."
+    },
+    {
+      "claim": "Pre-registered H1a conjunctive rule not met: median-comparator rate ratio 0.4417, 95% CI [0.1094, 1.0148] includes 1.",
+      "verified": true,
+      "note": "Re-run median-ratio=0.442 [0.109,1.015]; `decision_rules.H1a_pipeline_gap.met` is false."
+    },
+    {
+      "claim": "Chagas ranks 7/19 on trials per 100k DALYs and 12/19 on publications per 100k DALYs; six comparators have lower trial rates than Chagas.",
+      "verified": true,
+      "note": "Re-run reported ranks trials 7/19, pubs 12/19, n_below=6; consistent with `per_disease` rates."
+    },
+    {
+      "claim": "Theil–Sen slope of annual Chagas registrations 2008–2025 is −0.000 with 95% CI [−0.200, +0.200]; H1b met.",
+      "verified": true,
+      "note": "Re-run trend slope −0.000 [−0.2, 0.2], H1b_met=True."
+    },
+    {
+      "claim": "Leave-one-comparator jackknife keeps pooled RR below 1 in [0.159, 0.207].",
+      "verified": true,
+      "note": "Re-run jack range [0.159,0.207], holds=True."
+    },
+    {
+      "claim": "Country site counts BR 22, AR 15, CO 8, BO 7, MX 1, PY 0 (2008–2025 interventional, query.locn).",
+      "verified": true,
+      "note": "Matches `data.chagas_by_country` in original and `_review` result."
+    },
+    {
+      "claim": "Chagas receives 'about one sixth' of pooled comparator registration intensity (headline framing).",
+      "verified": false,
+      "note": "1/0.171 ≈ 5.8 is arithmetically fine for the pooled test, but the pre-registered confirmatory pipeline-gap hypothesis failed the disease-level cluster criterion; 'one sixth' is not the upheld confirmatory conclusion."
+    }
+  ],
+  "prereg_deviations": [
+    "Prereg text says 17 comparators in places; analysis uses 18 comparators from the fixed list (disclosed in brief.md).",
+    "Europe PMC queries use expanded synonym phrases in `analysis.py` rather than verbatim ClinicalTrials.gov condition strings (disclosed).",
+    "OpenAlex related-work search dropped the failing `from_year` filter and restricted to year ≥ 2010 in Python (disclosed).",
+    "Exploratory two-mode / 336× spread narrative added post hoc and labelled exploratory (allowed).",
+    "Feasibility counts for dengue and multiple sclerosis were seen before prereg finalisation (disclosed in prereg)."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.82,
+    "note": "Worker confidence is appropriate: registry under-coverage in Latin America and comparator heterogeneity cap certainty. Reviewer is confident in numbers (exact replication) and in the H1a/H1b split, slightly less so that Europe PMC hit counts are symmetrically comparable across diseases."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261016T205426-review-chagas-trial-drought.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

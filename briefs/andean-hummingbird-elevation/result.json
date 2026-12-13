@@ -1,0 +1,1335 @@
+{
+  "slug": "andean-hummingbird-elevation",
+  "question": "Do Trochilidae occurrence records in four Andean countries (CO, EC, PE, BO; in practice overwhelmingly Colombia) show a higher median elevation in 2015-2025 than in 1980-2004, beyond what the change in overall bird sampling elevation explains?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Headline: the question cannot be answered with the pre-registered effort control, because the control itself moves 7x more than the signal. Median reported elevation of all non-hummingbird bird records in CO/EC/PE/BO FELL between 1980-2004 and 2015-2025 as elevation-bearing records spread into the lowlands",
+      "value": -905.4,
+      "unit": "m",
+      "ci": "[-953.0, 1645.9] 95%",
+      "n": 1199498,
+      "method": "record-weighted median of the background, 1391.2 m -> 485.8 m; 95% CI from a dataset-block bootstrap (4 country clusters on the 250 m country grid, 4000 reps, seed 20261066), not record-level multinomial resampling; ratio to the focal signal = 7.32, so the background is not exchangeable with a montane clade",
+      "effect_size": "-905.4 m vs a hummingbird shift of 123.7 m"
+    },
+    {
+      "claim": "Raw shift in median reported elevation of Andean hummingbird records, median across species (no effort control; this is what the hypothesis is about, uncorrected)",
+      "value": 123.7,
+      "unit": "m",
+      "ci": "[48.5, 213.2] 95%",
+      "n": 38,
+      "method": "paired per-species medians from server-side cumulative elevation counts; median of the per-species shifts; two-level bootstrap (species resampled, within-species binned counts resampled), 10000 reps, seed 20261016"
+    },
+    {
+      "claim": "Pre-registered primary metric T (hummingbird species-level median shift minus the all-bird background shift). Its 95% CI excludes 0, so the pre-registered decision rule is mechanically met, but T is dominated by the background's compositional collapse and is reported as NOT interpretable as an upslope shift",
+      "value": 1029.1,
+      "unit": "m",
+      "ci": "[954.3, 1118.5] 95%",
+      "n": 38,
+      "method": "two-level bootstrap of median(per-species shift) - background shift, 10000 reps, seed 20261016; rejected on the exchangeability diagnostic, not on its CI",
+      "effect_size": "1029.1 m = 123.7 m focal minus -905.4 m background"
+    },
+    {
+      "claim": "Exploratory (not pre-registered) band-matched excess shift: both hummingbirds and the all-bird background restricted to 1000-3500 m, so both live in the same elevational universe and the lowland expansion cannot drive the contrast",
+      "value": 101.1,
+      "unit": "m",
+      "ci": "[19.3, 157.5] 95%",
+      "n": 26,
+      "method": "same estimator restricted to the 1000-3500 m band (17647 records); hummingbird band shift 177.1 m, background band shift 75.9 m; two-level bootstrap, 10000 reps, seed 20261024",
+      "effect_size": "101.1 m excess within the Andean band"
+    },
+    {
+      "claim": "Exploratory band-matched excess shift with evidence class held constant (PRESERVED_SPECIMEN only, 1000-3500 m): the variant with the fewest sampling confounds and the fewest records. Its CI spans 0 and its sign is opposite to the band-matched estimate above, so the band-matched upslope excess is not robust",
+      "value": -59.5,
+      "unit": "m",
+      "ci": "[-124.1, 75.5] 95%",
+      "n": 13,
+      "method": "as above on specimens only (1735 records); hummingbird band shift 153.0 m, background band shift 212.5 m"
+    },
+    {
+      "claim": "Exploratory (post hoc): excess shift of the montane hummingbird species pool only (pooled-period median elevation at or above 1000 m) with elevation-matched background; fragile to evidence class (specimens-only sign flip) and inclusion threshold",
+      "value": 96.1,
+      "unit": "m",
+      "ci": "[13.4, 158.0] 95%",
+      "n": 25,
+      "method": "same estimator on the 82 montane species of the pool, both focal and background restricted to 1000-3500 m (17412 records); species band shift 172.0 m, background band shift 75.9 m; specimens-only version of the same estimator gives -59.5 m [-123.0, 72.4] on 13 species",
+      "effect_size": "96.1 m excess, montane pool only, 9 lowland species dropped"
+    },
+    {
+      "claim": "Hummingbird species whose own median record elevation rose at all between the two periods (uncorrected direction count; a majority but far from unanimous)",
+      "value": 29,
+      "unit": "species",
+      "n": 38,
+      "method": "count of per-species shifts > 0 m out of 38; in the band-matched exploratory version 20 of 26 species rose by more than the band-matched background"
+    },
+    {
+      "claim": "Hummingbird species with an individually significant change in the elevation of their own records after BH-FDR correction across all tested species (exploratory)",
+      "value": 24,
+      "unit": "species",
+      "n": 38,
+      "method": "per-species two-sided bootstrap-under-null test (2000 reps, seed 20261017) of the within-species shift against 0, Benjamini-Hochberg q<0.05 across all tested species"
+    },
+    {
+      "claim": "Share of hummingbird records in these countries that carry any reported elevation (2015-2025), i.e. the coverage the analysis rests on",
+      "value": 1.18,
+      "unit": "%",
+      "n": 3392133,
+      "method": "count(elevation=1,5600) / count(all) under the same base filter: 40049 of 3392133 records"
+    },
+    {
+      "claim": "Share of hummingbird records in these countries that carry any reported elevation in the earlier period (1980-2004), the other denominator the analysis rests on",
+      "value": 4.99,
+      "unit": "%",
+      "n": 78145,
+      "method": "count(elevation=1,5600) / count(all) under the same base filter: 3900 of 78145 records"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "GBIF occurrence counts - Trochilidae, elevation CDF by species",
+        "query": "taxonKey=5289 country=CO/EC/PE/BO hasCoordinate=true hasGeospatialIssue=false elevation=1,5600 year=1980,2004 | 2015,2025; facet=speciesKey over a 100 m cumulative grid",
+        "n_records": 43949,
+        "retrieved_at": "2026-10-17T09:10:56.679822+00:00"
+      },
+      {
+        "name": "GBIF occurrence counts - all Aves (background effort denominator)",
+        "query": "taxonKey=212 same country/elevation/year filters; Trochilidae counts subtracted bin-wise to give non-hummingbird birds",
+        "n_records": 1199498,
+        "retrieved_at": "2026-10-17T09:10:56.679822+00:00"
+      },
+      {
+        "name": "GBIF occurrence counts - PRESERVED_SPECIMEN subset (evidence-class sensitivity)",
+        "query": "as above with basisOfRecord=PRESERVED_SPECIMEN, year=1980,2004 | 2015,2025",
+        "n_records": 33625,
+        "retrieved_at": "2026-10-17T09:10:56.679822+00:00"
+      },
+      {
+        "name": "GBIF occurrence counts - dominant dataset b8aa352d-9409-43a7-9876-e6b196a010d3 (leave-one-out sensitivity)",
+        "query": "as primary with datasetKey=b8aa352d-9409-43a7-9876-e6b196a010d3",
+        "n_records": 2812,
+        "retrieved_at": "2026-10-17T09:10:56.679822+00:00"
+      }
+    ],
+    "n_records_analysed": 28344,
+    "datasets": [
+      {
+        "key": "b8aa352d-9409-43a7-9876-e6b196a010d3",
+        "title": "Biodiversidad de aves en el Distrito Especial de Medell\u00edn y la Reserva Forestal Protectora Regional Alto de San Miguel",
+        "doi": "10.15472/7raaek",
+        "n_records": 2812
+      },
+      {
+        "key": "743c758d-037a-4ba8-8d91-34f82b472195",
+        "title": "Observaciones de Aves asociadas a investigaciones de la Univerisdad ICESI en el periodo 2014-2019",
+        "doi": "10.15472/givtjv",
+        "n_records": 2342
+      },
+      {
+        "key": "4b04f487-712e-4ade-80fb-14e45f32e5f4",
+        "title": "Aves de las Reservas Distritales de Humedal de Bogot\u00e1, D.C.",
+        "doi": "10.15472/2200ee",
+        "n_records": 2286
+      },
+      {
+        "key": "2d747f6e-ce9a-4d0f-833f-babb42f429db",
+        "title": "Monitoreos ecosist\u00e9micos y de biodiversidad en las cuencas abastecedoras del recurso h\u00eddrico para la prestaci\u00f3n de servicios p\u00fablicos en el Valle de Aburr\u00e1, Norte y Oriente antioque\u00f1o - Convenios Corporaci\u00f3n CuencaVerde - EPM.",
+        "doi": "10.15472/2kn7xi",
+        "n_records": 1396
+      },
+      {
+        "key": "7d111555-b188-4d2a-94b3-2df41700346e",
+        "title": "Registros de Aves Andinas tomados en los departamentos de Antioquia, Risaralda y Valle del Cauca",
+        "doi": "10.15472/k9p5ee",
+        "n_records": 1238
+      },
+      {
+        "key": "3aaac338-d444-4f58-9296-201f6ab5da1f",
+        "title": "Registros de aves en 10 reservas de la sociedad civil ubicadas en el municipio de Ibagu\u00e9",
+        "doi": "10.15472/mmgvtt",
+        "n_records": 1203
+      },
+      {
+        "key": "e00c5f31-b326-4cf8-aaa3-8688a2a10c2a",
+        "title": "Registros de aves del Valle de Aburr\u00e1 asociados al estudio del an\u00e1lisis de la conectividad ecol\u00f3gica funcional y estructural en el \u00c1rea Metropolitana del Valle de Aburr\u00e1",
+        "doi": "10.15472/5rp8fn",
+        "n_records": 1042
+      },
+      {
+        "key": "b83b93b8-4b97-4cd2-b979-3801c622bc52",
+        "title": "Avifauna de los Parques Ecol\u00f3gicos Distritales de Monta\u00f1a del Distrito Capital",
+        "doi": "10.15472/dslemn",
+        "n_records": 970
+      }
+    ],
+    "provenance": {
+      "api": "https://api.gbif.org/v1",
+      "n_calls_live": 0,
+      "n_calls_cached": 1822,
+      "n_urls": 1822,
+      "first_retrieved": "2026-10-16T16:17:31.084456+00:00",
+      "last_retrieved": "2026-10-17T09:10:56.679822+00:00",
+      "sample_urls": [
+        "https://api.gbif.org/v1/species/match?name=Trochilidae",
+        "https://api.gbif.org/v1/species/match?name=Aves",
+        "https://api.gbif.org/v1/occurrence/search?country=CO&country=EC&country=PE&country=BO&elevation=1%2C100&facet=speciesKey&facetLimit=400&hasCoordinate=true&hasGeospatialIssue=false&limit=0&taxonKey=5289&year=1980%2C2004",
+        "https://api.gbif.org/v1/occurrence/search?country=CO&country=EC&country=PE&country=BO&elevation=1%2C200&facet=speciesKey&facetLimit=400&hasCoordinate=true&hasGeospatialIssue=false&limit=0&taxonKey=5289&year=1980%2C2004",
+        "https://api.gbif.org/v1/occurrence/search?country=CO&country=EC&country=PE&country=BO&elevation=1%2C300&facet=speciesKey&facetLimit=400&hasCoordinate=true&hasGeospatialIssue=false&limit=0&taxonKey=5289&year=1980%2C2004"
+      ],
+      "elevation_grid_m": [
+        100,
+        5600,
+        100
+      ],
+      "country_grid_m": [
+        250,
+        5600,
+        250
+      ],
+      "elevation_zero_excluded": true,
+      "trochilidae_elev_records_old": 3900,
+      "trochilidae_elev_records_new": 40049,
+      "trochilidae_all_records_old": 78145,
+      "trochilidae_all_records_new": 3392133,
+      "dominant_dataset": {
+        "key": "b8aa352d-9409-43a7-9876-e6b196a010d3",
+        "title": "Biodiversidad de aves en el Distrito Especial de Medell\u00edn y la Reserva Forestal Protectora Regional Alto de San Miguel",
+        "doi": "10.15472/7raaek",
+        "n_records": 2812
+      },
+      "citations_verified": {
+        "n": 6,
+        "n_verified": 6,
+        "unverified": [],
+        "verified": [
+          {
+            "doi": "10.1371/journal.pone.0028535",
+            "title": "Elevational Ranges of Birds on a Tropical Montane Gradient Lag behind Warming Temperatures",
+            "year": 2011
+          },
+          {
+            "doi": "10.1111/j.1365-2486.2010.02330.x",
+            "title": "Projected changes in elevational distribution and flight performance of montane Neotropical hummingbirds in response to climate change",
+            "year": 2010
+          },
+          {
+            "doi": "10.1073/pnas.1318190111",
+            "title": "Rapid upslope shifts in New Guinean birds illustrate strong distributional responses of tropical montane species to global warming",
+            "year": 2014
+          },
+          {
+            "doi": "10.3389/fevo.2021.621749",
+            "title": "Ecological Correlates of Elevational Range Shifts in Tropical Birds",
+            "year": 2021
+          },
+          {
+            "doi": "10.1111/ecog.06735",
+            "title": "Citizen science data reveal altitudinal movement and seasonal ecosystem use by hummingbirds in the Andes Mountains",
+            "year": 2023
+          },
+          {
+            "doi": "10.1111/ecog.05926",
+            "title": "Sampling biases shape our view of the natural world",
+            "year": 2021
+          }
+        ],
+        "unchecked": [],
+        "n_unchecked": 0
+      },
+      "decision_rule_met": true,
+      "background_exchangeable": false,
+      "background_to_signal_ratio": 7.32,
+      "n_countries_testable": 1,
+      "band_matched": {
+        "band_m": [
+          1000,
+          3500
+        ],
+        "n_species": 26,
+        "n_records": 17647,
+        "species_shift_m": 177.1,
+        "species_shift_ci": [
+          95.8,
+          233.3
+        ],
+        "background_shift_m": 75.9,
+        "background_shift_ci": [
+          70.0,
+          81.7
+        ],
+        "background_elev_old_m": 1892.8,
+        "background_elev_new_m": 1968.7,
+        "T_m": 101.1,
+        "T_ci": [
+          19.3,
+          157.5
+        ],
+        "frac_species_up": 0.769,
+        "n_species_up": 20,
+        "wilcoxon_p": 0.014,
+        "p_boot_two_sided": 0.0126
+      },
+      "band_matched_specimens": {
+        "band_m": [
+          1000,
+          3500
+        ],
+        "n_species": 13,
+        "n_records": 1735,
+        "species_shift_m": 153.0,
+        "species_shift_ci": [
+          94.6,
+          283.3
+        ],
+        "background_shift_m": 212.5,
+        "background_shift_ci": [
+          187.0,
+          237.7
+        ],
+        "T_m": -59.5,
+        "T_ci": [
+          -124.1,
+          75.5
+        ]
+      },
+      "montane_pool": {
+        "floor_m": 1000,
+        "band_m": [
+          1000,
+          3500
+        ],
+        "n_species_montane_of_pool": 29,
+        "n_species_lowland_dropped": 9,
+        "lowland_species_dropped": [
+          "Chalybura buffonii",
+          "Chionomesa fimbriata",
+          "Eutoxeres aquila",
+          "Glaucis hirsutus",
+          "Phaethornis hispidus",
+          "Phaethornis yaruqui",
+          "Thalurania colombica",
+          "Thalurania furcata",
+          "Threnetes ruckeri"
+        ],
+        "matched": {
+          "n_species": 25,
+          "n_records": 17412,
+          "species_shift_m": 172.0,
+          "species_shift_ci": [
+            90.5,
+            233.8
+          ],
+          "background_shift_m": 75.9,
+          "background_shift_ci": [
+            70.0,
+            81.7
+          ],
+          "T_m": 96.1,
+          "T_ci": [
+            13.4,
+            158.0
+          ],
+          "n_species_up": 19,
+          "wilcoxon_p": 0.0203,
+          "p_boot_two_sided": 0.0212
+        },
+        "matched_specimens": {
+          "n_species": 13,
+          "n_records": 1735,
+          "species_shift_m": 153.0,
+          "species_shift_ci": [
+            92.5,
+            283.5
+          ],
+          "background_shift_m": 212.5,
+          "background_shift_ci": [
+            187.4,
+            237.1
+          ],
+          "T_m": -59.5,
+          "T_ci": [
+            -123.0,
+            72.4
+          ]
+        }
+      },
+      "country_matched": {
+        "threshold": 10,
+        "band_m": [
+          1000,
+          3500
+        ],
+        "n_countries_estimable": 2,
+        "n_countries_positive": 2,
+        "n_countries_ci_excludes_0": 1
+      },
+      "per_species": [
+        {
+          "speciesKey": "10912964",
+          "n_old": 33,
+          "n_new": 301,
+          "elev_old_m": 1716.7,
+          "elev_new_m": 1830.2,
+          "shift_m": 113.5,
+          "shift_ci": [
+            -12.8,
+            248.9
+          ],
+          "p_perm": 0.1729,
+          "q_bh": 0.2053,
+          "species": "Uranomitra franciae"
+        },
+        {
+          "speciesKey": "10941997",
+          "n_old": 38,
+          "n_new": 626,
+          "elev_old_m": 360.0,
+          "elev_new_m": 243.9,
+          "shift_m": -116.1,
+          "shift_ci": [
+            -369.7,
+            -28.7
+          ],
+          "p_perm": 0.0095,
+          "q_bh": 0.019,
+          "species": "Chionomesa fimbriata"
+        },
+        {
+          "speciesKey": "2476052",
+          "n_old": 45,
+          "n_new": 70,
+          "elev_old_m": 3154.2,
+          "elev_new_m": 3378.6,
+          "shift_m": 224.4,
+          "shift_ci": [
+            140.9,
+            306.4
+          ],
+          "p_perm": 0.002,
+          "q_bh": 0.0054,
+          "species": "Ramphomicron microrhynchum"
+        },
+        {
+          "speciesKey": "2476168",
+          "n_old": 180,
+          "n_new": 1027,
+          "elev_old_m": 2177.8,
+          "elev_new_m": 2408.3,
+          "shift_m": 230.5,
+          "shift_ci": [
+            161.7,
+            279.6
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Adelomyia melanogenys"
+        },
+        {
+          "speciesKey": "2476199",
+          "n_old": 32,
+          "n_new": 51,
+          "elev_old_m": 1900.0,
+          "elev_new_m": 1929.2,
+          "shift_m": 29.2,
+          "shift_ci": [
+            -158.3,
+            343.3
+          ],
+          "p_perm": 0.6762,
+          "q_bh": 0.7179,
+          "species": "Schistes geoffroyi"
+        },
+        {
+          "speciesKey": "2476238",
+          "n_old": 94,
+          "n_new": 239,
+          "elev_old_m": 2936.4,
+          "elev_new_m": 3070.3,
+          "shift_m": 133.9,
+          "shift_ci": [
+            22.4,
+            271.6
+          ],
+          "p_perm": 0.0215,
+          "q_bh": 0.0371,
+          "species": "Lafresnaya lafresnayi"
+        },
+        {
+          "speciesKey": "2476308",
+          "n_old": 30,
+          "n_new": 481,
+          "elev_old_m": 3420.0,
+          "elev_new_m": 3409.1,
+          "shift_m": -10.9,
+          "shift_ci": [
+            -201.1,
+            329.4
+          ],
+          "p_perm": 0.7351,
+          "q_bh": 0.755,
+          "species": "Aglaeactis cupripennis"
+        },
+        {
+          "speciesKey": "2476336",
+          "n_old": 81,
+          "n_new": 696,
+          "elev_old_m": 2011.5,
+          "elev_new_m": 2302.8,
+          "shift_m": 291.2,
+          "shift_ci": [
+            221.2,
+            366.5
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Haplophaedia aureliae"
+        },
+        {
+          "speciesKey": "2476351",
+          "n_old": 50,
+          "n_new": 926,
+          "elev_old_m": 1912.5,
+          "elev_new_m": 2362.1,
+          "shift_m": 449.6,
+          "shift_ci": [
+            359.3,
+            532.9
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Ocreatus underwoodii"
+        },
+        {
+          "speciesKey": "2476380",
+          "n_old": 80,
+          "n_new": 472,
+          "elev_old_m": 1200.0,
+          "elev_new_m": 835.9,
+          "shift_m": -364.1,
+          "shift_ci": [
+            -611.9,
+            -106.5
+          ],
+          "p_perm": 0.005,
+          "q_bh": 0.0106,
+          "species": "Eutoxeres aquila"
+        },
+        {
+          "speciesKey": "2476385",
+          "n_old": 32,
+          "n_new": 499,
+          "elev_old_m": 1616.7,
+          "elev_new_m": 1986.2,
+          "shift_m": 369.6,
+          "shift_ci": [
+            259.3,
+            641.7
+          ],
+          "p_perm": 0.0315,
+          "q_bh": 0.0499,
+          "species": "Aglaiocercus coelestis"
+        },
+        {
+          "speciesKey": "2476388",
+          "n_old": 54,
+          "n_new": 345,
+          "elev_old_m": 2200.0,
+          "elev_new_m": 2439.8,
+          "shift_m": 239.8,
+          "shift_ci": [
+            135.6,
+            387.4
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Aglaiocercus kingii"
+        },
+        {
+          "speciesKey": "2476441",
+          "n_old": 43,
+          "n_new": 3927,
+          "elev_old_m": 904.5,
+          "elev_new_m": 1126.7,
+          "shift_m": 222.2,
+          "shift_ci": [
+            145.0,
+            487.5
+          ],
+          "p_perm": 0.4128,
+          "q_bh": 0.4753,
+          "species": "Amazilia tzacatl"
+        },
+        {
+          "speciesKey": "2476528",
+          "n_old": 61,
+          "n_new": 415,
+          "elev_old_m": 910.0,
+          "elev_new_m": 1002.3,
+          "shift_m": 92.3,
+          "shift_ci": [
+            -383.8,
+            308.9
+          ],
+          "p_perm": 0.4953,
+          "q_bh": 0.5535,
+          "species": "Thalurania colombica"
+        },
+        {
+          "speciesKey": "2476533",
+          "n_old": 55,
+          "n_new": 192,
+          "elev_old_m": 410.0,
+          "elev_new_m": 185.3,
+          "shift_m": -224.7,
+          "shift_ci": [
+            -372.3,
+            -134.6
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Thalurania furcata"
+        },
+        {
+          "speciesKey": "2476588",
+          "n_old": 49,
+          "n_new": 474,
+          "elev_old_m": 278.6,
+          "elev_new_m": 662.8,
+          "shift_m": 384.2,
+          "shift_ci": [
+            125.0,
+            470.3
+          ],
+          "p_perm": 0.0015,
+          "q_bh": 0.0047,
+          "species": "Phaethornis yaruqui"
+        },
+        {
+          "speciesKey": "2476589",
+          "n_old": 95,
+          "n_new": 820,
+          "elev_old_m": 2010.0,
+          "elev_new_m": 2170.7,
+          "shift_m": 160.7,
+          "shift_ci": [
+            94.7,
+            279.0
+          ],
+          "p_perm": 0.0195,
+          "q_bh": 0.0353,
+          "species": "Phaethornis syrmatophorus"
+        },
+        {
+          "speciesKey": "2476607",
+          "n_old": 70,
+          "n_new": 670,
+          "elev_old_m": 1566.7,
+          "elev_new_m": 1349.4,
+          "shift_m": -217.2,
+          "shift_ci": [
+            -297.1,
+            -120.8
+          ],
+          "p_perm": 0.004,
+          "q_bh": 0.0095,
+          "species": "Phaethornis guy"
+        },
+        {
+          "speciesKey": "2476619",
+          "n_old": 34,
+          "n_new": 427,
+          "elev_old_m": 214.3,
+          "elev_new_m": 296.9,
+          "shift_m": 82.6,
+          "shift_ci": [
+            1.8,
+            137.0
+          ],
+          "p_perm": 0.1254,
+          "q_bh": 0.1538,
+          "species": "Phaethornis hispidus"
+        },
+        {
+          "speciesKey": "2476699",
+          "n_old": 57,
+          "n_new": 137,
+          "elev_old_m": 2450.0,
+          "elev_new_m": 2861.7,
+          "shift_m": 411.7,
+          "shift_ci": [
+            251.5,
+            575.0
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Heliangelus amethysticollis"
+        },
+        {
+          "speciesKey": "2476708",
+          "n_old": 104,
+          "n_new": 479,
+          "elev_old_m": 2736.1,
+          "elev_new_m": 2842.9,
+          "shift_m": 106.8,
+          "shift_ci": [
+            78.2,
+            137.2
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Heliangelus exortis"
+        },
+        {
+          "speciesKey": "2476774",
+          "n_old": 33,
+          "n_new": 1060,
+          "elev_old_m": 693.8,
+          "elev_new_m": 920.8,
+          "shift_m": 227.1,
+          "shift_ci": [
+            -94.2,
+            295.7
+          ],
+          "p_perm": 0.0355,
+          "q_bh": 0.0519,
+          "species": "Chalybura buffonii"
+        },
+        {
+          "speciesKey": "2476787",
+          "n_old": 40,
+          "n_new": 246,
+          "elev_old_m": 2550.0,
+          "elev_new_m": 2443.5,
+          "shift_m": -106.5,
+          "shift_ci": [
+            -271.6,
+            120.8
+          ],
+          "p_perm": 0.0825,
+          "q_bh": 0.108,
+          "species": "Boissonneaua flavescens"
+        },
+        {
+          "speciesKey": "2476860",
+          "n_old": 186,
+          "n_new": 1654,
+          "elev_old_m": 2810.5,
+          "elev_new_m": 2951.9,
+          "shift_m": 141.3,
+          "shift_ci": [
+            59.3,
+            206.7
+          ],
+          "p_perm": 0.0125,
+          "q_bh": 0.0237,
+          "species": "Metallura tyrianthina"
+        },
+        {
+          "speciesKey": "2476892",
+          "n_old": 80,
+          "n_new": 720,
+          "elev_old_m": 320.0,
+          "elev_new_m": 197.8,
+          "shift_m": -122.2,
+          "shift_ci": [
+            -221.3,
+            -53.8
+          ],
+          "p_perm": 0.0045,
+          "q_bh": 0.0101,
+          "species": "Glaucis hirsutus"
+        },
+        {
+          "speciesKey": "2476931",
+          "n_old": 30,
+          "n_new": 163,
+          "elev_old_m": 2100.0,
+          "elev_new_m": 2268.8,
+          "shift_m": 168.8,
+          "shift_ci": [
+            36.7,
+            267.7
+          ],
+          "p_perm": 0.0355,
+          "q_bh": 0.0519,
+          "species": "Heliodoxa rubinoides"
+        },
+        {
+          "speciesKey": "2476938",
+          "n_old": 48,
+          "n_new": 106,
+          "elev_old_m": 1550.0,
+          "elev_new_m": 1746.0,
+          "shift_m": 196.0,
+          "shift_ci": [
+            -71.2,
+            379.8
+          ],
+          "p_perm": 0.002,
+          "q_bh": 0.0054,
+          "species": "Heliodoxa leadbeateri"
+        },
+        {
+          "speciesKey": "2476948",
+          "n_old": 37,
+          "n_new": 137,
+          "elev_old_m": 1441.7,
+          "elev_new_m": 1104.2,
+          "shift_m": -337.5,
+          "shift_ci": [
+            -516.7,
+            180.4
+          ],
+          "p_perm": 0.0485,
+          "q_bh": 0.0682,
+          "species": "Heliodoxa jacula"
+        },
+        {
+          "speciesKey": "2476971",
+          "n_old": 48,
+          "n_new": 295,
+          "elev_old_m": 1840.0,
+          "elev_new_m": 1881.2,
+          "shift_m": 41.2,
+          "shift_ci": [
+            -85.7,
+            222.0
+          ],
+          "p_perm": 0.6802,
+          "q_bh": 0.7179,
+          "species": "Doryfera ludovicae"
+        },
+        {
+          "speciesKey": "2477040",
+          "n_old": 56,
+          "n_new": 113,
+          "elev_old_m": 3170.0,
+          "elev_new_m": 3232.7,
+          "shift_m": 62.7,
+          "shift_ci": [
+            -18.0,
+            138.4
+          ],
+          "p_perm": 0.099,
+          "q_bh": 0.1253,
+          "species": "Coeligena lutetiae"
+        },
+        {
+          "speciesKey": "2477053",
+          "n_old": 120,
+          "n_new": 604,
+          "elev_old_m": 2581.0,
+          "elev_new_m": 2650.0,
+          "shift_m": 69.0,
+          "shift_ci": [
+            13.3,
+            123.1
+          ],
+          "p_perm": 0.0625,
+          "q_bh": 0.0848,
+          "species": "Coeligena torquata"
+        },
+        {
+          "speciesKey": "2477062",
+          "n_old": 86,
+          "n_new": 769,
+          "elev_old_m": 2076.9,
+          "elev_new_m": 2352.6,
+          "shift_m": 275.7,
+          "shift_ci": [
+            210.8,
+            343.2
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Coeligena coeligena"
+        },
+        {
+          "speciesKey": "5228462",
+          "n_old": 33,
+          "n_new": 241,
+          "elev_old_m": 221.4,
+          "elev_new_m": 632.7,
+          "shift_m": 411.3,
+          "shift_ci": [
+            326.2,
+            526.9
+          ],
+          "p_perm": 0.0025,
+          "q_bh": 0.0063,
+          "species": "Threnetes ruckeri"
+        },
+        {
+          "speciesKey": "5228474",
+          "n_old": 64,
+          "n_new": 4539,
+          "elev_old_m": 2812.5,
+          "elev_new_m": 2570.3,
+          "shift_m": -242.2,
+          "shift_ci": [
+            -380.1,
+            -64.2
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Colibri coruscans"
+        },
+        {
+          "speciesKey": "5228524",
+          "n_old": 72,
+          "n_new": 617,
+          "elev_old_m": 3036.4,
+          "elev_new_m": 3219.1,
+          "shift_m": 182.8,
+          "shift_ci": [
+            73.0,
+            250.6
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Eriocnemis vestita"
+        },
+        {
+          "speciesKey": "5228534",
+          "n_old": 45,
+          "n_new": 313,
+          "elev_old_m": 3396.2,
+          "elev_new_m": 3402.2,
+          "shift_m": 6.0,
+          "shift_ci": [
+            -79.1,
+            49.8
+          ],
+          "p_perm": 0.8076,
+          "q_bh": 0.8076,
+          "species": "Eriocnemis mosquera"
+        },
+        {
+          "speciesKey": "5228538",
+          "n_old": 43,
+          "n_new": 53,
+          "elev_old_m": 3260.7,
+          "elev_new_m": 3356.7,
+          "shift_m": 96.0,
+          "shift_ci": [
+            30.5,
+            155.0
+          ],
+          "p_perm": 0.026,
+          "q_bh": 0.0429,
+          "species": "Eriocnemis derbyi"
+        },
+        {
+          "speciesKey": "9053125",
+          "n_old": 46,
+          "n_new": 1056,
+          "elev_old_m": 2214.3,
+          "elev_new_m": 2511.1,
+          "shift_m": 296.8,
+          "shift_ci": [
+            199.4,
+            517.8
+          ],
+          "p_perm": 0.0005,
+          "q_bh": 0.0017,
+          "species": "Colibri cyanotus"
+        }
+      ],
+      "by_country": [
+        {
+          "country": "CO",
+          "T_m": 1117.6,
+          "T_ci": [
+            913.9,
+            1187.0
+          ],
+          "n_species": 25,
+          "n_records": 22680,
+          "species_shift_m": 162.2,
+          "background_shift_m": -955.4,
+          "T_matched_m": 3.2,
+          "T_matched_ci": [
+            -92.0,
+            77.9
+          ],
+          "n_species_matched": 46,
+          "n_records_matched": 23237,
+          "T_matched_thr30_m": 92.0,
+          "T_matched_thr30_ci": [
+            -3.1,
+            162.6
+          ],
+          "n_species_matched_thr30": 19,
+          "n_records_matched_thr30": 16070,
+          "species_shift_matched_thr30": 187.5,
+          "background_shift_matched_thr30": 95.5
+        },
+        {
+          "country": "EC",
+          "T_m": null,
+          "T_ci": [
+            null,
+            null
+          ],
+          "n_species": 0,
+          "n_records": 0,
+          "species_shift_m": null,
+          "background_shift_m": null,
+          "T_matched_m": 305.8,
+          "T_matched_ci": [
+            104.1,
+            410.5
+          ],
+          "n_species_matched": 1,
+          "n_records_matched": 21,
+          "T_matched_thr30_m": null,
+          "T_matched_thr30_ci": [
+            null,
+            null
+          ],
+          "n_species_matched_thr30": 0,
+          "n_records_matched_thr30": 0,
+          "species_shift_matched_thr30": null,
+          "background_shift_matched_thr30": null
+        },
+        {
+          "country": "PE",
+          "T_m": null,
+          "T_ci": [
+            null,
+            null
+          ],
+          "n_species": 0,
+          "n_records": 0,
+          "species_shift_m": null,
+          "background_shift_m": null,
+          "T_matched_m": null,
+          "T_matched_ci": [
+            null,
+            null
+          ],
+          "n_species_matched": 0,
+          "n_records_matched": 0,
+          "T_matched_thr30_m": null,
+          "T_matched_thr30_ci": [
+            null,
+            null
+          ],
+          "n_species_matched_thr30": 0,
+          "n_records_matched_thr30": 0,
+          "species_shift_matched_thr30": null,
+          "background_shift_matched_thr30": null
+        },
+        {
+          "country": "BO",
+          "T_m": null,
+          "T_ci": [
+            null,
+            null
+          ],
+          "n_species": 0,
+          "n_records": 0,
+          "species_shift_m": null,
+          "background_shift_m": null,
+          "T_matched_m": null,
+          "T_matched_ci": [
+            null,
+            null
+          ],
+          "n_species_matched": 0,
+          "n_records_matched": 0,
+          "T_matched_thr30_m": null,
+          "T_matched_thr30_ci": [
+            null,
+            null
+          ],
+          "n_species_matched_thr30": 0,
+          "n_records_matched_thr30": 0,
+          "species_shift_matched_thr30": null,
+          "background_shift_matched_thr30": null
+        }
+      ],
+      "wilcoxon_p_species_vs_background": 0.0,
+      "bootstrap_p_two_sided": 0.0,
+      "pooled_record_weighted_median_old_m": 2168.2,
+      "pooled_record_weighted_median_new_m": 2290.5,
+      "trochilidae_all_record_median_old_m": 1968.1,
+      "trochilidae_all_record_median_new_m": 1794.8,
+      "trochilidae_all_record_median_shift_m": -173.3,
+      "species_facet_gap_old": 260,
+      "species_facet_gap_new": 430,
+      "basis_elevation_bearing": {
+        "trochilidae_1980_2004": {
+          "PRESERVED_SPECIMEN": {
+            "n": 2926,
+            "pct": 75.03
+          },
+          "MACHINE_OBSERVATION": {
+            "n": 484,
+            "pct": 12.41
+          },
+          "HUMAN_OBSERVATION": {
+            "n": 359,
+            "pct": 9.21
+          },
+          "MATERIAL_SAMPLE": {
+            "n": 131,
+            "pct": 3.36
+          }
+        },
+        "trochilidae_2015_2025": {
+          "HUMAN_OBSERVATION": {
+            "n": 36299,
+            "pct": 90.64
+          },
+          "PRESERVED_SPECIMEN": {
+            "n": 2732,
+            "pct": 6.82
+          },
+          "MACHINE_OBSERVATION": {
+            "n": 612,
+            "pct": 1.53
+          },
+          "MATERIAL_SAMPLE": {
+            "n": 406,
+            "pct": 1.01
+          }
+        },
+        "aves_1980_2004": {
+          "HUMAN_OBSERVATION": {
+            "n": 196082,
+            "pct": 86.39
+          },
+          "PRESERVED_SPECIMEN": {
+            "n": 19292,
+            "pct": 8.5
+          },
+          "MACHINE_OBSERVATION": {
+            "n": 10713,
+            "pct": 4.72
+          },
+          "MATERIAL_SAMPLE": {
+            "n": 888,
+            "pct": 0.39
+          },
+          "MATERIAL_CITATION": {
+            "n": 3,
+            "pct": 0.0
+          }
+        },
+        "aves_2015_2025": {
+          "HUMAN_OBSERVATION": {
+            "n": 805829,
+            "pct": 79.28
+          },
+          "MACHINE_OBSERVATION": {
+            "n": 191948,
+            "pct": 18.88
+          },
+          "PRESERVED_SPECIMEN": {
+            "n": 14358,
+            "pct": 1.41
+          },
+          "MATERIAL_SAMPLE": {
+            "n": 4334,
+            "pct": 0.43
+          }
+        },
+        "n_trochilidae_elev_old": 3900.0,
+        "n_aves_elev_old": 226978.0
+      },
+      "background_bootstrap": {
+        "method": "country_block",
+        "n_clusters": 4,
+        "ci": [
+          -953.0,
+          1645.9
+        ],
+        "seed": 20261066,
+        "n_reps": 4000
+      },
+      "band_matched_threshold10": {
+        "T_m": 34.5,
+        "T_ci": [
+          -41.0,
+          101.9
+        ],
+        "n_species": 53,
+        "n_records": 24896,
+        "species_shift_m": 110.4,
+        "background_shift_m": 75.9
+      },
+      "inat_research_grade_elev_records": {
+        "old": 0,
+        "new": 0,
+        "doi": "10.15468/ab3s5x"
+      },
+      "countries_estimable_preregistered": [
+        "CO"
+      ],
+      "confidence_rule": "confidence = 0.62 - 0.04 x (number of failed sensitivity/diagnostic checks) = 0.62 - 0.04 x 5; base is 0.72 when the pre-registered null passes the exchangeability diagnostic and 0.62 when it fails. Applies to the brief's overall claim set; the methodological headline (the denominator is not exchangeable) is individually far better supported than any upslope effect size, which remains unresolved.",
+      "n_failed_checks": 5
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Evidence class held constant: PRESERVED_SPECIMEN only (removes the specimen-to-citizen-science compositional change, which is the main confound)",
+      "result": "T = 358.2 m [200.9, 457.5] on 18 species (2359 records); background shift -192.3 m",
+      "holds": true
+    },
+    {
+      "what": "Dominant elevation-bearing dataset removed bin-wise: Biodiversidad de aves en el Distrito Especial de Medell\u00edn y la Reserva Forestal Protectora Regional Alto de San Miguel (2812 of 40049 elevation-bearing hummingbird records in 2015-2025, 7.0%). Pre-registration named iNaturalist research-grade (10.15468/ab3s5x); with elevation required that dataset contributes 0 records in 1980-2004 and 0 in 2015-2025, so the planned subtraction is a no-op here",
+      "result": "T = 1058.3 m [985.3, 1161.2] on 38 species",
+      "holds": true
+    },
+    {
+      "what": "Alternative recent window 2010-2025 against the same 1980-2004 baseline",
+      "result": "T = 977.9 m [902.2, 1066.5] on 38 species",
+      "holds": true
+    },
+    {
+      "what": "Country stratification as pre-registered: species x country cells, within-country background, 250 m grid, >=30 records per period",
+      "result": "CO +1118 m [+914, +1187] (25 sp.) - only 1 of 4 countries have any species reaching 30 elevation-bearing records in both periods (EC, PE, BO are untestable), so this check is underpowered and cannot support the pooled estimate",
+      "holds": false
+    },
+    {
+      "what": "Country stratification, revised: matched estimator (montane pool, 1000-3500 m band, threshold lowered to 10 records per period) so that EC/PE/BO can contribute an interval instead of being silently absent",
+      "result": "CO +3 m [-92, +78] (46 sp., threshold 10); EC +306 m [+104, +410] (1 sp., threshold 10); CO band-matched at pre-registered threshold 30: +92 m [-3, +163] (19 sp.) - pooled band-matched T falls from 101.1 m (threshold 30) to 34.5 m (threshold 10). Geography does not explain the move toward zero; threshold relaxation does",
+      "holds": false
+    },
+    {
+      "what": "Inclusion threshold lowered from >=30 to >=15 records per species per period",
+      "result": "T = 992.9 m [891.1, 1065.9] on 64 species",
+      "holds": true
+    },
+    {
+      "what": "Whole-distribution check: 25th and 75th percentile of each species' elevation distribution instead of the median",
+      "result": "Q25 T = 189.0 m [106.9, 282.1]; median T = 1029.1 m; Q75 T = 583.6 m [440.3, 638.6]. The median excess exceeds Q75 because the background median shift (-905.4 m) dominates the estimator, not because the hummingbird distribution translates rigidly upslope",
+      "holds": true
+    },
+    {
+      "what": "Exchangeability diagnostic on the pre-registered null model: is the background's own median shift smaller than the focal signal it is meant to correct?",
+      "result": "No. |background shift| / |hummingbird shift| = 7.32 (-905.4 m vs 123.7 m) and the two have opposite signs, so T measures the background's compositional change. The pre-registered decision rule is therefore reported as met but not interpretable, and the brief is downgraded to inconclusive",
+      "holds": false
+    },
+    {
+      "what": "Exploratory repair (not pre-registered): restrict both hummingbirds and the all-bird background to the 1000-3500 m Andean band, removing the lowland expansion by construction",
+      "result": "T = 101.1 m [19.3, 157.5] on 26 species (17647 records); hummingbird band shift 177.1 m vs background band shift 75.9 m (ratio 0.43)",
+      "holds": true
+    },
+    {
+      "what": "Exploratory repair with evidence class also held constant: 1000-3500 m band, PRESERVED_SPECIMEN only",
+      "result": "T = -59.5 m [-124.1, 75.5] on 13 species (1735 records); hummingbird band shift 153.0 m vs background 212.5 m",
+      "holds": false
+    },
+    {
+      "what": "Taxonomic scope repair (revision): montane species pool only (pooled-period median >= 1000 m), 1000-3500 m band-matched background. Tests whether the 9 lowland/foothill species in the pre-registered pool were driving the band-matched estimate",
+      "result": "T = 96.1 m [13.4, 158.0] on 25 montane species (17412 records); species band shift 172.0 m vs background 75.9 m. Dropped as lowland: Chalybura buffonii, Chionomesa fimbriata, Eutoxeres aquila, Glaucis hirsutus, Phaethornis hispidus, Phaethornis yaruqui, Thalurania colombica, Thalurania furcata, Threnetes ruckeri",
+      "holds": true
+    },
+    {
+      "what": "Taxonomic scope repair with evidence class also held constant: montane pool, 1000-3500 m band, PRESERVED_SPECIMEN only - the strictest variant in the brief",
+      "result": "T = -59.5 m [-123.0, 72.4] on 13 species (1735 records); species band shift 153.0 m vs background 212.5 m",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "GBIF reports only the elevation a publisher supplied. It is present for 4.99% of 1980-2004 (3900 of 78145) and 1.18% of 2015-2025 (40049 of 3392133) hummingbird records here, so the sample is a small, non-random slice of the data and not a map of the species' ranges. Absence of records at an elevation is not absence of the species.",
+    "The pre-registered species pool is Trochilidae of four Andean countries, which is not the same thing as Andean montane hummingbirds: 9 of the 38 qualifying species are lowland or foothill taxa whose pooled median reported elevation is below 1000 m. The revision reports a montane-pool estimator alongside the pre-registered one, but the montane criterion is analyst-chosen and derived from the same reported elevations rather than from an independent trait or range database; a species whose records are elevation-biased could be misclassified by it.",
+    "The evidence-class mix of elevation-bearing records flips between eras (1980-2004: 75% PRESERVED_SPECIMEN; 2015-2025: 91% HUMAN_OBSERVATION). The all-bird background and the specimens-only sensitivity are designed to absorb this, but no control can fully remove it: collectors and birders do not sample the same elevations for the same reasons.",
+    "Elevations are publisher-reported, mixing GPS/altimeter readings, map lookups and whole-locality estimates; elevationAccuracy and coordinateUncertaintyInMeters cannot be filtered with the count/facet-only approach used here (record paging would have meant ~300 MB of cached payload), so measurement error is unquantified and is one reason the per-species CIs are wide.",
+    "Andean hummingbirds move altitudinally within the year, so a change in the seasonal timing of observation effort can mimic a directional shift; the design pools years and cannot separate the two.",
+    "Species-level medians are not range limits. A median can move because the species moved, because observers moved, or because its abundance structure within an unchanged range changed.",
+    "Taxonomy is GBIF-backbone speciesKey; splits and lumps between the 1980s and today can move records between keys and are not reconciled.",
+    "The elevation-bearing sample is overwhelmingly Colombian: all eight top contributing datasets are Colombian regional monitoring projects, and Colombia is the only one of the 4 countries with any species reaching 30 elevation-bearing records in both periods. Even after lowering the threshold to 10 records for the matched estimator, 2 of 4 countries are estimable. Every inference here is therefore about the Colombian Andes, and the brief should be read as a Colombian result that cannot be generalised to the tropical Andes as a whole."
+  ],
+  "capability_gaps": [
+    "no DEM/raster elevation tool to derive elevation from record coordinates independently of publisher-reported elevation (would remove the 1-5% elevation-coverage selection entirely)",
+    "no bird trait/range database (e.g. AVONET or BirdLife range polygons) in lib/ to define a montane species pool from an independent source rather than from the occurrence data itself",
+    "no gridded climate/isotherm series in lib/ to compare an observed elevational shift against the velocity a warming-tracking expectation would require"
+  ],
+  "confidence": 0.42,
+  "figures": [
+    {
+      "file": "figures/fig1_cumulative_elevation.png",
+      "caption": "Cumulative distribution of reported elevation in CO/EC/PE/BO. Teal: all elevation-bearing Trochilidae records; blue: the >=30 records/period species subset used for the primary estimator; grey: all other birds (the effort denominator). Dashed = 1980-2004, solid = 2015-2025. Record counts are labelled on each curve."
+    },
+    {
+      "file": "figures/fig2_species_shifts.png",
+      "caption": "Shift in median reported elevation per hummingbird species (2015-2025 minus 1980-2004) with 95% two-level bootstrap CIs, for species with >=30 elevation-bearing records in both periods. Filled markers: BH-FDR q < 0.05 for an individual shift test; open grey markers: not individually significant. Italic grey labels: 9 lowland species excluded from the montane-pool estimator."
+    },
+    {
+      "file": "figures/fig3_sensitivity.png",
+      "caption": "Effort-controlled excess shift T under every pre-registered variant and every post hoc repair (median shift of hummingbird species minus the background shift), with 95% bootstrap CIs. The top four rows share the broken all-elevation denominator."
+    },
+    {
+      "file": "figures/fig4_by_country.png",
+      "caption": "Country-stratified excess shift, one row per country. Filled markers: the pre-registered estimator (>=30 records per species per period); open markers: the matched estimator (montane pool, 1000-3500 m band, >=10 records). Countries with no estimable value carry an explicit in-plot note instead of being omitted."
+    }
+  ],
+  "countries": [
+    "CO",
+    "EC",
+    "PE",
+    "BO"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1371/journal.pone.0028535",
+      "title": "Elevational Ranges of Birds on a Tropical Montane Gradient Lag behind Warming Temperatures",
+      "year": 2011,
+      "relevance": "Peruvian Andes resurvey: bird elevational ranges shifted upslope but lagged the warming expectation. Our GBIF slice cannot confirm or refute a comparable upslope shift once the effort denominator and evidence-class controls fail; matched estimates are directionally similar in magnitude but not robust here."
+    },
+    {
+      "doi": "10.1111/j.1365-2486.2010.02330.x",
+      "title": "Projected changes in elevational distribution and flight performance of montane Neotropical hummingbirds in response to climate change",
+      "year": 2010,
+      "relevance": "Predicts upslope displacement of Andean hummingbirds specifically; we test whether the observational record already shows such a displacement once sampling effort is controlled."
+    },
+    {
+      "doi": "10.1073/pnas.1318190111",
+      "title": "Rapid upslope shifts in New Guinean birds illustrate strong distributional responses of tropical montane species to global warming",
+      "year": 2014,
+      "relevance": "Benchmark for the magnitude of tropical montane bird shifts (~100-200 m over decades) from standardised resurveys; our effect size is compared against it."
+    },
+    {
+      "doi": "10.3389/fevo.2021.621749",
+      "title": "Ecological Correlates of Elevational Range Shifts in Tropical Birds",
+      "year": 2021,
+      "relevance": "Shows shift magnitude varies strongly among species/traits, which is why we analyse a paired per-species distribution of shifts rather than a single pooled number."
+    },
+    {
+      "doi": "10.1111/ecog.06735",
+      "title": "Citizen science data reveal altitudinal movement and seasonal ecosystem use by hummingbirds in the Andes Mountains",
+      "year": 2023,
+      "relevance": "Documents seasonal altitudinal movement of Andean hummingbirds from participatory data: a within-year source of elevational variance that our year-pooled design cannot separate from a directional shift, and a key limitation."
+    },
+    {
+      "doi": "10.1111/ecog.05926",
+      "title": "Sampling biases shape our view of the natural world",
+      "year": 2021,
+      "relevance": "The methodological basis for our background-taxon design: aggregator occurrence data encode observer behaviour, so era comparisons need an effort denominator."
+    }
+  ],
+  "preregistered": true,
+  "capsule": {
+    "git_commit": "297d632",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T09:12:42+00:00",
+    "prereg_sha256": "837169f78f81e10049450b309476f5d22c8974c1e37351cf543dfab4ab99e1d5",
+    "analysis_sha256": "1dc11e3b5bb9eee8350d4617f8bfda040f540295b2ba9c7f3a07cdf8c89c0c61",
+    "analysis_path": "briefs/andean-hummingbird-elevation/analysis.py"
+  },
+  "runtime_s": 19.6,
+  "model": "claude-opus-5-5"
+}

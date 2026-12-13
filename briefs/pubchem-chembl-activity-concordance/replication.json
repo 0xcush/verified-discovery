@@ -1,0 +1,12 @@
+{
+  "slug": "pubchem-chembl-activity-concordance",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T11:58:17+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 4.25,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 119.8
+}

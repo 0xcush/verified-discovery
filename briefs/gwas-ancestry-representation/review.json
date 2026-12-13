@@ -1,0 +1,104 @@
+{
+  "slug": "gwas-ancestry-representation",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The catalog census is real: 14,022/199,020 trait accessions (7.046%) and 770/7,199 papers (10.696%) use the controlled label “Hispanic or Latin American,” the one-accession-per-paper participant share is 8,669,407/827,837,698 (1.047%, paper-cluster bootstrap [0.775, 1.366]), and the pre-registered accession-level Theil–Sen slope is +0.176 pp/yr with year-block interval [−0.1266, 0.4720] that includes zero. Those level estimates are not what the headline uncertainty or the sensitivity narrative describes: the accession Wilson interval [6.934, 7.159] is a paper-cluster interval of about [3.25, 12.07], and the participant figure’s 2024 spike (5.215%), the 0.336% leave-one-out, and the 2.446% multi-label bound are summed trait-row totals, not the primary de-duplicated share.",
+  "strengths": [
+    "Full GWAS Catalog pull (231,865 study rows; 199,020 with publication year 2010–2025). 0/261,092 ancestry strings failed the numeric-prefix parser, and all 16,061 latam hits are the single controlled token “hispanic or latin american,” so the country-substring and non-Hispanic rules did not fire.",
+    "H2 is scored on the pre-registered accession series and is correctly not falsified. The exploratory paper-level slope +0.5497 pp/yr [0.0067, 0.8368] is labeled as such and the same statistic includes zero when 2025 is dropped (+0.5167 [−0.1064, 0.8658]). Recomputed block bootstrap matches these intervals.",
+    "The primary participant interval resamples papers, gnomAD triangulation is directional and holds on both the median AMR share (3.060%, range 2.931–4.033% across 1,387 HFE exome variants) and reference variant 6-26087372-C-A (44,570/1,353,062 = 3.294%), and replication.json reports an identical re-run."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Key finding A reports a Wilson 95% interval [6.934, 7.159] on n = 199,020 trait accessions. Those rows are nested in 7,199 papers: one paper contributes 16,710 accessions (8.4%) and the top five contribute 25.6%. Resampling PMIDs (5,000 draws, seed 20261017) gives a paper-cluster interval [3.253, 12.072] for the same 7.046% point estimate, about 40 times wider than the published Wilson width of 0.225 percentage points. Discovery and associationCount>0 participant intervals are accession bootstraps as well (discovery participant [1.347, 1.445]; associationCount>0 [1.748, 1.937]).",
+      "fix": "Put a paper-cluster (or publication-level) interval on the accession inclusion share in key_findings, and keep the Wilson interval only if it is explicitly a census description of catalog rows. Recompute discovery, replication, and associationCount>0 participant intervals by resampling papers."
+    },
+    {
+      "severity": "major",
+      "text": "The primary participant estimand (one max-N accession per PMID, 1.047%) is not the quantity in the participant figure or in two sensitivities that the brief compares to it. figures/annual_participant_share.png plots aggregate_by_pmid sums: the 2024 point is 5.215%, and PMID 39024449 supplies 145,369,796/149,716,039 (97.1%) of that year’s summed latam numerator across 7,537 trait rows. The one-accession series in 2024 is 1,408,127/108,041,189 (1.303%). Leave-one-out 0.336% [0.193, 0.618] drops the summed total, and brief.md says this “share drops below the primary estimate”; removing that paper from the primary estimand leaves 8,609,901/827,201,545 (1.041%), because the selected MVP accession is only 59,506/8,669,407 (0.69%) of the primary numerator. The 2.446% “multi-label upper bound” is likewise the summed-row ratio. On the selected accessions the same full-count rule is 37,102,269/827,837,698 (4.482%). “What would change our mind” treats 1.047% versus 2.446% as one gap. The sensitivity string also calls 2.446% a “distinct-count estimand,” which is a sum of counts, and uses that label to omit an interval. holds flags then compare these different ratios (LOO holds because 0.336% < 1.047%; associationCount>0 holds false because [1.748, 1.937] misses [0.775, 1.366]).",
+      "fix": "Plot and sensitivity-test the primary series: annual one-accession-per-paper shares, leave-one-paper-out on those rows, and a multi-label bound on that same denominator, each with a paper-cluster interval. Keep summed trait totals, with PMID 39024449 named, in a separate panel. Define holds only for pre-registered contrasts."
+    },
+    {
+      "severity": "major",
+      "text": "8,669,407/827,837,698 is a sum of reported sample-size fields across papers, not a count of people. Half of the primary denominator sits in 320 papers, and the largest rows are multi-million meta-analyses with no latam label (PMID 39620219, 5,519,491; PMID 36224396 Yengo height, 5,314,291). UK Biobank strings appear in 163 papers and 4.74% of the primary denominator. The same cohorts are counted once per paper, which pulls the share toward repeatedly published European mega-analyses. Limitations say the catalog is not all genotyping in Latin America; they do not say the denominator recounts participants across publications. gnomAD AMR is a sample-composition share, so the triangulation compares two different denominators even though the directional rule holds.",
+      "fix": "State in the Results that 827,837,698 is a sum of catalog sample-size fields. Report denominator concentration and a sensitivity that collapses obvious repeat cohorts (or caps one N per cohort per year). Keep the gnomAD comparison labeled as a different estimand."
+    },
+    {
+      "severity": "minor",
+      "text": "The pre-registered secondary Theil–Sen slope of annual participant share is computed in analysis.py (slope_part, seed 20261018) and then dropped. On the summed annual series it is +0.015 pp/yr with block-bootstrap interval [−0.043, 0.193], which includes zero, so the omitted result does not hide a trend, but the question asked whether participant share changed and the figure’s 2024 spike is the feature a reader will remember. Separately, 2,395 “other admixed ancestry” and 289 “native american” labels are classified as non-latam and not discussed, and the max-N accession rule drops the latam flag on 30 of 770 latam-positive papers (the latam-richest accession in each paper carries 1,562,594 more latam counts than the max-N accession).",
+      "fix": "Report the participant-share slope next to H2, name the two unused controlled labels as a lower-bound caveat, and add the latam-richest-accession rule as a sensitivity beside max-N."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "7.046% of 2010–2025 trait accessions are latam-positive, Wilson 95% CI [6.934, 7.159], n = 199,020.",
+      "verified": true,
+      "note": "14,022/199,020 = 7.0455%, and the Wilson bounds match. The interval is not cluster-robust: paper-cluster bootstrap [3.253, 12.072]."
+    },
+    {
+      "claim": "Primary participant share is 1.047% with paper-cluster bootstrap [0.775, 1.366] on 8,669,407/827,837,698 across 7,199 papers.",
+      "verified": true,
+      "note": "8,669,407/827,837,698 = 1.0472% from one max-total accession per PMID. The bootstrap itself was not re-simulated; the point estimate and the clustering unit match the code."
+    },
+    {
+      "claim": "Accession-level Theil–Sen slope is +0.176 pp/yr, 95% year-block CI [−0.1266, 0.4720], so H2 is not falsified.",
+      "verified": true,
+      "note": "block_bootstrap_slope on the 16 annual accession shares, seed 20261017, 5,000 draws, returned +0.1760 [−0.1266, 0.4720]. Annual shares swing with deposition volume (2018: 1.978% of 6,269 accessions; 2021: 3.652% of 29,272; 2025: 6.266% of 62,307)."
+    },
+    {
+      "claim": "10.696% of papers (Wilson [10.003, 11.431], n = 7,199) include a latam label on at least one accession.",
+      "verified": true,
+      "note": "770/7,199 = 10.696%. No PMID is missing and no paper has accessions in more than one publication year."
+    },
+    {
+      "claim": "Excluding PMID 39024449 drops the participant share to 0.336% [0.193, 0.618], below the primary estimate.",
+      "verified": false,
+      "note": "0.336% is (181,309,393−145,369,796)/(12,671,444,011−1,979,787,636) on summed trait rows. Primary leave-one-out is 1.041%."
+    },
+    {
+      "claim": "A multi-label-inclusive upper bound of 2.446% brackets the uncertainty between that figure and the primary 1.047%.",
+      "verified": false,
+      "note": "2.446% is the summed-row full-count ratio. The same rule on the primary selected accessions is 4.482% (37,102,269/827,837,698)."
+    },
+    {
+      "claim": "gnomAD v4 HFE exome AMR sampling (median 3.060%, reference variant 3.294%) lies above the primary participant upper bound 1.366%.",
+      "verified": true,
+      "note": "Population allele numbers for variant 6-26087372-C-A sum to the reported AN 1,353,062, with AMR 44,570. Median and range match 1,387 variants with AN ≥ 1,000,000."
+    },
+    {
+      "claim": "figures/annual_participant_share.png shows the primary participant share over 2010–2025.",
+      "verified": false,
+      "note": "The series sums sample-size fields across trait accessions within each PMID. The 2024 point is 5.215%, against 1.303% for the primary rule. The gnomAD bar chart does match the primary interval and the gnomAD min–max whiskers."
+    }
+  ],
+  "prereg_deviations": [
+    "Participant metric B was pre-registered as the sum of single-label counts across catalog study rows. The published primary is a post-hoc one max-N accession per PMID, adopted after the summed numerator was 80.2% PMID 39024449. The summed ratio is reported only as a sensitivity.",
+    "The pre-registered secondary Theil–Sen slope of annual participant share is computed and not published. On the summed annual series it is +0.015 pp/yr [−0.043, 0.193] (seed 20261018).",
+    "The gnomAD decision rule is applied to the median AMR allele-number share across 1,387 HFE variants (3.060%). The pre-registered single-ratio benchmark is the added reference-variant sensitivity (3.294%); both hold.",
+    "Large-study (>1,000) and discovery-versus-replication participant shares are not recomputed on the primary one-accession-per-paper rows. holds uses post-hoc rules (interval overlap, leave-one-out lower than primary, replication share greater than discovery) that are not in the decision rule.",
+    "32,845 catalog rows with a publication year outside 2010–2025 are excluded and not counted in result.json. Missing publication dates were 0."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.59,
+    "reviewer_confidence": 0.5,
+    "note": "0.59 is a fair judgment for the direction of the result: on the order of 7% of accessions, 11% of papers, and about 1% of de-duplicated reported sample size, with no detectable accession-level trend and a gnomAD AMR share near 3%. It is high for the published package, because the accession interval is far too narrow and the sensitivity section mixes the primary share with summed-row ratios (0.336%, 2.446%, and the 2024 spike to 5.215%)."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T054812-review-gwas-ancestry-representation.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

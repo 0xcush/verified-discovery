@@ -1,0 +1,100 @@
+{
+  "slug": "andean-hummingbird-elevation",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered excess T = +1029.1 m [954.3, 1118.5] is the arithmetic of a record-weighted background median falling from 1391.2 m to 485.8 m, and status inconclusive is the right call for a biological upslope claim. That fall is a Colombian record weight, not a four-country result: 1,013,286 of 1,016,469 recent elevation-bearing Aves records (99.7%) are from Colombia, while Ecuador's background median rises +1612 m and Peru's +1261 m. The country-block interval now attached to −905.4 m is [−953.0, 1645.9] and includes a large rise, yet the brief still says the denominator fell and that the decision rule is met on a different, record-level interval.",
+  "strengths": [
+    "Status stays inconclusive even though the pre-registered multinomial interval for T excludes 0. The brief states that +1029 m is not a kilometre of upslope movement.",
+    "The two hummingbird summaries are now separated and match the stored curves: equal-weight species median +123.7 m [48.5, 213.2] (n = 38), ≥30-species record-weighted medians 2168.2 m to 2290.5 m, and all elevation-bearing Trochilidae 1968.1 m to 1794.8 m (−173.3 m).",
+    "The evidence-class kill of the repaired estimate is reported beside it: band-matched T = +101.1 m [19.3, 157.5] (26 species) versus specimens-only −59.5 m [−124.1, 75.5] (13 species, 1735 records). Colombia at threshold 30 inside 1000–3500 m (+92.0 m [−3.1, 162.6], 19 species) is distinguished from the threshold-10 cell (+3.2 m).",
+    "Coverage, the species-facet gap (260 and 430 records), the iNaturalist elevation no-op (0 and 0 records, DOI 10.15468/ab3s5x), and the Medellín leave-one-out substitution are stored. Replication matches the capsule (0 diffs)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The headline says the non-hummingbird median FELL by 905.4 m, but the 95% interval printed on that number is [−953.0, 1645.9] (key_findings[0]; background_bootstrap). The interval includes 0 and a rise of more than 1.6 km, so it does not support the verb. It is also not an interval for the reported estimand. The point −905.4 m is the 100 m-grid record-weighted median; the interval is a 4-country resample of the 250 m grid, whose own full-sample shift is −929.6 m (medians 1414.4 m to 484.8 m). On that grid Colombia is −955.4 m (212,442 to 973,629 records). Leaving Colombia out yields +1635.8 m, which is the upper tail of the bootstrap: 29.6% of 4000 replicates exclude Colombia and 29.3% of finite replicates are positive (seed 20261066). Bolivia's recent curve is empty, so those replicates are Ecuador+Peru only. Meanwhile T = 1029.1 m is still given [954.3, 1118.5] from the pre-registered record-level multinomial, and provenance.decision_rule_met is true on that interval alone. The method string calls the country resample a 'dataset-block bootstrap'. A reader cannot treat both intervals as uncertainty for the same subtraction.",
+      "fix": "Report the record-weighted background shift as a description of this filtered slice, with the country composition beside it. If a resampling interval is attached, resample datasetKey within Colombia (the cluster that has the records) and propagate that same draw into T. Do not call the decision rule met unless the interval on T uses the same background uncertainty as the headline."
+    },
+    {
+      "severity": "major",
+      "text": "The lowland-expansion mechanism is Colombian, and the opposite country shifts are computed then dropped. Recent elevation-bearing Aves records are 1,013,286/1,016,469 from Colombia (99.7%); 1980–2004 is already 215,282/226,978 (94.8%). Ecuador's non-hummingbird median goes from 604.9 m to 2216.9 m (+1612 m; n = 6,516 then 961). Peru goes from 363.3 m to 1624.3 m (+1261 m; n = 2,423 then 1,830). Bolivia has 1,193,195 georeferenced Aves records in 2015–2025 and 0 with elevation in [1, 5600], against 1,834 of 139,835 in 1980–2004. by_country stores background_shift_m = null for EC, PE and BO because estimate() returns None when no hummingbird species meets the threshold, so Figure 1's grey curves and the sentence that elevation-reporting records in the four countries slid into the lowlands describe Colombia's weight. The country-block upper bound is that omitted leave-Colombia-out shift.",
+      "fix": "Publish the four country background medians, sample sizes and shifts even when the hummingbird excess is undefined. State that 99.7% of the recent elevation-bearing Aves records are Colombian, and that Ecuador and Peru move up, not down. Retitle Figure 1 so the grey curves are not a four-country lowland expansion."
+    },
+    {
+      "severity": "minor",
+      "text": "Key finding method text says the montane estimator was run 'on the 82 montane species'. len(montane) is 82 species with any records in both periods and pooled median ≥ 1000 m; 29 of the 38 qualifying species are in that set before the band cut; the reported estimate uses n = 25. Figure 1's caption says record counts are labelled on each curve, but the two 'All other birds' curves have no n. Figure 3's caption says the top four rows share the broken all-elevation denominator; the threshold and both quartile rows use that same denominator, and the specimens-only row (background −192.3 m) does not. Figure 4 plots Colombia's matched estimate at threshold 10 (+3 m, 46 species) and not the threshold-30 band-matched value +92.0 m [−3.1, 162.6].",
+      "fix": "Say the montane estimate is 25 species drawn from an 82-species eligibility list. Label background n on Figure 1. In Figure 3, mark every row that still uses the unrestricted background. Add the Colombia threshold-30 interval to Figure 4."
+    },
+    {
+      "severity": "minor",
+      "text": "Brief statement that 2015–2025 machine observations are 'concentrated below 500 m' is not a number in result.json. Cached counts: 133,550/191,948 machine observations (69.6%) are below 500 m, against 364,657/805,829 human observations (45.3%). Most below-500 records are human observations (364,657 versus 133,550 machine). Five of 38 species disagree between the plotted bootstrap interval and the BH-FDR colour: Amazilia tzacatl [145.0, 487.5] with q = 0.4753, Phaethornis hispidus [1.8, 137.0] q = 0.1538, Heliodoxa rubinoides [36.7, 267.7] q = 0.0519, Coeligena torquata [13.3, 123.1] q = 0.0848, and Heliodoxa leadbeateri [−71.2, 379.8] with q = 0.0054. Only Amazilia is named.",
+      "fix": "Replace the machine-observation sentence with the below-500 shares for machine and human observations, both stored in provenance. In Figure 2, note that colour is the permutation FDR and the bars are a different interval, and list the five disagreements."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Non-hummingbird median elevation fell from 1391.2 m to 485.8 m (−905.4 m), 7.32 times the species-median hummingbird shift of +123.7 m, with 95% interval [−953.0, 1645.9].",
+      "verified": false,
+      "note": "The pooled 100 m-grid medians 1391.2 m and 485.8 m, and 905.4/123.7 = 7.32, match result.json. The interval does not: it is the 250 m country-block percentile range, 29.3% of replicates are positive, and the upper end matches the leave-Colombia-out shift of +1635.8 m. Colombia alone on that grid is −955.4 m."
+    },
+    {
+      "claim": "Pre-registered decision rule is met: T = +1029.1 m, 95% CI [954.3, 1118.5], n = 38, so the interval excludes 0.",
+      "verified": false,
+      "note": "That interval is the record-level two-level bootstrap and it does exclude 0. It is not the uncertainty the brief now states for the background term of T. Under the country-block background interval, T would not exclude 0. decision_rule_met true is only the multinomial check."
+    },
+    {
+      "claim": "All elevation-bearing Trochilidae records have record-weighted medians 1968.1 m then 1794.8 m (−173.3 m), distinct from the ≥30-species subset 2168.2 m to 2290.5 m and the species-median shift +123.7 m [48.5, 213.2].",
+      "verified": true,
+      "note": "Stored in provenance.trochilidae_all_record_median_* and pooled_record_weighted_median_*. Figure 1 draws both hummingbird curves with n = 3900, 40049, 2384 and 25960 (sum 28344 = n_records_analysed). 29 of 38 species have shift_m > 0."
+    },
+    {
+      "claim": "Elevation coverage is 4.99% (3900/78145) in 1980–2004 and 1.18% (40049/3392133) in 2015–2025.",
+      "verified": true,
+      "note": "Both ratios match the key findings. Species facets cover 3640 and 39619 records; the gaps 260 and 430 are in provenance. Union of species keys is 196, under facet_limit 400, so the gap is records without a species facet, not a truncated facet page."
+    },
+    {
+      "claim": "Band-matched excess is +101.1 m [19.3, 157.5] on 26 species and flips to −59.5 m [−124.1, 75.5] on specimens; Colombia at threshold 30 in the same band is +92.0 m [−3.1, 162.6], while +3.2 m is threshold 10.",
+      "verified": true,
+      "note": "Matches band_matched, band_matched_specimens and by_country CO. 177.1 − 75.9 rounds to 101.2 m against reported T 101.1 m (components rounded separately). The band-matched background interval [70.0, 81.7] is still a record-level multinomial, about 12 m wide."
+    },
+    {
+      "claim": "2015–2025 machine observations are 18.88% of elevation-bearing Aves records and are concentrated below 500 m; 1980–2004 elevation-bearing Aves are 86.39% human observation and 8.50% specimens.",
+      "verified": false,
+      "note": "The basis shares match provenance (191,948/1,016,469 = 18.88%; 196,082/226,978 = 86.39%; 19,292/226,978 = 8.50%). 'Concentrated below 500 m' is not stored. Cached counts put 69.6% of those machine observations below 500 m (133,550/191,948), while human observations contribute 364,657 records below 500 m (45.3% of 805,829)."
+    },
+    {
+      "claim": "The montane-pool estimator is fit on 82 species and the elevation-bearing sample is overwhelmingly Colombian.",
+      "verified": false,
+      "note": "82 is the count of species with pooled median ≥ 1000 m, not the estimation sample (n = 25; 29 of 38 qualifiers). 'Overwhelmingly Colombian' is true and understated: 99.7% of recent elevation-bearing Aves records are Colombian, and Ecuador and Peru background medians rise."
+    }
+  ],
+  "prereg_deviations": [
+    "The published status is inconclusive only because of a post-hoc exchangeability gate (ratio > 1). Of the four sensitivities in the downgrade rule, only country stratification fails, so n_fail = 1. With decision_rule_met true, the pre-registered rule alone would have left status completed.",
+    "prereg.json specifies a multinomial resample of the background. The headline interval was replaced by a 4-country block bootstrap on the 250 m grid (seed 20261066) without propagating that draw into T, which still uses the 100 m multinomial (seed 20261016).",
+    "planned_sensitivity item 2 names iNaturalist research-grade. With elevation required that dataset contributes 0 records in both periods; the run removes Medellín 10.15472/7raaek (2,812/40,049 recent elevation-bearing hummingbird records) instead. The substitution is now written into the sensitivity entry.",
+    "1000–3500 m matching, the montane pool (pooled median ≥ 1000 m), and the country estimator at threshold 10 are post hoc. The pre-registered country rule is threshold 30 on the 250 m grid with no band cut.",
+    "Exploratory per-species tests use seed 20261017 and the band-matched bootstrap uses seed 20261024, not the pre-registered 20261016."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.42,
+    "reviewer_confidence": 0.6,
+    "note": "0.42 is a fair score for the claim set as a whole: the slice cannot support an upslope shift, between the 1.18% elevation coverage, the specimens-only sign flip, and Colombia's weight. Reviewer confidence is in that negative conclusion. It is not confidence that the denominator 'fell' by 905.4 m in the inferential sense printed in key_findings[0], because the interval attached to that number runs to +1645.9 m and the non-Colombian countries move up."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T091311-review-andean-hummingbird-elevation.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "antiparasitic-frequent-hitters",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 8,
+  "verdict": "accept",
+  "summary": "The pre-registered confirmatory contrast fails cleanly: the document-clustered 95% interval for the antiparasitic minus phosphodiesterase promiscuity difference is 0.75 percentage points with bounds -0.27 to 1.94 (n=400 per arm), so the decision rule is not met and the brief states that explicitly at confidence 0.25. ChEMBL filters, sampling, and clustering match prereg.json; a fresh replication run reproduced key findings exactly. The main weakness is interpretability: the comparator is a deeply profiled human binding class versus mostly phenotypic parasite actives, so the unrelated-family tally confounds artefact with how often each series was cross-tested in ChEMBL.",
+  "strengths": [
+    "Pre-registration hash matches the capsule; hypothesis, threshold (10 families), bootstrap (4000, seed 7), and sample cap (400) are implemented as written, with the Europe PMC interval deviation documented in brief.md.",
+    "Record-bias limits are explicit: no confidence_score cut on phenotypic parasite data (1158/1330 assays at score 1), truncated profiles handled, and the line that a parasite-only assay cannot record unrelated actives.",
+    "Uncertainty is on every headline quantity; fig3 marks the null at 0 and colours only the pre-registered alternate threshold (5 families) that holds, while the text reports 10 of 12 sensitivities failing.",
+    "Negative result is not spun: decision_rule_met is false, Cohen's h is 0.1003 (negligible), and worker confidence 0.25 matches the failed rule and majority sensitivity failure."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The phosphodiesterase comparator is not an effort-matched control for 'frequent hitters in antiparasitic screening': 1156/1435 joined PDE assays are confidence_score 9 binding measurements on optimized ligands, while antiparasitic rows are 7021/8002 functional with organism-level assignment. The unrelated-family tally therefore mixes assay artefact with differential cross-target profiling depth; the brief acknowledges this but the Latin America motivation still frames 'how much to discount' without a denominator of targets tested.",
+      "fix": "Either reframe the estimand as a ChEMBL cross-activity observability contrast (not artefact share), or add a comparator with comparable assay modality (e.g. another whole-organism panel) and/or triangulate with PubChem screening hit rates where Inactive denominators exist."
+    },
+    {
+      "severity": "major",
+      "text": "At the pre-registered threshold of 10 unrelated families the comparison is severely data-limited (4/400 vs 1/400 promiscuous molecules), so the primary interval is wide and includes zero despite a point estimate of +0.75 pp. A lower threshold sensitivity (5 families) yields +2.75 pp with CI [1.12, 4.79] and holds=true, which is pre-registered but easy to misread as supporting the headline hypothesis when only the threshold-10 primary failed.",
+      "fix": "Lead the Results with the rarity of ≥10-family hits and the power implication; consider reporting a pre-registered cliff or curve (fraction promiscuous vs threshold) as the primary display rather than a single binary contrast at 10."
+    },
+    {
+      "severity": "minor",
+      "text": "Europe PMC artefact-mention share holds (year-block CI 0.13 to 0.42 on +0.27 pp) while the compound-level hypothesis does not; this is a different estimand (papers, not molecules) and could be read as contradictory triangulation.",
+      "fix": "Move the literature check to a clearly labelled 'context only' subsection and avoid parallel 'holds' language beside compound sensitivities without repeating that it does not measure ChEMBL promiscuity."
+    },
+    {
+      "severity": "minor",
+      "text": "Prereg data_plan states the Europe PMC sensitivity holds when the Newcombe 95% interval on unpartitioned hit counts lies entirely above 0; the analysis instead decides holds via year-block bootstrap with an 80% dated-coverage floor (brief.md lines 50–51). Newcombe is stored but not used for holds.",
+      "fix": "Amend prereg.json in a future revision cycle or register the year-block rule as the primary decision rule before analysis; until then keep the deviation banner as prominent as it is now."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure 1 labels phosphodiesterase promiscuity as 0.2% on the bar while result.json reports 0.25% (1/400); fig2 ECDF shows antiparasitic molecules with more mass at intermediate unrelated-family counts, which visually suggests higher promiscuity even though the pre-registered ≥10-family proportions overlap.",
+      "fix": "Align bar labels with result.json rounding rules; add one sentence to the fig2 caption that the pre-registered binary endpoint at 10 families is near zero in both arms."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Primary difference in promiscuity proportion (antiparasitic minus PDE) is 0.75 percentage points with 95% CI [-0.2691, 1.9418] and n=800 scored molecules",
+      "verified": true,
+      "note": "Matches result.json key_findings[0] and independent re-run to briefs/antiparasitic-frequent-hitters/_review/result.json."
+    },
+    {
+      "claim": "Pre-registered decision rule not met (interval not entirely above 0)",
+      "verified": true,
+      "note": "decision_rule_met false; ci_low -0.269113 < 0."
+    },
+    {
+      "claim": "Antiparasitic promiscuity at threshold 10 is 1.00% (4/400) vs phosphodiesterase 0.25% (1/400)",
+      "verified": true,
+      "note": "k_antiparasitic=4, k_pde=1 in descriptives."
+    },
+    {
+      "claim": "Hypothesis that antiparasitic promiscuity proportion exceeds phosphodiesterase proportion",
+      "verified": false,
+      "note": "Supported only if document-clustered CI lies entirely above 0; it does not."
+    },
+    {
+      "claim": "Sensitivity 'Threshold 5 unrelated target families' holds with difference 2.75 pp, CI [1.1161, 4.7946]",
+      "verified": true,
+      "note": "sensitivity[0] holds true; distinct from failed primary at threshold 10."
+    },
+    {
+      "claim": "Europe PMC artefact-mention share is higher for parasite/Leishmania papers than for phosphodiesterase papers",
+      "verified": true,
+      "note": "year-block bootstrap ci_low 0.125905 > 0; base counts 100207 vs 123565 papers."
+    },
+    {
+      "claim": "10 of 12 pre-registered sensitivity analyses did not hold",
+      "verified": true,
+      "note": "n_sensitivity_failed 10; holds true only for threshold-5 and Europe PMC per pre-check array."
+    }
+  ],
+  "prereg_deviations": [
+    "Europe PMC sensitivity: holds is determined by year-block bootstrap with dated-coverage ≥80% and partition slack ≤25, not solely by the Newcombe 95% interval on unpartitioned hit counts named in prereg data_plan (Newcombe retained in result.json as secondary)."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.25,
+    "reviewer_confidence": 0.72,
+    "note": "I agree the worker should not trust the rejected hypothesis; the analysis and replication are solid. Confidence in the practical answer to 'how much of antiparasitic hits are artefact' stays low because ChEMBL actives lack screening denominators and the PDE comparator is modality-mismatched—so the negative primary result is believable but not very informative for LATAM screeners."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T115644-review2-antiparasitic-frequent-hitters.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "ntd-chemical-space-quality",
+  "score": 0,
+  "verdict": "reject",
+  "summary": "reviewer produced no valid JSON",
+  "issues": [
+    {
+      "severity": "critical",
+      "text": "no review output",
+      "fix": "rerun review"
+    }
+  ],
+  "invalid": true,
+  "rubric": {
+    "data_validity": 0,
+    "effort_control": 0,
+    "statistics": 0,
+    "reproducibility": 0,
+    "calibration": 0
+  },
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T101551-review-ntd-chemical-space-quality.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

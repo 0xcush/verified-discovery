@@ -1,0 +1,790 @@
+{
+  "slug": "gnomad-call-set-confound",
+  "question": "Across CPIC pharmacogenes, how much does gnomAD's exome/genome split shift the panel mean amr\u2013nfe allele-frequency contrast, and do conclusions flip when call sets are analysed separately?",
+  "status": "completed",
+  "decision_met": false,
+  "key_findings": [
+    {
+      "claim": "Panel mean difference pooled minus exome amr\u2013nfe allele-frequency contrast (CPIC pharmacogenes)",
+      "value": 3e-06,
+      "n": 11165,
+      "ci": "[-0.000002, 0.000008] 95%",
+      "unit": "allele-frequency points",
+      "method": "variant-clustered bootstrap, n_boot=2000, seed=20261017"
+    },
+    {
+      "claim": "Mean amr\u2013nfe contrast on exome-preferred pooled rows",
+      "value": -4.6e-05,
+      "n": 11165,
+      "ci": "[-0.000119, 0.000027] 95%",
+      "unit": "allele-frequency points",
+      "method": "variant-clustered bootstrap"
+    },
+    {
+      "claim": "Mean amr\u2013nfe contrast on exome call-set rows only",
+      "value": -4.9e-05,
+      "n": 10479,
+      "ci": "[-0.000128, 0.000031] 95%",
+      "unit": "allele-frequency points",
+      "method": "variant-clustered bootstrap"
+    },
+    {
+      "claim": "Panel mean paired difference d_exome minus d_genome on variants with both call sets",
+      "value": -0.000199,
+      "n": 2737,
+      "ci": "[-0.000320, -0.000077] 95%",
+      "unit": "allele-frequency points",
+      "method": "variant-clustered bootstrap, n_boot=2000, seed=20261017"
+    },
+    {
+      "claim": "Median paired difference d_exome minus d_genome on variants with both call sets",
+      "value": 0.0,
+      "n": 2737,
+      "ci": null,
+      "unit": "allele-frequency points",
+      "method": "descriptive median; 16.5% of pairs exactly zero in this panel"
+    },
+    {
+      "claim": "Five percent trimmed mean paired difference d_exome minus d_genome",
+      "value": -6e-06,
+      "n": 2737,
+      "ci": null,
+      "unit": "allele-frequency points",
+      "method": "descriptive robust mean"
+    },
+    {
+      "claim": "Panel mean paired difference d_exome minus d_genome after dropping segdup-flagged rows",
+      "value": -0.000112,
+      "n": 2117,
+      "ci": "[-0.000239, 0.000004] 95%",
+      "unit": "allele-frequency points",
+      "method": "variant-clustered bootstrap, n_boot=2000, seed=20261017"
+    },
+    {
+      "claim": "Panel mean paired difference d_exome minus d_genome (gene-clustered bootstrap)",
+      "value": -0.000199,
+      "n": 14,
+      "ci": "[-0.000322, -0.000081] 95%",
+      "unit": "allele-frequency points",
+      "method": "gene-clustered bootstrap, n_boot=2000, seed=20261017"
+    },
+    {
+      "claim": "Mean amr\u2013nfe contrast on genome call-set rows",
+      "value": 8e-06,
+      "n": 3423,
+      "ci": "[-0.000191, 0.000190] 95%",
+      "unit": "allele-frequency points",
+      "method": "variant-clustered bootstrap"
+    },
+    {
+      "claim": "Panel mean difference pooled minus genome amr\u2013nfe allele-frequency contrast",
+      "value": -5.4e-05,
+      "n": 11165,
+      "ci": "[-0.000184, 0.000068] 95%",
+      "unit": "allele-frequency points",
+      "method": "variant-clustered bootstrap"
+    },
+    {
+      "claim": "Fraction of paired variants where exome and genome contrasts differ in sign (all pairs)",
+      "value": 0.300329,
+      "n": 2737,
+      "ci": "[0.283445, 0.317772] 95%",
+      "unit": "proportion",
+      "method": "822 sign flips among 2737; includes zero-vs-nonzero sign changes; Wilson"
+    },
+    {
+      "claim": "Sign-flip fraction among paired variants (gene-clustered bootstrap)",
+      "value": 0.300329,
+      "n": 14,
+      "ci": "[0.278440, 0.320542] 95%",
+      "unit": "proportion",
+      "method": "cluster = gene; n_boot=2000, seed=20261017"
+    },
+    {
+      "claim": "Sign-flip fraction among paired variants with both contrasts non-zero",
+      "value": 0.151392,
+      "n": 1724,
+      "ci": "[0.135249, 0.169085] 95%",
+      "unit": "proportion",
+      "method": "261 flips among 1724 variants; Wilson interval"
+    },
+    {
+      "claim": "Sign-flip fraction among paired variants with max(|d_exome|,|d_genome|) >= 0.01",
+      "value": 0.068182,
+      "n": 44,
+      "ci": "[0.023459, 0.182250] 95%",
+      "unit": "proportion",
+      "method": "3 flips among 44; Wilson interval"
+    },
+    {
+      "claim": "Sign-flip fraction among paired variants with max(|d_exome|,|d_genome|) >= 0.05",
+      "value": 0.0,
+      "n": 19,
+      "ci": "[0.000000, 0.168179] 95%",
+      "unit": "proportion",
+      "method": "0 flips among 19; Wilson interval"
+    },
+    {
+      "claim": "Mean amr\u2013nfe contrast on genome-only variants (drive genome-only composition shift)",
+      "value": 2e-06,
+      "n": 686,
+      "ci": "[0.000000, 0.000005] 95%",
+      "unit": "allele-frequency points",
+      "method": "variant-clustered bootstrap on 686 genome-only rows"
+    },
+    {
+      "claim": "Mean absolute amr allele-frequency gap between exome and genome at curated PGx missense sites",
+      "value": 0.046045,
+      "n": 5,
+      "ci": null,
+      "unit": "allele-frequency points",
+      "method": "1 of 5 sites flip sign of d_exome vs d_genome"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "gnomAD v4 GraphQL",
+        "query": "gene_variants + missense_table; genes=['TPMT', 'CYP2D6', 'CYP2C19', 'CYP3A5', 'DPYD', 'NUDT15', 'G6PD', 'VKORC1', 'CYP2C9', 'SLCO1B1', 'UGT1A1', 'NAT2', 'CYP2B6', 'ABCB1']; dataset=gnomad_r4; GRCh38",
+        "n_records": 11165,
+        "retrieved_at": "2026-10-17T14:28:05+00:00"
+      }
+    ],
+    "n_records_analysed": 11165,
+    "datasets": [
+      {
+        "key": "gnomad_r4",
+        "title": "gnomAD v4 (exomes + genomes)",
+        "version": "gnomad_r4 GRCh38",
+        "url": "https://gnomad.broadinstitute.org/api",
+        "n_records": 11165,
+        "doi_display": "10.1038/s41586-024-07448-x"
+      }
+    ],
+    "provenance": {
+      "seed": 20261017,
+      "n_boot": 2000,
+      "min_an": 1000,
+      "cpic_genes": [
+        "TPMT",
+        "CYP2D6",
+        "CYP2C19",
+        "CYP3A5",
+        "DPYD",
+        "NUDT15",
+        "G6PD",
+        "VKORC1",
+        "CYP2C9",
+        "SLCO1B1",
+        "UGT1A1",
+        "NAT2",
+        "CYP2B6",
+        "ABCB1"
+      ],
+      "triangulation_genes": [
+        "BRCA1",
+        "BRCA2",
+        "TP53",
+        "NF1",
+        "RB1",
+        "MEN1",
+        "VHL",
+        "SDHB"
+      ],
+      "n_unparsed_hgvsp": 0,
+      "n_dropped_non_canonical": 525,
+      "n_exome_rows": 10479,
+      "n_genome_rows": 686,
+      "n_genes_with_pooled_contrast": 14,
+      "n_genes_sign_flip_pooled_vs_exome": 0,
+      "n_genome_only_variants": 686,
+      "n_segdup_flagged": 2043,
+      "sign_flip_abs_floors": [
+        0.01,
+        0.05
+      ],
+      "flip_counts_by_floor": {
+        "0.01": {
+          "flips": 3,
+          "n": 44
+        },
+        "0.05": {
+          "flips": 0,
+          "n": 19
+        }
+      },
+      "curated_pgx_sites": [
+        {
+          "gene": "CYP2C9",
+          "hgvsp": "p.Arg144Cys",
+          "found": true,
+          "af_amr_exome": 0.07219885448362269,
+          "af_amr_genome": 0.09779903052535045,
+          "af_amr_abs_diff": 0.025600176041727762,
+          "d_exome": -0.05999330335260496,
+          "d_genome": -0.028807634376558436,
+          "segdup": false
+        },
+        {
+          "gene": "NAT2",
+          "hgvsp": "p.Arg197Gln",
+          "found": true,
+          "af_amr_exome": 0.16009332794902859,
+          "af_amr_genome": 0.20667278447823806,
+          "af_amr_abs_diff": 0.04657945652920947,
+          "d_exome": -0.13263962348883662,
+          "d_genome": -0.08538150190894989,
+          "segdup": false
+        },
+        {
+          "gene": "NUDT15",
+          "hgvsp": "p.Arg139Cys",
+          "found": true,
+          "af_amr_exome": 0.05633071435022126,
+          "af_amr_genome": 0.03573766199764367,
+          "af_amr_abs_diff": 0.020593052352577586,
+          "d_exome": 0.05380332606276301,
+          "d_genome": 0.03281093316862935,
+          "segdup": false
+        },
+        {
+          "gene": "CYP2D6",
+          "hgvsp": "p.Ser486Thr",
+          "found": true,
+          "af_amr_exome": 0.41167199634536317,
+          "af_amr_genome": 0.49011987880384666,
+          "af_amr_abs_diff": 0.0784478824584835,
+          "d_exome": -0.1397979413833696,
+          "d_genome": -0.0687202112862434,
+          "segdup": true
+        },
+        {
+          "gene": "CYP2D6",
+          "hgvsp": "p.Arg296Cys",
+          "found": true,
+          "af_amr_exome": 0.2846205507051713,
+          "af_amr_genome": 0.3436268068331143,
+          "af_amr_abs_diff": 0.059006256127943024,
+          "d_exome": -0.045822072895415344,
+          "d_genome": 0.00893841988893268,
+          "segdup": true
+        }
+      ],
+      "curated_pgx_panel_stats": {
+        "n_sites": 5,
+        "n_found": 5,
+        "mean_af_amr_abs_diff": 0.046045364701988264,
+        "n_sign_flip_d": 1
+      },
+      "paired_summary": {
+        "median": 0.0,
+        "mean": -0.00019907350770378214,
+        "trimmed_mean_5pct": -5.730562031229737e-06
+      },
+      "min_an_floor_binding": 1000,
+      "an_floor_removed_zero_rows": true,
+      "ancestry_groups_exome": [
+        "afr",
+        "amr",
+        "asj",
+        "eas",
+        "fin",
+        "nfe",
+        "sas",
+        "mid",
+        "remaining"
+      ],
+      "ancestry_groups_genome": [
+        "afr",
+        "ami",
+        "amr",
+        "asj",
+        "eas",
+        "fin",
+        "nfe",
+        "sas",
+        "mid",
+        "remaining"
+      ],
+      "per_gene": [
+        {
+          "gene": "TPMT",
+          "canonical_transcript_id": "ENST00000309983",
+          "n_variants": 1555,
+          "n_missense": 307,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 307,
+          "n_exome": 288,
+          "n_genome": 19,
+          "an_median_exome": 1461451.0,
+          "an_median_genome": 152134.0,
+          "an_median_ratio": 9.61
+        },
+        {
+          "gene": "CYP2D6",
+          "canonical_transcript_id": "ENST00000645361",
+          "n_variants": 4019,
+          "n_missense": 1205,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 1205,
+          "n_exome": 1159,
+          "n_genome": 46,
+          "an_median_exome": 1456468.0,
+          "an_median_genome": 151345.0,
+          "an_median_ratio": 9.62
+        },
+        {
+          "gene": "CYP2C19",
+          "canonical_transcript_id": "ENST00000371321",
+          "n_variants": 2584,
+          "n_missense": 935,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 2,
+          "n_rows": 933,
+          "n_exome": 879,
+          "n_genome": 54,
+          "an_median_exome": 1461716.0,
+          "an_median_genome": 152125.0,
+          "an_median_ratio": 9.61
+        },
+        {
+          "gene": "CYP3A5",
+          "canonical_transcript_id": "ENST00000222982",
+          "n_variants": 2701,
+          "n_missense": 654,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 46,
+          "n_rows": 608,
+          "n_exome": 568,
+          "n_genome": 40,
+          "an_median_exome": 1461676.0,
+          "an_median_genome": 152180.0,
+          "an_median_ratio": 9.6
+        },
+        {
+          "gene": "DPYD",
+          "canonical_transcript_id": "ENST00000370192",
+          "n_variants": 5521,
+          "n_missense": 1563,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 15,
+          "n_rows": 1548,
+          "n_exome": 1453,
+          "n_genome": 95,
+          "an_median_exome": 1461286.0,
+          "an_median_genome": 152106.0,
+          "an_median_ratio": 9.61
+        },
+        {
+          "gene": "NUDT15",
+          "canonical_transcript_id": "ENST00000258662",
+          "n_variants": 976,
+          "n_missense": 290,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 290,
+          "n_exome": 276,
+          "n_genome": 14,
+          "an_median_exome": 1450909.0,
+          "an_median_genome": 152155.0,
+          "an_median_ratio": 9.54
+        },
+        {
+          "gene": "G6PD",
+          "canonical_transcript_id": "ENST00000393562",
+          "n_variants": 2004,
+          "n_missense": 433,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 46,
+          "n_rows": 387,
+          "n_exome": 364,
+          "n_genome": 23,
+          "an_median_exome": 1097976.5,
+          "an_median_genome": 112017.0,
+          "an_median_ratio": 9.8
+        },
+        {
+          "gene": "VKORC1",
+          "canonical_transcript_id": "ENST00000394975",
+          "n_variants": 2028,
+          "n_missense": 680,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 405,
+          "n_rows": 275,
+          "n_exome": 262,
+          "n_genome": 13,
+          "an_median_exome": 1457385.0,
+          "an_median_genome": 152228.0,
+          "an_median_ratio": 9.57
+        },
+        {
+          "gene": "CYP2C9",
+          "canonical_transcript_id": "ENST00000260682",
+          "n_variants": 2424,
+          "n_missense": 871,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 2,
+          "n_rows": 869,
+          "n_exome": 821,
+          "n_genome": 48,
+          "an_median_exome": 1461604.0,
+          "an_median_genome": 152156.0,
+          "an_median_ratio": 9.61
+        },
+        {
+          "gene": "SLCO1B1",
+          "canonical_transcript_id": "ENST00000256958",
+          "n_variants": 4697,
+          "n_missense": 1182,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 1182,
+          "n_exome": 1094,
+          "n_genome": 88,
+          "an_median_exome": 1458777.0,
+          "an_median_genome": 152106.0,
+          "an_median_ratio": 9.59
+        },
+        {
+          "gene": "UGT1A1",
+          "canonical_transcript_id": "ENST00000305208",
+          "n_variants": 1739,
+          "n_missense": 767,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 9,
+          "n_rows": 758,
+          "n_exome": 709,
+          "n_genome": 49,
+          "an_median_exome": 1461892.0,
+          "an_median_genome": 152210.0,
+          "an_median_ratio": 9.6
+        },
+        {
+          "gene": "NAT2",
+          "canonical_transcript_id": "ENST00000286479",
+          "n_variants": 884,
+          "n_missense": 506,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 506,
+          "n_exome": 466,
+          "n_genome": 40,
+          "an_median_exome": 1461184.0,
+          "an_median_genome": 152132.0,
+          "an_median_ratio": 9.6
+        },
+        {
+          "gene": "CYP2B6",
+          "canonical_transcript_id": "ENST00000324071",
+          "n_variants": 3254,
+          "n_missense": 793,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 793,
+          "n_exome": 738,
+          "n_genome": 55,
+          "an_median_exome": 1461834.0,
+          "an_median_genome": 152058.0,
+          "an_median_ratio": 9.61
+        },
+        {
+          "gene": "ABCB1",
+          "canonical_transcript_id": "ENST00000622132",
+          "n_variants": 5486,
+          "n_missense": 1504,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 1504,
+          "n_exome": 1402,
+          "n_genome": 102,
+          "an_median_exome": 1461782.0,
+          "an_median_genome": 152194.0,
+          "an_median_ratio": 9.6
+        }
+      ],
+      "triangulation_per_gene": [
+        {
+          "gene": "BRCA1",
+          "canonical_transcript_id": "ENST00000357654",
+          "n_variants": 7287,
+          "n_missense": 2310,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 89,
+          "n_rows": 2221,
+          "n_exome": 2074,
+          "n_genome": 147,
+          "an_median_exome": 1461720.0,
+          "an_median_genome": 152184.0,
+          "an_median_ratio": 9.6
+        },
+        {
+          "gene": "BRCA2",
+          "canonical_transcript_id": "ENST00000380152",
+          "n_variants": 10769,
+          "n_missense": 4528,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 4528,
+          "n_exome": 4214,
+          "n_genome": 314,
+          "an_median_exome": 1461058.0,
+          "an_median_genome": 152180.0,
+          "an_median_ratio": 9.6
+        },
+        {
+          "gene": "TP53",
+          "canonical_transcript_id": "ENST00000269305",
+          "n_variants": 3340,
+          "n_missense": 781,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 209,
+          "n_rows": 572,
+          "n_exome": 530,
+          "n_genome": 42,
+          "an_median_exome": 1461826.0,
+          "an_median_genome": 152129.0,
+          "an_median_ratio": 9.61
+        },
+        {
+          "gene": "NF1",
+          "canonical_transcript_id": "ENST00000358273",
+          "n_variants": 13073,
+          "n_missense": 2999,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 266,
+          "n_rows": 2733,
+          "n_exome": 2548,
+          "n_genome": 185,
+          "an_median_exome": 1461532.0,
+          "an_median_genome": 152160.0,
+          "an_median_ratio": 9.61
+        },
+        {
+          "gene": "RB1",
+          "canonical_transcript_id": "ENST00000267163",
+          "n_variants": 6343,
+          "n_missense": 1355,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 83,
+          "n_rows": 1272,
+          "n_exome": 1204,
+          "n_genome": 68,
+          "an_median_exome": 1455105.0,
+          "an_median_genome": 152100.0,
+          "an_median_ratio": 9.57
+        },
+        {
+          "gene": "MEN1",
+          "canonical_transcript_id": "ENST00000450708",
+          "n_variants": 2943,
+          "n_missense": 858,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 150,
+          "n_rows": 708,
+          "n_exome": 669,
+          "n_genome": 39,
+          "an_median_exome": 1459152.0,
+          "an_median_genome": 152178.0,
+          "an_median_ratio": 9.59
+        },
+        {
+          "gene": "VHL",
+          "canonical_transcript_id": "ENST00000256474",
+          "n_variants": 1263,
+          "n_missense": 463,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 463,
+          "n_exome": 448,
+          "n_genome": 15,
+          "an_median_exome": 1446272.0,
+          "an_median_genome": 152206.0,
+          "an_median_ratio": 9.5
+        },
+        {
+          "gene": "SDHB",
+          "canonical_transcript_id": "ENST00000375499",
+          "n_variants": 1951,
+          "n_missense": 416,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 12,
+          "n_rows": 404,
+          "n_exome": 379,
+          "n_genome": 25,
+          "an_median_exome": 1461330.0,
+          "an_median_genome": 152188.0,
+          "an_median_ratio": 9.6
+        }
+      ],
+      "citation_check": {
+        "n": 3,
+        "n_verified": 3,
+        "unverified": [],
+        "verified": [
+          {
+            "doi": "10.1038/s41467-025-63340-2",
+            "title": "Improved allele frequencies in gnomAD through local ancestry inference",
+            "year": 2025
+          },
+          {
+            "doi": "10.1016/j.cell.2019.02.048",
+            "title": "The Missing Diversity in Human Genetic Studies",
+            "year": 2019
+          },
+          {
+            "doi": "10.24875/ric.20003239",
+            "title": "Pharmacogenomics: Current Actionable Variants",
+            "year": 2020
+          }
+        ],
+        "unchecked": [],
+        "n_unchecked": 0
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Drop genome-only rows from pooled estimator (exome call set only for pooling)",
+      "result": "\u0394=0 by definition (d_pooled=d_exome on all exome-containing rows); n_removed=686, n_remaining=10479; no bootstrap interval (degenerate identity)",
+      "holds": true
+    },
+    {
+      "what": "Keep full pooled panel including genome-only variants (primary specification)",
+      "result": "\u0394=0.000003 [-0.000002, 0.000008] 95%; n_remaining=11165",
+      "holds": true
+    },
+    {
+      "what": "Stricter depth floor AN_amr and AN_nfe >= 5000",
+      "result": "\u0394=0.000003 [-0.000002, 0.000008] 95%; n_removed=0, n_remaining=11165. floor excluded zero rows relative to AN>=1000 primary",
+      "holds": true
+    },
+    {
+      "what": "Gene-clustered bootstrap for \u0394_pool_minus_exome",
+      "result": "\u0394=0.000003 [-0.000001, 0.000008] 95%",
+      "holds": true
+    },
+    {
+      "what": "Triangulation on non-pharmacogene panel (BRCA1, BRCA2, TP53, NF1, RB1, MEN1, VHL, SDHB)",
+      "result": "\u0394=-0.000001 [-0.000003, 0.000002] 95%. same gnomAD v4 API and ~9.6\u00d7 exome/genome AN ratio; not an independent source",
+      "holds": true
+    },
+    {
+      "what": "Drop gnomAD segdup-flagged canonical missense rows (\u0394_pool_minus_exome)",
+      "result": "\u0394=0.000000 [-0.000004, 0.000005] 95%; n_removed=2043, n_remaining=9122",
+      "holds": true
+    },
+    {
+      "what": "Drop ABCB1 from CPIC panel (no published CPIC dosing guideline)",
+      "result": "\u0394=0.000003 [-0.000002, 0.000009] 95%; n_removed=1504, n_remaining=9661",
+      "holds": true
+    },
+    {
+      "what": "Paired mean d_exome minus d_genome after dropping segdup-flagged rows",
+      "result": "\u0394=-0.000112 [-0.000239, 0.000004] 95%; n_removed=620, n_remaining=2117. pre-registered bootstrap unit = variant_id; median paired diff is 0 on full panel",
+      "holds": true
+    },
+    {
+      "what": "ami ancestry group (genome call set only): does not enter amr\u2013nfe contrasts",
+      "result": "No change to amr\u2013nfe contrasts possible; ami is absent from exome call set and excluded from GROUPS; genome ami AC is descriptive only",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "gnomAD 'amr' is an admixed-American sample set, not a Latin American population; this brief tests a call-set artefact, not pharmacogenomic risk in any country.",
+    "Within-variant amr\u2013nfe contrasts share one call set and are not confounded; only aggregates across variants mix exome and genome denominators.",
+    "Identifier mapping dropped 525 non-canonical-transcript missense rows and 0 unparseable HGVS protein strings across the panel.",
+    "G6PD and any X-linked gene carry hemizygous sampling asymmetry that this analysis does not correct for ploidy.",
+    "The exome-preferred pooling rule matches missense_table; primary \u0394_pool_minus_exome is a 686-row genome-only composition shift because d_pooled equals d_exome on all variants with exome data. Paired exome\u2013genome disagreement is summarised separately.",
+    "2043 of 11165 canonical missense rows carry gnomAD segdup flags; several large CYP2D6 exome\u2013genome gaps occur in segdup regions.",
+    "The panel is canonical missense rows only; star-allele-defining variants that are not missense (e.g. CYP2C19*2, CYP3A5*3, VKORC1 promoter) are outside the estimand.",
+    "ABCB1 is listed in the CPIC gene table but has no published CPIC dosing guideline (ClinPGx provisional level C).",
+    "OpenAlex citations: 3 verified.",
+    "Pre-registered AN \u2265 5000 and AN \u2265 1000 depth floors remove zero rows on this panel because every analysed variant already has min(AN_amr, AN_nfe) \u2265 1000 in each call set used.",
+    "Wilson intervals on sign-flip fractions treat variants as independent; gene-clustered bootstrap intervals are reported alongside for the panel flip rate."
+  ],
+  "confidence": 0.45,
+  "figures": [
+    {
+      "file": "figures/fig1_forest_delta.png",
+      "caption": "Distinct \u0394_pool_minus_exome estimates (\u00d710\u207b\u2076 AF points) with 95% variant-clustered bootstrap intervals: primary CPIC panel, segdup exclusion, ABCB1 exclusion, and cancer-gene triangulation panel."
+    },
+    {
+      "file": "figures/fig2_callset_mix.png",
+      "caption": "Canonical missense rows per CPIC gene by gnomAD v4 call set (exome vs genome), from missense_table metadata; bars are exclusive source labels and do not show variants present in both call sets."
+    },
+    {
+      "file": "figures/fig3_variant_diff.png",
+      "caption": "Distribution of paired per-variant differences d_exome \u2212 d_genome (n = 2737); vertical lines show median, mean, and 5% trimmed mean."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "DO",
+    "EC",
+    "GT",
+    "HN",
+    "HT",
+    "JM",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PR",
+    "PY",
+    "SV",
+    "TT",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1038/s41467-025-63340-2",
+      "title": "Improved allele frequencies in gnomAD through local ancestry inference",
+      "year": 2025,
+      "relevance": "Local-ancestry-aware allele frequencies within Admixed American and African American subsamples; not a comparison of exome versus genome pooling."
+    },
+    {
+      "doi": "10.1016/j.cell.2019.02.048",
+      "title": "The Missing Diversity in Human Genetic Studies",
+      "year": 2019,
+      "relevance": "Why amr\u2013nfe contrasts must not be read as Latin American versus European risk."
+    },
+    {
+      "doi": "10.24875/ric.20003239",
+      "title": "Pharmacogenomics: Current Actionable Variants",
+      "year": 2020,
+      "relevance": "CPIC-actionable allele context; this brief tests call-set mechanics, not guideline transfer."
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "ac3e444",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T16:10:16+00:00",
+    "prereg_sha256": "b6e0ce313b7ed77dc4e4b21a1dc518294cf63a998756280dc43c3260f1fa5c52",
+    "analysis_sha256": "db333eda359dc7a576aabd41c2d58f88478ed7f32e812cc47a2eb393b22f5c11",
+    "analysis_path": "briefs/gnomad-call-set-confound/analysis.py"
+  },
+  "runtime_s": 227.3,
+  "model": "composer"
+}

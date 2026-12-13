@@ -1,0 +1,114 @@
+{
+  "slug": "ntd-pipeline-attrition",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 2,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "The pre-registered hypothesis that NTD-active compounds have a lower any-indication clinical-entry rate than HIV-1 actives is correctly falsified: difference +0.70 percentage points (95% interval 0.17 to 1.41; 72/5076 vs 139/19338), with replication-identical numbers and validator-clean output. The brief is unusually honest about why that falsification does not rehabilitate the neglected-disease pipeline story (repurposing-inflated max_phase, on-disease yield still below HIV, trial-name triangulation S5 holds).",
+  "strengths": [
+    "Confirmatory logic is followed: decision falsified because the document-cluster bootstrap interval lies entirely above zero and the descriptive upper-tail permutation probability is 0.0005; worker confidence 0.36 matches the mixed evidence.",
+    "ChEMBL traps are handled: target_organism pulls are asserted row-wise, phenotypic assays are not destroyed by confidence_score>=8, parent-compound deduplication and complement phase mapping are spot-checked (0/20 contradictions), and identifier resolution drops are enumerated (4980 HIV search organisms dropped).",
+    "Uncertainty and clustering are substantive: 10,000 document resamples (seed 0), Wilson fallbacks, permutation on document (k, n) pairs, and eight sensitivity rows including dominant-document drop (CHEMBL1862790) and promiscuity screen.",
+    "Independent re-run to briefs/ntd-pipeline-attrition/_review reproduced all key_findings exactly (runtime_s ~12); prereg hash matches capsule; six DOIs verified."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The pre-registered primary estimand (max_phase>=1 for any indication) is a weak operationalisation of 'pipeline attrition for antiparasitic chemistry' and the falsifying contrast is largely driven by approved medicines flagged active in parasite phenotypic corpora (NTD approved share 0.87% vs HIV 0.33%; 44/5076 vs 64/19338). After removing max_phase 4 compounds the clinical-entry difference shrinks to 0.17 percentage points with an interval that includes zero (−0.07 to 0.45). The brief states this in Limitations and sensitivity, but Results still lead with falsification without foregrounding that the approved-compound cut removes the directional signal.",
+      "fix": "Elevate the approved-removed row in Results (or register it as a co-primary estimand): report whether the interval excludes zero and pair it with a decomposition figure (clinical entry = approved vs non-approved) so readers do not equate falsified H1 with a healthy NTD clinic pipeline."
+    },
+    {
+      "severity": "major",
+      "text": "Disease-aligned development—the quantity literature and the Latin America motivation actually care about—is only partly quantified. Among all potent parents, on-disease clinical yield is 0.30% (15/5076) for NTD versus 0.41% (80/19338) for HIV (on_disease_findings in result.json), i.e. HIV still higher, but there is no key_finding interval or pre-registered test on that yield difference; only the among-clinical-stage indication fractions (20.83% vs 57.55%) carry bootstrap CIs.",
+      "fix": "Add a pre-registered secondary with a clustered bootstrap CI on (on-disease clinical parents / all potent parents) difference, or demote the any-indication primary in the brief title when reporting policy conclusions."
+    },
+    {
+      "severity": "minor",
+      "text": "key_findings entry 'difference' lists n=24414 (sum of compound denominators) while inference resamples 526 NTD and 1621 HIV document clusters; this overstates the effective sample size for the headline contrast.",
+      "fix": "Report n_clusters_ntd and n_clusters_hiv as the primary n for the difference finding (compound totals can remain in effect_size)."
+    },
+    {
+      "severity": "minor",
+      "text": "Year-block sensitivity places 1499/5076 NTD compounds (29.5%) with missing document_year into a single NO_YEAR cluster, so one resampling unit dominates that check; cohort.ntd_no_doc is 0, so brief line 61 ('no document id') is correct but easy to confuse with the year-missing group discussed at line 113.",
+      "fix": "Cross-reference document id vs document year explicitly in the Data section and report the NO_YEAR cluster size beside the year-bootstrap row."
+    },
+    {
+      "severity": "minor",
+      "text": "S3 promiscuity screens all 72 clinical NTD compounds but only 120/139 clinical HIV compounds (cap), and S5 triangulation holds (ratio 0.040) while ChEMBL clinical-entry checks falsify the opposite direction—estimands differ but a skim reader may think the brief contradicts itself.",
+      "fix": "Add one sentence in Sensitivity tying S5 (registered trial names) to the on-disease yield gap as the coherent 'pipeline' story versus the any-indication ChEMBL endpoint."
+    },
+    {
+      "severity": "minor",
+      "text": "prereg.json data_plan specifies a 10-compound phase spot-check; result.json phase_spotcheck.n_checked is 20 (documented in prereg_deviations only indirectly via expanded check).",
+      "fix": "Amend prereg planned spot-check count or state the doubling in prereg_deviations explicitly."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Primary difference NTD minus HIV clinical-entry share = 0.70 percentage points, interval 0.17 to 1.41.",
+      "verified": true,
+      "note": "Matches key_findings id difference and primary.diff_pp; _review replication identical."
+    },
+    {
+      "claim": "NTD clinical-entry 1.42% (72/5076); HIV-1 0.72% (139/19338).",
+      "verified": true,
+      "note": "Wilson and bootstrap intervals match result.json key_findings."
+    },
+    {
+      "claim": "Pre-registered hypothesis falsified (interval entirely above zero).",
+      "verified": true,
+      "note": "primary.rule_interval_below_zero false; decision falsified; lower-tail permutation_p 0.9996 consistent with NTD>HIV."
+    },
+    {
+      "claim": "Among clinical-stage compounds, 20.83% (15/72) NTD vs 57.55% (80/139) HIV have on-disease indications.",
+      "verified": true,
+      "note": "key_findings ntd_on_disease and hiv_on_disease; African-only trypanosomiasis ids excluded per prereg deviation."
+    },
+    {
+      "claim": "On-disease yield among all potent parents: 0.30% NTD vs 0.41% HIV.",
+      "verified": true,
+      "note": "15/5076 and 80/19338; values in on_disease_findings.ntd_yield_percent and hiv_yield_percent; rounded in brief.md."
+    },
+    {
+      "claim": "S5 ClinicalTrials.gov: 194 distinct intervention names (Chagas+leish) vs 4854 HIV; ratio 0.040, holds true.",
+      "verified": true,
+      "note": "triangulation block; re-run printed 194 and 4854."
+    },
+    {
+      "claim": "Approved compounds removed: difference 0.17 percentage points, interval includes zero.",
+      "verified": true,
+      "note": "sensitivity additional row and variants label 'Approved compounds removed'."
+    },
+    {
+      "claim": "Dominant NTD document CHEMBL1862790 contributes 489 primary-document compounds (9.63% of set).",
+      "verified": true,
+      "note": "clusters.ntd max_document and max_compounds; S4 drop still leaves interval above zero."
+    }
+  ],
+  "prereg_deviations": [
+    "Phase spot-check count 20 in output vs 10 in prereg data_plan (not listed as its own prereg_deviations bullet).",
+    "Hypothesis text says CI including zero falsifies; decision rule says inconclusive—the analysis correctly follows the decision rule and documents the tension.",
+    "Year-block bootstrap and max_phase>=4 removal added post hoc (listed in prereg_deviations).",
+    "S1 implemented as filter on cached pchembl>=6 table rather than separate API pull (equivalent subset, documented)."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.36,
+    "reviewer_confidence": 0.78,
+    "note": "High confidence that the registered test was executed faithfully and falsified; moderate confidence that the brief's policy interpretation (bottleneck vs chemistry) is uniquely identified, because any-indication max_phase and trial-name counts answer different questions and the approved-compound sensitivity nullifies the ChEMBL direction for non-approved series."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T092332-review2-ntd-pipeline-attrition.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

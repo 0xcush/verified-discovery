@@ -1,0 +1,1002 @@
+{
+  "slug": "pathogen-sequencing-capacity-latam",
+  "question": "For Trypanosoma cruzi, Leishmania, dengue virus and Mycobacterium tuberculosis, how many sequencing runs have been submitted to the public archive from each Latin American country, how has that changed over time, and how does it compare with disease burden?",
+  "status": "completed",
+  "preregistered": true,
+  "exploratory": false,
+  "key_findings": [
+    {
+      "claim": "Spearman correlation between log1p(submitted ENA read_runs) and log1p(WHO incident TB cases) across 26 countries for Mycobacterium tuberculosis (tax_tree primary scope)",
+      "value": 0.5602,
+      "ci": "[0.1813, 0.8123] 95%",
+      "n": 26,
+      "method": "country bootstrap Spearman"
+    },
+    {
+      "claim": "Brazil submitted T. cruzi read_runs under tax_tree vs tax_eq (archive records, not sequencing performed)",
+      "value": 316.0,
+      "ci": "[232, 316] observed tax_eq\u2013tax_tree range",
+      "n": 316,
+      "method": "ENA exact counts (not a Poisson interval on a census)",
+      "effect_size": 232.0,
+      "unit": "read_runs tax_eq count"
+    },
+    {
+      "claim": "LATAM-wide submitted read_runs total for Mycobacterium tuberculosis (tax_tree)",
+      "value": 21246.0,
+      "ci": "[3716.8, 46536.1] 95% country-bootstrap sum",
+      "n": 21246,
+      "method": "Sum of country= counts; uncertainty resamples countries"
+    },
+    {
+      "claim": "Pre-registered weak burden-tracking criterion (bootstrap Spearman high < 0.9) met for pathogen count",
+      "value": 4.0,
+      "n": 4,
+      "method": "Per-pathogen country-bootstrap Spearman vs 0.9 upper bound"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ENA Portal API",
+        "query": "read_run counts by country and taxon (tax_tree primary)",
+        "n_records": 24764,
+        "retrieved_at": "2026-10-17T08:12:51+00:00"
+      },
+      {
+        "name": "WHO GHO OData",
+        "query": "TB_e_inc_num, MDG_0000000020, NTD_LEISHCNUM, NTD_LEISHVNUM by country",
+        "n_records": 78,
+        "retrieved_at": "2026-10-17T08:12:51+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov API v2",
+        "query": "Interventional trial counts by country for Chagas and dengue proxies",
+        "n_records": 52,
+        "retrieved_at": "2026-10-17T08:12:51+00:00"
+      },
+      {
+        "name": "NCBI Entrez (SRA)",
+        "query": "txid5693[Organism] triangulation Brazil/Argentina/Chile",
+        "n_records": 6,
+        "retrieved_at": "2026-10-17T08:12:51+00:00"
+      }
+    ],
+    "n_records_analysed": 24764,
+    "datasets": [
+      {
+        "key": "ena",
+        "title": "European Nucleotide Archive (ENA Portal API)",
+        "url": "https://www.ebi.ac.uk/ena/portal/api",
+        "n_records": 24764
+      },
+      {
+        "key": "who_gho",
+        "title": "WHO Global Health Observatory",
+        "url": "https://ghoapi.azureedge.net/api",
+        "n_records": 26
+      },
+      {
+        "key": "clinicaltrials",
+        "title": "ClinicalTrials.gov API v2",
+        "url": "https://clinicaltrials.gov/api/v2/studies",
+        "n_records": 26
+      }
+    ],
+    "provenance": {
+      "ena": {
+        "base": "https://www.ebi.ac.uk/ena/portal/api",
+        "n_calls_live": 0,
+        "n_calls_cached": 363,
+        "n_urls": 363,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T00:18:46+00:00",
+        "last_retrieved": "2026-10-17T08:11:12+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/ena/portal/api/returnFields?format=json&result=read_run",
+          "https://www.ebi.ac.uk/ena/portal/api/count?format=json&query=country%3D%22Mexico%22+AND+tax_tree%285693%29&result=read_run",
+          "https://www.ebi.ac.uk/ena/portal/api/count?format=json&query=country%3D%22Guatemala%22+AND+tax_tree%285693%29&result=read_run",
+          "https://www.ebi.ac.uk/ena/portal/api/count?format=json&query=country%3D%22Belize%22+AND+tax_tree%285693%29&result=read_run",
+          "https://www.ebi.ac.uk/ena/portal/api/count?format=json&query=country%3D%22Honduras%22+AND+tax_tree%285693%29&result=read_run"
+        ]
+      },
+      "who_gho": {
+        "base": "https://ghoapi.azureedge.net/api",
+        "n_calls_live": 0,
+        "n_calls_cached": 105,
+        "n_urls": 105,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:05:26+00:00",
+        "last_retrieved": "2026-10-17T08:09:21+00:00",
+        "sample_urls": [
+          "https://ghoapi.azureedge.net/api/Indicator",
+          "https://ghoapi.azureedge.net/api/NTD_LEISHCNUM?%24filter=SpatialDim+eq+%27MEX%27",
+          "https://ghoapi.azureedge.net/api/NTD_LEISHVNUM?%24filter=SpatialDim+eq+%27MEX%27",
+          "https://ghoapi.azureedge.net/api/NTD_LEISHCNUM?%24filter=SpatialDim+eq+%27GTM%27",
+          "https://ghoapi.azureedge.net/api/NTD_LEISHVNUM?%24filter=SpatialDim+eq+%27GTM%27"
+        ]
+      },
+      "clinicaltrials": {
+        "base": "https://clinicaltrials.gov/api/v2",
+        "n_calls_live": 52,
+        "n_calls_cached": 0,
+        "n_urls": 52,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T08:11:58+00:00",
+        "last_retrieved": "2026-10-17T08:12:18+00:00",
+        "sample_urls": [
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BLocationCountry%5DMexico+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+%28%28chagas+OR+%22Trypanosoma+cruzi%22%29%29&pageSize=1",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BLocationCountry%5DGuatemala+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+%28%28chagas+OR+%22Trypanosoma+cruzi%22%29%29&pageSize=1",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BLocationCountry%5DBelize+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+%28%28chagas+OR+%22Trypanosoma+cruzi%22%29%29&pageSize=1",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BLocationCountry%5DHonduras+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+%28%28chagas+OR+%22Trypanosoma+cruzi%22%29%29&pageSize=1",
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BLocationCountry%5DEl+Salvador+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+%28%28chagas+OR+%22Trypanosoma+cruzi%22%29%29&pageSize=1"
+        ]
+      },
+      "ncbi": {
+        "base": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+        "n_calls_live": 0,
+        "n_calls_cached": 6,
+        "n_urls": 6,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T01:13:37+00:00",
+        "last_retrieved": "2026-10-17T01:13:40+00:00",
+        "sample_urls": [
+          "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&retmax=0&retmode=json&term=txid5693%5BOrganism%5D+AND+%22Brazil%22%5BAll+Fields%5D",
+          "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&retmax=0&retmode=json&term=txid5693%5BOrganism%5D+AND+%22Brazil%22%5BAll+Fields%5D+NOT+%22Brazil%22%5BOrganism%5D",
+          "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&retmax=0&retmode=json&term=txid5693%5BOrganism%5D+AND+%22Argentina%22%5BAll+Fields%5D",
+          "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&retmax=0&retmode=json&term=txid5693%5BOrganism%5D+AND+%22Argentina%22%5BAll+Fields%5D+NOT+%22Argentina%22%5BOrganism%5D",
+          "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&retmax=0&retmode=json&term=txid5693%5BOrganism%5D+AND+%22Chile%22%5BAll+Fields%5D"
+        ]
+      }
+    },
+    "ena_counts_tax_tree": {
+      "tcruzi": {
+        "Mexico": 0,
+        "Guatemala": 0,
+        "Belize": 0,
+        "Honduras": 1,
+        "El Salvador": 1,
+        "Nicaragua": 0,
+        "Costa Rica": 0,
+        "Panama": 0,
+        "Cuba": 0,
+        "Dominican Republic": 0,
+        "Haiti": 0,
+        "Jamaica": 0,
+        "Puerto Rico": 0,
+        "Trinidad and Tobago": 0,
+        "Colombia": 159,
+        "Venezuela": 19,
+        "Guyana": 1,
+        "Suriname": 0,
+        "Ecuador": 84,
+        "Peru": 142,
+        "Bolivia": 158,
+        "Brazil": 316,
+        "Paraguay": 11,
+        "Uruguay": 8,
+        "Argentina": 25,
+        "Chile": 10
+      },
+      "leish": {
+        "Mexico": 0,
+        "Guatemala": 0,
+        "Belize": 152,
+        "Honduras": 1,
+        "El Salvador": 0,
+        "Nicaragua": 0,
+        "Costa Rica": 1,
+        "Panama": 48,
+        "Cuba": 0,
+        "Dominican Republic": 0,
+        "Haiti": 0,
+        "Jamaica": 0,
+        "Puerto Rico": 0,
+        "Trinidad and Tobago": 0,
+        "Colombia": 144,
+        "Venezuela": 2,
+        "Guyana": 0,
+        "Suriname": 0,
+        "Ecuador": 0,
+        "Peru": 56,
+        "Bolivia": 9,
+        "Brazil": 636,
+        "Paraguay": 1,
+        "Uruguay": 0,
+        "Argentina": 0,
+        "Chile": 0
+      },
+      "dengue": {
+        "Mexico": 125,
+        "Guatemala": 2,
+        "Belize": 0,
+        "Honduras": 5,
+        "El Salvador": 2,
+        "Nicaragua": 336,
+        "Costa Rica": 4,
+        "Panama": 0,
+        "Cuba": 227,
+        "Dominican Republic": 23,
+        "Haiti": 5,
+        "Jamaica": 13,
+        "Puerto Rico": 14,
+        "Trinidad and Tobago": 2,
+        "Colombia": 204,
+        "Venezuela": 70,
+        "Guyana": 0,
+        "Suriname": 0,
+        "Ecuador": 29,
+        "Peru": 206,
+        "Bolivia": 3,
+        "Brazil": 262,
+        "Paraguay": 1,
+        "Uruguay": 0,
+        "Argentina": 0,
+        "Chile": 0
+      },
+      "mtb": {
+        "Mexico": 1827,
+        "Guatemala": 22,
+        "Belize": 0,
+        "Honduras": 0,
+        "El Salvador": 3,
+        "Nicaragua": 0,
+        "Costa Rica": 2,
+        "Panama": 143,
+        "Cuba": 0,
+        "Dominican Republic": 81,
+        "Haiti": 7,
+        "Jamaica": 2,
+        "Puerto Rico": 0,
+        "Trinidad and Tobago": 0,
+        "Colombia": 411,
+        "Venezuela": 0,
+        "Guyana": 0,
+        "Suriname": 368,
+        "Ecuador": 90,
+        "Peru": 9354,
+        "Bolivia": 0,
+        "Brazil": 5854,
+        "Paraguay": 471,
+        "Uruguay": 97,
+        "Argentina": 2514,
+        "Chile": 0
+      }
+    },
+    "ena_counts_tax_eq": {
+      "tcruzi": {
+        "Mexico": 0,
+        "Guatemala": 0,
+        "Belize": 0,
+        "Honduras": 1,
+        "El Salvador": 1,
+        "Nicaragua": 0,
+        "Costa Rica": 0,
+        "Panama": 0,
+        "Cuba": 0,
+        "Dominican Republic": 0,
+        "Haiti": 0,
+        "Jamaica": 0,
+        "Puerto Rico": 0,
+        "Trinidad and Tobago": 0,
+        "Colombia": 159,
+        "Venezuela": 19,
+        "Guyana": 1,
+        "Suriname": 0,
+        "Ecuador": 84,
+        "Peru": 142,
+        "Bolivia": 158,
+        "Brazil": 232,
+        "Paraguay": 11,
+        "Uruguay": 7,
+        "Argentina": 25,
+        "Chile": 10
+      },
+      "leish": {
+        "Mexico": 0,
+        "Guatemala": 0,
+        "Belize": 0,
+        "Honduras": 0,
+        "El Salvador": 0,
+        "Nicaragua": 0,
+        "Costa Rica": 0,
+        "Panama": 0,
+        "Cuba": 0,
+        "Dominican Republic": 0,
+        "Haiti": 0,
+        "Jamaica": 0,
+        "Puerto Rico": 0,
+        "Trinidad and Tobago": 0,
+        "Colombia": 0,
+        "Venezuela": 0,
+        "Guyana": 0,
+        "Suriname": 0,
+        "Ecuador": 0,
+        "Peru": 0,
+        "Bolivia": 0,
+        "Brazil": 0,
+        "Paraguay": 0,
+        "Uruguay": 0,
+        "Argentina": 0,
+        "Chile": 0
+      },
+      "dengue": {
+        "Mexico": 53,
+        "Guatemala": 2,
+        "Belize": 0,
+        "Honduras": 5,
+        "El Salvador": 2,
+        "Nicaragua": 270,
+        "Costa Rica": 4,
+        "Panama": 0,
+        "Cuba": 227,
+        "Dominican Republic": 23,
+        "Haiti": 5,
+        "Jamaica": 13,
+        "Puerto Rico": 14,
+        "Trinidad and Tobago": 2,
+        "Colombia": 182,
+        "Venezuela": 69,
+        "Guyana": 0,
+        "Suriname": 0,
+        "Ecuador": 29,
+        "Peru": 206,
+        "Bolivia": 3,
+        "Brazil": 38,
+        "Paraguay": 1,
+        "Uruguay": 0,
+        "Argentina": 0,
+        "Chile": 0
+      },
+      "mtb": {
+        "Mexico": 705,
+        "Guatemala": 22,
+        "Belize": 0,
+        "Honduras": 0,
+        "El Salvador": 3,
+        "Nicaragua": 0,
+        "Costa Rica": 2,
+        "Panama": 134,
+        "Cuba": 0,
+        "Dominican Republic": 0,
+        "Haiti": 7,
+        "Jamaica": 2,
+        "Puerto Rico": 0,
+        "Trinidad and Tobago": 0,
+        "Colombia": 394,
+        "Venezuela": 0,
+        "Guyana": 0,
+        "Suriname": 368,
+        "Ecuador": 90,
+        "Peru": 9335,
+        "Bolivia": 0,
+        "Brazil": 5775,
+        "Paraguay": 471,
+        "Uruguay": 74,
+        "Argentina": 2424,
+        "Chile": 0
+      }
+    },
+    "burden_by_iso2": {
+      "tcruzi": {
+        "MX": 18.0,
+        "GT": 2.0,
+        "BZ": 0.0,
+        "HN": 0.0,
+        "SV": 1.0,
+        "NI": 0.0,
+        "CR": 0.0,
+        "PA": 1.0,
+        "CU": 0.0,
+        "DO": 3.0,
+        "HT": 14.0,
+        "JM": 0.0,
+        "PR": 17.0,
+        "TT": 0.0,
+        "CO": 16.0,
+        "VE": 0.0,
+        "GY": 0.0,
+        "SR": 0.0,
+        "EC": 0.0,
+        "PE": 32.0,
+        "BO": 8.0,
+        "BR": 130.0,
+        "PY": 0.0,
+        "UY": 0.0,
+        "AR": 35.0,
+        "CL": 2.0
+      },
+      "leish": {
+        "MX": 1015.0,
+        "GT": 1168.0,
+        "BZ": NaN,
+        "HN": 1988.0,
+        "SV": 38.0,
+        "NI": 3321.0,
+        "CR": 601.0,
+        "PA": 920.0,
+        "CU": NaN,
+        "DO": NaN,
+        "HT": NaN,
+        "JM": NaN,
+        "PR": NaN,
+        "TT": NaN,
+        "CO": 5862.0,
+        "VE": 2054.0,
+        "GY": 19.0,
+        "SR": 130.0,
+        "EC": 1040.0,
+        "PE": 5349.0,
+        "BO": 2047.0,
+        "BR": 17876.0,
+        "PY": 73.0,
+        "UY": 0.0,
+        "AR": 238.0,
+        "CL": NaN
+      },
+      "dengue": {
+        "MX": 16.0,
+        "GT": 0.0,
+        "BZ": 0.0,
+        "HN": 4.0,
+        "SV": 0.0,
+        "NI": 1.0,
+        "CR": 0.0,
+        "PA": 5.0,
+        "CU": 0.0,
+        "DO": 3.0,
+        "HT": 0.0,
+        "JM": 0.0,
+        "PR": 9.0,
+        "TT": 0.0,
+        "CO": 20.0,
+        "VE": 1.0,
+        "GY": 0.0,
+        "SR": 0.0,
+        "EC": 1.0,
+        "PE": 6.0,
+        "BO": 0.0,
+        "BR": 23.0,
+        "PY": 0.0,
+        "UY": 0.0,
+        "AR": 2.0,
+        "CL": 0.0
+      },
+      "mtb": {
+        "MX": 32000.0,
+        "GT": 4200.0,
+        "BZ": 130.0,
+        "HN": 3800.0,
+        "SV": 3900.0,
+        "NI": 3100.0,
+        "CR": 500.0,
+        "PA": 1600.0,
+        "CU": 770.0,
+        "DO": 4900.0,
+        "HT": 27000.0,
+        "JM": 100.0,
+        "PR": 47.0,
+        "TT": 290.0,
+        "CO": 18000.0,
+        "VE": 14000.0,
+        "GY": 640.0,
+        "SR": 190.0,
+        "EC": 8000.0,
+        "PE": 43000.0,
+        "BO": 11000.0,
+        "BR": 94000.0,
+        "PY": 3900.0,
+        "UY": 1300.0,
+        "AR": 15000.0,
+        "CL": 3600.0
+      }
+    },
+    "mtb_incidence_rate_per_100k": {
+      "MX": 26.0,
+      "GT": 24.0,
+      "BZ": 35.0,
+      "HN": 38.0,
+      "SV": 63.0,
+      "NI": 49.0,
+      "CR": 9.9,
+      "PA": 39.0,
+      "CU": 6.8,
+      "DO": 45.0,
+      "HT": 239.0,
+      "JM": 3.5,
+      "PR": 1.4,
+      "TT": 19.0,
+      "CO": 36.0,
+      "VE": 48.0,
+      "GY": 80.0,
+      "SR": 31.0,
+      "EC": 46.0,
+      "PE": 131.0,
+      "BO": 95.0,
+      "BR": 45.0,
+      "PY": 60.0,
+      "UY": 38.0,
+      "AR": 33.0,
+      "CL": 19.0
+    },
+    "correlations": {
+      "tcruzi": {
+        "estimate": 0.31821738162643814,
+        "ci": [
+          -0.1436339023387909,
+          0.6742447561933498
+        ],
+        "n": 26,
+        "method": "country bootstrap Spearman",
+        "seed": 20261017
+      },
+      "leish": {
+        "estimate": 0.6442854322608178,
+        "ci": [
+          0.18959225642753252,
+          0.8967372014867239
+        ],
+        "n": 18,
+        "method": "country bootstrap Spearman",
+        "seed": 20261017
+      },
+      "dengue": {
+        "estimate": 0.5431674610882614,
+        "ci": [
+          0.16742396850927288,
+          0.8068914202060288
+        ],
+        "n": 26,
+        "method": "country bootstrap Spearman",
+        "seed": 20261017
+      },
+      "mtb": {
+        "estimate": 0.5601516831254042,
+        "ci": [
+          0.18126548219527946,
+          0.8123365032866354
+        ],
+        "n": 26,
+        "method": "country bootstrap Spearman",
+        "seed": 20261017
+      }
+    },
+    "correlations_mtb_incidence_rate": {
+      "estimate": 0.17909151124447156,
+      "ci": [
+        -0.237110366571629,
+        0.5487885122749045
+      ],
+      "n": 26,
+      "method": "country bootstrap Spearman",
+      "seed": 20261017
+    },
+    "annual_first_public": {
+      "tcruzi": [
+        0,
+        0,
+        0,
+        5,
+        7,
+        16,
+        52,
+        22,
+        19,
+        259,
+        92,
+        69,
+        192,
+        30,
+        79
+      ],
+      "leish": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        46,
+        3,
+        34,
+        67,
+        93,
+        240,
+        128,
+        118,
+        182,
+        80
+      ],
+      "dengue": [
+        0,
+        0,
+        85,
+        4,
+        140,
+        0,
+        0,
+        106,
+        63,
+        20,
+        24,
+        1,
+        43,
+        459,
+        263
+      ],
+      "mtb": [
+        0,
+        0,
+        0,
+        0,
+        17,
+        1040,
+        84,
+        192,
+        701,
+        186,
+        901,
+        3545,
+        1072,
+        471,
+        5108
+      ]
+    },
+    "annual_collection_date": {
+      "tcruzi": [
+        1,
+        46,
+        0,
+        15,
+        2,
+        0,
+        52,
+        55,
+        26,
+        4,
+        0,
+        0,
+        0,
+        33,
+        12
+      ],
+      "leish": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        19,
+        36,
+        23,
+        46,
+        3,
+        4,
+        17,
+        0,
+        0,
+        0
+      ],
+      "dengue": [
+        21,
+        7,
+        8,
+        8,
+        7,
+        35,
+        14,
+        4,
+        14,
+        184,
+        64,
+        74,
+        251,
+        72,
+        148
+      ],
+      "mtb": [
+        236,
+        1087,
+        1811,
+        142,
+        475,
+        599,
+        480,
+        478,
+        632,
+        427,
+        658,
+        1338,
+        409,
+        514,
+        444
+      ]
+    },
+    "period_window_deltas": {
+      "tcruzi": {
+        "first_public": {
+          "early": 12,
+          "late": 462,
+          "delta": 450
+        },
+        "collection_date": {
+          "early": 64,
+          "late": 45,
+          "delta": -19
+        }
+      },
+      "leish": {
+        "first_public": {
+          "early": 0,
+          "late": 748,
+          "delta": 748
+        },
+        "collection_date": {
+          "early": 1,
+          "late": 21,
+          "delta": 20
+        }
+      },
+      "dengue": {
+        "first_public": {
+          "early": 229,
+          "late": 790,
+          "delta": 561
+        },
+        "collection_date": {
+          "early": 51,
+          "late": 609,
+          "delta": 558
+        }
+      },
+      "mtb": {
+        "first_public": {
+          "early": 17,
+          "late": 11097,
+          "delta": 11080
+        },
+        "collection_date": {
+          "early": 3751,
+          "late": 3363,
+          "delta": -388
+        }
+      }
+    },
+    "trend_collection_date": {
+      "tcruzi": {
+        "slope": 0.0,
+        "ci": [
+          -2.7142857142857144,
+          1.5
+        ]
+      },
+      "leish": {
+        "slope": 0.0,
+        "ci": [
+          -1.5,
+          2.0
+        ]
+      },
+      "dengue": {
+        "slope": 7.222222222222222,
+        "ci": [
+          1.2,
+          19.166666666666668
+        ]
+      },
+      "mtb": {
+        "slope": 1.0,
+        "ci": [
+          -49.46153846153846,
+          42.2
+        ]
+      }
+    },
+    "latam_totals": {
+      "tcruzi": 935,
+      "leish": 1050,
+      "dengue": 1533,
+      "mtb": 21246
+    },
+    "leish_tax_eq_latam_total": 0,
+    "tcruzi_brazil_tax_eq": 232,
+    "ncbi_tcruzi_triangulation": {
+      "Brazil_excl_org_False": 383,
+      "Brazil_excl_org_True": 383,
+      "Argentina_excl_org_False": 23,
+      "Argentina_excl_org_True": 23,
+      "Chile_excl_org_False": 10,
+      "Chile_excl_org_True": 10
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Taxon scope tax_eq vs tax_tree (lead pathogen Spearman)",
+      "result": "rho_tax_eq=0.5303 CI [0.1477,0.7953]; rho_primary=0.5602; delta=0.0299",
+      "holds": true
+    },
+    {
+      "what": "Time field collection_date vs first_public (sign of 2020-2024 minus 2010-2014 change)",
+      "result": "2 of 4 pathogens same sign",
+      "holds": false
+    },
+    {
+      "what": "Dominant submitter exclusion (University College London in Peru, ENA count n=1897)",
+      "result": "Peru 9354 -> 7457; LATAM total 21246 -> 19349; rho 0.5602 -> 0.5602",
+      "holds": true
+    },
+    {
+      "what": "NCBI SRA triangulation T. cruzi Brazil vs Chile (homonym-excluded)",
+      "result": "ENA Brazil=316 Chile=10; SRA excl Brazil=383 Chile=10; Argentina excl=23",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "Every count is a count of records submitted to ENA or NCBI with sample country metadata, not of sequencing performed locally; absence of a deposit is not evidence that no sequencing occurred.",
+    "WHO GHO exposes no country-level DALY series for Chagas or dengue in this API; trial-registration counts are a research-intensity proxy, not morbidity, so correlations for those pathogens mix archive participation with clinical-trial geography.",
+    "Leishmania taxid 5658 is genus-level: tax_eq LATAM total is 0 versus tax_tree 1050; tax_eq is not a substitute scope.",
+    "Dominant-submitter identification samples up to 5000 read_runs then validates candidates with center_name count queries; semicolon-joined center labels in metadata may not be filterable verbatim.",
+    "Burden year is anchored at 2019 with per-country fallback; misalignment with submission years compresses or inflates rate ratios."
+  ],
+  "confidence": 0.58,
+  "figures": [
+    {
+      "file": "figures/annual_latam_submissions.png",
+      "caption": "Annual sum of submitted ENA read_runs across 26 countries by pathogen (first_public year)."
+    },
+    {
+      "file": "figures/tcruzi_ena_ncbi_triangulation.png",
+      "caption": "T. cruzi archive records for Brazil vs Chile: ENA read_runs (Poisson on ENA bars only) and NCBI SRA point counts (homonym-excluded)."
+    },
+    {
+      "file": "figures/submissions_vs_burden.png",
+      "caption": "log1p(submitted read_runs) vs log1p(WHO incident TB cases) by country for Mycobacterium tuberculosis."
+    },
+    {
+      "file": "figures/latam_totals_by_pathogen.png",
+      "caption": "Total submitted read_runs across Latin America by pathogen (tax_tree); exact sums (no pseudo-interval)."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CU",
+    "DO",
+    "HT",
+    "JM",
+    "PR",
+    "TT",
+    "CO",
+    "VE",
+    "GY",
+    "SR",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1016/s2666-5247(24)00159-9",
+      "title": "Leveraging genomic surveillance for public health: insights from Latin America",
+      "year": 2024,
+      "authors": [
+        "William Calero\u2010C\u00e1ceres",
+        "Jos\u00e9 Lu\u00eds Balc\u00e1zar"
+      ],
+      "relevance": "Regional genomic surveillance capacity and deposit geography in Latin America."
+    },
+    {
+      "doi": "10.1146/annurev-food-041715-033259",
+      "title": "Genomic Epidemiology: Whole-Genome-Sequencing\u2013Powered Surveillance and Outbreak Investigation of Foodborne Bacterial Pathogens",
+      "year": 2016,
+      "authors": [
+        "Xiangyu Deng",
+        "Henk C. den Bakker",
+        "Ren\u00e9 S. Hendriksen"
+      ],
+      "relevance": "General WGS surveillance methods; not specific to LATAM endemic deposit geography."
+    },
+    {
+      "doi": "10.1371/journal.pone.0252526",
+      "title": "Implementation of a COVID-19 Genomic Surveillance Regional Network for Latin America and Caribbean region",
+      "year": 2022,
+      "authors": [
+        "Juliana Almeida Leite",
+        "Andrea S. Vicari",
+        "Enrique P\u00e9rez Guti\u00e9rrez",
+        "Marilda Mendon\u00e7a Siqueira"
+      ],
+      "relevance": "Regional genomic surveillance capacity and deposit geography in Latin America."
+    },
+    {
+      "doi": "10.3389/fpubh.2023.1095202",
+      "title": "Overview of the SARS-CoV-2 genotypes circulating in Latin America during 2021",
+      "year": 2023,
+      "authors": [
+        "Jos\u00e9 Arturo Molina-Mora",
+        "Jhonnatan Reales-Gonz\u00e1lez",
+        "Erwin Camacho",
+        "Francisco Duarte-Mart\u00ednez"
+      ],
+      "relevance": "Regional genomic surveillance capacity and deposit geography in Latin America."
+    },
+    {
+      "doi": "10.1038/s41467-021-22700-4",
+      "title": "Global population structure and genotyping framework for genomic surveillance of the major dysentery pathogen, Shigella sonnei",
+      "year": 2021,
+      "authors": [
+        "Jane Hawkey",
+        "Kalani Paranagama",
+        "Kate S. Baker",
+        "Rebecca J. Bengtsson"
+      ],
+      "relevance": "Global bacterial genotyping framework; outside the four-pathogen LATAM deposit panel."
+    }
+  ],
+  "capability_gaps": [
+    "No WHO GHO country-level DALY or incidence series for Chagas disease or dengue in the OData API used here."
+  ],
+  "runtime_s": 53.4,
+  "model": "composer (autonomous research worker)",
+  "capsule": {
+    "git_commit": "bcff906",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T08:12:51+00:00",
+    "prereg_sha256": "a3bc8fcfc37956c6ce7866de3f209084e3db4414d24135a1be659af71f945e2e",
+    "analysis_sha256": "75f587ec2c3469d25e398b0e54333674adf28cda736ac8baf63f719b1c643bc1",
+    "analysis_path": "briefs/pathogen-sequencing-capacity-latam/analysis.py"
+  },
+  "decision": {
+    "h1_weak_tracking_supported": true,
+    "h2_trend_pathogens": [],
+    "h2_first_public_only": [
+      "tcruzi",
+      "leish",
+      "mtb"
+    ],
+    "weak_tracking_by_pathogen": {
+      "tcruzi": true,
+      "leish": true,
+      "dengue": true,
+      "mtb": true
+    },
+    "spearman_ci_excludes_zero": {
+      "tcruzi": false,
+      "leish": true,
+      "dengue": true,
+      "mtb": true
+    },
+    "weak_tracking_who_pathogens": {
+      "leish": true,
+      "mtb": true
+    },
+    "weak_tracking_trial_proxy_pathogens": {
+      "tcruzi": true,
+      "dengue": true
+    }
+  }
+}

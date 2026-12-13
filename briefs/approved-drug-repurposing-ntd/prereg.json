@@ -1,0 +1,15 @@
+{
+  "slug": "approved-drug-repurposing-ntd",
+  "hypothesis": "Among ChEMBL max_phase 4 (approved) parent compounds with at least one reported activity at pChEMBL >= 6 against Trypanosoma cruzi or Leishmania target organisms, fewer than half are registered in ClinicalTrials.gov interventional studies for Chagas disease or leishmaniasis.",
+  "primary_metric": "Proportion of promiscuity-screened approved antiparasitic-active candidates with at least one interventional trial registration on ClinicalTrials.gov for Chagas disease or leishmaniasis (matched by intervention name query).",
+  "null_model": "0.5 — chemical evidence and disease-specific trial registration are equally likely to co-occur among approved drugs.",
+  "decision_rule": "Support the hypothesis when the two-sided Wilson 95% interval for the trial-registration proportion lies entirely below 0.5; falsify when it lies entirely above 0.5; otherwise inconclusive on the gap.",
+  "planned_sensitivity": [
+    "Potency threshold pChEMBL >= 7 instead of >= 6",
+    "Functional assays only (assay_type F), including whole-cell phenotypic formats",
+    "Europe PMC publication counts for the top five candidates by median antiparasitic pChEMBL"
+  ],
+  "data_plan": "Resolve Trypanosoma cruzi and Leishmania organism strings via ChEMBL target search; pull all activity rows with target_organism in that set, non-null pChEMBL >= 6. Parent compounds from parent_molecule_chembl_id. Approval from ChEMBL molecule max_phase=4 (parent id inherits phase). Exclude promiscuous compounds with >10 distinct ChEMBL targets at pChEMBL >= 6 (ChEMBL.promiscuity). Trial check: ClinicalTrials.gov API v2 count with filter_advanced AREA[StudyType]INTERVENTIONAL, query.cond in {Chagas Disease, Leishmaniasis}, query.intr = preferred drug name. Literature triangulation via Europe PMC full-text search on drug name plus trypanosoma or leishmania.",
+  "written_at": "2026-10-17T02:40:00Z",
+  "worker_model": "composer"
+}

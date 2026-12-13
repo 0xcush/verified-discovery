@@ -1,0 +1,105 @@
+{
+  "slug": "esm-embeddings-vs-identity",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "This is a careful revision that fixed both major issues the first reviewer raised (non-independent Pfam triangulation, the silently-truncated within-genus sensitivity) and the primary finding reproduces exactly on a clean re-run with identical figures. The remaining weakness is structural rather than executional: the best available 'independent' ground-truth labels (EC, GO) are themselves annotation layers that UniProt curators often transfer between homologues, so the triangulation reduces rather than removes the circularity between the identity baseline and the family label it is being judged against, a limitation the brief states plainly instead of hiding.",
+  "strengths": [
+    "Primary estimate reproduces exactly on independent re-run: delta_auc = -0.048, CI [-0.1465, 0.0042] identical in result.json and the freshly generated _review/result.json, and replication.json reports diffs: [].",
+    "The two deviations the first reviewer flagged as undeclared are now fixed and disclosed in prereg_deviations: the within-genus sensitivity pools both genera's pairs (391 pairs, 25+14 proteins) instead of the earlier single-genus shortcut, and Pfam is now explicitly excluded from the robustness count ('evidential: false') because it reproduces the UniProt family partition on 741 of 741 pairs.",
+    "Decision rule is applied honestly: the pre-registered superiority hypothesis is rejected on its own terms (CI spans zero) and the brief resists the temptation to instead claim 'identity wins', correctly noting the CI's upper bound (0.0042) does not clear zero either.",
+    "The EC-reaction triangulation (32/39 proteins, disagrees with the family label on 11/741 pairs) is the first genuinely informative second ground truth across both review rounds; the brief reports that it reverses the point estimate's sign and uses this to directly qualify the headline rather than burying it.",
+    "Fake-precision avoided throughout: every AUC, delta_auc, and sensitivity carries a protein-level (not pair-level) bootstrap CI, and the orchestrator's own checks (ci_coherence, fake_precision, no_hardcoded_results, determinism) all pass."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The triangulation is still not independent of sequence similarity in the way the pre-registration intended. The brief's own limitations say it clearly: 'EC and GO annotations in UniProt are themselves frequently transferred between homologues, so they reduce the circularity rather than removing it.' No ground-truth source that is structurally orthogonal to sequence (SCOP/CATH fold, Rhea/MetaCyc reaction network, ligand-based classification) was reachable with the tools available, so the strongest claim this brief can support is 'does not beat identity at reproducing a similarity-derived label', which is correctly what it claims -- but it means the headline -0.048 is still measured against a baseline-favouring yardstick even after triangulation.",
+      "fix": "Add a ground-truth source that does not route through sequence similarity at all, e.g. a structural fold classification (SCOP/CATH via PDB/AlphaFold for the subset with structures) or a reaction/pathway database (Rhea), even on a smaller sub-panel, to get at least one label set whose construction has no sequence-identity step in it."
+    },
+    {
+      "severity": "minor",
+      "text": "All five related_work entries in result.json carry the identical 'relevance' string: 'benchmarking or applying protein language model embeddings against sequence-similarity baselines, or target informatics for trypanosomatid parasites.' The structured field gives no paper-specific signal (brief.md's prose is differentiated, but the machine-readable record is boilerplate).",
+      "fix": "Write a one-sentence relevance note per citation in result.json that mirrors the specific tie each paper has in brief.md's Related work section (e.g. PLMSearch's remote-homology regime claim vs. the ESM zero-shot transfer claim)."
+    },
+    {
+      "severity": "minor",
+      "text": "data.counts.n_pairs_where_uniprot_and_ec_labels_agree = 730 of 741 is computed over all 741 pairs using shared_matrix(), which defaults any pair touching one of the 7 EC-annotation-missing proteins to 'different label' by construction (ec_sets[i] is an empty set, so the intersection check in shared_matrix() is always False). Most of those 245 pairs (C(39,2)-C(32,2)) are also different-family under the primary label, so a large share of the quoted 730/741 'agreement' is a trivial artefact of missing data rather than genuine EC-vs-family concordance. This does not affect the headline AUC, which is correctly restricted to the 32 EC-annotated proteins, but the descriptive agreement count is inflated if read as a measure of true concordance.",
+      "fix": "Report the agreement count restricted to the 32 EC-annotated proteins (C(32,2)=496 pairs) alongside, or caveat the 730/741 figure explicitly as including trivially-agreeing pairs from missing annotations."
+    },
+    {
+      "severity": "minor",
+      "text": "The fourth key_finding, 'value: 5, n: 7' evidence-bearing sensitivities holding sign, is reported as a bare count with no uncertainty interval, even though AGENTS.md/METHODS.md state every headline number carries a 95% interval. A Wilson interval for 5/7 is roughly 0.24-0.91 -- wide enough that 'robustness count' reads as more conclusive than the underlying n=7 supports.",
+      "fix": "Either drop the hold-count as a key_finding (keep it only in sensitivity[], which already lists each result individually) or attach a binomial/Wilson interval to it."
+    },
+    {
+      "severity": "minor",
+      "text": "figures/pairs.png shows ESM-2 cosine similarity compressed into roughly [0.69, 1.0] even for different-family pairs -- the well-known anisotropy of mean-pooled protein-LM embeddings, where almost everything looks similar in absolute terms. This doesn't invalidate the rank-based AUC, but it is a relevant caveat for anyone tempted to threshold cosine similarity directly (e.g. 'embeddings >0.9 means same family' would be useless here) and is not mentioned in brief.md.",
+      "fix": "Add a one-line note that the embedding's absolute cosine scale is compressed/anisotropic and that only its rank order (not a fixed threshold) was evaluated."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "delta_auc = -0.048, 95% CI [-0.1465, 0.0042], n=39 proteins over 741 pairs (20 same-family).",
+      "verified": true,
+      "note": "Confirmed by diffing result.json against a fresh run in _review/result.json (byte-identical key_findings and sensitivity arrays) and against replication.json (ok: true, diffs: [])."
+    },
+    {
+      "claim": "The pre-registered superiority decision rule (95% CI entirely above 0) is not met, and identity is not shown to be better either.",
+      "verified": true,
+      "note": "CI = [-0.1465, 0.0042] contains 0; decision.met = false and decision.identity_better = false in result.json match this correctly."
+    },
+    {
+      "claim": "5 of 7 evidence-bearing sensitivity analyses agree in sign with the primary delta_auc.",
+      "verified": true,
+      "note": "Recomputed by hand from sensitivity[]: holds=true for 150M model, >=2-member families, truncation (vacuous), cross-genus pooling, GO labels; holds=false for EC labels and the 3-mer baseline; family>=4 and Pfam are correctly excluded as non-evidential. Arithmetic is internally consistent with verification.json's '3 of 9 did not hold.'"
+    },
+    {
+      "claim": "Family-size histogram (19 singletons, 2 pairs, 4 triples, 1 quadruple) sums to the 39 analysed proteins and 26 families.",
+      "verified": true,
+      "note": "19*1 + 2*2 + 4*3 + 1*4 = 39; 19+2+4+1 = 26. Matches n_proteins_analysed and n_families."
+    },
+    {
+      "claim": "Within-genus sensitivity correctly pools both genera (391 pairs, 9 same-family) rather than reporting the single largest genus block, fixing the deviation flagged in round 1.",
+      "verified": true,
+      "note": "C(25,2)+C(14,2) = 300+91 = 391 and 7+2 = 9 match data.counts.n_within_genus_pairs / n_within_genus_same_family_pairs, and the per-genus breakdown is reported alongside, not instead of, the pooled figure."
+    },
+    {
+      "claim": "Related-work citations support the specific points they are attached to (e.g. PLMSearch locating the embedding advantage in the remote-homology regime).",
+      "verified": false,
+      "note": "DOI/title match is independently verified by the automated check (5/5), but this review did not re-read the cited papers to confirm the specific characterization in brief.md's Related work section; it is a plausible and commonly stated property of embedding-based remote-homology search tools but is asserted, not independently re-derived here."
+    },
+    {
+      "claim": "All related_work entries in result.json carry a paper-specific 'relevance' field.",
+      "verified": false,
+      "note": "All 5 entries share the identical generic string; brief.md differentiates them in prose but the structured field does not."
+    }
+  ],
+  "prereg_deviations": [
+    "Planned triangulation source (ChEMBL target_component protein_classifications) was unavailable (empty for all 39 analysed proteins) and was substituted with EC sub-subclass, GO molecular-function, and Pfam label sets -- disclosed in result.json.prereg_deviations and in brief.md; this review confirms the substitution is reasonable given the stated API limitation.",
+    "Planned sensitivity (families with >=4 members) was infeasible (only 4 proteins qualify) and is reported as holds=false/not evaluated rather than silently dropped, with a feasible >=2-member variant added alongside -- disclosed and consistent with the family-size histogram.",
+    "Corrected from the first reviewed version (both round-1 reviewers flagged this): the within-genus sensitivity previously reported only the Leishmania block and dropped Trypanosoma; it now reports the pre-registered pooled within-genus quantity with the per-genus blocks as a breakdown. Confirmed fixed by inspection of analysis.py (evaluate(idx_all, same, s_esm, s_id, mask=gmask) pools all proteins, with by_genus blocks computed separately for the breakdown text).",
+    "EC sub-subclass and GO molecular-function label sets, and the >=2-member family check, are post-hoc additions prompted by review and are labelled as such; the primary hypothesis, metric, and decision rule are unchanged from the pre-registration (hash_matches_capsule: true)."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.6,
+    "reviewer_confidence": 0.85,
+    "note": "High confidence in the accept verdict: the primary finding is small-sample but honestly bounded, reproduces exactly, and every prior major issue was substantively fixed rather than reworded. The one point withheld reflects a limitation the brief itself names and cannot fully resolve with the tools in lib/ (no sequence-independent ground truth was available), not a flaw introduced by this revision."
+  },
+  "reproducible": true,
+  "reviewer_model": "claude-sonnet-5-thinking-high",
+  "review_run": "runs/logs/20261016T202102-review2-esm-embeddings-vs-identity.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

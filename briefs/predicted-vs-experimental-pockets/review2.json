@@ -1,0 +1,111 @@
+{
+  "slug": "predicted-vs-experimental-pockets",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered confirmatory call is reported correctly and replicates: mean rank-1 centroid distance 9.38 Å (95% bootstrap CI 4.33–15.59, n=25) does not lie entirely below 5 Å, and replication diffed zero key findings. The estimand is fragile: Cα superposition matches PDB and AlphaFold on res_id and res_name only (not SIFTS/UniProt numbering), letting several pairs with ~6% AlphaFold coverage and post-alignment RMSD up to 27.7 Å into the same mean, while the pLDDT<70 contrast in the hypothesis has zero usable proteins (minimum lining pLDDT 79.07).",
+  "strengths": [
+    "Pre-registration hash matches the capsule; the decision rule is applied as written and reported as not met, with protein-level bootstrap CIs and Wilson intervals on the 16/25 proportion under 5 Å.",
+    "Replication (`replication.json`, ok=true, diffs=[]) and the validator passed; headline numbers in brief.md match `result.json` (e.g. mean 9.38 Å, 64.0%, Jaccard 0.658, 1HSG control 0.517 Å).",
+    "Revision from whole-assembly experimental scans to one SIFTS-mapped author chain per accession is documented, with `data.pocket_scan_chains` and a haemoglobin β volume sanity check (192.0 vs 187.0 Å³).",
+    "Limitations explicitly state rank-1 pairing strictness, single conformation, geometry-not-druggability, and small parasite-only cohort."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Superposition quality is not gated or reported, yet low-coverage joins enter the primary mean of 9.38 Å (n=25). Spot checks on flagged pairs show post-superposition Cα RMSD 5.54 Å for C4QH88/4MDU with only 22 matched residues (6.0% of 365 AlphaFold Cα), RMSD 27.68 Å for P16641/4WOD (49 Cα, 6.6% coverage), and A0A3Q0KDV9/4KV9 is a domain crystal (246/412 Cα, RMSD 47.9 Å pre-align on numbering overlap). `analysis.py` uses `match_chain=False` and a silent floor of 20 Cα pairs (`ca_pairs`, line 89), which deviates from the pre-registered 'same chain' wording and can align unrelated residue indices.",
+      "fix": "Map residues through SIFTS/UniProt positions, publish per-pair n_ca, fractional coverage, and post-superposition Cα RMSD, and exclude pairs below pre-set coverage/RMSD thresholds before the confirmatory mean. Try alternate PDB entries when best-resolution files do not align."
+    },
+    {
+      "severity": "major",
+      "text": "The pre-registered pLDDT stratification is empty: 0 of 25 usable proteins have rank-1 lining mean pLDDT below 70 (minimum 79.07 in the cohort), so the high-pLDDT stratum equals the pooled n=25 and the 'worse below 70' clause is untestable. The `plddt_min` 70 sensitivity repeats the identical estimate 9.3809 Å and CI [4.3273, 15.5940] because the gate removes no pockets (`holds: false` only restates the primary CI). Spearman ρ = −0.282 (CI −0.679 to 0.152) is estimated entirely within pLDDT 79–99.",
+      "fix": "Reframe the confirmatory estimand when the low stratum is empty (status inconclusive for the contrast), widen the cohort to include proteins with lining pLDDT < 70, or pre-register a fallback metric. Report that `plddt_min` changed no detections."
+    },
+    {
+      "severity": "major",
+      "text": "The task question asks about cavity number, volume and location; the brief emphasises rank-1 centroid distance. Volume agreement is absent from `key_findings` except the external P68871 check; per-pair rank-1 volumes are computed in code but not summarised. The mean distance 9.38 Å is a poor typical-location summary: the histogram in `distance_by_plddt_stratum.png` shows 16/25 proteins in the first bin below ~5 Å while a long tail drives the mean (median distance is not in `result.json`).",
+      "fix": "Add median (and optionally nearest-cavity) distance with bootstrap CIs, report rank-1 volume ratios or differences for the n=25 cohort, and state cavity-count concordance beyond the binary '≥1 on both' rate."
+    },
+    {
+      "severity": "major",
+      "text": "Spatial triangulation is not independent: the only sensitivity with `holds: true` is detection concordance (80.65%, Wilson CI 63.72–90.81%, n=31) from the same LIGSITE scan, using an unregistered rule CI lower bound > 50%. The 1HSG positive control (0.517 Å) scans two chains (`chains_scanned` 2, ['A','B']) while cohort experimental scans use `chain=` on one SIFTS chain; it does not validate centroid distances on parasite pairs or against co-crystallised ligands in the cohort.",
+      "fix": "Triangulate against bound-ligand centroids where present in cohort PDBs, or a second cavity method; define `holds` in the pre-registration and separate detector calibration from cohort spatial agreement."
+    },
+    {
+      "severity": "minor",
+      "text": "`min_psp` 7 sensitivity drops to n=7 usable rank-1 pairs (mean 8.89 Å, CI 1.38–22.63) while the primary uses n=25; the brief notes underpowering but does not explain that stricter burial eliminates rank-1 pairs on 18 proteins. `distance_by_plddt_stratum.png` is captioned as pLDDT-stratified but plots only the ≥70 series (n=25) with no empty <70 panel. `positive_control_1hsg.png` legends a 5 Å reference line that lies above ylim 2.5 (co-localisation null, not the ~0.6 Å detector benchmark cited in task.md).",
+      "fix": "Report how many proteins lose rank-1 pairs under each sensitivity arm; annotate empty strata on figures; set ylim to include the 5 Å line or label the 0.6 Å benchmark explicitly."
+    },
+    {
+      "severity": "minor",
+      "text": "All six `related_work` entries share identical relevance boilerplate; several (e.g. Ruff & Pappu 2021 on disorder) do not speak directly to geometric cavity rank-1 matching on parasite crystal structures.",
+      "fix": "One sentence per citation on agreement, extension, or non-applicability to this estimand."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Mean rank-1 centroid distance is 9.38 Å (95% CI 4.33–15.59, n=25); pre-registered CI-not-entirely-below-5 Å rule is not met.",
+      "verified": true,
+      "note": "Matches `result.json` key_findings; replication reported identical key_findings with no diffs."
+    },
+    {
+      "claim": "64.0% of proteins (Wilson 95% CI 44.52–79.75%, n=25) have rank-1 distance below 5 Å.",
+      "verified": true,
+      "note": "16/25; consistent with the histogram shape in `distance_by_plddt_stratum.png`."
+    },
+    {
+      "claim": "0 usable proteins have rank-1 lining mean pLDDT below 70; high-pLDDT stratum equals n=25.",
+      "verified": true,
+      "note": "Stated in brief and `result.json`; makes the pre-registered pLDDT contrast observationally empty."
+    },
+    {
+      "claim": "Positive control 1HSG top cavity centroid is 0.517 Å from indinavir (MK1).",
+      "verified": true,
+      "note": "Recomputed `positive_control_1hsg()` → 0.5166 Å; scan uses both chains A and B."
+    },
+    {
+      "claim": "`plddt_min` 70 gating is a meaningful sensitivity analysis distinct from the primary.",
+      "verified": false,
+      "note": "Sensitivity row duplicates primary estimate and CI with n=25; no pockets removed."
+    },
+    {
+      "claim": "Cavity detection concordance triangulates spatial disagreement.",
+      "verified": false,
+      "note": "Same detector and parameters; `holds: true` uses CI lower bound > 50%, not pre-registered."
+    },
+    {
+      "claim": "Superposition aligns full-length monomer structures for all 25 usable pairs.",
+      "verified": false,
+      "note": "Verified C4QH88/4MDU and P16641/4WOD post-align RMSD 5.54 Å and 27.68 Å at ~6% AlphaFold Cα coverage; A0A3Q0KDV9/4KV9 is a partial domain crystal."
+    }
+  ],
+  "prereg_deviations": [
+    "Post-hoc chain restriction: experimental `struct.pockets(..., chain=)` from first lexicographic SIFTS author chain (documented in revision notes; not in original `prereg.json` data_plan wording).",
+    "Superposition uses `match_chain=False` (res_id + res_name only) rather than 'same chain, res_id and res_name' in the pre-registration.",
+    "Lining Jaccard uses residue index tokens only (`lining_keys`, chain_agnostic=True), not chain:res_id sets as registered.",
+    "Minimum 20 matched Cα pairs (`ca_pairs`) is not pre-registered; no RMSD or coverage exclusion.",
+    "`holds` semantics for sensitivity rows (CI below 5 Å for spatial checks; CI lower > 50% for triangulation) are not defined in `prereg.json`.",
+    "Task asks cavity number and volume agreement; pre-registration centres on rank-1 centroid distance and Jaccard only."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.62,
+    "reviewer_confidence": 0.58,
+    "note": "0.62 is reasonable for the narrow negative confirmatory statement (pooled mean CI crosses 5 Å) given replication and transparent reporting. It would be high for interpreting 9.38 Å as typical pocket offset, given the right-skewed distribution (64% within 5 Å), absent alignment QC, and an empty pLDDT<70 stratum."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T074535-review2-predicted-vs-experimental-pockets.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

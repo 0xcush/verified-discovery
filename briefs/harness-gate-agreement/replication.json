@@ -1,0 +1,13 @@
+{
+  "slug": "harness-gate-agreement",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T21:24:02+00:00",
+  "attempts": 1,
+  "seeded_inputs": [],
+  "mem_available_gb_at_start": 3.91,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 11.7
+}

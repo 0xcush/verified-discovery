@@ -1,0 +1,118 @@
+{
+  "slug": "pocket-volume-vs-effort",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered incremental test does not support added value of cavity volume over effort covariates (paired test-AUC change −0.0035, 95% CI [−0.0278, 0.0186], n=48), and status is appropriately inconclusive at nine positives. Replication matches key_findings, but out-of-sample logistic features are standardised on all 160 proteins before the grouped split, the gene-symbol Europe PMC row codes 97 missing symbols as zero hits, and fig4 highlights a pLDDT≥90 marginal AUC that is mostly pocket detection while omitting the same gate’s out-of-sample volume-only versus constant result (+0.277 [0.095, 0.425]).",
+  "strengths": [
+    "Primary estimand matches prereg.json: family-grouped split (112 train / 48 test, seven test positives), mandatory constant baseline, and ml.compare paired on test families; the 95% interval includes zero and the decision rule is reported as not met.",
+    "Refit on proteins.json reproduces effort-only test AUC 0.8780488, volume+effort 0.8745645, conditional volume AUC 0.5108 on n=138, and Wilson intervals 9/160 = 5.625% [2.987, 10.344]; replication.json reports ok with empty diffs.",
+    "The brief separates pocket detection from cavity size (all 22 volume=0 proteins are label-negative; detection AUC 0.5728), documents 0/46 L. infantum positives and deterministic singleton hold-out, avoids “druggable pocket” language, and sets confidence 0.45 with status inconclusive."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "evaluate() in analysis.py standardises log-volume and effort covariates on the full cohort before grouped_split (standardise inside evaluate, lines 526–528). Test-set statistics therefore leak into the design matrix. Under that pipeline the primary delta is −0.003484 (CI [−0.0278, 0.0186]); refitting with train-only scaling on proteins.json gives delta 0.0 (95% CI [−0.0186, 0.0165]) with identical effort-only and volume+effort test AUC 0.8780488. The published −0.0035 is at most one rank swap at AUC granularity 1/(7×41) and does not change the null conclusion but violates METHODS §3b preprocessing discipline.",
+      "fix": "Standardise each feature using training rows only inside evaluate(), re-run ml.compare, and update the primary key finding and brief.md; report both deltas in a footnote if the legacy pipeline is kept for comparison."
+    },
+    {
+      "severity": "major",
+      "text": "The Europe PMC gene-symbol sensitivity is not a usable effort measurement: 97 of 160 analysed proteins have gene_symbol null and are stored as pmc_gene_hits=0 (including five of nine positives; cruzipain P25779 has 942 name hits and 0 gene hits). result.json reports gene-symbol AUC 0.616 and paired delta +0.034 [−0.216, 0.319]; on the 63 proteins with a symbol the same score has AUC ≈0.928 (four positives). limitations text says 98 lack a symbol because it counts the protein dropped for missing AlphaFold.",
+      "fix": "Restrict the gene-symbol sensitivity to proteins with a symbol, or mark it unevaluable; quote 97/160 missingness beside any gene-symbol AUC."
+    },
+    {
+      "severity": "major",
+      "text": "fig4_sensitivity.png is titled “In-sample AUC across pre-registered variants” and the pLDDT≥90 row is the only interval entirely above 0.5 (marginal AUC 0.778 [0.617, 0.924]), which is pocket detection under a stricter gate (0/9 positives and 58/151 negatives have volume_plddt90_a3=0; detection AUC 0.692). The brief correctly sets holds:false from the OOS incremental +0.021 [−0.006, 0.057], but the figure still visually suggests a strong volume signal. result.json eval_plddt90_incremental shows volume-only logistic beats constant OOS by +0.277 [0.095, 0.425], which brief.md never reports.",
+      "fix": "Split fig4 into detection AUC, conditional volume AUC, and paired OOS increments; add the pLDDT≥90 volume-only versus constant row to the sensitivity table."
+    },
+    {
+      "severity": "major",
+      "text": "Europe PMC effort uses exact recommended protein names without winsorization; generic strings inflate negatives (e.g. Actin 3039 hits, label 0; sialidase 1417 hits, label 0). The cohort is only the Swiss-Prot slice (115 reviewed T. cruzi and 46 L. infantum of 31643 and 8317 total UniProt entries per cached X-Total-Results), but taxon_total() counts never appear in result.json.",
+      "fix": "Report reviewed/total denominators in data.sources; add a pre-registered sensitivity dropping or winsorizing top generic-name PMC counts."
+    },
+    {
+      "severity": "minor",
+      "text": "data.provenance.chembl reports n_mapped_to_target=160 and n_unmapped=0, but only nine accessions have a non-empty ChEMBL target list and those nine are exactly the positives; 151 proteins have empty target lists (distinct from API failure).",
+      "fix": "Report n_with_target=9 and n_empty_target=151 alongside n_unmapped=0."
+    },
+    {
+      "severity": "minor",
+      "text": "provenance.cohort.auc_granularity_test is hardcoded as 1/(6×42)=0.003968 (analysis.py line 751) while this run has seven test positives and 41 negatives (granularity 1/287). The mean log1p(volume) contrast cites label permutation p=0.215 from an unclustered AUC permutation, not a family-aware test of the mean difference.",
+      "fix": "Set granularity to 1/(n_test_pos×n_test_neg) and align the permutation test with the reported statistic and family clustering."
+    },
+    {
+      "severity": "minor",
+      "text": "prereg data_plan passes plddt_min=70 into struct.pockets; code passes plddt_min=None and applies lining_plddt_mean≥70 only to pockets returned in the top eight (six proteins have n_pockets=8). Sensitivity triangulation holds:true compares pLDDT and volume from the same AlphaFold models—it is not an independent database check per METHODS §2b (the brief states this, but the holds flag can be misread).",
+      "fix": "Apply plddt_min inside pockets() before truncation or document equivalence; rename triangulation holds to “structural comparator” in sensitivity labels."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Out-of-sample paired AUC delta (volume+effort minus effort-only) is −0.0035, CI [−0.0278, 0.0186], n=48; test AUCs 0.8746 vs 0.8780.",
+      "verified": true,
+      "note": "proteins.json refit with script-standard full-sample scaling reproduces delta −0.003484 and CIs; train-only scaling gives delta 0.0 with both models at AUC 0.8780488."
+    },
+    {
+      "claim": "In-sample AUC of log1p(volume) is 0.582 [0.3833, 0.7742], n=160; conditional on volume_a3>0 it is 0.5108 [0.2791, 0.7277], n=138.",
+      "verified": true,
+      "note": "All 22 zeros are label-negative; detection-indicator AUC 0.5728 matches result.json."
+    },
+    {
+      "claim": "Volume-only does not beat constant on the primary grouped split: delta +0.1516 [−0.0537, 0.3370].",
+      "verified": true,
+      "note": "At the pLDDT≥90 volume feature the same contrast is +0.277 [0.095, 0.425] (excludes zero) in eval_plddt90_incremental but omitted from brief.md."
+    },
+    {
+      "claim": "Europe PMC name-query effort beats volume in-sample (paired delta +0.2921; AUCs 0.8742 vs 0.5820).",
+      "verified": true,
+      "note": "Point estimates match proteins.json; generic-name inflation remains a confound for effort ranking, not for the incremental OOS null."
+    },
+    {
+      "claim": "9/160 positives (5.625%); 0/46 L. infantum positives; seven of nine positives in the 48-protein test set.",
+      "verified": true,
+      "note": "All multi-member families sit in train; two train positives are trypanothione reductase and tubulin alpha (family size 2)."
+    },
+    {
+      "claim": "Gene-symbol Europe PMC AUC 0.616; paired delta vs volume +0.034 [−0.216, 0.319].",
+      "verified": false,
+      "note": "Stored numbers match log1p(pmc_gene_hits) on all 160 rows, but 97 proteins lack a symbol coded as zero hits, including most positives; symbol-restricted AUC ≈0.928 on n=63."
+    },
+    {
+      "claim": "ChEMBL provenance maps 160/160 accessions (n_unmapped 0).",
+      "verified": false,
+      "note": "No API failures, but only nine accessions return targets and those nine are the positives."
+    },
+    {
+      "claim": "Adjusted log1p(volume) coefficient 0.2277 [−0.2600, 0.7886], n=160.",
+      "verified": true,
+      "note": "Interval includes zero; log1p(volume) correlates r≈0.74 with log length, so adjustment is non-trivial."
+    }
+  ],
+  "prereg_deviations": [
+    "data_plan specifies plddt_min=70 passed into struct.pockets; analysis applies lining pLDDT≥70 after returning up to eight pockets with plddt_min=None in the scan call.",
+    "primary_metric cites seed 20261016 for grouped_split; ml.grouped_split assignment is deterministic by family size and does not shuffle singletons with the seed (now documented in brief.md).",
+    "Pre-registered hold rule for in-sample AUC sensitivities is CI excludes 0.5; pLDDT≥90 marginal AUC 0.778 [0.617, 0.924] would satisfy that rule, but sensitivity.holds is set from the OOS incremental interval (+0.021 [−0.006, 0.057]).",
+    "Gene-symbol Europe PMC sensitivity is not listed in planned_sensitivity; missing symbols are coded as zero literature hits."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.45,
+    "reviewer_confidence": 0.62,
+    "note": "0.45 is appropriate: nine events, all in T. cruzi, no independent bioactivity source, and the incremental null survives even after train-only standardisation. Confidence should not exceed ~0.65 because effort is a brittle name-query count and the test set is 48 deterministic singleton families with seven positives."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T071103-review2-pocket-volume-vs-effort.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

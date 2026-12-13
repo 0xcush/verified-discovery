@@ -1,0 +1,16 @@
+[Unit]
+Description=bio: finalize briefs whose research has already finished (no research, no planning)
+OnFailure=bio-alert@%n.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/bio
+Environment=PATH=%h/.local/bin:%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=%h
+Environment=BIO_MAX_AGENTS=5
+Environment=BIO_TORCH_THREADS=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/bio/.venv/bin/python %h/bio/orchestrator/cycle.py --sweep --deadline-min 75
+TimeoutStartSec=2h
+TimeoutStopSec=90s
+KillMode=mixed

@@ -1,0 +1,549 @@
+{
+ "slug": "harness-gate-agreement",
+ "question": "What does the model-review gate of this autonomous research system actually do on its own record: how often does it fail, what did its failures change, how far do two reviewers from different families agree, and is a worker's self-assessed confidence detectably related to how it is scored?",
+ "status": "completed",
+ "exploratory": true,
+ "preregistered": false,
+ "key_findings": [
+  {
+   "claim": "Share of review records that are a reviewer failure rather than a review: the reviewer produced no valid output and a placeholder score was written in its place",
+   "value": 5.9701,
+   "unit": "percent",
+   "n": 67,
+   "ci": "[2.3459, 14.3695] 95%",
+   "method": "Wilson score interval; records with invalid=true"
+  },
+  {
+   "claim": "Briefs whose merged review verdict is reject although every valid review of them scored at or above the accept threshold of 8: the rejection came from a crashed reviewer's placeholder zero being averaged in",
+   "value": 2,
+   "unit": "briefs",
+   "n": 4,
+   "ci": null,
+   "method": "count over briefs with at least one invalid review record",
+   "effect_size": "antiparasitic-frequent-hitters, pubchem-chembl-activity-concordance"
+  },
+  {
+   "claim": "Mean absolute disagreement between the two valid reviews of one brief, on the five-dimension 0-10 rubric",
+   "value": 0.7931,
+   "unit": "rubric points",
+   "n": 29,
+   "ci": "[0.5517, 1.0345] 95%",
+   "method": "bootstrap over briefs, 5000 resamples, seed 7"
+  },
+  {
+   "claim": "Share of double-reviewed briefs on which the two reviewers' scores differ at all",
+   "value": 65.5172,
+   "unit": "percent",
+   "n": 29,
+   "ci": "[47.3451, 80.0593] 95%",
+   "method": "Wilson score interval on briefs"
+  },
+  {
+   "claim": "Share of double-reviewed briefs on which the two reviewers differ by two rubric points or more",
+   "value": 13.7931,
+   "unit": "percent",
+   "n": 29,
+   "ci": "[5.4974, 30.5590] 95%",
+   "method": "Wilson score interval on briefs"
+  },
+  {
+   "claim": "Largest disagreement between two valid reviews of one brief",
+   "value": 2,
+   "unit": "rubric points",
+   "n": 29,
+   "ci": null,
+   "method": "maximum over briefs; an extremum has no interval"
+  },
+  {
+   "claim": "Raw share of double-reviewed briefs on which both reviewers reach the same verdict",
+   "value": 72.4138,
+   "unit": "percent",
+   "n": 29,
+   "ci": "[54.2829, 85.3012] 95%",
+   "method": "Wilson score interval on briefs; not chance-corrected"
+  },
+  {
+   "claim": "Verdict agreement expected by chance alone, from the verdict distribution pooled over both review slots",
+   "value": 0.5386,
+   "unit": "proportion",
+   "n": 29,
+   "ci": null,
+   "method": "sum over verdicts of the squared pooled share; the baseline Scott's pi corrects against. A derived constant of the margins, so no interval."
+  },
+  {
+   "claim": "Chance-corrected verdict agreement between the two reviewers (Scott's pi, equivalent to Fleiss' kappa for two raters), with pooled marginals because the model in each review slot changes from brief to brief",
+   "value": 0.4021,
+   "unit": "pi",
+   "n": 29,
+   "ci": "[0.0068, 0.7086] 95%",
+   "method": "Scott's pi; bootstrap over briefs, 5000 resamples, seed 7",
+   "effect_size": "observed 0.7241 against chance 0.5386"
+  },
+  {
+   "claim": "Spearman rank correlation between the confidence a worker assigns its own brief and the mean score two valid reviewers give it",
+   "value": 0.0204,
+   "unit": "rank correlation",
+   "n": 29,
+   "ci": "[-0.4530, 0.4493] 95%",
+   "method": "Spearman rho, two-sided p = 0.9162; bootstrap over briefs, 5000 resamples, seed 7"
+  },
+  {
+   "claim": "The same correlation with the rubric's calibration dimension removed from the reviewer score, since that dimension partly scores the stated confidence itself",
+   "value": 0.0114,
+   "unit": "rank correlation",
+   "n": 29,
+   "ci": "[-0.4567, 0.4435] 95%",
+   "method": "Spearman rho over the four non-calibration dimensions (0-8), p = 0.9534; bootstrap over briefs"
+  },
+  {
+   "claim": "Smallest absolute rank correlation this sample could detect with 80% power at a two-sided alpha of 0.05",
+   "value": 0.5001,
+   "unit": "rank correlation",
+   "n": 29,
+   "ci": null,
+   "method": "Fisher z approximation; a design property of n, not an estimate"
+  },
+  {
+   "claim": "Share of valid reviews written by the same model that produced the brief's research",
+   "value": 26.9841,
+   "unit": "percent",
+   "n": 63,
+   "ci": "[17.5838, 39.0299] 95%",
+   "method": "exact model-name match between reviewer_model and the task's research_model; Wilson score interval"
+  },
+  {
+   "claim": "Mean of self-review score minus other-review score on the SAME brief, over briefs reviewed once by their own research model and once by another; holding the artefact fixed removes brief quality as a confounder",
+   "value": 0.0625,
+   "unit": "rubric points",
+   "n": 16,
+   "ci": "[-0.4375, 0.5000] 95%",
+   "method": "within-brief paired difference; bootstrap over briefs, 5000 resamples, seed 7"
+  },
+  {
+   "claim": "Share of briefs passing the deterministic verifier",
+   "value": 86.8421,
+   "unit": "percent",
+   "n": 38,
+   "ci": "[72.6731, 94.2461] 95%",
+   "method": "Wilson score interval on briefs"
+  },
+  {
+   "claim": "Share of briefs whose key findings reproduce when the analysis is re-run from scratch into a clean directory",
+   "value": 94.5946,
+   "unit": "percent",
+   "n": 37,
+   "ci": "[82.2953, 98.5049] 95%",
+   "method": "Wilson score interval on briefs; relative tolerance 1e-6"
+  },
+  {
+   "claim": "Mean per-brief reviewer score across briefs with two valid reviews",
+   "value": 6.8793,
+   "unit": "rubric points",
+   "n": 29,
+   "ci": "[6.4138, 7.2931] 95%",
+   "method": "bootstrap over briefs, 5000 resamples, seed 7"
+  },
+  {
+   "claim": "Briefs with two valid reviews that now fail the verifier or replication. Reviews run only after the gates pass at review time; a later re-verification or re-run can fail, so reviews and gate records come from different moments",
+   "value": 4,
+   "unit": "briefs",
+   "n": 29,
+   "ci": null,
+   "method": "count; the verdicts these briefs received are in data.provenance",
+   "effect_size": "antiparasitic-activity-cliffs, citizen-science-share, conformal-coverage-under-shift, scaffold-split-ai-premium"
+  }
+ ],
+ "data": {
+  "sources": [
+   {
+    "name": "this repository's own brief records",
+    "n_records": 39,
+    "query": "briefs/*/result.json, verification.json, replication.json, review.json, review2.json",
+    "retrieved_at": "2026-10-17T21:23:22+00:00"
+   },
+   {
+    "name": "the orchestrator backlog",
+    "n_records": 56,
+    "query": "queue/backlog.json: research_model and review_merged per task",
+    "retrieved_at": "2026-10-17T21:23:22+00:00"
+   }
+  ],
+  "n_records_analysed": 39,
+  "datasets": [
+   {
+    "key": "bio-briefs",
+    "title": "Autonomous brief corpus (this repository)",
+    "version": "snapshot-2026-10-17-pause",
+    "doi_display": "git tag snapshot-2026-10-17-pause",
+    "url": "https://github.com/0xcush/bio",
+    "n_records": 39
+   }
+  ],
+  "provenance": {
+   "n_briefs_with_result": 39,
+   "n_review_records": 67,
+   "n_invalid_review_records": 4,
+   "invalid_review_briefs": [
+    "antiparasitic-frequent-hitters",
+    "ntd-chemical-space-quality",
+    "plddt-predicts-ligandability",
+    "pubchem-chembl-activity-concordance"
+   ],
+   "n_briefs_two_valid_reviews": 29,
+   "n_cross_family_pairs": 29,
+   "reviewer_models_valid": {
+    "grok-4.7-xhigh": 26,
+    "composer-2.5": 30,
+    "gpt-5.3-codex-high": 4,
+    "claude-sonnet-5-thinking-high": 3
+   },
+   "verdicts_on_reviewed_failing_briefs": {
+    "antiparasitic-activity-cliffs": [
+     "revise",
+     "revise"
+    ],
+    "citizen-science-share": [
+     "reject",
+     "reject"
+    ],
+    "conformal-coverage-under-shift": [
+     "revise",
+     "revise"
+    ],
+    "scaffold-split-ai-premium": [
+     "revise",
+     "revise"
+    ]
+   },
+   "verifier_failures_by_check": {
+    "result_freshness": 4,
+    "prereg_fidelity": 2,
+    "citations": 2,
+    "sensitivity_present": 2,
+    "number_provenance": 2
+   },
+   "rubric": "data_validity, effort_control, statistics, reproducibility, calibration; 0-2 each",
+   "self_excluded": "harness-gate-agreement",
+   "superseded_first_version": {
+    "why": "four invalid reviews were read as score 0 / verdict reject",
+    "mean_abs_disagreement": 1.7,
+    "share_differing_by_4_or_more_percent": 12.12,
+    "max_disagreement": 9,
+    "cohens_kappa": 0.3299
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "name": "Pearson instead of Spearman for confidence against reviewer score",
+   "holds": true,
+   "detail": "Pearson r = -0.1219 (p = 0.5286), n = 29; also below the detectable effect, so the null does not depend on ranking"
+  },
+  {
+   "name": "agreement restricted to briefs currently passing both mechanical gates",
+   "holds": true,
+   "detail": "Scott's pi = 0.3007 over 25 briefs against 0.4021 over all 29. Selection on the gates moves agreement, so the direction of any selection bias is reported as measured rather than asserted."
+  },
+  {
+   "name": "slot order reassigned at random, 200 draws, seed 7",
+   "holds": true,
+   "detail": "Scott's pi pools both slots' verdicts into one marginal, so it is invariant to slot order: min 0.4021, max 0.4021"
+  }
+ ],
+ "limitations": [
+  "Exploratory: the question was fixed after the data existed, so no pre-registration exists and every interval is descriptive.",
+  "Agreement between two reviewers is not accuracy. Two judges can share a wrong reading, and errors are known to correlate across language models. This brief measures consistency; whether reviewers catch errors needs planted defects, and the published benchmarks that do plant them are cited for that question instead.",
+  "Reviews and gate records come from different moments. Reviews run only once the gates pass, but a brief can fail a later re-verification or re-run, so a reviewed brief can carry a failing gate record now; those briefs and their verdicts are listed in provenance.",
+  "Each brief was reviewed once per slot, so disagreement between reviewers cannot be separated from run-to-run variation within one reviewer.",
+  "Reviewer model assignment was not randomised; it follows live quota.",
+  "The self-review comparison rests on the briefs that happened to receive one self-review and one other-review, which is a small and non-random subset.",
+  "Worker confidence is a single self-reported scalar against no anchor beyond the contract's description; a null bounds its usefulness as a gate, not the workers' epistemic state.",
+  "One system, one domain, one rubric. None of these numbers describes model review in general."
+ ],
+ "related_work": [
+  {
+   "doi": "10.48550/arxiv.2505.11855",
+   "title": "When AI Co-Scientists Fail: SPOT-a Benchmark for Automated Verification of Scientific Research",
+   "year": 2025,
+   "relevance": "Plants errors into scientific manuscripts and measures how many LLM verifiers find: recall is at most 21.1%. This is the accuracy question this brief's own data cannot reach, answered by direct experiment, and it is why agreement between two reviewers here is not read as evidence that they catch errors.",
+   "authors": [
+    "Guijin Son",
+    "Ji-Woo Hong",
+    "Honglu Fan",
+    "Heejeong Nam",
+    "Hyunwoo Ko",
+    "Seungwon Lim",
+    "Jinyeop Song",
+    "Jinha Choi",
+    "Goncalo Paulo",
+    "Youngjae Yu",
+    "Stella Biderman"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2511.21843",
+   "title": "FLAWS: A Benchmark for Error Identification and Localization in Scientific Papers",
+   "year": 2025,
+   "relevance": "A second planted-error benchmark on scientific papers, with identification at 39.1% for the best model. Together with SPOT it bounds what review of the kind used here can be expected to catch.",
+   "authors": [
+    "Xi, Sarina",
+    "Rao, Vishisht",
+    "Justin Payan",
+    "Nihar B. Shah"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2406.13439",
+   "title": "Finding Blind Spots in Evaluator LLMs with Interpretable Checklists",
+   "year": 2024,
+   "relevance": "Evaluator models miss more than half of deliberately introduced quality drops. Relevant because the reviewers here are evaluator models scoring a rubric.",
+   "authors": [
+    "Sumanth Doddapaneni",
+    "Mohammed Safi Ur Rahman Khan",
+    "Sshubam Verma",
+    "Mitesh M. Khapra"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2306.00622",
+   "title": "ReviewerGPT? An Exploratory Study on Using Large Language Models for Paper Reviewing",
+   "year": 2023,
+   "relevance": "Finds that LLMs do better hunting for specific errors than giving general reviews -- the same division this system makes between executable checks and rubric review.",
+   "authors": [
+    "Ryan Liu",
+    "Nihar B. Shah"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2506.07962",
+   "title": "Correlated Errors in Large Language Models",
+   "year": 2025,
+   "relevance": "LLM errors correlate, strongly within a provider. This is why agreement between reviewers is weak evidence of correctness, and why every valid review pair here was checked to come from two different model families.",
+   "authors": [
+    "Kim, Elliot",
+    "Garg, Avi",
+    "Kenny Peng",
+    "Nikhil Garg"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2602.18710",
+   "title": "Many AI Analysts, One Dataset: Navigating the Agentic Data Science Multiverse",
+   "year": 2026,
+   "relevance": "Reports that most deliberately steered analysis reports pass AI review. The strongest published reason not to let model review gate acceptance.",
+   "authors": [
+    "Martín Bertrán",
+    "Riccardo Fogliato",
+    "Zhiwei Steven Wu"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2606.19544",
+   "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+   "year": 2026,
+   "relevance": "Exact-match agreement does not correct for chance and overstates discriminative ability; its title states this brief's central caution, that a reliable judge need not be a valid one.",
+   "authors": [
+    "Justin Norman",
+    "Michael U. Rivera",
+    "D. Alex Hughes"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2606.13685",
+   "title": "The Coin Flip Judge? Reliability and Bias in LLM-as-a-Judge Evaluation",
+   "year": 2026,
+   "relevance": "Run-to-run instability within one judge; an unknown share of what is measured here as disagreement between reviewers is instability within one. It also reports cross-judge agreement of 76% with kappa 0.51 for two judges from one provider, the closest published comparison for the agreement measured here.",
+   "authors": [
+    "Abel Yagubyan"
+   ]
+  },
+  {
+   "doi": "10.58425/ajt.v5i12.624",
+   "title": "Agreement by Construction: A Deterministic Filter Inflates Inter-Judge Reliability in LLM-Judge Evaluation",
+   "year": 2026,
+   "relevance": "A deterministic rule that assigns a verdict before the judges run, with those rows counted as agreement, inflates kappa. The first version of this brief misapplied it to argue its agreement figure was an upper bound. This pipeline excludes gated briefs rather than counting them as concordant, so the mechanism does not carry over, and the measured sensitivity runs the other way.",
+   "authors": [
+    "Akshay Kumar"
+   ]
+  },
+  {
+   "doi": "10.1016/j.acra.2026.04.046",
+   "title": "Large Language Models as Peer Reviewers: Prompt Sensitivity and Model-Dependent Reproducibility",
+   "year": 2026,
+   "relevance": "LLM peer-review output depends on prompt and model. Prior work on LLM review of scientific submissions, against which this brief's contribution is the setting rather than the measurement.",
+   "authors": [
+    "Şükrü Mehmet Ertürk",
+    "Mustafa Durmaz"
+   ]
+  },
+  {
+   "doi": "10.1016/j.cell.2024.09.022",
+   "title": "Empowering biomedical discovery with AI agents",
+   "year": 2024,
+   "relevance": "The framing of AI agents as self-assessing collaborators that this system instantiates, and against which the confidence result is a caution.",
+   "authors": [
+    "Shanghua Gao",
+    "Ada Fang",
+    "Yepeng Huang",
+    "Valentina Giunchiglia",
+    "Ayush Noori",
+    "Jonathan Richard Schwarz",
+    "Yasha Ektefaie",
+    "Jovana Kondic",
+    "Marinka Žitnik"
+   ]
+  },
+  {
+   "doi": "10.1038/s41586-025-09442-9",
+   "title": "The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies",
+   "year": 2025,
+   "relevance": "The closest published comparison for an autonomous pipeline producing scientific claims, validated experimentally where this system substitutes verification and re-execution.",
+   "authors": [
+    "Kyle Swanson",
+    "Wesley C. H. Wu",
+    "Nash L. Bulaong",
+    "John E. Pak",
+    "James Zou"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2512.23707",
+   "title": "Training AI Co-Scientists Using Rubric Rewards",
+   "year": 2025,
+   "relevance": "The closest prior measurement of this brief's agreement question: cross-family judge pairs reach rubric-satisfaction kappa of 0.366-0.424 on AI research plans, which brackets the pi measured here. This brief's agreement figure is therefore a replication in a new setting, not a new measurement.",
+   "authors": [
+    "Shashwat Goel",
+    "Rishi Hazra",
+    "Dulhan Jayalath",
+    "Timon Willi",
+    "Parag Jain",
+    "William F. Shen",
+    "Ilias Leontiadis A",
+    "Francesco Barbieri",
+    "Yoram Bachrach",
+    "Jonas Geiping",
+    "Chenxi Whitehouse"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2511.15534",
+   "title": "Exploring the use of AI authors and reviewers at Agents4Science",
+   "year": 2025,
+   "relevance": "Three LLM reviewers from different families scored 253 AI-authored submissions with an average pairwise Pearson r of 0.48 -- moderate agreement on real research output, consistent with this brief.",
+   "authors": [
+    "Federico Bianchi",
+    "Queen, Owen",
+    "Nitya Thakkar",
+    "Eric Sun",
+    "James Zou"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2607.28631",
+   "title": "Can AI Evaluate AI Scientists? A Benchmarking Study of Autonomous Research Generation Systems Using Automated Multi-Model Review",
+   "year": 2026,
+   "relevance": "Contradicts any general reading of a single agreement figure: rank agreement was 0.907 for one model pair and about 0.32 for pairs involving another. Agreement is strongly pair-dependent, and this brief's pairs follow live quota, so its pooled figure averages over pairs it cannot separate.",
+   "authors": [
+    "Vaibhava Lakshmi Ravideshik",
+    "Mayank Kejriwal"
+   ]
+  },
+  {
+   "doi": "10.1371/journal.pone.0014331",
+   "title": "A Reliability-Generalization Study of Journal Peer Reviews: A Multilevel Meta-Analysis of Inter-Rater Reliability and Its Determinants",
+   "year": 2010,
+   "relevance": "The human baseline: a meta-analysis of journal peer review across 48 studies and 19,443 manuscripts finds a mean Cohen's kappa of 0.17. The model reviewers here agree more than that. Read with the correlated-errors literature this is a caution rather than a credential: agreement above the human level can reflect shared blind spots as easily as shared insight.",
+   "authors": [
+    "Lutz Bornmann",
+    "Rüdiger Mutz",
+    "Hans‐Dieter Daniel"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2602.06948",
+   "title": "Agentic Uncertainty Reveals Agentic Overconfidence",
+   "year": 2026,
+   "relevance": "Coding agents predicting their own success discriminate barely above chance and are overconfident -- some that succeed 22% of the time predict 77%. This brief's null for research-agent confidence agrees with it. What appears not to have been measured before is a research agent's confidence against independent review in a deployed pipeline.",
+   "authors": [
+    "Jean Kaddour",
+    "Srijan Patel",
+    "Gbètondji Dovonon",
+    "Leo Richter",
+    "Pasquale Minervini",
+    "Matt J. Kusner"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2606.09500",
+   "title": "Deterministic Integrity Gates for LLM-Assisted Clinical Manuscript Preparation: An Auditable Biomedical Informatics Architecture",
+   "year": 2026,
+   "relevance": "Prior art for the architecture: deterministic integrity gates caught 27 of 27 seeded defects against 11 of 27 for a single-prompt LLM reviewer (abstract-level figures). It routes each check by type rather than running all deterministic checks before review, but it establishes that this system's gating design is not itself novel; what this brief adds is an operational record of one deployed behind such gates.",
+   "authors": [
+    "Yoojin Nam",
+    "Jinhoon Jeong",
+    "Namkug Kim"
+   ]
+  },
+  {
+   "doi": "10.48550/arxiv.2605.08956",
+   "title": "Agentic AI Scientists Are Not Built For Autonomous Scientific Discovery",
+   "year": 2026,
+   "relevance": "Position paper arguing agentic AI scientists are not yet built for autonomy; consistent with locating a concrete failure in the acceptance criterion.",
+   "authors": [
+    "Harshit Bisht",
+    "Vinay Kumar",
+    "Kevin Maik Jablonka",
+    "Mausam",
+    "N. M. Anoop Krishnan"
+   ]
+  }
+ ],
+ "confidence": 0.5,
+ "figures": [
+  {
+   "file": "figures/fig1_reviewer_agreement.png",
+   "caption": "Each point is one brief with two valid reviews, placed by the two scores. Points are jittered to separate ties; the diagonal is perfect agreement. Reviewer failures are excluded rather than plotted as zeros."
+  },
+  {
+   "file": "figures/fig2_confidence_vs_score.png",
+   "caption": "The confidence a worker assigned its own brief against the mean score its two valid reviews gave it. The title gives the smallest correlation this sample could detect."
+  },
+  {
+   "file": "figures/fig3_gate_pass_rates.png",
+   "caption": "Share of briefs passing each mechanical gate, and share of review records that are an actual review rather than a reviewer failure, with Wilson 95% intervals."
+  }
+ ],
+ "countries": [
+  "all LATAM"
+ ],
+ "capability_gaps": [
+  "no planted-defect benchmark inside this system, so the accuracy of its own reviewers is unmeasured and the published benchmarks are relied on instead",
+  "no repeated review of one brief by one model, so within-reviewer variation is unmeasured",
+  "no record of reviewer cost per brief that divides by accepted briefs"
+ ],
+ "next_steps": [
+  "Plant known defects, including classes the verifier does NOT check (a confounded comparison, a wrong denominator, a misread source), into otherwise-passing briefs; review each several times per model; pre-register a non-inferiority margin for reviewer detection against the verifier's per-check sensitivity, with the planted defect as the resampling unit.",
+  "Review a subset of briefs twice with the same model to separate within- from between-reviewer variation.",
+  "Randomise reviewer model pairs and record review cost per brief."
+ ],
+ "runtime_s": null,
+ "capsule": {
+  "git_commit": "bc430dd",
+  "git_dirty": true,
+  "python": "3.12.3",
+  "packages": {
+   "pandas": "3.0.6",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "statsmodels": "0.15.0",
+   "matplotlib": "3.11.2",
+   "requests": "2.34.2",
+   "scikit-learn": "1.9.1"
+  },
+  "run_at": "2026-10-17T21:23:22+00:00",
+  "prereg_sha256": null,
+  "analysis_sha256": "68593cc0cccdea70eec4dd6508ed5ee27ac75079208af10e247867faccef1a60",
+  "analysis_path": "briefs/harness-gate-agreement/analysis.py",
+  "note": "exploratory: no pre-registration was written, retrospectively or otherwise"
+ }
+}

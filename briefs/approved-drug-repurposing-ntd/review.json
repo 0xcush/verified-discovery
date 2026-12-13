@@ -1,0 +1,86 @@
+{
+  "slug": "approved-drug-repurposing-ntd",
+  "rubric": {
+    "data_validity": 0,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 0
+  },
+  "score": 4,
+  "verdict": "reject",
+  "summary": "The reported gap is 5/21 = 0.2381 (Wilson 95% CI [0.1063, 0.4509]) after dropping 23 of 44 approved parents with more than 10 ChEMBL targets at pChEMBL ≥ 6. That screen removes amphotericin B (309 of 386 pChEMBL ≥ 6 activities on Trypanosoma cruzi or Leishmania; 31 interventional Leishmaniasis registrations), pentamidine (leishmaniasis registrations including NCT02919605 and NCT01360762), and posaconazole (21 T. cruzi activities, 11 targets, Chagas trials NCT01162967 and one other). Restoring amphotericin B and posaconazole alone gives 7/23, Wilson 95% CI [0.1560, 0.5087], which includes 0.5, so the pre-registered decision rule no longer supports the gap. Confidence stays 0.72 even though both planned activity sensitivities also include 0.5.",
+  "strengths": [
+    "Organism resolution is checked against the rows that came back. The Trypanosoma cruzi target search returned 30 hits and correctly dropped 10 non-cruzi organisms (Trypanosoma brucei, T. evansi, T. congolense, and the other trypanosomes), leaving one organism string and 20 targets. Activity pulls assert target_organism and match the declared totals (8036 unique rows).",
+    "The primary Wilson interval is computed correctly: stats.wilson_ci(5, 21) is 0.238095 with 95% CI [0.106280, 0.450912], matching key_findings[0]. The distinct-compound count of 21 is reported without a naive bootstrap. A recompute of the median-of-medians bootstrap (seed 20261017, 4000 draws) reproduces 6.70 with percentile interval [6.35, 7.03].",
+    "Replication matched key_findings, the prereg hash matches the capsule, and the five kept registrations are real disease trials (benznidazole 19 Chagas, nifurtimox 8 Chagas, miltefosine 41 leishmaniasis, paromomycin 26 leishmaniasis, voriconazole NCT05708625 cutaneous leishmaniasis). The functional-assay and pChEMBL ≥ 7 rows are marked holds false in the brief."
+  ],
+  "issues": [
+    {
+      "severity": "critical",
+      "text": "The headline population is the wrong one, and the distortion decides the hypothesis. Promiscuity is a raw count of target_chembl_id at pChEMBL ≥ 6 (analysis.py, PROMISC_MIN_TARGETS = 10, flag if n_targets > 10), so each Leishmania species and each fungal CYP51 ortholog is a separate 'target'. Of 44 approved parents with a qualifying activity, 23 are removed and never sent to ClinicalTrials.gov. Amphotericin B (CHEMBL267345) has 32 targets and 386 activities, of which 309 are T. cruzi or Leishmania and 13 targets are Leishmania species organism records; ClinicalTrials.gov totalCount is 31 for interventional Leishmaniasis × intervention AMPHOTERICIN B (first hit NCT00370825). Posaconazole (CHEMBL1397) has 11 targets and 38 activities, 21 of them T. cruzi (17 on CHEMBL368, 4 on sterol 14-alpha demethylase); the >10 cutoff removes it by one target, and it has 2 interventional Chagas registrations, led by NCT01162967. Pentamidine (CHEMBL55) has 39 targets and the same query returns 7 Leishmaniasis studies, at least five of which name pentamidine as an intervention (NCT02919605, NCT01360762, NCT03445897, NCT03096457, NCT07463040). Adding only amphotericin B and posaconazole changes 5/21 to 7/23, Wilson 95% CI [0.1560, 0.5087], which includes the pre-registered null of 0.5. Adding pentamidine as well gives 8/24, CI [0.1797, 0.5329]. The brief reports '23 removed' and still sets primary_decision.supports_hypothesis to true. The same direction of bias sits outside the filter: fexinidazole (CHEMBL1631694, max_phase 4) and allopurinol (CHEMBL1467, max_phase 4) are in the approved pull and absent from the 44 because they have no pChEMBL ≥ 6 row on these organism strings, yet fexinidazole has 2 Chagas plus 1 Leishmaniasis interventional registrations (NCT02498782, NCT01980199) and allopurinol has 2 Leishmaniasis registrations (NCT00004755).",
+      "fix": "Publish the trial proportion on all 44 approved parents before the screen, and name every excluded compound with its target count, parasite-activity count, and trial count. Count promiscuity on non-parasite targets only, or require the targets to be unrelated to the trypanosomatid and antifungal orthologs the drug is already known for. Set supports_hypothesis from the interval after amphotericin B, pentamidine, and posaconazole are restored. Keep fexinidazole and allopurinol as an explicit ChEMBL-annotation miss in the denominator limitations."
+    },
+    {
+      "severity": "major",
+      "text": "Inside the screened set of 21, the pre-registered decision holds only because five binding-only, unregistered compounds stay in the denominator. Those five are zoledronic acid anhydrous (3 assay_type B rows, median 7.96), risedronic acid (7 B rows, median 7.57), alendronic acid (2 Ki rows), pamidronic acid (1 Ki row), and cianidanol (1 Ki row). The pre-registered functional-only cut drops them and leaves k=5/16, Wilson 95% CI [0.1416, 0.5560], holds false. The pChEMBL ≥ 7 cut is k=5/11, CI [0.2127, 0.7199], holds false. Twelve of the 21 candidates have n_documents = 1. Among the kept activity rows the standard types are IC50 138, EC50 42, Ki 8, and Potency 4; methyldopa, nialamide, and pyrithione contribute only ChEMBL 'Potency' values and are all unregistered. analysis.py sets confidence to 0.72 whenever the primary interval lies below 0.5 and n ≥ 10, and does not lower it when those sensitivities fail. Status remains completed and primary_decision.supports_hypothesis is true. A direct query for ZOLEDRONIC ACID, without the ANHYDROUS pref_name, also returned 0 interventional hits for both conditions, so that particular name did not hide a trial; delamanid and auranofin are likewise 0 under their INNs.",
+      "fix": "Lead with the functional-assay interval, which was pre-registered and includes 0.5. State that the primary clearance of 0.5 (upper bound 0.4509) depends on five biochemical-only compounds. Separate IC50, EC50, Ki, and Potency, and require more than one document before a compound is called a repurposing candidate. Set confidence from whether the planned sensitivities still exclude 0.5."
+    },
+    {
+      "severity": "major",
+      "text": "The Europe PMC row is marked holds true without testing the trial proportion. analysis.py sets holds_epmc when at least 3 of 5 names have ≥1 MED hit, a bar that is not in prereg.json. The five counts are paromomycin 2469, zoledronic acid anhydrous 0, delamanid 102, bifonazole 40, and risedronic acid 19. The median of 40 and the summed n_records of 2630 are dominated by paromomycin, and the zero is the quoted pref_name 'ZOLEDRONIC ACID ANHYDROUS'. That check does not ask whether the unregistered candidates are absent from the literature, and it is the only sensitivity with holds true. Figure fig2_trial_gap.png draws counts of 5 versus 16 with no uncertainty on the proportion; the Wilson interval appears only in the title, whose upper end is 0.4509. Figure fig1 plots median pChEMBL with no error bars, ranks the binding-assay bisphosphonates above benznidazole (benznidazole, median 6.22, 27 activities, 19 Chagas trials, is outside the top-15 cutoff), and the legend says 'Teal = trial registered; coral = no matching registration' while the bars use plot.SERIES[2] #1baf7a and plot.SERIES[0] #2a78d6.",
+      "fix": "Drop holds on the literature row, or redefine it as a pre-registered comparison of the trial proportion. Query INNs, and report per-drug counts without a median taken over a 2469-versus-0 pair. Draw the Wilson interval on the proportion in fig2, and label fig1 with the assay type and the number of documents beside each bar."
+    },
+    {
+      "severity": "minor",
+      "text": "The null of 0.5 is an arbitrary coin-flip, not a registration-effort control: there is no comparator indication, no sponsor or era split, and ClinicalTrials.gov n_records is 21 (the number of name queries), not the number of studies. countries lists AR, BO, BR, CL, CO, EC, MX, PE, PY, and VE with no country estimate. Related-work blurbs never say whether the result agrees, extends, or conflicts. Kaiser et al. 2015 (10.1371/journal.pone.0135556) is an experimental phenotypic screen of approved drugs, and the brief calls it 'directly parallel to the ChEMBL potency filter'. Peña et al. 2019 (10.1016/j.ijpddr.2019.05.002) reports new chemotypes rather than approved medicines. Amiodarone, which the screen also removes, has 3 Chagas interventional hits whose displayed example (NCT01722942) is cardiomyopathy device therapy, so a condition-plus-name match is not automatically an antiparasitic trial.",
+      "fix": "Replace the 0.5 null with a stated comparator, or keep 0.5 and cap the claim at 'under half of this filtered list'. Restrict countries to strata that were estimated. Say how each cited paper agrees or conflicts, and require the intervention to be the antiparasitic use before counting a registration."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "After promiscuity screening, 21 approved parents remain and 5/21 = 23.81% have a matching interventional registration, Wilson 95% CI [0.1063, 0.4509].",
+      "verified": true,
+      "note": "Recomputed from the cached activity pull: 44 approved parents, 23 flagged, 21 kept. stats.wilson_ci(5, 21) matches key_findings[0]. The five registered names are paromomycin, voriconazole, nifurtimox, miltefosine, and benznidazole, and their cached totalCounts match the trial_detail table."
+    },
+    {
+      "claim": "The median of per-drug median pChEMBL is 6.70 with cluster-bootstrap 95% CI [6.3500, 7.0300].",
+      "verified": true,
+      "note": "The 21 stored medians have median 6.7. Percentile bootstrap with seed 20261017 and 4000 resamples returned [6.35, 7.03] and already contained the estimate, so the clamp in bootstrap_median_potency did not move this interval."
+    },
+    {
+      "claim": "pChEMBL ≥ 7 gives k=5/11, CI [0.2127, 0.7199]; assay_type F gives k=5/16, CI [0.1416, 0.5560]; both fail the pre-registered rule.",
+      "verified": true,
+      "note": "Independent Wilson intervals match the sensitivity strings. Both include 0.5. The functional cut removes exactly the five binding-only unregistered compounds."
+    },
+    {
+      "claim": "The interval lies entirely below 0.5, so the gap hypothesis is supported (confidence 0.72).",
+      "verified": false,
+      "note": "True only for the post-screen 5/21. Restoring amphotericin B and posaconazole, both excluded by the >10 target rule and both disease-registered, yields 7/23 with Wilson 95% CI [0.1560, 0.5087]. The functional-assay sensitivity also includes 0.5. The supported decision does not survive those populations."
+    },
+    {
+      "claim": "Europe PMC triangulation holds: 4/5 top candidates have ≥1 MED paper and the median count is 40.",
+      "verified": false,
+      "note": "The five hit counts are real (2469, 0, 102, 40, 19) and 4/5 are positive, so the arithmetic matches. holds true is an unregistered threshold of ≥3/5 and does not test the trial-registration proportion. The zero is the exact string ZOLEDRONIC ACID ANHYDROUS, and 2469 of the 2630 summed hits are paromomycin."
+    }
+  ],
+  "prereg_deviations": [
+    "The Europe PMC sensitivity is marked holds true when at least 3 of 5 preferred names have one or more MED hits (analysis.py, holds_epmc = n_with_lit >= 3). prereg.json lists publication counts for the top five candidates and does not define that threshold or connect it to the null of 0.5.",
+    "The primary screen, Wilson interval, pChEMBL ≥ 7 cut, and assay_type F cut follow the pre-registered definitions. The population problem is the pre-registered >10 target_chembl_id rule itself, which was executed as written."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.33,
+    "note": "0.72 matches a primary upper bound of 0.4509 on the filtered 21 and ignores both failed activity sensitivities and the excluded standard-of-care drugs. 0.33 is the confidence that a gap below 0.5 would remain after amphotericin B, pentamidine, and posaconazole are scored with the same Wilson rule; on the numbers above, it does not."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T043038-review-approved-drug-repurposing-ntd.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

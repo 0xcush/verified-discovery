@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-13T22:22:44+00:00",
+  "min_runs": 3,
+  "roles": {
+    "research": {
+      "ranked": [
+        "claude-opus-5-thinking-high",
+        "gpt-5.6-sol-high",
+        "composer-2.5",
+        "auto",
+        "grok-4.7-xhigh"
+      ],
+      "ranked_by_measurement": [
+        "claude-opus-5-thinking-high",
+        "composer-2.5",
+        "auto",
+        "grok-4.7-xhigh"
+      ],
+      "untried_or_undersampled": [
+        "gpt-5.6-sol-high"
+      ],
+      "stats": {
+        "auto": {
+          "n": 3,
+          "mean_review_score": 6.0,
+          "accepted": 0,
+          "timed_out": 0,
+          "blocked_by_verifier": 0,
+          "salvaged": 0,
+          "mean_duration_min": 45.2
+        },
+        "claude-opus-5 (orchestrator-authored)": {
+          "n": 1,
+          "mean_review_score": 5.5,
+          "accepted": 0,
+          "timed_out": 0,
+          "blocked_by_verifier": 0,
+          "salvaged": 0,
+          "mean_duration_min": 0.0
+        },
+        "claude-opus-5-5": {
+          "n": 1,
+          "mean_review_score": null,
+          "accepted": 0,
+          "timed_out": 0,
+          "blocked_by_verifier": 0,
+          "salvaged": 0,
+          "mean_duration_min": null
+        },
+        "claude-opus-5-thinking-high": {
+          "n": 12,
+          "mean_review_score": 7.591,
+          "accepted": 7,
+          "timed_out": 1,
+          "blocked_by_verifier": 0,
+          "salvaged": 2,
+          "mean_duration_min": 37.4
+        },
+        "composer-2.5": {
+          "n": 16,
+          "mean_review_score": 6.542,
+          "accepted": 0,
+          "timed_out": 1,
+          "blocked_by_verifier": 0,
+          "salvaged": 0,
+          "mean_duration_min": 33.8
+        },
+        "grok-4.7-xhigh": {
+          "n": 8,
+          "mean_review_score": 5.929,
+          "accepted": 1,
+          "timed_out": 5,
+          "blocked_by_verifier": 2,
+          "salvaged": 0,
+          "mean_duration_min": 63.7
+        }
+      },
+      "note": "ranked on mean merged review score discounted by the share of runs that timed out or were blocked by the verifier; models with fewer than 3 runs are not ranked and go first so they get measured"
+    },
+    "review": {
+      "ranked": [
+        "gpt-5.3-codex-high",
+        "claude-sonnet-5-thinking-high",
+        "grok-4.7-xhigh",
+        "composer-2.5",
+        "auto"
+      ],
+      "ranked_by_measurement": [],
+      "stats": {
+        "claude-sonnet-5-thinking-high": {
+          "n": 4,
+          "invalid_output": 1,
+          "mean_score_given": 5.25,
+          "score_spread": 4.5,
+          "mean_gap_from_co_reviewer": 3.25,
+          "n_paired": 4
+        },
+        "composer-2.5": {
+          "n": 30,
+          "invalid_output": 0,
+          "mean_score_given": 7.3,
+          "score_spread": 1.022,
+          "mean_gap_from_co_reviewer": 1.467,
+          "n_paired": 30
+        },
+        "gpt-5.3-codex-high": {
+          "n": 4,
+          "invalid_output": 0,
+          "mean_score_given": 6.5,
+          "score_spread": 2.517,
+          "mean_gap_from_co_reviewer": 3.25,
+          "n_paired": 4
+        },
+        "grok-4.7-xhigh": {
+          "n": 30,
+          "invalid_output": 3,
+          "mean_score_given": 5.967,
+          "score_spread": 2.312,
+          "mean_gap_from_co_reviewer": 1.467,
+          "n_paired": 30
+        }
+      },
+      "note": "descriptive only — NOT used to order the chain. mean_score_given is leniency, not accuracy; score_spread near zero means the reviewer carries little information whatever its mean; mean_gap_from_co_reviewer is disagreement, which says nothing about which reviewer was right. The configured order stands until a real quality signal exists."
+    },
+    "revise": {
+      "ranked": [
+        "composer-2.5",
+        "gpt-5.6-sol-high",
+        "auto",
+        "claude-opus-5-thinking-high",
+        "grok-4.7-xhigh"
+      ],
+      "ranked_by_measurement": [
+        "composer-2.5",
+        "claude-opus-5-thinking-high",
+        "grok-4.7-xhigh"
+      ],
+      "stats": {
+        "auto": {
+          "n": 2,
+          "ok": 2
+        },
+        "claude-opus-5 (orchestrator-authored)": {
+          "n": 2,
+          "ok": 0
+        },
+        "claude-opus-5-thinking-high": {
+          "n": 4,
+          "ok": 3
+        },
+        "composer-2.5": {
+          "n": 23,
+          "ok": 23
+        },
+        "grok-4.7-xhigh": {
+          "n": 11,
+          "ok": 6
+        }
+      },
+      "note": "completion rate only; no quality signal exists for this role yet"
+    },
+    "plan": {
+      "ranked": [
+        "grok-4.7-xhigh",
+        "claude-sonnet-5-thinking-high",
+        "composer-2.5",
+        "auto"
+      ],
+      "ranked_by_measurement": [
+        "grok-4.7-xhigh"
+      ],
+      "stats": {
+        "claude-sonnet-5-thinking-high": {
+          "n": 2,
+          "ok": 2
+        },
+        "grok-4.7-xhigh": {
+          "n": 6,
+          "ok": 4
+        }
+      },
+      "note": "completion rate only; no quality signal exists for this role yet"
+    },
+    "finish": {
+      "ranked": [
+        "claude-opus-5-thinking-high",
+        "gpt-5.6-sol-high",
+        "grok-4.7-xhigh",
+        "composer-2.5",
+        "auto"
+      ],
+      "ranked_by_measurement": [],
+      "stats": {
+        "claude-opus-5-thinking-high": {
+          "n": 2,
+          "ok": 2
+        }
+      },
+      "note": "completion rate only; no quality signal exists for this role yet"
+    }
+  }
+}

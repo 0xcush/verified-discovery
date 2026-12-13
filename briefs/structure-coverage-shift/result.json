@@ -1,0 +1,680 @@
+{
+  "slug": "structure-coverage-shift",
+  "question": "For the reviewed proteomes of Trypanosoma cruzi, Leishmania infantum and Schistosoma mansoni, what fraction of proteins had an experimental structure before AlphaFold, what fraction now has an experimental structure or a confident predicted model, and how is that gain distributed across protein families?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Share of reviewed proteins of T. cruzi, L. infantum and S. mansoni with no experimental structure released before AlphaFold2 that today have either an experimental structure or a confident AlphaFold model (>=50% of residues at pLDDT>=70): the newly covered fraction",
+      "value": 71.05263157894737,
+      "unit": "percent",
+      "ci": "[65.3335, 76.1724]",
+      "n": 266,
+      "method": "Wilson score 95% interval over the reviewed-proteome census",
+      "effect_size": "71.0526 percentage points added to structural coverage"
+    },
+    {
+      "claim": "Reviewed proteins with an experimental structure released before 2021-07-15 (pre-AlphaFold experimental coverage)",
+      "value": 15.789473684210526,
+      "unit": "percent",
+      "ci": "[11.8986, 20.6544]",
+      "n": 266,
+      "method": "Wilson score 95% interval; PDB release dates from RCSB core/entry"
+    },
+    {
+      "claim": "Reviewed proteins with experimental structure or confident AlphaFold model today (total structural coverage)",
+      "value": 86.8421052631579,
+      "unit": "percent",
+      "ci": "[82.2504, 90.3848]",
+      "n": 266,
+      "method": "Wilson score 95% interval"
+    },
+    {
+      "claim": "Reviewed proteins with an experimental structure of any release date (experimental coverage today)",
+      "value": 16.541353383458645,
+      "unit": "percent",
+      "ci": "[12.5590, 21.4764]",
+      "n": 266,
+      "method": "Wilson score 95% interval over UniProt PDB cross-references"
+    },
+    {
+      "claim": "Difference in newly covered fraction between reviewed proteins with no Europe PMC mention and those with a mention (record-bias control)",
+      "value": 9.056711313764598,
+      "unit": "percentage points",
+      "ci": "[-1.8622, 20.0793]",
+      "n": 266,
+      "method": "percentile bootstrap over proteins, 10000 resamples, seed 20261016",
+      "effect_size": "75.1724% vs 66.1157% newly covered"
+    },
+    {
+      "claim": "Newly covered fraction of the reviewed proteome of T. cruzi",
+      "value": 71.30434782608695,
+      "unit": "percent",
+      "ci": "[62.4540, 78.7774]",
+      "n": 115,
+      "method": "Wilson score 95% interval"
+    },
+    {
+      "claim": "Newly covered fraction of the reviewed proteome of L. infantum",
+      "value": 89.13043478260869,
+      "unit": "percent",
+      "ci": "[76.9622, 95.2669]",
+      "n": 46,
+      "method": "Wilson score 95% interval"
+    },
+    {
+      "claim": "Newly covered fraction of the reviewed proteome of S. mansoni",
+      "value": 62.857142857142854,
+      "unit": "percent",
+      "ci": "[53.3145, 71.4922]",
+      "n": 105,
+      "method": "Wilson score 95% interval"
+    },
+    {
+      "claim": "Newly covered fraction in a seeded random sample of unreviewed (TrEMBL) entries of the three species",
+      "value": 63.33333333333333,
+      "unit": "percent",
+      "ci": "[57.7437, 68.5858]",
+      "n": 300,
+      "method": "Wilson score 95% interval; sample of 100 accessions per species, seed 20261016"
+    },
+    {
+      "claim": "Reviewed proteins with a confident AlphaFold model (>=50% of residues at pLDDT>=70), regardless of experimental coverage",
+      "value": 86.46616541353383,
+      "unit": "percent",
+      "ci": "[81.8326, 90.0615]",
+      "n": 266,
+      "method": "Wilson score 95% interval"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "UniProtKB (Swiss-Prot reviewed entries, stream endpoint)",
+        "query": "taxonomy_id:{5693,5671,6183} AND reviewed:true",
+        "n_records": 266,
+        "retrieved_at": "2026-10-16T18:58:24+00:00"
+      },
+      {
+        "name": "UniProtKB (TrEMBL unreviewed accession lists + sampled entries)",
+        "query": "taxonomy_id:{5693,5671,6183} AND reviewed:false",
+        "n_records": 52040,
+        "retrieved_at": "2026-10-16T18:58:24+00:00"
+      },
+      {
+        "name": "AlphaFold DB (mmCIF models with per-residue pLDDT)",
+        "query": "prediction/{accession} for every reviewed and sampled unreviewed accession",
+        "n_records": 550,
+        "retrieved_at": "2026-10-16T18:58:24+00:00"
+      },
+      {
+        "name": "RCSB PDB data API (core/entry release dates)",
+        "query": "core/entry/{pdb_id} for every cross-referenced PDB id",
+        "n_records": 217,
+        "retrieved_at": "2026-10-16T18:58:24+00:00"
+      },
+      {
+        "name": "RCSB PDB search API (structures by UniProt accession)",
+        "query": "rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match",
+        "n_records": 44,
+        "retrieved_at": "2026-10-16T18:58:24+00:00"
+      },
+      {
+        "name": "Europe PMC search",
+        "query": "hitCount for the quoted UniProt accession, one query per reviewed protein",
+        "n_records": 266,
+        "retrieved_at": "2026-10-16T18:58:24+00:00"
+      }
+    ],
+    "n_records_analysed": 266,
+    "datasets": [
+      {
+        "key": "uniprotkb",
+        "title": "UniProtKB release 2025_04 (reviewed/Swiss-Prot and TrEMBL)",
+        "url": "https://rest.uniprot.org",
+        "n_records": 266
+      },
+      {
+        "key": "alphafolddb",
+        "title": "AlphaFold Protein Structure Database (model version resolved per accession through the API)",
+        "url": "https://alphafold.ebi.ac.uk/api",
+        "n_records": 261
+      },
+      {
+        "key": "rcsb_pdb",
+        "title": "RCSB Protein Data Bank (data API v1 and search API v2)",
+        "url": "https://data.rcsb.org/rest/v1",
+        "n_records": 217
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC REST (literature mention of each accession)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_records": 266
+      }
+    ],
+    "provenance": {
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 9,
+        "n_urls": 9,
+        "first_retrieved": "2026-10-16T18:34:31+00:00",
+        "last_retrieved": "2026-10-16T18:40:56+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/stream?fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Cxref_pdb%2Ccc_similarity%2Clength%2Cprotein_existence%2Corganism_id&format=json&query=taxonomy_id%3A5693+AND+reviewed%3Atrue",
+          "https://rest.uniprot.org/uniprotkb/stream?fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Cxref_pdb%2Ccc_similarity%2Clength%2Cprotein_existence%2Corganism_id&format=json&query=taxonomy_id%3A5671+AND+reviewed%3Atrue",
+          "https://rest.uniprot.org/uniprotkb/stream?fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Cxref_pdb%2Ccc_similarity%2Clength%2Cprotein_existence%2Corganism_id&format=json&query=taxonomy_id%3A6183+AND+reviewed%3Atrue",
+          "https://rest.uniprot.org/uniprotkb/stream?fields=accession&format=list&query=taxonomy_id%3A5693+AND+reviewed%3Afalse",
+          "https://rest.uniprot.org/uniprotkb/stream?fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Cxref_pdb%2Ccc_similarity%2Clength%2Cprotein_existence%2Corganism_id&format=json&query=%28accession%3AA0A2I6HCJ3+OR+accession%3AA0A2S1M546+OR+accession%3AG1EC77+OR+accession%3AK2LW95+OR+accession%3AK2M7Z7+OR+accession%3AK2M817+OR+accession%3AK2M855+OR+accession%3AK2M8S9+OR+accession%3AK2M9E4+OR+accession%3AK2MGT1+OR+accession%3AK2MK75+OR+accession%3AK2MM08+OR+accession%3AK2MN20+OR+accession%3AK2MSI3+OR+accession%3AK2MTA2+OR+accession%3AK2MU67+OR+accession%3AK2MVX4+OR+accession%3AK2MWE3+OR+accession%3AK2MX84+OR+accession%3AK2N0Q2+OR+accession%3AK2N1C2+OR+accession%3AK2N2D3+OR+accession%3AK2NCU5+OR+accession%3AK2NDH4+OR+accession%3AK2NFH6+OR+accession%3AK2NJH3+OR+accession%3AK2NLM1+OR+accession%3AK2NM43+OR+accession%3AK2NSL9+OR+accession%3AK2NU85+OR+accession%3AK2NX90+OR+accession%3AK2PBP5+OR+accession%3AQ4CK97+OR+accession%3AQ4CKN1+OR+accession%3AQ4CL70+OR+accession%3AQ4CLR2+OR+accession%3AQ4CM18+OR+accession%3AQ4CMA6+OR+accession%3AQ4CMK7+OR+accession%3AQ4CNU4+OR+accession%3AQ4CP75+OR+accession%3AQ4CPI3+OR+accession%3AQ4CPZ9+OR+accession%3AQ4CRA1+OR+accession%3AQ4CRI1+OR+accession%3AQ4CTA1+OR+accession%3AQ4CUZ7+OR+accession%3AQ4CVM8+OR+accession%3AQ4CWK1+OR+accession%3AQ4CWP9+OR+accession%3AQ4CYV5+OR+accession%3AQ4CYW7+OR+accession%3AQ4CZB4+OR+accession%3AQ4CZI0+OR+accession%3AQ4CZN3+OR+accession%3AQ4D159+OR+accession%3AQ4D1D6+OR+accession%3AQ4D1K1+OR+accession%3AQ4D1L8+OR+accession%3AQ4D1Z9+OR+accession%3AQ4D2D0+OR+accession%3AQ4D2X7+OR+accession%3AQ4D818+OR+accession%3AQ4D8C8+OR+accession%3AQ4DDE4+OR+accession%3AQ4DE25+OR+accession%3AQ4DEN0+OR+accession%3AQ4DGV0+OR+accession%3AQ4DGW9+OR+accession%3AQ4DHA3+OR+accession%3AQ4DHC5+OR+accession%3AQ4DIG0+OR+accession%3AQ4DIJ0+OR+accession%3AQ4DJ17+OR+accession%3AQ4DJV0+OR+accession%3AQ4DK39+OR+accession%3AQ4DL86+OR+accession%3AQ4DNZ4+OR+accession%3AQ4DPZ6+OR+accession%3AQ4DQF7+OR+accession%3AQ4DRS3+OR+accession%3AQ4DRU8+OR+accession%3AQ4DTC3+OR+accession%3AQ4DV58+OR+accession%3AQ4DV75+OR+accession%3AQ4DW26+OR+accession%3AQ4DWZ4+OR+accession%3AQ4DXG3+OR+accession%3AQ4DYE6+OR+accession%3AQ4E1H3+OR+accession%3AQ4E218+OR+accession%3AQ4E277+OR+accession%3AQ4E2A7+OR+accession%3AQ4E2Y7+OR+accession%3AQ4E4A3+OR+accession%3AQ4E5D4+OR+accession%3AQ4E635+OR+accession%3AQ867E0+OR+accession%3AQ9Y1C0+OR+accession%3AU5XP01%29"
+        ]
+      },
+      "pdb": {
+        "base": "https://data.rcsb.org/rest/v1",
+        "n_calls_live": 0,
+        "n_calls_cached": 217,
+        "n_urls": 217,
+        "first_retrieved": "2026-10-16T18:34:34+00:00",
+        "last_retrieved": "2026-10-16T18:40:57+00:00",
+        "sample_urls": [
+          "https://data.rcsb.org/rest/v1/core/entry/1AIM",
+          "https://data.rcsb.org/rest/v1/core/entry/1EWL",
+          "https://data.rcsb.org/rest/v1/core/entry/1EWM",
+          "https://data.rcsb.org/rest/v1/core/entry/1EWO",
+          "https://data.rcsb.org/rest/v1/core/entry/1EWP"
+        ],
+        "search": {
+          "base": "https://search.rcsb.org/rcsbsearch/v2",
+          "n_calls_live": 0,
+          "n_calls_cached": 44,
+          "n_urls": 44,
+          "first_retrieved": "2026-10-16T18:39:00+00:00",
+          "last_retrieved": "2026-10-16T18:40:42+00:00",
+          "sample_urls": [
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query"
+          ]
+        }
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 266,
+        "n_urls": 266,
+        "first_retrieved": "2026-10-16T18:37:21+00:00",
+        "last_retrieved": "2026-10-16T18:38:59+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22P25779%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22P28593%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Q27793%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Q2VLK6%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Q2VLK8%22"
+        ]
+      },
+      "alphafold_cache_dir": "data/cache/struct"
+    },
+    "population": {
+      "reviewed_per_species": {
+        "T. cruzi": 115,
+        "L. infantum": 46,
+        "S. mansoni": 105
+      },
+      "unreviewed_pool_per_species": {
+        "T. cruzi": 31528,
+        "L. infantum": 8271,
+        "S. mansoni": 12241
+      },
+      "n_unreviewed_sampled": 300,
+      "n_distinct_pdb_ids": 217,
+      "n_pdb_ids_without_release_date": 0,
+      "n_reviewed_without_alphafold_model": 5,
+      "n_reviewed_alphafold_unparsed": 0,
+      "n_unreviewed_without_alphafold_model": 11,
+      "n_reviewed_without_family_annotation": 34,
+      "n_families_annotated": 140,
+      "n_families_tested": 3,
+      "n_families_bh_significant": 0,
+      "min_family_bh_p": 0.2789488085417317,
+      "n_rcsb_uniprot_disagreements": 0,
+      "rcsb_uniprot_agreement_fraction": 1.0,
+      "n_reviewed_with_epmc_mention": 121,
+      "n_reviewed_without_epmc_mention": 145
+    },
+    "estimates": {
+      "pooled": {
+        "before_fraction": 0.15789473684210525,
+        "before_ci": [
+          0.11898604095518267,
+          0.2065438431648981
+        ],
+        "now_experimental_fraction": 0.16541353383458646,
+        "now_experimental_ci": [
+          0.12558979289521632,
+          0.21476361025519236
+        ],
+        "now_total_fraction": 0.868421052631579,
+        "now_total_ci": [
+          0.8225044043041363,
+          0.9038480281819306
+        ],
+        "newly_covered_fraction": 0.7105263157894737,
+        "newly_covered_ci": [
+          0.6533349801513468,
+          0.7617235526978341
+        ],
+        "alphafold_model_fraction": 0.981203007518797,
+        "alphafold_model_ci": [
+          0.9567602328682459,
+          0.9919449850727393
+        ],
+        "confident_model_fraction": 0.8646616541353384,
+        "confident_model_ci": [
+          0.8183258177935157,
+          0.9006148551773873
+        ],
+        "coverage_gain_percentage_points": 71.05263157894737
+      },
+      "per_species": {
+        "T. cruzi": {
+          "n": 115,
+          "before": {
+            "estimate": 0.17391304347826086,
+            "ci": [
+              0.1154967751728355,
+              0.25341033229410775
+            ],
+            "n": 115
+          },
+          "now_experimental": {
+            "estimate": 0.1826086956521739,
+            "ci": [
+              0.12265374034066008,
+              0.2630825109271647
+            ],
+            "n": 115
+          },
+          "now_total": {
+            "estimate": 0.8869565217391304,
+            "ci": [
+              0.8161609755177398,
+              0.9327359236214875
+            ],
+            "n": 115
+          },
+          "newly_covered": {
+            "estimate": 0.7130434782608696,
+            "ci": [
+              0.6245398291343714,
+              0.7877741939872255
+            ],
+            "n": 115
+          }
+        },
+        "L. infantum": {
+          "n": 46,
+          "before": {
+            "estimate": 0.043478260869565216,
+            "ci": [
+              0.012005445598556624,
+              0.1453225902621907
+            ],
+            "n": 46
+          },
+          "now_experimental": {
+            "estimate": 0.043478260869565216,
+            "ci": [
+              0.012005445598556624,
+              0.1453225902621907
+            ],
+            "n": 46
+          },
+          "now_total": {
+            "estimate": 0.9347826086956522,
+            "ci": [
+              0.8249725891809578,
+              0.9775721385707115
+            ],
+            "n": 46
+          },
+          "newly_covered": {
+            "estimate": 0.8913043478260869,
+            "ci": [
+              0.7696217135574916,
+              0.9526685414190106
+            ],
+            "n": 46
+          }
+        },
+        "S. mansoni": {
+          "n": 105,
+          "before": {
+            "estimate": 0.19047619047619047,
+            "ci": [
+              0.12682500088293125,
+              0.2759760943588987
+            ],
+            "n": 105
+          },
+          "now_experimental": {
+            "estimate": 0.2,
+            "ci": [
+              0.1346990751284325,
+              0.2864773710290335
+            ],
+            "n": 105
+          },
+          "now_total": {
+            "estimate": 0.819047619047619,
+            "ci": [
+              0.7345909190245711,
+              0.8809833366492349
+            ],
+            "n": 105
+          },
+          "newly_covered": {
+            "estimate": 0.6285714285714286,
+            "ci": [
+              0.5331453452310677,
+              0.7149218921300182
+            ],
+            "n": 105
+          }
+        }
+      },
+      "by_family": [
+        {
+          "family": "elo family",
+          "n": 6,
+          "n_newly_covered": 6,
+          "newly_covered_fraction": 1.0,
+          "ci": [
+            0.6096657120978346,
+            1.0
+          ],
+          "before_fraction": 0.0,
+          "now_fraction": 1.0,
+          "p_fisher": 0.18596587236115447,
+          "p_bh": 0.2789488085417317
+        },
+        {
+          "family": "class i-like sam-binding methyltransferase superfamily family",
+          "n": 5,
+          "n_newly_covered": 5,
+          "newly_covered_fraction": 1.0,
+          "ci": [
+            0.5655175352168251,
+            1.0
+          ],
+          "before_fraction": 0.0,
+          "now_fraction": 1.0,
+          "p_fisher": 0.3257045758493552,
+          "p_bh": 0.3257045758493552
+        },
+        {
+          "family": "eukaryotic ribosomal protein p1/p2 family",
+          "n": 5,
+          "n_newly_covered": 2,
+          "newly_covered_fraction": 0.4,
+          "ci": [
+            0.11762077423264783,
+            0.769275718723987
+          ],
+          "before_fraction": 0.0,
+          "now_fraction": 0.4,
+          "p_fisher": 0.14740206647393303,
+          "p_bh": 0.2789488085417317
+        }
+      ],
+      "record_bias": {
+        "mentioned_newly_covered": 0.6611570247933884,
+        "mentioned_ci": [
+          0.5730229853622968,
+          0.7393732359604168
+        ],
+        "mentioned_n": 121,
+        "not_mentioned_newly_covered": 0.7517241379310344,
+        "not_mentioned_ci": [
+          0.6755202601329291,
+          0.8149344866721355
+        ],
+        "not_mentioned_n": 145,
+        "mentioned_before_fraction": 0.24793388429752067,
+        "not_mentioned_before_fraction": 0.08275862068965517,
+        "difference": 0.09056711313764598,
+        "difference_ci": [
+          -0.018621893193013845,
+          0.20079276275727675
+        ]
+      },
+      "unreviewed_sample": {
+        "before_fraction": 0.0033333333333333335,
+        "now_total_fraction": 0.6366666666666667,
+        "newly_covered_fraction": 0.6333333333333333,
+        "newly_covered_ci": [
+          0.5774367141816825,
+          0.6858584934917717
+        ],
+        "n": 300
+      }
+    },
+    "decisions": {
+      "H1_newly_covered_above_threshold": true,
+      "H1_threshold": 0.2,
+      "H2_family_heterogeneity": false,
+      "H3_gain_larger_without_literature_mention": false
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "pLDDT floor raised to 90 (>= 50% of residues)",
+      "result": "newly-covered fraction 0.541 [0.481, 0.600] vs 0.711 primary; H1 decision unchanged",
+      "holds": true,
+      "value": 0.5413533834586466,
+      "ci": [
+        0.48130883064395524,
+        0.6002205240228482
+      ],
+      "n": 266
+    },
+    {
+      "what": "stricter model requirement: >= 75% of residues at pLDDT >= 70",
+      "result": "newly-covered fraction 0.560 [0.500, 0.619]; H1 decision unchanged",
+      "holds": true,
+      "value": 0.5601503759398496,
+      "ci": [
+        0.5000638252846342,
+        0.6185243269579889
+      ],
+      "n": 266
+    },
+    {
+      "what": "pre-AlphaFold cutoff moved to 2020-01-01 (pre-CASP14) from 2021-07-15",
+      "result": "newly-covered fraction 0.722 [0.665, 0.772]; H1 decision unchanged",
+      "holds": true,
+      "value": 0.7218045112781954,
+      "ci": [
+        0.6650876354340916,
+        0.7722061759605812
+      ],
+      "n": 266
+    },
+    {
+      "what": "unreviewed (TrEMBL) proteome: seeded random sample of 100 accessions per species from the full accession lists",
+      "result": "newly-covered fraction 0.633 [0.577, 0.686] on n=300; pre-AlphaFold experimental coverage 0.003; H1 decision unchanged",
+      "holds": true,
+      "value": 0.6333333333333333,
+      "ci": [
+        0.5774367141816825,
+        0.6858584934917717
+      ],
+      "n": 300
+    },
+    {
+      "what": "triangulation: experimental coverage from the RCSB PDB search API instead of UniProt PDB cross-references",
+      "result": "the two sources agree on experimental-structure presence for 1.000 of 266 reviewed proteins (0 disagreements); RCSB-based experimental coverage 0.165 vs UniProt-based 0.165; newly-covered fraction 0.711 [0.653, 0.762] vs 0.711 primary",
+      "holds": true,
+      "value": 0.7105263157894737,
+      "ci": [
+        0.6533349801513468,
+        0.7617235526978341
+      ],
+      "n": 266
+    }
+  ],
+  "limitations": [
+    "The reviewed (Swiss-Prot) proteome is a curated subset of a few hundred proteins per species, selected because somebody studied them. Pre-AlphaFold experimental coverage measured here is therefore an upper bound for the species as a whole, and the measured gain is a lower bound; the unreviewed sample in the sensitivity block shows how much larger the gain is outside it.",
+    "A confident AlphaFold model is not an experimental structure. pLDDT >= 70 means the backbone fold is probably right; it says nothing about side-chain placement, conformational state, ligand-bound geometry or the existence of a druggable pocket, and no claim about ligandability is made here.",
+    "Coverage is a count of records, not of biology: a PDB cross-reference may cover one domain of a long protein, and the denominator is the set of proteins UniProt has catalogued, not the set of proteins the parasite expresses.",
+    "PDB release date is the date a structure became public, not the date the target became tractable; structures deposited before the cutoff but released after it are counted as post-AlphaFold, and PDB ids whose date could not be resolved are counted as pre-AlphaFold, both of which shrink the measured gain.",
+    "Europe PMC mention is detected by searching the quoted accession, which undercounts proteins discussed by gene or protein name only; the record-bias contrast is therefore conservative.",
+    "Family-level tests are underpowered: most UniProt families in these proteomes hold fewer than five reviewed proteins, so a null BH result is weak evidence of uniformity, not evidence of it.",
+    "Only three species are analysed, so the three-species pooling is a convenience sum rather than a sample from a population of pathogens; per-species estimates are reported separately."
+  ],
+  "confidence": 0.78,
+  "figures": [
+    {
+      "file": "figures/coverage_by_species.png",
+      "caption": "Structural coverage of the reviewed proteomes before AlphaFold (experimental structures released before 2021-07-15), with experimental structures of any date, and with confident AlphaFold models added. Error bars are Wilson 95% intervals."
+    },
+    {
+      "file": "figures/plddt_ecdf.png",
+      "caption": "Empirical cumulative distribution of the per-protein fraction of residues at pLDDT >= 70, for reviewed proteins with an AlphaFold DB model. The dashed line is the pre-registered confident-model criterion."
+    },
+    {
+      "file": "figures/gain_by_family.png",
+      "caption": "Newly covered fraction per UniProt protein family with at least three reviewed proteins, with Wilson 95% intervals; the vertical line is the pooled rate. Families marked * are the only ones large enough (n >= 5) to enter the pre-registered Benjamini-Hochberg scan, and none of them differs from the rest."
+    },
+    {
+      "file": "figures/gain_by_attention.png",
+      "caption": "Pre-AlphaFold experimental coverage and newly covered fraction, split by whether the accession is mentioned anywhere in Europe PMC. Error bars are Wilson 95% intervals."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "SV",
+    "GT",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PY",
+    "PE",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1038/s41586-021-03828-1",
+      "title": "Highly accurate protein structure prediction for the human proteome",
+      "year": 2021,
+      "authors": [
+        "Kathryn Tunyasuvunakool",
+        "Jonas Adler",
+        "Zachary Wu",
+        "Tim Green"
+      ],
+      "query": "AlphaFold protein structure prediction proteome coverage",
+      "relevance": "background on predicted-structure coverage and structure-based target selection for parasitic disease; context for the coverage shift measured here"
+    },
+    {
+      "doi": "10.1371/journal.pcbi.1009818",
+      "title": "The structural coverage of the human proteome before and after AlphaFold",
+      "year": 2022,
+      "authors": [
+        "Eduard Porta\u2010Pardo",
+        "Victoria Ruiz\u2010Serra",
+        "Samuel Valentini",
+        "Alfonso Valencia"
+      ],
+      "query": "AlphaFold protein structure prediction proteome coverage",
+      "relevance": "background on predicted-structure coverage and structure-based target selection for parasitic disease; context for the coverage shift measured here"
+    },
+    {
+      "doi": "10.1093/nar/gkab1061",
+      "title": "AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models",
+      "year": 2021,
+      "authors": [
+        "Mih\u00e1ly V\u00e1radi",
+        "Stephen Anyango",
+        "Mandar Deshpande",
+        "Sreenath Sasidharan Nair"
+      ],
+      "query": "AlphaFold protein structure prediction proteome coverage",
+      "relevance": "background on predicted-structure coverage and structure-based target selection for parasitic disease; context for the coverage shift measured here"
+    },
+    {
+      "doi": "10.1038/s41586-021-03819-2",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "year": 2021,
+      "authors": [
+        "John Jumper",
+        "Richard Evans",
+        "Alexander Pritzel",
+        "Tim Green"
+      ],
+      "query": "AlphaFold protein structure prediction proteome coverage",
+      "relevance": "background on predicted-structure coverage and structure-based target selection for parasitic disease; context for the coverage shift measured here"
+    },
+    {
+      "doi": "10.1093/nar/gkad1011",
+      "title": "AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences",
+      "year": 2023,
+      "authors": [
+        "Mih\u00e1ly V\u00e1radi",
+        "Damian Bertoni",
+        "Paulyna Maga\u00f1a",
+        "Urmila Paramval"
+      ],
+      "query": "AlphaFold protein structure prediction proteome coverage",
+      "relevance": "background on predicted-structure coverage and structure-based target selection for parasitic disease; context for the coverage shift measured here"
+    },
+    {
+      "doi": "10.64898/2026.03.27.714458",
+      "title": "AlphaFold Database expands to proteome-scale quaternary structures",
+      "year": 2026,
+      "authors": [
+        "Yewon Han",
+        "Maxim I. Tsenkov",
+        "Niccol\u00f2 Alberto Elia Venanzi",
+        "Sooyoung Cha"
+      ],
+      "query": "AlphaFold protein structure prediction proteome coverage",
+      "relevance": "background on predicted-structure coverage and structure-based target selection for parasitic disease; context for the coverage shift measured here"
+    }
+  ],
+  "capability_gaps": [
+    "no cavity-detection tool (fpocket or equivalent) in the venv, so structural coverage cannot be turned into a ligandable-pocket count",
+    "no AlphaFold DB bulk per-accession pLDDT summary endpoint in lib/bio, so every model had to be downloaded and parsed to get the confident-residue fraction",
+    "UniProt client paging stops after one page, so the full-census pull had to go through the stream endpoint directly",
+    "latam.openalex.search_works(from_year=...) sends the retired OpenAlex from_publication_year filter and fails with HTTP 400; year filtering had to be done client-side",
+    "biotech.struct.fetch_alphafold has no backoff, so a proteome-scale pull hits AlphaFold DB HTTP 429 and the retry loop had to be written in the brief"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "08f5387",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-16T19:00:52+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "8beb33b350c95c7e6884aa1ca5416080edd2f9930e1d93c58c8a91118a37c746"
+  },
+  "runtime_s": 148.3,
+  "model": "claude-opus-4-20250514 (autonomous research worker)"
+}

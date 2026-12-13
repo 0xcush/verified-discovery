@@ -1,0 +1,1542 @@
+{
+  "slug": "plm-entropy-vs-population-variation",
+  "question": "Across a panel of pharmacogenes, does per-position ESM-2 entropy predict which residues carry observed missense variation in gnomAD, and does it beat solvent accessibility and position in the sequence?",
+  "status": "completed",
+  "hypothesis_text": "Entropy from the masked ESM-2 distribution predicts residues that carry an observed gnomAD exome missense variant and beats the best of a constant classifier, relative solvent accessibility, relative position, and distance to the nearest terminus. The decision is the gene-clustered paired interval on the leave-one-gene-out AUC difference.",
+  "decision_met": false,
+  "chosen_baseline": "rel_pos",
+  "train_auc_means": {
+    "rsa": 0.5133212305562048,
+    "rel_pos": 0.5141527124758908,
+    "terminus": 0.5039542628988196,
+    "constant": 0.5
+  },
+  "primary_compare": {
+    "delta": -0.0029168659047046908,
+    "ci": [
+      -0.01680275170318473,
+      0.011511023336979294
+    ],
+    "ci_text": "[-0.016803, 0.011511] 95%",
+    "excludes_zero": false,
+    "n_test": 5071,
+    "n_genes": 12,
+    "n_positive": 3829,
+    "metric_entropy": 0.38911314996284396,
+    "metric_baseline": 0.39203001586754865,
+    "p_two_sided": 0.871,
+    "baseline": "rel_pos"
+  },
+  "key_findings": [
+    {
+      "claim": "Leave-one-gene-out paired AUC difference of the entropy logistic minus the training-chosen best baseline on the pharmacogene panel",
+      "value": -0.0029168659047046908,
+      "n": 5071,
+      "unit": "AUC",
+      "method": "ml.compare AUC, gene-clustered paired bootstrap, n_boot 2000, seed 20261017, baseline rel_pos",
+      "ci": "[-0.016803, 0.011511] 95%"
+    },
+    {
+      "claim": "Leave-one-gene-out paired AUC difference of the entropy logistic minus the constant baseline",
+      "value": 0.036037902960246226,
+      "n": 5071,
+      "unit": "AUC",
+      "method": "ml.compare AUC, gene-clustered paired bootstrap, n_boot 2000, seed 20261017",
+      "ci": "[0.019806, 0.056865] 95%"
+    },
+    {
+      "claim": "Leave-one-gene-out paired AUC difference of the entropy logistic minus the relative solvent accessibility logistic",
+      "value": 0.017756472450058014,
+      "n": 5071,
+      "unit": "AUC",
+      "method": "ml.compare AUC, gene-clustered paired bootstrap, n_boot 2000, seed 20261017",
+      "ci": "[0.005428, 0.034916] 95%"
+    },
+    {
+      "claim": "Leave-one-gene-out paired AUC difference of the entropy logistic minus the relative-position logistic",
+      "value": -0.0029168659047046908,
+      "n": 5071,
+      "unit": "AUC",
+      "method": "ml.compare AUC, gene-clustered paired bootstrap, n_boot 2000, seed 20261017",
+      "ci": "[-0.016803, 0.011511] 95%"
+    },
+    {
+      "claim": "Leave-one-gene-out paired AUC difference of the entropy logistic minus the terminus-distance logistic",
+      "value": 0.037016745247410554,
+      "n": 5071,
+      "unit": "AUC",
+      "method": "ml.compare AUC, gene-clustered paired bootstrap, n_boot 2000, seed 20261017",
+      "ci": "[0.020969, 0.063051] 95%"
+    },
+    {
+      "claim": "Leave-one-gene-out AUC of the entropy logistic for observed exome missense variation",
+      "value": 0.38911314996284396,
+      "n": 5071,
+      "unit": "AUC",
+      "method": "gene-clustered percentile bootstrap, n_boot 2000, seed 20261017",
+      "ci": "[0.335288, 0.475413] 95%"
+    },
+    {
+      "claim": "Protein language model rejection rate among canonical missense rows on the scored pharmacogene sequences",
+      "value": 0.0,
+      "n": 8113,
+      "unit": "proportion",
+      "method": "Wilson score 95% CI; used because the gene-clustered bootstrap was degenerate",
+      "ci": "[0.000000, 0.000473] 95%"
+    },
+    {
+      "claim": "Median ratio of admixed American allele number to non-Finnish European allele number on exome missense rows",
+      "value": 0.04021491125542473,
+      "n": 12,
+      "unit": "fold",
+      "method": "percentile bootstrap, 2000 resamples, resampled by row, 95% CI; one ratio per gene, genes are the resampled units",
+      "ci": "[0.040105, 0.040219] 95%"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "gnomAD",
+        "query": "missense_table canonical_only dataset gnomad_r4 GRCh38 for the pharmacogene panel",
+        "n_records": 8113,
+        "retrieved_at": "2026-10-16T19:09:00+00:00"
+      },
+      {
+        "name": "UniProt",
+        "query": "gene_exact AND organism_id:9606 AND reviewed:true, primary gene name must match the symbol",
+        "n_records": 14,
+        "retrieved_at": "2026-10-17T10:35:37+00:00"
+      },
+      {
+        "name": "AlphaFold DB",
+        "query": "prediction monomer for each kept UniProt accession",
+        "n_records": 12,
+        "retrieved_at": "2026-10-16T19:09:00+00:00"
+      }
+    ],
+    "n_records_analysed": 5071,
+    "datasets": [
+      {
+        "key": "gnomad_r4",
+        "title": "gnomAD",
+        "version": "gnomad_r4 GRCh38",
+        "url": "https://gnomad.broadinstitute.org/api",
+        "n_records": 8113,
+        "doi_display": "gnomAD v4"
+      },
+      {
+        "key": "uniprot",
+        "title": "UniProtKB reviewed human entries",
+        "version": "REST entry, reviewed",
+        "url": "https://rest.uniprot.org",
+        "n_records": 14,
+        "doi_display": "UniProt"
+      },
+      {
+        "key": "alphafold",
+        "title": "AlphaFold DB",
+        "version": "latestVersion 6",
+        "url": "https://alphafold.ebi.ac.uk/api",
+        "n_records": 12,
+        "doi_display": "AlphaFold DB"
+      },
+      {
+        "key": "esm2",
+        "title": "ESM-2",
+        "version": "esm2_t12_35M_UR50D",
+        "url": "https://github.com/facebookresearch/esm",
+        "n_records": 5071,
+        "doi_display": "esm2_t12_35M_UR50D"
+      }
+    ],
+    "provenance": {
+      "gnomad": {
+        "base": "https://gnomad.broadinstitute.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 12,
+        "n_urls": 12,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T18:55:27+00:00",
+        "last_retrieved": "2026-10-16T19:09:00+00:00",
+        "sample_urls": [
+          "https://gnomad.broadinstitute.org/api",
+          "https://gnomad.broadinstitute.org/api",
+          "https://gnomad.broadinstitute.org/api",
+          "https://gnomad.broadinstitute.org/api",
+          "https://gnomad.broadinstitute.org/api"
+        ]
+      },
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 28,
+        "n_urls": 28,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T19:07:31+00:00",
+        "last_retrieved": "2026-10-17T10:35:37+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?format=json&query=gene_exact%3ATPMT+AND+organism_id%3A9606+AND+reviewed%3Atrue&size=8",
+          "https://rest.uniprot.org/uniprotkb/P51580.json",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&query=gene_exact%3ACYP2D6+AND+organism_id%3A9606+AND+reviewed%3Atrue&size=8",
+          "https://rest.uniprot.org/uniprotkb/P10635.json",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&query=gene_exact%3ACYP2C19+AND+organism_id%3A9606+AND+reviewed%3Atrue&size=8"
+        ]
+      }
+    },
+    "genes": [
+      {
+        "symbol": "TPMT",
+        "accession": "P51580",
+        "length": 245,
+        "gnomad_meta": {
+          "gene": "TPMT",
+          "gene_id": "ENSG00000137364",
+          "canonical_transcript_id": "ENST00000309983",
+          "dataset": "gnomad_r4",
+          "n_variants": 1555,
+          "n_missense": 307,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 307,
+          "n_exome": 288,
+          "n_genome": 19,
+          "an_median_exome": 1461451.0,
+          "an_median_genome": 152134.0,
+          "an_median_ratio": 9.61,
+          "call_set_note": "288 rows from the exome call set (median AN 1,461,451) and 19 from the genome call set (median AN 152,134), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 307,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 245,
+          "n_identity_matches": 245,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 8,
+          "n_missense_like_natural_variants": 8,
+          "n_positions": 8
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P51580_v6.cif",
+        "n_scored": 307,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44718.0,
+        "median_nfe_an": 1111877.0,
+        "median_exome_an": 1461451.0
+      },
+      {
+        "symbol": "CYP2D6",
+        "accession": "P10635",
+        "length": 497,
+        "gnomad_meta": {
+          "gene": "CYP2D6",
+          "gene_id": "ENSG00000100197",
+          "canonical_transcript_id": "ENST00000645361",
+          "dataset": "gnomad_r4",
+          "n_variants": 4019,
+          "n_missense": 1205,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 1205,
+          "n_exome": 1159,
+          "n_genome": 46,
+          "an_median_exome": 1456468.0,
+          "an_median_genome": 151345.0,
+          "an_median_ratio": 9.62,
+          "call_set_note": "1159 rows from the exome call set (median AN 1,456,468) and 46 from the genome call set (median AN 151,345), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 1205,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 497,
+          "n_identity_matches": 497,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 50,
+          "n_missense_like_natural_variants": 49,
+          "n_positions": 49
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P10635_v6.cif",
+        "n_scored": 1205,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44412.0,
+        "median_nfe_an": 1109296.0,
+        "median_exome_an": 1456468.0
+      },
+      {
+        "symbol": "CYP2C19",
+        "accession": "P33261",
+        "length": 490,
+        "gnomad_meta": {
+          "gene": "CYP2C19",
+          "gene_id": "ENSG00000165841",
+          "canonical_transcript_id": "ENST00000371321",
+          "dataset": "gnomad_r4",
+          "n_variants": 2584,
+          "n_missense": 935,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 2,
+          "n_rows": 933,
+          "n_exome": 879,
+          "n_genome": 54,
+          "an_median_exome": 1461716.0,
+          "an_median_genome": 152125.0,
+          "an_median_ratio": 9.61,
+          "call_set_note": "879 rows from the exome call set (median AN 1,461,716) and 54 from the genome call set (median AN 152,125), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 933,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 490,
+          "n_identity_matches": 490,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 18,
+          "n_missense_like_natural_variants": 18,
+          "n_positions": 18
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P33261_v6.cif",
+        "n_scored": 933,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44714.0,
+        "median_nfe_an": 1111924.0,
+        "median_exome_an": 1461716.0
+      },
+      {
+        "symbol": "CYP3A5",
+        "accession": "P20815",
+        "length": 502,
+        "gnomad_meta": {
+          "gene": "CYP3A5",
+          "gene_id": "ENSG00000106258",
+          "canonical_transcript_id": "ENST00000222982",
+          "dataset": "gnomad_r4",
+          "n_variants": 2701,
+          "n_missense": 654,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 46,
+          "n_rows": 608,
+          "n_exome": 568,
+          "n_genome": 40,
+          "an_median_exome": 1461676.0,
+          "an_median_genome": 152180.0,
+          "an_median_ratio": 9.6,
+          "call_set_note": "568 rows from the exome call set (median AN 1,461,676) and 40 from the genome call set (median AN 152,180), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 608,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 502,
+          "n_identity_matches": 502,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 9,
+          "n_missense_like_natural_variants": 9,
+          "n_positions": 9
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P20815_v6.cif",
+        "n_scored": 608,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44716.0,
+        "median_nfe_an": 1111878.0,
+        "median_exome_an": 1461676.0
+      },
+      {
+        "symbol": "DPYD",
+        "accession": "Q12882",
+        "status": "over_length",
+        "length": 1025
+      },
+      {
+        "symbol": "NUDT15",
+        "accession": "Q9NV35",
+        "length": 164,
+        "gnomad_meta": {
+          "gene": "NUDT15",
+          "gene_id": "ENSG00000136159",
+          "canonical_transcript_id": "ENST00000258662",
+          "dataset": "gnomad_r4",
+          "n_variants": 976,
+          "n_missense": 290,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 290,
+          "n_exome": 276,
+          "n_genome": 14,
+          "an_median_exome": 1450909.0,
+          "an_median_genome": 152155.0,
+          "an_median_ratio": 9.54,
+          "call_set_note": "276 rows from the exome call set (median AN 1,450,909) and 14 from the genome call set (median AN 152,155), a 9.5-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 290,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 164,
+          "n_identity_matches": 164,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 4,
+          "n_missense_like_natural_variants": 3,
+          "n_positions": 2
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_Q9NV35_v6.cif",
+        "n_scored": 290,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 42364.0,
+        "median_nfe_an": 1108570.0,
+        "median_exome_an": 1450909.0
+      },
+      {
+        "symbol": "G6PD",
+        "accession": "P11413",
+        "length": 515,
+        "gnomad_meta": {
+          "gene": "G6PD",
+          "gene_id": "ENSG00000160211",
+          "canonical_transcript_id": "ENST00000393562",
+          "dataset": "gnomad_r4",
+          "n_variants": 2004,
+          "n_missense": 433,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 46,
+          "n_rows": 387,
+          "n_exome": 364,
+          "n_genome": 23,
+          "an_median_exome": 1097976.5,
+          "an_median_genome": 112017.0,
+          "an_median_ratio": 9.8,
+          "call_set_note": "364 rows from the exome call set (median AN 1,097,976) and 23 from the genome call set (median AN 112,017), a 9.8-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 387,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 515,
+          "n_identity_matches": 515,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 72,
+          "n_missense_like_natural_variants": 70,
+          "n_positions": 60
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P11413_v6.cif",
+        "n_scored": 387,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 35204.0,
+        "median_nfe_an": 842025.5,
+        "median_exome_an": 1097976.5
+      },
+      {
+        "symbol": "VKORC1",
+        "accession": "Q9BQB6",
+        "length": 163,
+        "gnomad_meta": {
+          "gene": "VKORC1",
+          "gene_id": "ENSG00000167397",
+          "canonical_transcript_id": "ENST00000394975",
+          "dataset": "gnomad_r4",
+          "n_variants": 2028,
+          "n_missense": 680,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 405,
+          "n_rows": 275,
+          "n_exome": 262,
+          "n_genome": 13,
+          "an_median_exome": 1457385.0,
+          "an_median_genome": 152228.0,
+          "an_median_ratio": 9.57,
+          "call_set_note": "262 rows from the exome call set (median AN 1,457,385) and 13 from the genome call set (median AN 152,228), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 275,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 163,
+          "n_identity_matches": 163,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 19,
+          "n_missense_like_natural_variants": 19,
+          "n_positions": 15
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_Q9BQB6_v6.cif",
+        "n_scored": 275,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44371.0,
+        "median_nfe_an": 1110976.0,
+        "median_exome_an": 1457385.0
+      },
+      {
+        "symbol": "CYP2C9",
+        "accession": "P11712",
+        "length": 490,
+        "gnomad_meta": {
+          "gene": "CYP2C9",
+          "gene_id": "ENSG00000138109",
+          "canonical_transcript_id": "ENST00000260682",
+          "dataset": "gnomad_r4",
+          "n_variants": 2424,
+          "n_missense": 871,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 2,
+          "n_rows": 869,
+          "n_exome": 821,
+          "n_genome": 48,
+          "an_median_exome": 1461604.0,
+          "an_median_genome": 152156.0,
+          "an_median_ratio": 9.61,
+          "call_set_note": "821 rows from the exome call set (median AN 1,461,604) and 48 from the genome call set (median AN 152,156), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 869,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 490,
+          "n_identity_matches": 490,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 17,
+          "n_missense_like_natural_variants": 17,
+          "n_positions": 15
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P11712_v6.cif",
+        "n_scored": 869,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44686.0,
+        "median_nfe_an": 1111834.0,
+        "median_exome_an": 1461604.0
+      },
+      {
+        "symbol": "SLCO1B1",
+        "accession": "Q9Y6L6",
+        "length": 691,
+        "gnomad_meta": {
+          "gene": "SLCO1B1",
+          "gene_id": "ENSG00000134538",
+          "canonical_transcript_id": "ENST00000256958",
+          "dataset": "gnomad_r4",
+          "n_variants": 4697,
+          "n_missense": 1182,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 1182,
+          "n_exome": 1094,
+          "n_genome": 88,
+          "an_median_exome": 1458777.0,
+          "an_median_genome": 152106.0,
+          "an_median_ratio": 9.59,
+          "call_set_note": "1094 rows from the exome call set (median AN 1,458,777) and 88 from the genome call set (median AN 152,106), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 1182,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 691,
+          "n_identity_matches": 691,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 18,
+          "n_missense_like_natural_variants": 18,
+          "n_positions": 18
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_Q9Y6L6_v6.cif",
+        "n_scored": 1182,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44652.0,
+        "median_nfe_an": 1109884.0,
+        "median_exome_an": 1458777.0
+      },
+      {
+        "symbol": "UGT1A1",
+        "accession": "P22309",
+        "length": 533,
+        "gnomad_meta": {
+          "gene": "UGT1A1",
+          "gene_id": "ENSG00000241635",
+          "canonical_transcript_id": "ENST00000305208",
+          "dataset": "gnomad_r4",
+          "n_variants": 1739,
+          "n_missense": 767,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 9,
+          "n_rows": 758,
+          "n_exome": 709,
+          "n_genome": 49,
+          "an_median_exome": 1461892.0,
+          "an_median_genome": 152210.0,
+          "an_median_ratio": 9.6,
+          "call_set_note": "709 rows from the exome call set (median AN 1,461,892) and 49 from the genome call set (median AN 152,210), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 758,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 533,
+          "n_identity_matches": 533,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 48,
+          "n_missense_like_natural_variants": 46,
+          "n_positions": 42
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P22309_v6.cif",
+        "n_scored": 758,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44724.0,
+        "median_nfe_an": 1112012.0,
+        "median_exome_an": 1461892.0
+      },
+      {
+        "symbol": "NAT2",
+        "accession": "P11245",
+        "length": 290,
+        "gnomad_meta": {
+          "gene": "NAT2",
+          "gene_id": "ENSG00000156006",
+          "canonical_transcript_id": "ENST00000286479",
+          "dataset": "gnomad_r4",
+          "n_variants": 884,
+          "n_missense": 506,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 506,
+          "n_exome": 466,
+          "n_genome": 40,
+          "an_median_exome": 1461184.0,
+          "an_median_genome": 152132.0,
+          "an_median_ratio": 9.6,
+          "call_set_note": "466 rows from the exome call set (median AN 1,461,184) and 40 from the genome call set (median AN 152,132), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 506,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 290,
+          "n_identity_matches": 290,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 18,
+          "n_missense_like_natural_variants": 18,
+          "n_positions": 17
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P11245_v6.cif",
+        "n_scored": 506,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44666.0,
+        "median_nfe_an": 1111792.0,
+        "median_exome_an": 1461184.0
+      },
+      {
+        "symbol": "CYP2B6",
+        "accession": "P20813",
+        "length": 491,
+        "gnomad_meta": {
+          "gene": "CYP2B6",
+          "gene_id": "ENSG00000197408",
+          "canonical_transcript_id": "ENST00000324071",
+          "dataset": "gnomad_r4",
+          "n_variants": 3254,
+          "n_missense": 793,
+          "n_unparsed_hgvsp": 0,
+          "n_dropped_non_canonical": 0,
+          "n_rows": 793,
+          "n_exome": 738,
+          "n_genome": 55,
+          "an_median_exome": 1461834.0,
+          "an_median_genome": 152058.0,
+          "an_median_ratio": 9.61,
+          "call_set_note": "738 rows from the exome call set (median AN 1,461,834) and 55 from the genome call set (median AN 152,058), a 9.6-fold difference in sample size; report this before pooling an aggregate across variants"
+        },
+        "n_missense_rows": 793,
+        "n_rejected_local": 0,
+        "rejection_fraction_local": 0.0,
+        "rejection_reasons": {},
+        "structure": {
+          "ok": true,
+          "n_residues_in_range": 491,
+          "n_identity_matches": 491,
+          "identity_fraction": 1.0,
+          "chains": [
+            "A"
+          ],
+          "chain_used": "A",
+          "looks_like_plddt": true,
+          "reason": null
+        },
+        "natural_variants": {
+          "n_natural_variant_features": 19,
+          "n_missense_like_natural_variants": 19,
+          "n_positions": 18
+        },
+        "status": "kept",
+        "af_path": "/home/build/bio/data/cache/struct/af_P20813_v6.cif",
+        "n_scored": 793,
+        "n_rejected_library": 0,
+        "n_forward_entropy": 0,
+        "n_forward_score": 0,
+        "median_amr_an": 44722.0,
+        "median_nfe_an": 1111996.0,
+        "median_exome_an": 1461834.0
+      },
+      {
+        "symbol": "ABCB1",
+        "accession": "P08183",
+        "status": "over_length",
+        "length": 1280
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "what": "AF floor 0.0001: a position is positive only when an exome missense allele frequency is at least 0.0001",
+      "result": "baseline rsa; delta 0.01309263176122799; interval [-0.030665, 0.069798] 95%; n 5071; genes 12; positives 234; entropy AUC 0.4021953283892502; baseline AUC 0.3891026966280222",
+      "holds": false,
+      "delta": 0.01309263176122799,
+      "ci": [
+        -0.030664851943605027,
+        0.06979757422659097
+      ],
+      "baseline": "rsa",
+      "n_test": 5071,
+      "n_positive": 234,
+      "metric_entropy": 0.4021953283892502,
+      "metric_baseline": 0.3891026966280222
+    },
+    {
+      "what": "Exclude singletons: a position is positive only when an exome missense allele count is at least 2",
+      "result": "baseline rel_pos; delta 0.008207365608475459; interval [-0.006279, 0.026347] 95%; n 5071; genes 12; positives 2616; entropy AUC 0.39117260536756415; baseline AUC 0.3829652397590887",
+      "holds": false,
+      "delta": 0.008207365608475459,
+      "ci": [
+        -0.006279322771924361,
+        0.026346734592225373
+      ],
+      "baseline": "rel_pos",
+      "n_test": 5071,
+      "n_positive": 2616,
+      "metric_entropy": 0.39117260536756415,
+      "metric_baseline": 0.3829652397590887
+    },
+    {
+      "what": "Admixed American label: a position is positive only when the admixed American allele count is at least 1",
+      "result": "baseline rel_pos; delta 0.09203057615769239; interval [0.044932, 0.109764] 95%; n 5071; genes 12; positives 856; entropy AUC 0.49382407068657785; baseline AUC 0.40179349452888546",
+      "holds": true,
+      "delta": 0.09203057615769239,
+      "ci": [
+        0.04493186223167645,
+        0.10976402987988029
+      ],
+      "baseline": "rel_pos",
+      "n_test": 5071,
+      "n_positive": 856,
+      "metric_entropy": 0.49382407068657785,
+      "metric_baseline": 0.40179349452888546
+    },
+    {
+      "what": "Any call set: a position is positive when either the exome or the genome call set has a matching missense allele count of at least 1",
+      "result": "baseline rsa; delta 0.010727913106931275; interval [-0.001790, 0.027083] 95%; n 5071; genes 12; positives 3933; entropy AUC 0.3747304923371571; baseline AUC 0.36400257923022583",
+      "holds": false,
+      "delta": 0.010727913106931275,
+      "ci": [
+        -0.0017898641641912727,
+        0.02708310353475199
+      ],
+      "baseline": "rsa",
+      "n_test": 5071,
+      "n_positive": 3933,
+      "metric_entropy": 0.3747304923371571,
+      "metric_baseline": 0.36400257923022583
+    },
+    {
+      "what": "Triangulation against UniProt natural-variant missense positions",
+      "result": "baseline terminus; delta -0.0005558118081181451; interval [-0.021329, 0.020397] 95%; n 5071; genes 12; positives 271; entropy AUC 0.3254420356703567; baseline AUC 0.3259978474784748",
+      "holds": false,
+      "delta": -0.0005558118081181451,
+      "ci": [
+        -0.021328638244407245,
+        0.020396856378755497
+      ],
+      "baseline": "terminus",
+      "n_test": 5071,
+      "n_positive": 271,
+      "metric_entropy": 0.3254420356703567,
+      "metric_baseline": 0.3259978474784748
+    },
+    {
+      "what": "Drop residues with AlphaFold pLDDT below 70",
+      "result": "n 4742; baseline rel_pos; delta -0.02348499934226167; interval [-0.038118, -0.009081] 95%; positives 3587",
+      "holds": false,
+      "delta": -0.02348499934226167,
+      "ci": [
+        -0.038118041463030695,
+        -0.00908084097110559
+      ],
+      "n_test": 4742
+    },
+    {
+      "what": "Leave-one-gene influence: the primary comparison recomputed after omitting each gene",
+      "result": "0 of 12 omissions have an interval entirely above 0",
+      "holds": false,
+      "omissions": [
+        {
+          "gene": "CYP2B6",
+          "delta": -0.0036172922376556116,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.01881873795295733,
+            0.010596699064492902
+          ]
+        },
+        {
+          "gene": "CYP2C19",
+          "delta": -0.0015811317521595702,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.017477514086355814,
+            0.012743756039036292
+          ]
+        },
+        {
+          "gene": "CYP2C9",
+          "delta": -0.0031006797137456132,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.018663841158562237,
+            0.010856823820247056
+          ]
+        },
+        {
+          "gene": "CYP2D6",
+          "delta": -0.003141052854094162,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.0193936779950939,
+            0.011275552102520583
+          ]
+        },
+        {
+          "gene": "CYP3A5",
+          "delta": -0.005230772895964242,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.02173829814522632,
+            0.011858968575536628
+          ]
+        },
+        {
+          "gene": "G6PD",
+          "delta": -0.004298972866883299,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.02176676877262672,
+            0.014185609652424365
+          ]
+        },
+        {
+          "gene": "NAT2",
+          "delta": -0.0030110929464016167,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.01784851289825207,
+            0.011478184179790971
+          ]
+        },
+        {
+          "gene": "NUDT15",
+          "delta": -0.0010010425885018104,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.014122272639339458,
+            0.013468998786161679
+          ]
+        },
+        {
+          "gene": "SLCO1B1",
+          "delta": 0.0008258100833832271,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.011939829045142134,
+            0.014472836769785542
+          ]
+        },
+        {
+          "gene": "TPMT",
+          "delta": -0.003684742249654427,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.018957469553435656,
+            0.011421132612377073
+          ]
+        },
+        {
+          "gene": "UGT1A1",
+          "delta": -0.005059306320267798,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.019940316716663412,
+            0.011261413561660478
+          ]
+        },
+        {
+          "gene": "VKORC1",
+          "delta": -0.00044460790231037883,
+          "positive_exclusion": false,
+          "excludes_zero": false,
+          "ci": [
+            -0.011567656099921513,
+            0.0133978178957737
+          ]
+        }
+      ]
+    },
+    {
+      "what": "Largest-first grouped split at frac_train 0.75",
+      "result": "usable True; n_test 1352; n_test_groups 5; baseline rsa; delta -0.008895131086142316; interval [-0.044560, 0.051377] 95%",
+      "holds": false,
+      "delta": -0.008895131086142316,
+      "ci": [
+        -0.04456045767021388,
+        0.05137713448368669
+      ],
+      "info": {
+        "split": "grouped",
+        "n_groups": 12,
+        "usable": true,
+        "empty_reason": null,
+        "deterministic": true,
+        "seed_used": null,
+        "n_train_groups": 7,
+        "n_test_groups": 5,
+        "n_train": 3719,
+        "n_test": 1352,
+        "frac_train_actual": 0.7333859199368961
+      }
+    },
+    {
+      "what": "Applicability domain: test residues whose entropy lies inside the training entropy range",
+      "result": "n_inside 5068 of 5071; delta -0.0023699247069098317; interval [-0.015668, 0.011779] 95%",
+      "holds": false,
+      "delta": -0.0023699247069098317,
+      "ci": [
+        -0.015667883559995623,
+        0.011779087181200595
+      ],
+      "n_inside": 5068,
+      "n_scored": 5071
+    },
+    {
+      "what": "Optimistic random split, reported only beside the grouped evaluation and not as the primary",
+      "result": "n_test 1268; baseline rel_pos; delta 0.01852621409569266; interval [-0.033402, 0.066386] 95%; primary_positive_exclusion False",
+      "holds": false,
+      "delta": 0.01852621409569266,
+      "ci": [
+        -0.03340195565724947,
+        0.06638554470299059
+      ],
+      "info": {
+        "split": "random",
+        "n_train": 3803,
+        "n_test": 1268,
+        "usable": true,
+        "empty_reason": null,
+        "frac_train_actual": 0.74995070005916,
+        "seed": 20261017
+      }
+    }
+  ],
+  "limitations": [
+    "An absent gnomAD missense row is not evidence the residue was sequenced and found invariant. This client has no per-residue coverage track, so the negative class mixes invariant sites with sites that were not covered.",
+    "The exome and genome call sets differ in allele number. The primary label uses exome rows only. Genome-only variants are a sensitivity. Pooling the call sets would mix two denominators.",
+    "gnomAD admixed American is a genetic-ancestry sample set, not a Latin American national population. The allele-number ratio versus non-Finnish European is reported because rare missense variants are observed more readily in the larger group.",
+    "The panel is a short list of pharmacogenes, not a sample of the proteome. Drug-metabolising genes can be under unusual selection, so a result here does not travel to an arbitrary human protein.",
+    "The language model has 35 million parameters. Published masked-marginal benchmarks used models of 650 million parameters and larger. Entropy from this checkpoint is not those papers' entropy.",
+    "Masked entropy is an uncalibrated uncertainty over residues. It is not a probability of pathogenicity, of a dosing phenotype, or of a variant being observed.",
+    "Coordinates are UniProt canonical sequences joined to gnomAD canonical-transcript protein positions. The rejection rate is the measurement of that join. A gene above the pre-registered rejection fraction was dropped rather than realigned.",
+    "Accessibility is computed on one AlphaFold monomer. It is not an experimental structure, not a pocket volume, and not a druggability score. Residues below pLDDT 70 remain in the primary set and are removed only in the pre-registered sensitivity.",
+    "Leave-one-gene-out still trains on homologous cytochrome P450 enzymes when the held-out gene is another cytochrome P450. The grouped split is the stricter separation and is reported as a sensitivity. The random split leaks residues of the same gene and is not the estimate.",
+    "About a dozen genes is a small number of clusters. The gene-clustered interval is wide because that is the information in the panel, and a percentile interval on so few clusters is itself noisy.",
+    "The primary label is saturated: most residues carry at least one exome missense allele at allele count 1, so the negative class is small and enriched for whatever the exome happened not to see. An AUC below one half on that label means the score ranks the observed sites worse than a coin toss on the concatenated genes.",
+    "The leave-one-gene-out constant score is the training prevalence, which moves in the opposite direction from the held-out gene's own prevalence. Its concatenated AUC is therefore not the AUC of one constant probability.",
+    "OpenAlex citation check: 4 verified, 0 unchecked, 0 unverified.",
+    "The primary interval does not lie entirely above 0, so the pre-registered decision is not met. Sensitivities are not interpreted as a rescue of that decision."
+  ],
+  "confidence": 0.38,
+  "figures": [
+    {
+      "file": "figures/fig1_auc.png",
+      "caption": "Leave-one-gene-out AUC for each logistic and the constant classifier. Error bars are gene-clustered 95% bootstrap intervals. The dashed line is 0.5."
+    },
+    {
+      "file": "figures/fig2_forest.png",
+      "caption": "Paired AUC difference, entropy logistic minus the comparison baseline, with gene-clustered 95% intervals. Primary uses the training-chosen baseline. A difference above 0 means entropy ranked the label better."
+    },
+    {
+      "file": "figures/fig3_entropy_by_label.png",
+      "caption": "Mean masked-position entropy in nats for residues with and without an observed exome missense variant. Error bars are gene-clustered 95% bootstrap intervals."
+    },
+    {
+      "file": "figures/fig4_per_gene.png",
+      "caption": "Per-gene leave-one-gene-out AUC difference of the entropy logistic minus the accessibility logistic. The band is the pooled gene-clustered paired interval for that same contrast. Per-gene bars are point estimates: one gene is one cluster, so a within-gene interval is not reported."
+    }
+  ],
+  "countries": [
+    "all LATAM"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1126/science.ade2574",
+      "title": "Evolutionary-scale prediction of atomic-level protein structure with a language model",
+      "year": 2023,
+      "authors": "Zeming Lin, Halil Akin, Roshan Rao, Brian Hie",
+      "relevance": "Lin and colleagues introduce ESM-2, the model class used here. This brief scores the 35-million-parameter checkpoint, not the larger models in that paper.",
+      "query": "Evolutionary-scale prediction of atomic-level protein structure with a language model"
+    },
+    {
+      "doi": "10.1101/2021.07.09.450648",
+      "title": "Language models enable zero-shot prediction of the effects of mutations on protein function",
+      "year": 2021,
+      "authors": "Joshua Meier, Roshan Rao, Robert Verkuil, Jason J. Liu",
+      "relevance": "Meier and colleagues define the masked-marginal score. Entropy here is the uncertainty of that masked distribution, not a probability of pathogenicity.",
+      "query": "Language models enable zero-shot prediction of the effects of mutations on protein function"
+    },
+    {
+      "doi": "10.1038/s41586-023-06045-0",
+      "title": "A genomic mutational constraint map using variation in 76,156 human genomes",
+      "year": 2023,
+      "authors": "Siwei Chen, Laurent C. Francioli, Julia K. Goodrich, Ryan L. Collins",
+      "relevance": "The gnomAD resource whose v4 exome and genome call sets supply the missense labels and the admixed American and non-Finnish European allele numbers.",
+      "query": "A genomic mutational constraint map using variation in 76,156 human genomes"
+    },
+    {
+      "doi": "10.3389/fmolb.2020.626363",
+      "title": "Solvent Accessibility of Residues Undergoing Pathogenic Variations in Humans: From Protein Structures to Protein Sequences",
+      "year": 2021,
+      "authors": "Castrense Savojardo, Matteo Manfredi, Pier Luigi Martelli, Rita Casadio",
+      "relevance": "Savojardo and colleagues relate solvent accessibility to where human pathogenic substitutions fall, which is the structural baseline in this comparison.",
+      "query": "Solvent Accessibility of Residues Undergoing Pathogenic Variations in Humans"
+    }
+  ],
+  "capability_gaps": [
+    "no per-residue gnomAD coverage track, so unobserved is not the same as invariant",
+    "no ESM-2 model larger than esm2_t12_35M_UR50D in this environment"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "model": "auto",
+  "panel_n": 14,
+  "n_mapped": 14,
+  "n_over_length": 2,
+  "n_isoform_dropped": 0,
+  "n_structure_dropped": 0,
+  "n_mapping_failures": 0,
+  "n_genes_analysed": 12,
+  "n_positions": 5071,
+  "n_positive": 3829,
+  "prevalence": 0.7550778939065274,
+  "model_limit": 1022,
+  "isoform_drop_threshold": 0.2,
+  "frac_train": 0.75,
+  "plddt_threshold": 70.0,
+  "af_floor": 0.0001,
+  "gnomad_dataset": "gnomad_r4",
+  "seed": 20261017,
+  "n_boot": 2000,
+  "rejection": {
+    "k": 0,
+    "n": 8113,
+    "rate": 0.0,
+    "ci": [
+      0.0,
+      0.00047327015566129535
+    ],
+    "ci_text": "[0.000000, 0.000473] 95%",
+    "method": "Wilson score 95% CI; used because the gene-clustered bootstrap was degenerate"
+  },
+  "allele_number": {
+    "median_exome_an": 1461317.5,
+    "median_amr_an": 44676.0,
+    "median_nfe_an": 1111813.0,
+    "median_ratio": 0.04021491125542473,
+    "ratio_ci": [
+      0.040105492017859935,
+      0.040218733923037465
+    ],
+    "ratio_ci_text": "[0.040105, 0.040219] 95%",
+    "nfe_over_amr": 24.866398324286646,
+    "nfe_over_amr_ci": [
+      24.86403480413579,
+      24.934315339948753
+    ],
+    "nfe_over_amr_ci_text": "[24.864035, 24.934315] 95%",
+    "n_genes": 12,
+    "per_gene_ratio": {
+      "TPMT": 0.04021847740352575,
+      "CYP2D6": 0.04003620314145188,
+      "CYP2C19": 0.04021318003748458,
+      "CYP3A5": 0.040216642473364886,
+      "NUDT15": 0.0382149976997393,
+      "G6PD": 0.041808710068756826,
+      "VKORC1": 0.03993875655279682,
+      "CYP2C9": 0.040191251571727434,
+      "SLCO1B1": 0.040231231371927155,
+      "UGT1A1": 0.04021899044254918,
+      "NAT2": 0.04017478089426799,
+      "CYP2B6": 0.040217770567520024
+    }
+  },
+  "companions": {
+    "entropy_auc": {
+      "auc": 0.38911314996284396,
+      "ci": [
+        0.3352884266164662,
+        0.475413397438825
+      ],
+      "ci_text": "[0.335288, 0.475413] 95%",
+      "n": 5071,
+      "n_units": 12
+    },
+    "rsa_auc": {
+      "auc": 0.37135667751278595,
+      "ci": [
+        0.3095528281072358,
+        0.45648006256777807
+      ],
+      "ci_text": "[0.309553, 0.456480] 95%",
+      "n": 5071,
+      "n_units": 12
+    },
+    "rel_pos_auc": {
+      "auc": 0.39203001586754865,
+      "ci": [
+        0.3338225858978754,
+        0.4811015607932356
+      ],
+      "ci_text": "[0.333823, 0.481102] 95%",
+      "n": 5071,
+      "n_units": 12
+    },
+    "terminus_auc": {
+      "auc": 0.3520964047154334,
+      "ci": [
+        0.30611676527034315,
+        0.43403628700212227
+      ],
+      "ci_text": "[0.306117, 0.434036] 95%",
+      "n": 5071,
+      "n_units": 12
+    },
+    "constant_auc": {
+      "auc": 0.35307524700259774,
+      "ci": [
+        0.3060849740504769,
+        0.43552468068084405
+      ],
+      "ci_text": "[0.306085, 0.435525] 95%",
+      "n": 5071,
+      "n_units": 12
+    },
+    "vs_constant": {
+      "delta": 0.036037902960246226,
+      "ci": [
+        0.019805762471729754,
+        0.05686525549079255
+      ],
+      "ci_text": "[0.019806, 0.056865] 95%",
+      "excludes_zero": true,
+      "n_test": 5071,
+      "n_genes": 12,
+      "n_positive": 3829,
+      "metric_entropy": 0.38911314996284396,
+      "metric_baseline": 0.35307524700259774,
+      "p_two_sided": 0.0,
+      "baseline": null
+    },
+    "vs_rsa": {
+      "delta": 0.017756472450058014,
+      "ci": [
+        0.005427660916783892,
+        0.03491554995442185
+      ],
+      "ci_text": "[0.005428, 0.034916] 95%",
+      "excludes_zero": true,
+      "n_test": 5071,
+      "n_genes": 12,
+      "n_positive": 3829,
+      "metric_entropy": 0.38911314996284396,
+      "metric_baseline": 0.37135667751278595,
+      "p_two_sided": 0.006,
+      "baseline": null
+    },
+    "vs_rel_pos": {
+      "delta": -0.0029168659047046908,
+      "ci": [
+        -0.01680275170318473,
+        0.011511023336979294
+      ],
+      "ci_text": "[-0.016803, 0.011511] 95%",
+      "excludes_zero": false,
+      "n_test": 5071,
+      "n_genes": 12,
+      "n_positive": 3829,
+      "metric_entropy": 0.38911314996284396,
+      "metric_baseline": 0.39203001586754865,
+      "p_two_sided": 0.871,
+      "baseline": null
+    },
+    "vs_terminus": {
+      "delta": 0.037016745247410554,
+      "ci": [
+        0.020968632891272383,
+        0.0630513958598479
+      ],
+      "ci_text": "[0.020969, 0.063051] 95%",
+      "excludes_zero": true,
+      "n_test": 5071,
+      "n_genes": 12,
+      "n_positive": 3829,
+      "metric_entropy": 0.38911314996284396,
+      "metric_baseline": 0.3520964047154334,
+      "p_two_sided": 0.0,
+      "baseline": null
+    }
+  },
+  "entropy_means": {
+    "variable": 1.9034483469644459,
+    "variable_ci": "[1.792425, 2.033461] 95%",
+    "invariant": 1.8605284896362784,
+    "invariant_ci": "[1.745868, 1.993806] 95%",
+    "n_variable": 3829,
+    "n_invariant": 1242
+  },
+  "nonlinear": {
+    "knn_auc": 0.4867127679304772,
+    "gbt_auc": 0.44485669370416214,
+    "gbt_minus_logistic": 0.05574354374131818,
+    "gbt_minus_logistic_ci": "[0.002202, 0.086150] 95%",
+    "knn_ci": "[0.468429, 0.504790] 95%",
+    "gbt_ci": "[0.413458, 0.498772] 95%"
+  },
+  "per_gene": [
+    {
+      "gene": "CYP2B6",
+      "delta": 0.0361523397237683,
+      "n": 491,
+      "n_positive": 392,
+      "auc_entropy": 0.5417955060812204,
+      "auc_rsa": 0.5056431663574521
+    },
+    {
+      "gene": "CYP2C19",
+      "delta": -0.03482185557149686,
+      "n": 490,
+      "n_positive": 408,
+      "auc_entropy": 0.4895384983261597,
+      "auc_rsa": 0.5243603538976566
+    },
+    {
+      "gene": "CYP2C9",
+      "delta": 0.0022901507276507638,
+      "n": 490,
+      "n_positive": 416,
+      "auc_entropy": 0.49629677754677753,
+      "auc_rsa": 0.49400662681912677
+    },
+    {
+      "gene": "CYP2D6",
+      "delta": 0.010351365993344186,
+      "n": 497,
+      "n_positive": 438,
+      "auc_entropy": 0.5790186518071356,
+      "auc_rsa": 0.5686672858137914
+    },
+    {
+      "gene": "CYP3A5",
+      "delta": 0.04801111274654113,
+      "n": 502,
+      "n_positive": 344,
+      "auc_entropy": 0.5469715925816897,
+      "auc_rsa": 0.4989604798351486
+    },
+    {
+      "gene": "G6PD",
+      "delta": 0.1966171766551995,
+      "n": 515,
+      "n_positive": 252,
+      "auc_entropy": 0.5881012734624902,
+      "auc_rsa": 0.3914840968072907
+    },
+    {
+      "gene": "NAT2",
+      "delta": 0.027852982197062892,
+      "n": 290,
+      "n_positive": 239,
+      "auc_entropy": 0.5229305111165805,
+      "auc_rsa": 0.4950775289195176
+    },
+    {
+      "gene": "NUDT15",
+      "delta": -0.05611577964519132,
+      "n": 164,
+      "n_positive": 119,
+      "auc_entropy": 0.4909430438842204,
+      "auc_rsa": 0.5470588235294117
+    },
+    {
+      "gene": "SLCO1B1",
+      "delta": 0.0048052749462906275,
+      "n": 691,
+      "n_positive": 524,
+      "auc_entropy": 0.4876754125337112,
+      "auc_rsa": 0.4828701375874206
+    },
+    {
+      "gene": "TPMT",
+      "delta": 0.058760683760683774,
+      "n": 245,
+      "n_positive": 180,
+      "auc_entropy": 0.5449572649572649,
+      "auc_rsa": 0.48619658119658116
+    },
+    {
+      "gene": "UGT1A1",
+      "delta": 0.0412196984157282,
+      "n": 533,
+      "n_positive": 403,
+      "auc_entropy": 0.4971750334033213,
+      "auc_rsa": 0.4559553349875931
+    },
+    {
+      "gene": "VKORC1",
+      "delta": 0.039742212674543476,
+      "n": 163,
+      "n_positive": 114,
+      "auc_entropy": 0.573218761188686,
+      "auc_rsa": 0.5334765485141425
+    }
+  ],
+  "auc_table": [
+    {
+      "label": "Entropy logistic",
+      "key": "logistic:entropy",
+      "auc": 0.38911314996284396,
+      "ci": [
+        0.3352884266164662,
+        0.475413397438825
+      ],
+      "n": 5071,
+      "n_units": 12
+    },
+    {
+      "label": "Accessibility logistic",
+      "key": "logistic:rsa",
+      "auc": 0.37135667751278595,
+      "ci": [
+        0.3095528281072358,
+        0.45648006256777807
+      ],
+      "n": 5071,
+      "n_units": 12
+    },
+    {
+      "label": "Position logistic",
+      "key": "logistic:rel_pos",
+      "auc": 0.39203001586754865,
+      "ci": [
+        0.3338225858978754,
+        0.4811015607932356
+      ],
+      "n": 5071,
+      "n_units": 12
+    },
+    {
+      "label": "Terminus logistic",
+      "key": "logistic:terminus",
+      "auc": 0.3520964047154334,
+      "ci": [
+        0.30611676527034315,
+        0.43403628700212227
+      ],
+      "n": 5071,
+      "n_units": 12
+    },
+    {
+      "label": "Constant",
+      "key": "constant",
+      "auc": 0.35307524700259774,
+      "ci": [
+        0.3060849740504769,
+        0.43552468068084405
+      ],
+      "n": 5071,
+      "n_units": 12
+    }
+  ],
+  "runtime_s": 1199.890106,
+  "capsule": {
+    "git_commit": "94d1b4c",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T12:34:03+00:00",
+    "prereg_sha256": "db770e42deb7819a44f385d01e5d9aa19f0e6834dd38c0c43252a4dc9206805e",
+    "analysis_sha256": "b0d9b0d703be38a172fbd3ddada0439676b25109e3d992f32d91ee4d6fb45c1b",
+    "analysis_path": "briefs/plm-entropy-vs-population-variation/analysis.py"
+  }
+}

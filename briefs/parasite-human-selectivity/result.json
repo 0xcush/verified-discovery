@@ -1,0 +1,326 @@
+{
+  "slug": "parasite-human-selectivity",
+  "question": "For ChEMBL molecule-document pairs with IC50 pChEMBL on both a pre-registered parasite enzyme and its named human homologue at confidence_score >= 8, is the median parasite-minus-human pChEMBL below 1.0 with a document-clustered 95% interval lying entirely below 1.0?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Trypanosoma cruzi cruzipain versus Human cathepsin L (CTSL): same-paper IC50 selectivity is not estimable (n=0 molecule-document units; minimum 15).",
+      "value": 0.0,
+      "unit": "molecule-document units",
+      "n": 0,
+      "method": "ChEMBL IC50 paired units"
+    },
+    {
+      "claim": "Trypanosoma cruzi sterol 14-alpha demethylase (CYP51) versus Human lanosterol 14-alpha demethylase (CYP51A1): same-paper IC50 selectivity is not estimable (n=0 molecule-document units; minimum 15).",
+      "value": 0.0,
+      "unit": "molecule-document units",
+      "n": 0,
+      "method": "ChEMBL IC50 paired units"
+    },
+    {
+      "claim": "Leishmania donovani trypanothione reductase versus Human glutathione reductase: same-paper IC50 selectivity is not estimable (n=0 molecule-document units; minimum 15).",
+      "value": 0.0,
+      "unit": "molecule-document units",
+      "n": 0,
+      "method": "ChEMBL IC50 paired units"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL",
+        "query": "activities_with_assay IC50 assay_type B require_pchembl min_confidence 8 on six resolved targets",
+        "n_records": 600000,
+        "retrieved_at": "2026-10-17T18:48:21+00:00"
+      },
+      {
+        "name": "PubChem",
+        "query": "assay_summary and aids_for_accession for triangulation sample",
+        "n_records": 0,
+        "retrieved_at": "2026-10-17T18:48:21+00:00"
+      },
+      {
+        "name": "UniProt",
+        "query": "accession resolution for three parasite-human pairs",
+        "n_records": 6,
+        "retrieved_at": "2026-10-17T18:48:21+00:00"
+      }
+    ],
+    "n_records_analysed": 0,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL",
+        "version": "live REST",
+        "doi_display": "ChEMBL live REST",
+        "url": "https://www.ebi.ac.uk/chembl/",
+        "n_records": 600000
+      },
+      {
+        "key": "pubchem",
+        "title": "PubChem",
+        "version": "PUG-REST",
+        "doi_display": "PubChem PUG-REST",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/",
+        "n_records": 0
+      }
+    ],
+    "provenance": {
+      "chembl_release": null,
+      "seed": 7,
+      "n_boot": 4000
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Bootstrap clustered on molecule_chembl_id",
+      "result": "no estimable pairs",
+      "holds": false
+    },
+    {
+      "what": "Exclude document CHEMBL1201862",
+      "result": "no estimable pairs",
+      "holds": false
+    },
+    {
+      "what": "Exclude promiscuous molecules (>=10 targets at pchembl>=6.0)",
+      "result": "no estimable pairs",
+      "holds": false
+    },
+    {
+      "what": "Ki same-paper paired units",
+      "result": "no estimable pairs",
+      "holds": false
+    },
+    {
+      "what": "PubChem triangulation (parasite active and human inactive on shared AIDs)",
+      "result": "no triangulation",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "ChEMBL holds published IC50 values only; the denominator is molecule-document pairs measured on both proteins in one paper, not all synthesised analogues.",
+    "confidence_score >= 8 removes low-confidence target assignments; counts of dropped rows are reported per target pull.",
+    "Human cathepsin L maps to more than one ChEMBL target; the analysis keeps a single SINGLE PROTEIN cathepsin L entry and does not assay the dual cathepsin L/K target.",
+    "PubChem triangulation uses deposited screening outcomes on a small document-stratified CID sample and cannot recover unpublished negatives."
+  ],
+  "confidence": 0.55,
+  "figures": [],
+  "countries": [
+    "all LATAM"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1111/j.1742-4658.2007.05666.x",
+      "title": "The propeptide of cruzipain \u2212 a potent selective inhibitor of the trypanosomal enzymes cruzipain and brucipain, and of the human enzyme cathepsin F",
+      "year": 2007,
+      "authors": [
+        "Flavia C. G. Reis",
+        "Tatiana F. R. Costa",
+        "Traian I. Sulea",
+        "Alessandra Mezzetti"
+      ],
+      "relevance": "Chagas cruzipain inhibitor selectivity cathepsin"
+    },
+    {
+      "doi": "10.1021/acsmedchemlett.4c00460",
+      "title": "Discovery of a Potent Triazole-Based Reversible Targeted Covalent Inhibitor of Cruzipain",
+      "year": 2024,
+      "authors": [
+        "Juan Pablo Cerutti",
+        "Lucas Abreu Diniz",
+        "Viviane Corr\u00eaa Santos",
+        "Salom\u00e9 Catalina Vilchez Larrea"
+      ],
+      "relevance": "Chagas cruzipain inhibitor selectivity cathepsin"
+    },
+    {
+      "doi": "10.2174/1381612023396177",
+      "title": "Chemotherapy of Chagas Disease",
+      "year": 2002,
+      "authors": [
+        "Julio Alberto Urbina"
+      ],
+      "relevance": "Chagas cruzipain inhibitor selectivity cathepsin"
+    },
+    {
+      "doi": "10.1021/acsmedchemlett.4c00631",
+      "title": "Thiosulfonate-Based Targeted Covalent Cruzipain Inhibitors with Enhanced Bioactivity Translation for Antichagasic Therapy",
+      "year": 2025,
+      "authors": [
+        "Juan Pablo Cerutti",
+        "Lucas Abreu Diniz",
+        "Viviane Corr\u00eaa Santos",
+        "Salom\u00e9 Catalina Vilchez Larrea"
+      ],
+      "relevance": "Chagas cruzipain inhibitor selectivity cathepsin"
+    },
+    {
+      "doi": "10.1046/j.1432-1327.1999.00032.x",
+      "title": "Discrimination of cruzipain, the major cysteine proteinase of Trypanosoma cruzi, and mammalian cathepsins B and L, by a pH\u2010inducible fluorogenic substrate of trypanosomal cysteine proteinases",
+      "year": 1999,
+      "authors": [
+        "Carole Serveau",
+        "Gilles Lalmanach",
+        "Isaura Y. Hirata",
+        "J\u00falio Scharfstein"
+      ],
+      "relevance": "Chagas cruzipain inhibitor selectivity cathepsin"
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "runtime_s": 101.81,
+  "model": "cursor-composer",
+  "pairs": [
+    {
+      "key": "cruzipain_cathepsin_l",
+      "parasite_label": "Trypanosoma cruzi cruzipain",
+      "human_label": "Human cathepsin L (CTSL)",
+      "parasite_accession": "P25779",
+      "human_accession": "P07711",
+      "parasite_target_id": "CHEMBL3563",
+      "human_target_id": "CHEMBL3837",
+      "parasite_target_name": "Cruzipain",
+      "human_target_name": "Procathepsin L",
+      "n_units": 0,
+      "primary": {
+        "estimable": false,
+        "n_units": 0,
+        "reason": "fewer_than_15_units",
+        "confidence_filter": {
+          "parasite": {
+            "n_before_confidence": 100000,
+            "n_dropped_confidence": 100000
+          },
+          "human": {
+            "n_before_confidence": 100000,
+            "n_dropped_confidence": 100000
+          },
+          "pull_info_parasite": {
+            "n_activities": 100000,
+            "n_assays": 10294,
+            "n_unjoined": 0,
+            "n_kept": 0,
+            "n_dropped_low_confidence": 100000,
+            "n_rows": 0
+          },
+          "pull_info_human": {
+            "n_activities": 100000,
+            "n_assays": 10294,
+            "n_unjoined": 0,
+            "n_kept": 0,
+            "n_dropped_low_confidence": 100000,
+            "n_rows": 0
+          }
+        }
+      }
+    },
+    {
+      "key": "tcruzi_cyp51_human_cyp51a1",
+      "parasite_label": "Trypanosoma cruzi sterol 14-alpha demethylase (CYP51)",
+      "human_label": "Human lanosterol 14-alpha demethylase (CYP51A1)",
+      "parasite_accession": "Q7Z1V1",
+      "human_accession": "Q16850",
+      "parasite_target_id": "CHEMBL1075110",
+      "human_target_id": "CHEMBL3849",
+      "parasite_target_name": "Sterol 14-alpha demethylase",
+      "human_target_name": "Lanosterol 14-alpha demethylase",
+      "n_units": 0,
+      "primary": {
+        "estimable": false,
+        "n_units": 0,
+        "reason": "fewer_than_15_units",
+        "confidence_filter": {
+          "parasite": {
+            "n_before_confidence": 100000,
+            "n_dropped_confidence": 100000
+          },
+          "human": {
+            "n_before_confidence": 100000,
+            "n_dropped_confidence": 100000
+          },
+          "pull_info_parasite": {
+            "n_activities": 100000,
+            "n_assays": 10294,
+            "n_unjoined": 0,
+            "n_kept": 0,
+            "n_dropped_low_confidence": 100000,
+            "n_rows": 0
+          },
+          "pull_info_human": {
+            "n_activities": 100000,
+            "n_assays": 10294,
+            "n_unjoined": 0,
+            "n_kept": 0,
+            "n_dropped_low_confidence": 100000,
+            "n_rows": 0
+          }
+        }
+      }
+    },
+    {
+      "key": "leishmania_tr_human_gr",
+      "parasite_label": "Leishmania donovani trypanothione reductase",
+      "human_label": "Human glutathione reductase",
+      "parasite_accession": "P39050",
+      "human_accession": "P00390",
+      "parasite_target_id": "CHEMBL2176840",
+      "human_target_id": "CHEMBL2755",
+      "parasite_target_name": "Trypanothione reductase",
+      "human_target_name": "Glutathione reductase, mitochondrial",
+      "n_units": 0,
+      "primary": {
+        "estimable": false,
+        "n_units": 0,
+        "reason": "fewer_than_15_units",
+        "confidence_filter": {
+          "parasite": {
+            "n_before_confidence": 100000,
+            "n_dropped_confidence": 100000
+          },
+          "human": {
+            "n_before_confidence": 100000,
+            "n_dropped_confidence": 100000
+          },
+          "pull_info_parasite": {
+            "n_activities": 100000,
+            "n_assays": 10294,
+            "n_unjoined": 0,
+            "n_kept": 0,
+            "n_dropped_low_confidence": 100000,
+            "n_rows": 0
+          },
+          "pull_info_human": {
+            "n_activities": 100000,
+            "n_assays": 10294,
+            "n_unjoined": 0,
+            "n_kept": 0,
+            "n_dropped_low_confidence": 100000,
+            "n_rows": 0
+          }
+        }
+      }
+    }
+  ],
+  "triangulation": [],
+  "capsule": {
+    "git_commit": "c3417ba",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T18:48:21+00:00",
+    "prereg_sha256": "1e3ab5697ca0f7b23a10e257d59d2ad6ac7a796049c418e021096776efff11ba",
+    "analysis_sha256": "c0c92e31b1f4f3c6e2bfb847fcfe636f88f71563b62c19926febf0e4f46f4a0c",
+    "analysis_path": "briefs/parasite-human-selectivity/analysis.py"
+  }
+}

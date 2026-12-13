@@ -1,0 +1,12 @@
+{
+  "slug": "ai-biotech-convergence",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T13:40:00+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 4.82,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 3.8
+}

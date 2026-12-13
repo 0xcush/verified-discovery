@@ -1,0 +1,23 @@
+{
+  "slug": "pubchem-chembl-activity-concordance",
+  "hypothesis": "For compounds with a determinate activity call against the same protein in both ChEMBL and an independently deposited PubChem BioAssay, observed agreement exceeds chance agreement given the two sources' active rates.",
+  "primary_metric": "excess agreement in percentage points: observed active/inactive agreement minus chance agreement p_chembl*p_pubchem + (1-p_chembl)*(1-p_pubchem), on paired compound-by-PubChem-AID rows, pooled across the pre-registered target panel",
+  "null_model": "chance agreement computed from the two marginal active rates on the same paired rows. The null is excess agreement equal to zero. Agreement equal to zero is not the null, because both sources can be mostly active or mostly inactive.",
+  "decision_rule": "The pre-registered alternative is excess agreement greater than zero. It is supported only when the PubChem-AID cluster percentile bootstrap 95 percent interval for excess agreement lies entirely above zero (2000 resamples, seed 7). An interval containing zero does not support the hypothesis. An interval entirely below zero is systematic disagreement beyond chance. The primary estimand is reported as inconclusive when fewer than 30 paired rows or fewer than 5 PubChem AIDs are available, or when the bootstrap interval is degenerate (zero width).",
+  "planned_sensitivity": [
+    "pChEMBL active threshold 5 instead of 6",
+    "pChEMBL active threshold 7 instead of 6",
+    "no confidence_score filter instead of confidence_score 9",
+    "ChEMBL assay_type B binding only",
+    "PubChem confirmatory assays only",
+    "exclude BindingDB depositions",
+    "connectivity InChIKey (first 14 characters) instead of the full standard InChIKey",
+    "treat a missing PubChem row as inactive",
+    "compounds with ChEMBL median pChEMBL between 5 and 7",
+    "PAINS-flagged compounds versus the primary paired set",
+    "ChEMBL cross-document agreement at the same threshold as a reproducibility ceiling"
+  ],
+  "data_plan": "Panel, fixed before the pull, single-protein ChEMBL targets only: cruzipain Trypanosoma cruzi UniProt P25779 CHEMBL3563; cathepsin B Homo sapiens UniProt P07858 CHEMBL4072; bifunctional dihydrofolate reductase-thymidylate synthase Plasmodium falciparum K1 UniProt P13922 CHEMBL1939; carbonic anhydrase 2 Homo sapiens UniProt P00918 CHEMBL205. ChEMBL activities with a pchembl value, standard_type in IC50, Ki, EC50, Kd, target_chembl_id equal to that single-protein id. Rows with potential_duplicate set, or a non-null data_validity_comment, are dropped. A ChEMBL call is determinate only from rows with standard_relation '='. The compound call is the median pChEMBL; active if that median is at least 6. Primary analysis keeps assay confidence_score equal to 9 (direct single-protein assignment) and drops activities whose assay record did not join. Salts are not stripped. Compound identity is the RDKit standard InChIKey of the activity-row canonical SMILES via biotech.chem.standardize. PubChem: aids_for_accession for the UniProt id, assay descriptions for source_db. Any AID whose description source_db or summary SourceName is ChEMBL is a mirror and is excluded. Remaining AIDs with summary CIDCountAll above 80000 or missing a summary are not downloaded and are counted, not treated as empty assays. Concise bioassay tables supply Activity Outcome. Within one CID and AID, active if any row is Active, inactive if any row is Inactive and none is Active, otherwise indeterminate and dropped. A missing PubChem row is not an inactive call in the primary analysis. PubChem CIDs are resolved from the full InChIKey in batches. One analysis row is one InChIKey x target x PubChem AID with determinate calls on both sides. The bootstrap resamples PubChem AIDs. Sensitivity holds is true only when that analysis's excess-agreement interval lies entirely above zero, except the cross-document ceiling: that entry holds only when the pooled observed-agreement point estimate is greater than or equal to the lower endpoint of the ChEMBL cross-document agreement interval (document-level medians, pairs of documents, clustered on compound within target). A sensitivity with fewer than 2 clusters, or a degenerate interval, does not hold and has no interval. PAINS uses biotech.chem.pains_flags on the same SMILES; the PAINS entry is the excess agreement among paired rows whose compound raised at least one alert.",
+  "written_at": "2026-10-17T10:32:00+00:00",
+  "worker_model": "Cursor Agent (Auto)"
+}

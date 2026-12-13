@@ -1,0 +1,112 @@
+{
+  "slug": "scaffold-split-ai-premium",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered decision rules were applied correctly: on CHEMBL368 the scaffold-split paired ridge-minus-gbt RMSE gap is 0.1501 (95% interval 0.1200 to 0.1799), which falsifies the hypothesis clause that the tree would not beat ridge, while a random-split premium of 0.1631 on constant-minus-gbt is driven mainly by the constant baseline (RMSE 1.0905 random vs 0.9584 scaffold) rather than a large change in tree error. The evaluation stack otherwise meets METHODS section 3b on the primary split, but phenotypic labels pool host counterscreens with parasite readouts, every scaffold test set is one molecule per Murcko core, and the two target-based sign checks share one ChEMBL document.",
+  "strengths": [
+    "Confirmatory integrity: outcome is reported as falsified when the scaffold-split ridge-minus-gbt interval lies above zero, without reversing the pre-registered decision rule.",
+    "Primary predictive claim uses a Bemis-Murcko scaffold split with zero shared scaffolds on the test set, mandatory constant and ridge baselines, and paired ml.compare intervals on the same test molecules.",
+    "Whole-organism assays are retained by leaving min_confidence unset; confidence_score histograms, assay-type counts, within-molecule pChEMBL spread, and single-document dominance (CHEMBL3563 28800/29531, CHEMBL6110 28335/28380) are documented in result.json and brief.md.",
+    "Measured conformal coverage 0.9055 is reported instead of the nominal 90%, replication.json shows ok with zero key_findings diffs, and worker confidence 0.5 matches the capped external-evidence stance."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The random-split premium key finding (0.1631, conservative interval 0.0711 to 0.2562) is mostly a shift in the constant baseline, not evidence that analogue leakage inflated the tree. Decomposition from result.json decision RMSEs: constant-minus-gbt is 0.3660 random vs 0.2029 scaffold (premium 0.1631), but gbt RMSE moves only 0.7245 to 0.7554 (0.0309) with overlapping marginal intervals scaffold [0.7258, 0.7850] and random [0.6884, 0.7606], while constant RMSE moves 1.0905 to 0.9584 (0.1321). Replaying CHEMBL368 with the analysis filters gives scaffold-test label SD 0.944 and mean 5.452 versus random-test SD 1.091 and mean 5.583, with train mean 5.618 under largest-scaffold-first assignment.",
+      "fix": "Report the premium decomposition explicitly in Results and key_findings effect_size fields. Reserve language about leakage for contrasts where the tree's own RMSE or Spearman worsens under the realistic split by an interval excluding zero."
+    },
+    {
+      "severity": "major",
+      "text": "Every scaffold-split test partition in result.json has one molecule per test Murcko scaffold (CHEMBL368: 1588 test scaffolds and 1588 test molecules; verified replay max scaffold size in the test set is 1). The split therefore never holds out a multi-member chemical series, only singleton cores left after large series enter training. Scaffold-clustered bootstrap intervals on that test set coincide with resampling rows, including the primary constant-minus-gbt interval [0.1719, 0.2340].",
+      "fix": "State explicitly that the held-out scaffolds are all singletons. Add a sensitivity with a split that places whole multi-molecule scaffolds in the test set, or report performance as a function of scaffold frequency stratum."
+    },
+    {
+      "severity": "major",
+      "text": "CHEMBL368 phenotypic labels aggregate host counterscreens with parasite assays. After the pre-registered filters, 1490 activity rows mention Host or H9c2 in assay_description (e.g. CHEMBL3431449 cardiomyocyte pIC50). The largest test document CHEMBL3430912 contributes 233 of 1588 scaffold-test molecules (14.7%). assay_organism is never filtered despite an ORGANISM target type.",
+      "fix": "Exclude or stratify host-cell and single-shot assays, report decision rules (1) and (2) on parasite-only rows, and tabulate how many test molecules lack any T. cruzi organism-tagged measurement."
+    },
+    {
+      "severity": "major",
+      "text": "S1 treats matching positive scaffold-split constant-minus-gbt signs on CHEMBL3563 and CHEMBL6110 as three replications, but both target sets are dominated by the same document CHEMBL1201862 (28800 and 28335 molecules). CHEMBL6110's scaffold delta is 0.0111 (0.0077 to 0.0147) on label SD 0.561. S6 was pre-registered as independently produced phenotypic versus target evidence; the two target rows are one PubChem deposition, not a second literature.",
+      "fix": "Name CHEMBL1201862 in the S1 and S6 text, refit after dropping that document as already listed under What would change our mind, and do not treat the two target rows as independent replications without that exclusion."
+    },
+    {
+      "severity": "major",
+      "text": "Rule (2) on RMSE is not robust across other splits already in result.json. On the random split, ridge-minus-gbt is 0.0218 with interval [-0.0039, 0.0483] (tree not better). On the publication grouped split, gbt Spearman 0.225 is below ridge 0.266 (paired delta -0.0406, interval [-0.1068, 0.0195]). On CHEMBL367 scaffold split, ridge RMSE 0.890 exceeds constant 0.786. S3 only cross-checks Spearman on the primary scaffold split.",
+      "fix": "Present publication-split and random-split ridge comparisons beside the falsifying RMSE result, and narrow the headline to primary scaffold-split RMSE unless a pre-registered rule covers the other splits."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure error_vs_similarity.png plots binned mean absolute error versus Tanimoto similarity; bin MAEs (0.632 down to 0.556) overlap and the highest-similarity bin MAE 0.618 is not minimal. S4 is declared held on a median split of Spearman (0.5937 near vs 0.3787 far), a different estimand than the figure.",
+      "fix": "Add a near-versus-far Spearman panel with intervals, or caption the MAE plot as exploratory and not the S4 test."
+    },
+    {
+      "severity": "minor",
+      "text": "Premium key_finding n=3176 is the sum of two test-set sizes on the same 7938 molecules, not an independent sample size. The conservative premium interval is not a standard 95% interval for a single estimand.",
+      "fix": "Remove or relabel n=3176 and call the premium bound conservative, as the method section already does for the logic."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Scaffold-split constant minus gbt on CHEMBL368 is 0.2029 with interval [0.171921, 0.234031], n=1588, from RMSE gbt 0.7554 vs constant 0.9584.",
+      "verified": true,
+      "note": "0.9583699388181719 minus 0.7554275978586245 equals the reported delta; numbers match result.json key_findings[0] and decision.scaffold_rmse."
+    },
+    {
+      "claim": "Scaffold-split ridge minus gbt is 0.1501 with interval [0.119965, 0.179904], falsifying the hypothesis clause that the tree would not beat ridge.",
+      "verified": true,
+      "note": "Interval lies entirely above zero in result.json performance_primary.scaffold.compare.ridge_minus_gbt; brief outcome falsified is consistent with prereg decision rule (2)."
+    },
+    {
+      "claim": "Random-split premium 0.1631 shows that the random split inflates the tree's advantage over the constant baseline.",
+      "verified": false,
+      "note": "0.366006282202615 minus 0.20294234095954744 equals 0.1631 and the conservative interval matches. About 81% of the premium is constant RMSE 1.0905 vs 0.9584; gbt RMSE intervals overlap across splits."
+    },
+    {
+      "claim": "Under the scaffold split, 0 of 1588 test molecules share a training Murcko scaffold.",
+      "verified": true,
+      "note": "result.json decision.n_test_scaffold_shared is 0; replay on cached CHEMBL368 pull with seed 20261016 gives 1588 unique test scaffolds each of size 1 in the full molecule set."
+    },
+    {
+      "claim": "S1 holds: scaffold-split constant-minus-gbt sign is positive on CHEMBL367 (0.0683), CHEMBL3563 (0.0503), and CHEMBL6110 (0.0111).",
+      "verified": false,
+      "note": "Signs and intervals are positive as stated, but CHEMBL3563 and CHEMBL6110 share dominant document CHEMBL1201862; this is not three independent chemical replications."
+    },
+    {
+      "claim": "Measured conformal coverage is 0.9055 [0.8912, 0.9199] at nominal 0.90 with mean width 2.6179 pChEMBL units.",
+      "verified": true,
+      "note": "Matches result.json key_findings[4] and data.conformal; interval contains the point estimate; width exceeds primary label SD 1.092."
+    },
+    {
+      "claim": "1036 of 1588 random-split test molecules (65.2%) share a training scaffold.",
+      "verified": true,
+      "note": "1036/1588 = 65.24%, matching pct_random_scaffold_shared 65.239 and Wilson interval 62.9 to 67.5 in result.json."
+    }
+  ],
+  "prereg_deviations": [
+    "No post-hoc change to decision thresholds: premium required non-overlapping paired constant-minus-gbt intervals; rule (2) used scaffold-split ridge-minus-gbt RMSE as written.",
+    "S6 was described in prereg.json as comparing independently produced phenotypic versus target-based bodies of evidence. Both target-based datasets are dominated by the same ChEMBL document CHEMBL1201862; the brief later states S6 is not an independent curation but still marks holds true under the sign-agreement rule."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.5,
+    "reviewer_confidence": 0.45,
+    "note": "0.5 is appropriate for paired primary scaffold-split RMSE gaps on CHEMBL368. It would be high for interpreting the 0.1631 premium as leakage-driven tree gain or for treating S1 target rows as independent replications without dropping CHEMBL1201862."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T052941-review2-scaffold-split-ai-premium.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

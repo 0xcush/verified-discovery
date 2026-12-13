@@ -1,0 +1,108 @@
+{
+  "slug": "tcruzi-dark-tractable",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 2,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "The pre-registered census on 115 Swiss-Prot *T. cruzi* entries is executed cleanly: independent UniProt denominator, explicit ChEMBL accession mapping (106/115 without a target), Wilson and clustered-bootstrap intervals, structure triangulation against RCSB, and seven sensitivity checks all support a ~91% chemically dark share among structurally ready proteins (Wilson lower bound 83.30% > 50%). Independent re-run to `_review` reproduced all key findings and counts. Actionable shortlist framing is slightly ahead of the evidence because ranking ignores literature noise and ChEMBL’s near-total lack of protein-level targets collapses “dark” with “unmapped.”",
+  "strengths": [
+    "Pre-registration hash matches the capsule; primary population widening to `taxonomy_id:5693` (n=115) versus task.md’s species-level query is declared upfront and checked with a species-only sensitivity (83.33% dark, n=42 ready).",
+    "ChEMBL filters and mapping failures are explicit (29 organism targets resolved, 9 accessions with mapped targets, 32,487 pchembl-bearing activities on those targets only); phenotypic/organism-only assays are called out as invisible.",
+    "Uncertainty is appropriate for the headline: Wilson 90.72% [83.30, 95.04] on n=97 ready, plus family-cluster bootstrap 90.72% [84.62, 96.00] over 86 clusters; structure–chemistry association uses permutation p=0.0002 with a clustered bootstrap on the 31.21 pp difference.",
+    "Record-bias controls: UniProt PDB xrefs agree with per-accession RCSB search on 115/115 accessions; Europe PMC co-mentions (median 2.0 dark vs 141.0 touched) triangulate ChEMBL sparsity, with limitations on generic gene names.",
+    "Limitations and confidence (0.72) separate AlphaFold confidence from druggability, ChEMBL absence from biological absence, and reviewed-proteome curation bias from the full ~19k proteome."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Among the 88 ‘chemically dark’ proteins, all 88 have zero mapped ChEMBL targets (`shortlist_full.json`: 0/88 with `chembl_targets`). The headline proportion is therefore driven almost entirely by missing protein-level ChEMBL annotation, not by targets with zero pchembl activities; only 9/115 accessions enter ChEMBL’s target graph at all.",
+      "fix": "Lead with the mapping bottleneck in Results (e.g. ‘9 proteins carry ChEMBL target mappings; 88 structurally ready proteins lack any mapped target’) and phrase ‘chemically untouched’ as ‘no pchembl activity on a ChEMBL target mapped to this accession’ everywhere in figures."
+    },
+    {
+      "severity": "major",
+      "text": "Figure `dark_shortlist.png` and `result.json` shortlist rank by pLDDT only, surfacing actin (P53477, 3,632 Europe PMC inhibitor hits) and chagasin (381 hits) as ‘chemically dark’ campaign starters despite the brief’s own Triangulation B caveat on generic names.",
+      "fix": "Re-rank by ascending Europe PMC hits (or exclude high-hit generic names), and soften the figure caption (‘highest pLDDT among ChEMBL-unmapped accessions’) instead of ‘cheapest starting points for a screening campaign’."
+    },
+    {
+      "severity": "minor",
+      "text": "`result.json` provenance reports only 21 cached RCSB search calls while the analysis loops all 115 accessions; agreement is still 115/115 on re-run, but the provenance block understates API volume and could confuse replication audits.",
+      "fix": "Report per-accession search call count in provenance or document cache deduplication behaviour."
+    },
+    {
+      "severity": "minor",
+      "text": "Brief prose cites Pedro-Rodríguez et al. for the 2022 AlphaFold T. cruzi paper; author list in `related_work` is Ros-Lucas et al. (same DOI 10.3389/fcimb.2022.944748).",
+      "fix": "Align author surname in brief.md with `related_work`."
+    },
+    {
+      "severity": "minor",
+      "text": "Independence permutation and clustered-bootstrap entries appear both in `key_findings` and `sensitivity`; not wrong, but the extra sensitivity row beyond the five bullet list in `brief.md` is easy to miss.",
+      "fix": "Mirror all seven checks in the brief sensitivity section or label the null-model row as confirmatory secondary analysis."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "90.72% (95% CI 83.30–95.04) of 97 structurally ready reviewed proteins are ChEMBL-dark (88/97)",
+      "verified": true,
+      "note": "Matches `key_findings[0]` and re-run to `_review`; decision `lower_bound` 83.3 > 50."
+    },
+    {
+      "claim": "7.83% (4.17–14.21) of 115 reviewed proteins have any pchembl-bearing ChEMBL activity (9/115)",
+      "verified": true,
+      "note": "`marginals_percent.chem` k=9, n=115."
+    },
+    {
+      "claim": "6.09% (2.98–12.03) have experimental structure, confident AlphaFold, and ChEMBL chemistry (7/115)",
+      "verified": true,
+      "note": "`marginals_percent.triple` k=7."
+    },
+    {
+      "claim": "31.21 pp (10.89–52.94) higher ChEMBL coverage with experimental PDB; permutation p=0.0002",
+      "verified": true,
+      "note": "`key_findings[6]`; replicated in `_review`."
+    },
+    {
+      "claim": "14 of 88 dark proteins have an experimental PDB structure",
+      "verified": true,
+      "note": "`counts.n_dark_tractable_with_experimental_structure` = 14."
+    },
+    {
+      "claim": "UniProt PDB flag and RCSB search agree on 115/115 accessions",
+      "verified": true,
+      "note": "`counts.n_structure_flag_agreements` = 115; re-run `rcsb_agree=115/115`."
+    },
+    {
+      "claim": "pLDDT ≥ 90 sensitivity: 81.25% dark on n=48 (39 dark), Wilson lower bound still > 50%",
+      "verified": true,
+      "note": "`sensitivity[0]` holds true; `counts.n_dark_plddt90` = 39."
+    },
+    {
+      "claim": "Strict B/F assay with confidence ≥ 8 leaves headline at 90.72% (88 dark)",
+      "verified": true,
+      "note": "`sensitivity[2]`; all 9 touched proteins survive filter."
+    }
+  ],
+  "prereg_deviations": [
+    "Primary reviewed set uses `taxonomy_id:5693` (115 entries) instead of task.md’s `organism_id:5693` (57); this was pre-declared in `prereg.json` with the narrower set as a sensitivity analysis.",
+    "Headline uncertainty uses Wilson intervals on accessions while also reporting a pre-registered family-cluster bootstrap (not a deviation from `planned_sensitivity`, but the brief emphasises Wilson for the decision rule)."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.78,
+    "note": "The >50% dark share among structurally ready reviewed proteins is robust under every pre-registered perturbation, but generalisation to the unreviewed proteome and to true ligand absence (versus ChEMBL mapping gaps and organism-level screening) remains uncertain; 0.72 worker confidence is slightly conservative and appropriate."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261016T214211-review-tcruzi-dark-tractable.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "andean-hummingbird-elevation",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The brief correctly lands on inconclusive and treats +1029 m T as a compositional artefact, not a range shift; replication and prereg hash check clean. Two presentation gaps block acceptance: the −905.4 m background fall is almost entirely Colombia (99.7% of recent elevation-bearing Aves records) while Ecuador and Peru background medians rise sharply, yet the headline still reads as a four-country denominator move; and key_findings[0] pairs that point estimate with a country-block interval [−953.0, 1645.9] from a different grid and resampling scheme than T’s [954.3, 1118.5], so uncertainty is not coherent for the subtraction readers are asked to interpret.",
+  "strengths": [
+    "Pre-registration is intact (hash matches capsule); status inconclusive despite a pre-registered T CI excluding 0, with exchangeability ratio 7.32 and opposite-sign focal vs background shifts explained in prose and sensitivity table.",
+    "Effort-control failure is demonstrated quantitatively: species-median +123.7 m [48.5, 213.2] vs record-weighted all-Trochilidae −173.3 m, band-matched exploratory +101.1 m that flips to −59.5 m under PRESERVED_SPECIMEN-only, and Colombia-only matched estimates spanning +92.0 m [−3.1, 162.6] to +3.2 m [−92.0, 77.9] by threshold.",
+    "GBIF pulls are aggregate-only with cumulative assertions, elevation-coverage denominators (4.99% / 1.18%), facet gaps (260 / 430), iNaturalist elevation no-op documented, and six verified DOIs; analysis re-run to _review matches published key_findings exactly (validator OK, 0 replication diffs).",
+    "Limitations and capability_gaps honestly name Colombia dominance, non-montane species pool, publisher-reported elevation, and absence of DEM or independent trait data."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Key finding 0 reports background shift −905.4 m with 95% CI [−953.0, 1645.9]. The point is the 100 m-grid record-weighted median (1391.2 m → 485.8 m); the interval is a four-country block bootstrap on the 250 m country grid (seed 20261066, 4000 reps) that is not propagated into T, which still uses a 100 m multinomial background draw (seed 20261016). ~29% of country-block replicates are positive (re-checked against cache); the upper tail is consistent with dropping Colombia. The interval therefore does not quantify uncertainty for the stated −905.4 m shift and contradicts the narrative verb “fell” as a precise claim.",
+      "fix": "Either drop the CI on the background point estimate, or bootstrap the same 100 m record-weighted estimand (e.g., datasetKey blocks within Colombia) and draw background jointly with species in T. Align provenance.decision_rule_met with the uncertainty model used for the headline."
+    },
+    {
+      "severity": "major",
+      "text": "The effort denominator narrative is pooled across CO/EC/PE/BO but the data are Colombian. Cached counts: 1,013,286 of 1,016,469 (99.69%) recent elevation-bearing Aves records are from Colombia; Ecuador non-hummingbird background medians rise ~604.9 m → 2186.1 m (+1559 m, n=6,516→961) and Peru ~267.7 m → 1656.1 m (+1388 m); Bolivia has 0 elevation-bearing Aves in 2015–2025. by_country stores null hummingbird estimates for EC/PE/BO but does not surface these background shifts in key_findings, so Figure 1 grey curves read as a regional lowland expansion when they are overwhelmingly a Colombia compositional change.",
+      "fix": "Add key_findings or provenance rows for per-country background medians, shifts, and record counts; qualify the headline fall as Colombia-weighted; consider restricting the primary filter to CO if that is the estimable population."
+    },
+    {
+      "severity": "minor",
+      "text": "brief.md states 2015–2025 machine observations are “concentrated below 500 m” (line 107) without storing the below-500 counts in result.json; human observations contribute more absolute low-elevation records than machine observations in the same slice.",
+      "fix": "Store below-500 m counts by basisOfRecord in provenance and replace qualitative “concentrated” with the verified percentages."
+    },
+    {
+      "severity": "minor",
+      "text": "provenance.decision_rule_met is true while status is inconclusive; readers scanning JSON only may think the hypothesis was supported. Pre-registered downgrade rule counts only four sensitivities for n_fail but six planned items exist; exchangeability is an added gate.",
+      "fix": "Set decision_rule_met false when background_exchangeable is false, or nest a sub-field interpretable_rule_met; document the exchangeability gate in prereg deviations prominently."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure 1 caption promises record counts on each curve but grey background curves lack n; Figure 3 caption says “top four rows” share the broken denominator while specimens-only and quartile rows also use the unrestricted background; montane-pool text references 82 eligible species while the reported estimate uses n=25.",
+      "fix": "Label background n on Figure 1; fix Figure 3 caption to list all rows using the full-elevation background; state 25-of-82 species in the montane matched estimate."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "T = +1029.1 m, 95% CI [954.3, 1118.5], excludes 0; species shift +123.7 m [48.5, 213.2], n=38.",
+      "verified": true,
+      "note": "Re-run to _review reproduces exactly; Wilcoxon and bootstrap p reported as 0 in provenance."
+    },
+    {
+      "claim": "Background median fell −905.4 m (1391.2 → 485.8 m) with CI [−953.0, 1645.9] and ratio 7.32 vs +123.7 m hummingbird shift.",
+      "verified": false,
+      "note": "Point medians and ratio match result.json; CI is a mismatched country-block estimand and includes large positive shifts (~29% positive replicates)."
+    },
+    {
+      "claim": "Elevation coverage 4.99% (3900/78145) and 1.18% (40049/3392133).",
+      "verified": true,
+      "note": "Matches key_findings and provenance denominators."
+    },
+    {
+      "claim": "Band-matched T = +101.1 m [19.3, 157.5] (26 sp.) vs specimens-only −59.5 m [−124.1, 75.5] (13 sp.).",
+      "verified": true,
+      "note": "Components 177.1 − 75.9 ≈ 101.2 m; stored in band_matched and band_matched_specimens."
+    },
+    {
+      "claim": "All elevation-bearing Trochilidae record-weighted medians 1968.1 → 1794.8 m (−173.3 m).",
+      "verified": true,
+      "note": "In provenance.trochilidae_all_record_median_*; distinct from ≥30-species pooled medians 2168.2 → 2290.5 m."
+    },
+    {
+      "claim": "29 of 38 species rose; 24 pass BH-FDR q<0.05 on exploratory per-species tests.",
+      "verified": true,
+      "note": "n_species_positive=29; per_species q_bh counts yield 24 at q<0.05."
+    },
+    {
+      "claim": "Four-country lowland expansion drives the grey background curves in Figure 1.",
+      "verified": false,
+      "note": "99.69% of recent elevation-bearing Aves records are Colombian; EC and PE background medians rise on cached 100 m grid."
+    },
+    {
+      "claim": "Worker confidence 0.42 with inconclusive status.",
+      "verified": true,
+      "note": "0.62 − 0.04×5 failed sensitivity/diagnostic holds = 0.42 per provenance.confidence_rule."
+    }
+  ],
+  "prereg_deviations": [
+    "Status inconclusive uses a post-hoc exchangeability diagnostic (|background|/|focal| > 1) not named in prereg.json; with decision_rule_met true on T alone, code would assign completed.",
+    "Headline background uncertainty uses a four-country block bootstrap on the 250 m country grid (seed 20261066) instead of the preregistered multinomial resample of binned counts on the 100 m grid, and that draw is not coupled to the T bootstrap.",
+    "Dominant-dataset sensitivity substitutes Medellín dataset 10.15472/7raaek because iNaturalist research-grade contributes zero elevation-bearing records; documented in sensitivity text.",
+    "Post-hoc estimators (1000–3500 m band matching, montane species pool by pooled median ≥1000 m, country matched threshold 10) were added after seeing the broken denominator; correctly labelled exploratory in brief.md.",
+    "Planned country stratification ‘holds = 3 of 4 same sign’ cannot be evaluated: only Colombia meets ≥30 records per period; revised matched estimator still fails the ≥3-country rule (2 estimable, 1 species in EC)."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.42,
+    "reviewer_confidence": 0.78,
+    "note": "0.42 is appropriate for the overall claim set given specimen-only sign flip and geographic sparsity; the methodological negative (denominator not exchangeable) warrants higher confidence (~0.85) than any upslope effect size. Reviewer confidence is in the audit, not in a biological upslope conclusion."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T093358-review2-andean-hummingbird-elevation.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

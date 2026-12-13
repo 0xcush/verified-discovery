@@ -1,0 +1,12 @@
+[Unit]
+Description=bio: sweep every 5 minutes (its own lock, so it runs while a tick dispatches research)
+OnFailure=bio-alert@%n.service
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=bio-sweep.service
+
+[Install]
+WantedBy=timers.target

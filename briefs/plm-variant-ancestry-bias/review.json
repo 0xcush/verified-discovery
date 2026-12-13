@@ -1,0 +1,106 @@
+{
+  "slug": "plm-variant-ancestry-bias",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 2,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 8,
+  "verdict": "accept",
+  "summary": "The pre-registered depth-matched slope difference on gnomAD v4 exome rows is 0.0960 nats/decade, gene-clustered 95% CI [-0.0249, 0.2017] over 16 genes (796 amr and 813 nfe rows), and that interval, the paired-variant interval on 242 shared variants (0.0196 [-0.1666, 0.1792]), and the gnomAD v3 paired interval all contain 0. Recomputation from the cached pulls matches those figures, and dropping any one gene leaves the point estimate between +0.073 and +0.122, so the ancestry comparison is a real inconclusive result rather than a one-gene or one-call-set artifact. The Results text still overstates the case: it names G6PD as a large opposite-signed outlier when that gene's delta is +0.048, and it says the 35M model carries almost no allele-frequency signal even though 386/796 amr rows are singletons piled at one log-frequency.",
+  "strengths": [
+    "Independent recomputation of the fixed-seed exome panel returned delta 0.09602, amr slope 0.06232, nfe slope -0.03370, Spearman -0.02681 and -0.02285, and paired delta 0.01959 on 242 variants, matching result.json. _replication/result.json matches the published key findings and the v3 extras (disjoint 0.16723, paired 0.03468 on 141 variants).",
+    "Call-set handling is now explicit and correct: 5026 exome rows and 352 genome rows; AN_amr is below AN_nfe on all 5026 exome rows (median 44698 vs 1111826, ratio 24.8742), so the matched amr slope equaling the raw amr slope (attenuation 0.0) is structural.",
+    "Identifier bookkeeping holds: all 16 symbols resolve to the expected Swiss-Prot accessions, NAT2's three reviewed hits are recorded and P11245 is the NAT2 entry that was scored, 628 non-canonical transcript rows were dropped, and 0 of 5378 submitted variants failed the wild-type residue check.",
+    "The design actually attacks the depth confounder it names: hypergeometric thinning, a gene-clustered paired bootstrap (1500 resamples, seed 20261016), an afr contrast, a v3 genome callset, and a same-variant estimand are all reported, and confidence 0.35 with status inconclusive refuses a deployment claim."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "brief.md says that 10 of 16 genes share the sign of the pooled estimate and that G6PD is opposite-signed at large magnitude. The 10/16 count is right (pooled delta +0.096). G6PD's per-gene delta is +0.048 on 57 amr variants, same sign and small. The large opposite-signed gene is SOD1 at -3.370 on 12 amr variants; NUDT15 is -0.762 on 21. The equal-weighted mean of the 16 per-gene deltas is -0.123 because of SOD1, and figure 3's y-axis is scaled to SOD1's variant-level interval (about -20 to +2), so the pooled band drawn on that axis is not readable.",
+      "fix": "Replace the G6PD clause with SOD1, quote n_amr=12 and delta -3.370, and rescale figure 3 (or inset the other 15 genes) so the pooled interval can be compared with the stable genes."
+    },
+    {
+      "severity": "major",
+      "text": "The Results sentence that this 35M model carries almost no allele-frequency signal in either group is tied to the AC>=1 fit (amr slope 0.0623 [-0.1397, 0.2299], Spearman -0.02681 [-0.0874, 0.0275]). That fit is singleton-dominated: 386 of 796 amr rows and 477 of 813 nfe rows have depth-matched AC=1, and those amr singletons have log10-AF standard deviation 0.048 against 0.726 for all amr rows. The pre-registered AC>=2 cut still includes 0 (amr slope 0.218, 95% CI [-0.074, 0.494], n=410, 1500 gene-clustered resamples). An exploratory AC>=5 cut, absent from prereg.json, gives amr slope 0.474 [0.132, 0.902] on 217 variants and Spearman 0.216 [0.124, 0.325]; nfe Spearman is 0.173 [0.016, 0.303] on 133 variants. The amr-minus-nfe slope at that cut stays 0.081 [-0.147, 0.412]. Separately, 22 amr variants with matched AF>=0.01 hold 49% of the log-AF sum of squares, led by alleles such as CYP2C19 I331V (matched AF 0.96, score +1.01) and HFE C282Y (AF 0.014 vs 0.071, score -10.44).",
+      "fix": "Report the singleton share next to the primary slope. Limit 'almost no signal' to the pre-registered AC>=1 and AC>=2 fits, and show the AC>=5 slopes as exploratory. Keep the ancestry conclusion inconclusive: the difference interval still contains 0 at that cut."
+    },
+    {
+      "severity": "minor",
+      "text": "primary_redraw_delta 0.09068 is one bootstrap replicate, not the full-sample thinning-integrated estimate. boot_delta_gene_redraw draws the point by resampling all 16 genes with replacement and then thinning (delta_on_draw). The full-sample fixed-seed delta is 0.09602. The published redraw interval [-0.0543, 0.2039] still contains both 0 and 0.09602.",
+      "fix": "Use the full-sample delta, or the mean of thinning redraws on the original gene set, as the point estimate, and reserve gene resampling for the interval."
+    },
+    {
+      "severity": "minor",
+      "text": "Within-group slope and Spearman key_findings set n to 796 or 813 regression rows, while the interval resamples 16 gene clusters. The primary finding correctly sets n=16. Sixteen clusters is inside the range where a percentile interval is only indicative (the bootstrap implementation flags fewer than about 20 clusters).",
+      "fix": "Set n=16 on every gene-clustered finding and keep the regression-row counts in the claim text."
+    },
+    {
+      "severity": "minor",
+      "text": "64 exome protein changes appear as two genomic alleles (65 extra rows), with identical ESM-2 scores and usually different allele counts (NUDT15 F52L has nfe allele counts 1 and 355). Collapsing to one row per protein change moves the primary delta from 0.09602 to 0.08941. The brief does not mention these rows. The figure 2 caption in result.json also calls every row 'amr minus nfe', including the afr-minus-nfe row at 0.1579; the axis title itself is generic and the row is labeled.",
+      "fix": "Report the multi-allelic protein-change count and the deduplicated delta. Name the afr row as afr minus nfe in the caption."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Depth-matched exome delta is 0.0960 nats/decade, 95% CI [-0.0249, 0.2017], and the interval contains 0.",
+      "verified": true,
+      "note": "Recomputed delta 0.096023 on 796 amr and 813 nfe rows, 16 genes. The published interval matches result.json and _replication/result.json."
+    },
+    {
+      "claim": "Median nfe:amr allele-number ratio is 24.8742 (1111826 / 44698), and matched and raw amr slopes coincide (attenuation 0.0).",
+      "verified": true,
+      "note": "AN_amr is below AN_nfe on every one of the 5026 exome rows, so amr is never thinned. 'Almost always' in the brief understates that."
+    },
+    {
+      "claim": "Paired-variant delta on 242 shared variants is 0.01959 with a CI through zero; 20 further thinning draws span [-0.0386, 0.1990] with SD 0.0682.",
+      "verified": true,
+      "note": "Recomputed paired delta 0.019592, n=242. Twenty draws: min -0.03860, max 0.19895, SD 0.06824, 3 of 20 negative."
+    },
+    {
+      "claim": "10 of 16 genes share the sign of the pooled estimate, and G6PD is opposite-signed at large magnitude.",
+      "verified": false,
+      "note": "Ten deltas are positive, matching the pooled sign. G6PD is +0.048 (57 amr variants). SOD1 is -3.370 (12 amr variants)."
+    },
+    {
+      "claim": "At 35M parameters the model carries almost no allele-frequency signal in either ancestry group.",
+      "verified": false,
+      "note": "True for the pre-registered AC>=1 Spearman intervals, which contain 0. False as a description of the same scores at AC>=5, where the amr slope CI [0.132, 0.902] and both Spearman intervals exclude 0. The amr-nfe difference at that cut still contains 0."
+    },
+    {
+      "claim": "Wild-type rejection is 0 of 5378, 628 non-canonical rows were dropped, and NAT2's three Swiss-Prot hits are recorded with P11245 kept.",
+      "verified": true,
+      "note": "Recomputed. The other NAT2 hits are Q9H2H9 and Q6N069; P11245 is the NAT2 sequence (290 aa) that was scored."
+    },
+    {
+      "claim": "v3 disjoint delta 0.1672 and v3 paired delta 0.03468 on 141 variants both have intervals that contain 0.",
+      "verified": true,
+      "note": "Identical in result.json and _replication/result.json. This review recomputed the v4 panel and did not refit the v3 bootstrap."
+    }
+  ],
+  "prereg_deviations": [
+    "prereg.json sets status to completed once the primary interval is computed on at least 200 amr variants and 10 genes, and it asks for an equivalence statement bounded by the interval width when the interval contains 0. The run has 796 amr rows and 16 genes and the interval contains 0 (width 0.227), but status is inconclusive. The code marks completed only if the paired-variant interval and the thinning-redraw interval both exclude 0.",
+    "The primary estimand uses v4 exome rows only (5026 of 5378). The pre-registered data plan calls GnomAD.missense_table on gnomad_r4, which also returns genome-only rows. The restriction is disclosed and is the right denominator; it was not the pre-registered one.",
+    "Triangulation holds is coded as agreement between the v3 and v4 paired estimands on whether the interval excludes 0. The pre-registered rule was sign agreement plus overlap of the v3 interval with the v4 interval. Both rules are satisfied on these numbers (disjoint deltas +0.096 and +0.167, overlapping intervals that contain 0).",
+    "The afr contrast sets holds from sign agreement of the point estimates (both positive: 0.158 and 0.096). brief.md describes the five holds flags as the same exclude-zero conclusion. On this run both predicates are true, because the afr interval [-0.0493, 0.3572] also contains 0.",
+    "Rows enter the pull when any of amr, nfe, or afr has AC>0. The pre-registration admitted variants with at least one allele in amr or nfe. 326 exome rows have AC=0 in both amr and nfe; they do not enter either slope.",
+    "The 20-draw thinning stability check and the genome-only stratum are marked exploratory and are not in prereg.json. Both have holds false."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.35,
+    "reviewer_confidence": 0.42,
+    "note": "0.42 is confidence that the pre-registered amr-minus-nfe slope on this 16-gene, 35M panel is indistinguishable from 0 after depth matching, not confidence that a deployed larger model is ancestry-invariant. The worker's 0.35 is a fair discount for 16 clusters, thinning draws that change sign (3 of 20), and the model-size gap. The brief's extra claim of almost no frequency signal in either group is less secure than 0.35 suggests, which is why calibration is scored 1."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T130340-review-plm-variant-ancestry-bias.log",
+  "citations": {
+    "n": 7,
+    "n_verified": 7,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

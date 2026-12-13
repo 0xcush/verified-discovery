@@ -1,0 +1,109 @@
+{
+  "slug": "giant-african-snail-spread",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The GBIF extract is handled carefully—taxon key, fasciata contamination, and the Unix-epoch Colombian upload are all documented—and replication is clean (OLS slope 269.5 km/yr, dataset-cluster interval 136.5–283.1). The brief correctly treats the work as exploratory and caps confidence at 0.45. The lead estimand is still a poor summary of a four-jump iNaturalist staircase that plateaus after 2019 (+1.0 km to 2025), and several sensitivity flags marked holds true are either vacuous or use inconsistent rules.",
+  "strengths": [
+    "Identifier and filter discipline: usageKey 8790531 with synonym check, fulica name rule dropping five Cuban Achatina fasciata rows, epoch row GBIF 5292868390 excluded with verbatim and photo evidence, Mexico 1983 flagged unverified (DE publishing country, no coordinates).",
+    "Record-bias measurement is substantive: iNaturalist 6281/6498 (0.9666), non-iNaturalist envelope only BR/CO/EC (n=140, slope 190.9 km/yr) with sensitivity holds false for a regional front, preserved-specimen fold 0.62 (late numerator 3) beside human-observation fold 2.51.",
+    "Uncertainty is mostly clustered appropriately (datasetKey headline interval, country-resampled effort folds); figures label the linear summary as not a crawling speed and show the 2019–2025 plateau.",
+    "Literature triangulation uses eight verified DOIs with explicit anchor typing (stated year vs publication year vs decade); contemporaneous agreement is reported holds false (2 of 3 stated-year anchors)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The headline OLS slope 269.5 km/yr (R² 0.76, n=5118 in key_findings) regresses on 5118 georeferenced points but the estimand is 21 yearly cumulative maxima on a staircase flat from 6508.7 km (2019) to 6509.7 km (2025). The fitted 2025 value is 7441.6 km, 931.9 km above the data. Theil–Sen on the same years is 193.5 km/yr (interval 134.7–338.6). Reporting n=5118 implies precision from rows rather than from four long-distance jumps set largely by iNaturalist (e.g. 2008 Ecuador 4411.3 km, 2019 Cuba 6508.7 km).",
+      "fix": "Make Theil–Sen or the dated step table the first key finding; give the OLS finding n=21 years (and 13 datasets for the interval). Keep 931.9 km overshoot adjacent to 269.5 in result.json and the abstract sentence."
+    },
+    {
+      "severity": "major",
+      "text": "Leave-one-record sensitivity holds true at width 4.6 km/yr (269.5–274.1) versus cluster half-width 73.3, but dropping the labeled farthest record GBIF 5291867586 moves the 2025 maximum only from 6509.7 to 6509.5 km; many points sit within 2 km of the argmax. The 2008 Ecuador and Venezuela step-setters are redundant (4326.0 vs 4411.3 km), so deleting one country-year barely moves the slope (review recomputation ~270.3 km/yr). The check cannot falsify stability on this cumulative-maximum construction.",
+      "fix": "Replace with leave-one-step (drop all points that set each ≥200 km jump) or jackknife countries that introduce new maxima; do not mark holds true unless a pre-registered width rule can fail."
+    },
+    {
+      "severity": "major",
+      "text": "Sensitivity holds rules are inconsistent: the ≥3 georeferenced-records-per-country-year variant moves slope to 194.0 km/yr (relative change 0.28) yet holds true because 194.0 lies inside the primary interval, while the partial-year 2026 extension uses relative change ≤0.15 (255.2 km/yr, rel 0.053). The 0.28 shift is larger than the 0.15 gate used elsewhere. holds_established uses inside_primary against the dataset-cluster band but does not apply the relative-change cap.",
+      "fix": "Use one pre-declared relative-change threshold for all alternative envelopes, or report holds_established false when rel_est exceeds the same limit as rel_2026."
+    },
+    {
+      "severity": "major",
+      "text": "Literature contemporaneous scoring overstates Colombia: lag 0 against the 2010 alert (DOI 10.21068/bc.v13i2.270) matches a Putumayo preserved lot (GBIF 4979117342), while the paper’s Sincelejo (Sucre) record and 2011 departmental list are not reflected as first GBIF years (Sucre first appears 2018 in this extract). Argentina’s tested anchor year 2010 comes from Zenodo 10.5281/zenodo.18192973 (Plazi/IPBES upload, OpenAlex year 2013) while the 2011 American Malacological Bulletin first-record paper is excluded from the contemporaneous denominator as publication-year only, despite abstract text on first detection in Puerto Iguazú.",
+      "fix": "Score Colombia against Sucre/department timing; cite the 2011 journal paper for Argentina detection text; show contemporaneous pass as 2 of 4 if Cuba 2014 (first-record abstract) enters the denominator."
+    },
+    {
+      "severity": "minor",
+      "text": "The 2005 origin centroid (-23.827, -46.405) averages two iNaturalist photos identified in 2022 and 2025 (São Paulo uncertainty 23670 m), while 32 Brazilian preserved specimens from 2000–2004 already name eight states including Ceará (text 2000, first georeferenced Ceará 2012). Limitations mention iNaturalist mainly after 2015 but 65 of 83 pre-2015 envelope points are iNaturalist.",
+      "fix": "State explicitly that both origin points are retroactively identified iNaturalist observations and align the iNaturalist-era caveat with pre-2015 composition."
+    },
+    {
+      "severity": "minor",
+      "text": "task.md asked for convex-hull area and spread rate with bootstrap CI; hull area 17037893 km² is reported with a one-sided row bootstrap lower bound only. Wilson intervals on 11/13 countries present treat a complete country list as a binomial sample. Median literature lag 3.0 mixes publication-year proxies (lags 3, 5) with stated detection years.",
+      "fix": "Separate medians for stated-year anchors only; note that country presence proportions are descriptive counts over a fixed scope list."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "OLS slope 269.5 km/yr with dataset-cluster 95% interval 136.5–283.1 km/yr after Unix-epoch exclusion",
+      "verified": true,
+      "note": "Replication and _review re-run match; independent recompute ~269.49 km/yr on cached occurrences, origin 2005, n_front=5118."
+    },
+    {
+      "claim": "Cumulative maximum distance plateaus from 6508.7 km (2019) to 6509.7 km (2025); linear extrapolation overshoots by 931.9 km at 2025",
+      "verified": true,
+      "note": "plateau_delta 1.0 over 6 years; ols_end_km 7441.6 in result.json details."
+    },
+    {
+      "claim": "Excluding iNaturalist dataset 50c9509d-22c7-4a22-a47d-8c48425ef4a7 removes Caribbean/southern-cone outer steps (slope 190.9, n=140, BR/CO/EC only)",
+      "verified": true,
+      "note": "Sensitivity holds_noninat false; seven countries lost from georeferenced set."
+    },
+    {
+      "claim": "Colombia first name-matched year 2010 (Humboldt Putumayo specimen) after epoch exclusion; not 1969 from GBIF 5292868390",
+      "verified": true,
+      "note": "Epoch verbatim is Unix null; first remaining CO year 2010, GBIF 4979117342."
+    },
+    {
+      "claim": "Leave-one-record analysis shows the envelope rate is robust to deletion of any single record",
+      "verified": false,
+      "note": "Farthest-point deletion changes end distance by 0.2 km; paired 2008 step points make the test structurally insensitive."
+    },
+    {
+      "claim": "Contemporaneous literature agreement supports GBIF first years (holds true)",
+      "verified": false,
+      "note": "result.json sensitivity holds_literature false; 2 of 3 stated-year anchors within ±2 years; Argentina lag 9 fails two-sided window."
+    },
+    {
+      "claim": "Stylommatophora share fold 6.84 (2005–2014 vs 2015–2025) with country-resample interval 4.16–39.41",
+      "verified": true,
+      "note": "Numerators/denominators 90/3554 and 5035/29053 in all_share block; brief warns record-level Wilson 5.57–8.4 is not the sampling interval."
+    }
+  ],
+  "prereg_deviations": [
+    "No prereg.json; brief correctly sets exploratory true and preregistered false without backfill (allowed under METHODS §1b).",
+    "task.md suggested convex-hull spread rate with bootstrap CI and second-record singleton checks; delivered estimand is OLS on cumulative maximum distance with dataset-cluster bootstrap, chosen after inspecting the staircase and iNaturalist dominance.",
+    "All thresholds (3 records established, 10-year isolated gap, 200 km long step, uncertainty screens, Galápagos cut -85°, literature ±2 years) were analyst-selected on this extract and listed as sensitivities, not registered decision rules.",
+    "Sensitivity holds uses heterogeneous gates (interval contains alternative, relative change ≤0.15 for 2026 only, leave-one width < half cluster width) rather than one preregistered rule."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.45,
+    "reviewer_confidence": 0.38,
+    "note": "Worker 0.45 is appropriate for an exploratory GBIF chronology whose outer envelope is 96.7% iNaturalist and whose km/yr line is a descriptive fit through digitisation jumps. Reviewer would not treat 269.5 km/yr as an invasion-front speed; country first-year table and Colombia 2010 / Brazil 2000 museum lots are the durable outputs."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T140756-review2-giant-african-snail-spread.log",
+  "citations": {
+    "n": 8,
+    "n_verified": 8,
+    "unverified": []
+  },
+  "prereg_present": false,
+  "validator_errors": []
+}

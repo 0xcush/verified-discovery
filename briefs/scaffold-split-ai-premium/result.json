@@ -1,0 +1,2152 @@
+{
+  "slug": "scaffold-split-ai-premium",
+  "question": "What is the paired difference in predictive performance between a gradient-boosted tree, a ridge model and a constant baseline on LATAM-priority neglected-disease bioactivity, under a Bemis-Murcko scaffold split and under a row-wise random split?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Paired difference in test RMSE of pChEMBL on Trypanosoma cruzi phenotypic bioactivity (CHEMBL368) under a Bemis-Murcko scaffold split: constant model minus gradient-boosted tree. Positive means the nonlinear model beats the constant baseline.",
+      "value": 0.20294234095954744,
+      "unit": "pChEMBL RMSE difference",
+      "n": 1588,
+      "method": "ml.compare paired bootstrap, 2000 resamples, scaffold labels of the test molecules, seed 20261016",
+      "ci": "[0.171921, 0.234031] 95%",
+      "effect_size": "RMSE gbt 0.7554 versus constant 0.9584"
+    },
+    {
+      "claim": "Paired difference in test RMSE under the same scaffold split: ridge minus gradient-boosted tree. Positive means the nonlinear model beats the linear baseline. This is decision rule (2).",
+      "value": 0.15014853942108886,
+      "unit": "pChEMBL RMSE difference",
+      "n": 1588,
+      "method": "ml.compare paired bootstrap, 2000 resamples, scaffold labels, seed 20261016",
+      "ci": "[0.119965, 0.179904] 95%",
+      "effect_size": "RMSE gbt 0.7554 versus ridge 0.9056"
+    },
+    {
+      "claim": "Paired difference in test RMSE under the row-wise random split of the same CHEMBL368 molecules, reported only as the optimistic reference: constant minus gradient-boosted tree.",
+      "value": 0.366006282202615,
+      "unit": "pChEMBL RMSE difference",
+      "n": 1588,
+      "method": "ml.compare paired bootstrap on the random-split test items, resampling scaffold labels, 2000 resamples, seed 20261016",
+      "ci": "[0.305087, 0.428155] 95%",
+      "effect_size": "RMSE gbt 0.7245 versus constant 1.0905"
+    },
+    {
+      "claim": "Unpaired random-split premium: random-split delta RMSE (constant minus gbt) minus the scaffold-split value of the same delta, on CHEMBL368. The two estimates use different test sets, so this is not a paired comparison. The interval is the conservative interval formed from the two paired intervals and excludes zero only when those intervals do not overlap.",
+      "value": 0.16306394124306756,
+      "unit": "pChEMBL RMSE difference",
+      "n": 3176,
+      "method": "conservative unpaired interval [random_lo - scaffold_hi, random_hi - scaffold_lo] from the two ml.compare intervals",
+      "ci": "[0.071056, 0.256234] 95%"
+    },
+    {
+      "claim": "Measured coverage of split-conformal 90% prediction intervals for the gradient-boosted tree on the CHEMBL368 scaffold-split test set, calibrated on a scaffold-disjoint subset of the training scaffolds. The nominal level is not the result.",
+      "value": 0.9055415617128464,
+      "unit": "proportion",
+      "n": 1588,
+      "method": "ml.conformal_regression alpha corresponding to nominal 0.9, ml.coverage on the scaffold test set; 95% interval from a scaffold-clustered bootstrap SE",
+      "ci": "[0.891221, 0.919863] 95%",
+      "effect_size": "mean interval width 2.6179 pChEMBL units, n_cal=1588"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL activity with assay join, CHEMBL368",
+        "query": "activities_with_assay(target_chembl_id=CHEMBL368, require_pchembl=True, min_confidence=None)",
+        "n_records": 12508,
+        "retrieved_at": "2026-10-16T22:18:13+00:00"
+      },
+      {
+        "name": "ChEMBL activity with assay join, CHEMBL367",
+        "query": "activities_with_assay(target_chembl_id=CHEMBL367, require_pchembl=True, min_confidence=None)",
+        "n_records": 7884,
+        "retrieved_at": "2026-10-16T22:18:13+00:00"
+      },
+      {
+        "name": "ChEMBL activity with assay join, CHEMBL3563",
+        "query": "activities_with_assay(target_chembl_id=CHEMBL3563, require_pchembl=True, min_confidence=None)",
+        "n_records": 31596,
+        "retrieved_at": "2026-10-16T22:18:13+00:00"
+      },
+      {
+        "name": "ChEMBL activity with assay join, CHEMBL6110",
+        "query": "activities_with_assay(target_chembl_id=CHEMBL6110, require_pchembl=True, min_confidence=None)",
+        "n_records": 28538,
+        "retrieved_at": "2026-10-16T22:18:13+00:00"
+      }
+    ],
+    "n_records_analysed": 70975,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL bioactivity database, ChEMBL_37",
+        "version": "ChEMBL_37",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_records": 80526
+      }
+    ],
+    "chembl_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "n_targets_resolved": 4,
+    "n_targets_unmapped": 0,
+    "unmapped_targets": [],
+    "parameters": {
+      "seed": 20261016,
+      "n_boot": 2000,
+      "frac_train": 0.8,
+      "cal_frac": 0.75,
+      "radius": 2,
+      "nbits": 1024,
+      "ridge_alpha": 1.0,
+      "coverage_bar": 0.8,
+      "nominal_coverage": 0.9,
+      "range_flag": 2.0,
+      "k_applicability": 5
+    },
+    "decision": {
+      "outcome": "falsified",
+      "rule1_gbt_beats_constant_scaffold": true,
+      "rule2_gbt_beats_ridge_scaffold": true,
+      "premium_present": true,
+      "premium_delta": 0.16306394124306756,
+      "premium_ci": [
+        0.07105580801333147,
+        0.256233744247276
+      ],
+      "n_test_scaffold": 1588,
+      "n_test_random": 1588,
+      "n_test_scaffold_shared": 0,
+      "n_test_random_scaffold_shared": 1036,
+      "pct_random_scaffold_shared": 65.23929471032746,
+      "pct_random_scaffold_shared_ci": [
+        62.86286970183683,
+        67.54216826963102
+      ],
+      "scaffold_rmse": {
+        "constant": 0.9583699388181719,
+        "ridge": 0.9055761372797133,
+        "knn": 0.8235628391325096,
+        "gbt": 0.7554275978586245
+      },
+      "random_rmse": {
+        "constant": 1.0905070975243567,
+        "ridge": 0.7463458289740194,
+        "knn": 0.6388797278635964,
+        "gbt": 0.7245008153217417
+      },
+      "scaffold_rmse_ci": {
+        "constant": [
+          0.9281087399685427,
+          0.9886311376678011
+        ],
+        "ridge": [
+          0.8711913978179145,
+          0.9399608767415121
+        ],
+        "knn": [
+          0.7897254223554242,
+          0.857400255909595
+        ],
+        "gbt": [
+          0.7258171431852972,
+          0.7850380525319517
+        ]
+      },
+      "random_rmse_ci": {
+        "constant": [
+          1.0271881524376654,
+          1.153826042611048
+        ],
+        "ridge": [
+          0.7114476918497076,
+          0.7812439660983311
+        ],
+        "knn": [
+          0.5981456830060706,
+          0.6796137727211221
+        ],
+        "gbt": [
+          0.6884057026096957,
+          0.7605959280337877
+        ]
+      },
+      "literature_stance": "Conflicts with a strong reading that a scaffold split always removes the nonlinear advantage: the pre-registered falsification condition is met on CHEMBL368."
+    },
+    "datasets_analysed": {
+      "tcruzi_phenotypic": {
+        "id": "CHEMBL368",
+        "key": "tcruzi_phenotypic",
+        "name": "Trypanosoma cruzi whole-organism phenotypic",
+        "organism": "Trypanosoma cruzi",
+        "regime": "phenotypic",
+        "role": "primary",
+        "mapped": true,
+        "pref_name": "Trypanosoma cruzi",
+        "target_type": "ORGANISM",
+        "organism_resolved": "Trypanosoma cruzi",
+        "pull": {
+          "n_activities": 12508,
+          "n_assays": 966,
+          "n_unjoined": 0,
+          "n_kept": 12508,
+          "min_confidence": null,
+          "n_dropped_low_confidence": 0,
+          "note": "confidence_score 0-9 describes how confidently the assay is assigned to a molecular target; 9 is direct single-protein, 8 homologous, below ~7 is not evidence about a named target",
+          "join": "activities_with_assay"
+        },
+        "filter_counts": {
+          "n_joined": 12508,
+          "n_kept_records": 12475,
+          "dropped_standard_type": 28,
+          "dropped_no_smiles": 5
+        },
+        "confidence_counts": {
+          "1": 12508
+        },
+        "assay_type_counts": {
+          "F": 12503,
+          "B": 5
+        },
+        "standard_type_counts_before_type_filter": {
+          "IC50": 10745,
+          "ED50": 2,
+          "EC50": 1730,
+          "AC50": 26,
+          "Ki": 5
+        },
+        "data_validity_comment_counts": {
+          "None": 12508
+        },
+        "n_molecules_aggregated": 7938,
+        "n_molecules_pchembl_range_gt_2": 63,
+        "n_molecules_multiple_standard_types": 156,
+        "n_molecules_without_document": 0,
+        "n_fingerprint_failures": 0,
+        "n_acyclic": 47,
+        "n_scaffold_unparsed": 0,
+        "n_molecules": 7938,
+        "n_scaffolds": 3640,
+        "n_documents": 502,
+        "largest_scaffold_n": 158,
+        "largest_document_n": 673,
+        "median_pchembl": 5.327500000000001,
+        "sd_pchembl": 1.0922687673710845,
+        "performance": {
+          "random": {
+            "info": {
+              "split": "random",
+              "n_train": 6350,
+              "n_test": 1588,
+              "frac_train_actual": 0.799949609473419,
+              "seed": 20261016
+            },
+            "n_test_scaffold_in_train": 1036,
+            "n_test": 1588,
+            "cells": {
+              "constant": {
+                "rmse": 1.0905070975243567,
+                "ci_rmse": [
+                  1.0271881524376654,
+                  1.153826042611048
+                ],
+                "spearman": null,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "ridge": {
+                "rmse": 0.7463458289740194,
+                "ci_rmse": [
+                  0.7114476918497076,
+                  0.7812439660983311
+                ],
+                "spearman": 0.6672528039677942,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "knn": {
+                "rmse": 0.6388797278635964,
+                "ci_rmse": [
+                  0.5981456830060706,
+                  0.6796137727211221
+                ],
+                "spearman": 0.7689468924530819,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "gbt": {
+                "rmse": 0.7245008153217417,
+                "ci_rmse": [
+                  0.6884057026096957,
+                  0.7605959280337877
+                ],
+                "spearman": 0.663246045180271,
+                "n_train": 6350,
+                "n_test": 1588
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.366006282202615,
+                "ci": [
+                  0.3050872642400934,
+                  0.4281550775903646
+                ],
+                "metric_a": 0.7245008153217417,
+                "metric_b": 1.0905070975243567,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.021845013652277645,
+                "ci": [
+                  -0.0038815593948621067,
+                  0.0483217799057935
+                ],
+                "metric_a": 0.7245008153217417,
+                "metric_b": 0.7463458289740194,
+                "metric": "rmse",
+                "p_two_sided": 0.113,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": false
+              },
+              "gbt_minus_ridge_spearman": {
+                "delta": -0.0040067587875232125,
+                "ci": [
+                  -0.030171693280615943,
+                  0.02214806602141717
+                ],
+                "metric_a": 0.6672528039677942,
+                "metric_b": 0.663246045180271,
+                "metric": "spearman",
+                "p_two_sided": 0.81,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": false
+              }
+            }
+          },
+          "scaffold": {
+            "info": {
+              "split": "scaffold",
+              "generic_scaffold": false,
+              "n_scaffolds": 3640,
+              "n_train_scaffolds": 2052,
+              "n_test_scaffolds": 1588,
+              "n_unparsed": 47,
+              "n_train": 6350,
+              "n_test": 1588,
+              "frac_train_actual": 0.799949609473419
+            },
+            "n_test_scaffold_in_train": 0,
+            "n_test": 1588,
+            "cells": {
+              "constant": {
+                "rmse": 0.9583699388181719,
+                "ci_rmse": [
+                  0.9281087399685427,
+                  0.9886311376678011
+                ],
+                "spearman": null,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "ridge": {
+                "rmse": 0.9055761372797133,
+                "ci_rmse": [
+                  0.8711913978179145,
+                  0.9399608767415121
+                ],
+                "spearman": 0.41903400483838654,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "knn": {
+                "rmse": 0.8235628391325096,
+                "ci_rmse": [
+                  0.7897254223554242,
+                  0.857400255909595
+                ],
+                "spearman": 0.49426006969947206,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "gbt": {
+                "rmse": 0.7554275978586245,
+                "ci_rmse": [
+                  0.7258171431852972,
+                  0.7850380525319517
+                ],
+                "spearman": 0.5057022343735359,
+                "n_train": 6350,
+                "n_test": 1588
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.20294234095954744,
+                "ci": [
+                  0.17192133334308857,
+                  0.23403145622676194
+                ],
+                "metric_a": 0.7554275978586245,
+                "metric_b": 0.9583699388181719,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.15014853942108886,
+                "ci": [
+                  0.11996544160517522,
+                  0.17990406672488835
+                ],
+                "metric_a": 0.7554275978586245,
+                "metric_b": 0.9055761372797133,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "gbt_minus_ridge_spearman": {
+                "delta": 0.08666822953514935,
+                "ci": [
+                  0.05156085957253707,
+                  0.12175972027962041
+                ],
+                "metric_a": 0.41903400483838654,
+                "metric_b": 0.5057022343735359,
+                "metric": "spearman",
+                "p_two_sided": 0.0,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              }
+            }
+          },
+          "document": {
+            "info": {
+              "split": "grouped",
+              "n_groups": 502,
+              "n_train_groups": 188,
+              "n_test_groups": 314,
+              "n_train": 6350,
+              "n_test": 1588,
+              "frac_train_actual": 0.799949609473419
+            },
+            "n_test_scaffold_in_train": 326,
+            "n_test": 1588,
+            "cells": {
+              "constant": {
+                "rmse": 1.0784032170117863,
+                "ci_rmse": [
+                  1.0073232133402443,
+                  1.1494832206833283
+                ],
+                "spearman": null,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "ridge": {
+                "rmse": 1.0296166337964738,
+                "ci_rmse": [
+                  0.9669690974577035,
+                  1.0922641701352442
+                ],
+                "spearman": 0.2655069615204947,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "knn": {
+                "rmse": 0.8558263568905872,
+                "ci_rmse": [
+                  0.794534010126563,
+                  0.9171187036546113
+                ],
+                "spearman": 0.3090727175645403,
+                "n_train": 6350,
+                "n_test": 1588
+              },
+              "gbt": {
+                "rmse": 0.8679256606786785,
+                "ci_rmse": [
+                  0.8086045617556654,
+                  0.9272467596016916
+                ],
+                "spearman": 0.2248572458169216,
+                "n_train": 6350,
+                "n_test": 1588
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.21047755633310783,
+                "ci": [
+                  0.15260101684365426,
+                  0.2642432552826882
+                ],
+                "metric_a": 0.8679256606786785,
+                "metric_b": 1.0784032170117863,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.16169097311779534,
+                "ci": [
+                  0.12152756564661507,
+                  0.20358968205358638
+                ],
+                "metric_a": 0.8679256606786785,
+                "metric_b": 1.0296166337964738,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "gbt_minus_ridge_spearman": {
+                "delta": -0.04064971570357309,
+                "ci": [
+                  -0.10681094033781481,
+                  0.01950492269109208
+                ],
+                "metric_a": 0.2655069615204947,
+                "metric_b": 0.2248572458169216,
+                "metric": "spearman",
+                "p_two_sided": 0.197,
+                "n_test": 1588,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": false
+              }
+            }
+          }
+        }
+      },
+      "ldonovani_phenotypic": {
+        "id": "CHEMBL367",
+        "key": "ldonovani_phenotypic",
+        "name": "Leishmania donovani whole-organism phenotypic",
+        "organism": "Leishmania donovani",
+        "regime": "phenotypic",
+        "role": "replication",
+        "mapped": true,
+        "pref_name": "Leishmania donovani",
+        "target_type": "ORGANISM",
+        "organism_resolved": "Leishmania donovani",
+        "pull": {
+          "n_activities": 7884,
+          "n_assays": 657,
+          "n_unjoined": 0,
+          "n_kept": 7884,
+          "min_confidence": null,
+          "n_dropped_low_confidence": 0,
+          "note": "confidence_score 0-9 describes how confidently the assay is assigned to a molecular target; 9 is direct single-protein, 8 homologous, below ~7 is not evidence about a named target",
+          "join": "activities_with_assay"
+        },
+        "filter_counts": {
+          "n_joined": 7884,
+          "n_kept_records": 7851,
+          "dropped_no_smiles": 33
+        },
+        "confidence_counts": {
+          "1": 7884
+        },
+        "assay_type_counts": {
+          "F": 7865,
+          "A": 19
+        },
+        "standard_type_counts_before_type_filter": {
+          "IC50": 7018,
+          "Ki": 2,
+          "EC50": 864
+        },
+        "data_validity_comment_counts": {
+          "None": 7884
+        },
+        "n_molecules_aggregated": 5126,
+        "n_molecules_pchembl_range_gt_2": 22,
+        "n_molecules_multiple_standard_types": 49,
+        "n_molecules_without_document": 0,
+        "n_fingerprint_failures": 0,
+        "n_acyclic": 35,
+        "n_scaffold_unparsed": 0,
+        "n_molecules": 5126,
+        "n_scaffolds": 2404,
+        "n_documents": 370,
+        "largest_scaffold_n": 95,
+        "largest_document_n": 488,
+        "median_pchembl": 5.15,
+        "sd_pchembl": 0.7935966523776529,
+        "performance": {
+          "random": {
+            "info": {
+              "split": "random",
+              "n_train": 4101,
+              "n_test": 1025,
+              "frac_train_actual": 0.8000390167772142,
+              "seed": 20261016
+            },
+            "n_test_scaffold_in_train": 657,
+            "n_test": 1025,
+            "cells": {
+              "constant": {
+                "rmse": 0.7998547849680032,
+                "ci_rmse": [
+                  0.7464194757963047,
+                  0.8532900941397017
+                ],
+                "spearman": null,
+                "n_train": 4101,
+                "n_test": 1025
+              },
+              "ridge": {
+                "rmse": 0.6946454925455648,
+                "ci_rmse": [
+                  0.6439672131563934,
+                  0.7453237719347363
+                ],
+                "spearman": 0.5121411243799892,
+                "n_train": 4101,
+                "n_test": 1025
+              },
+              "knn": {
+                "rmse": 0.5634455300788654,
+                "ci_rmse": [
+                  0.5212951601162743,
+                  0.6055959000414566
+                ],
+                "spearman": 0.6667587752552379,
+                "n_train": 4101,
+                "n_test": 1025
+              },
+              "gbt": {
+                "rmse": 0.6136188311882196,
+                "ci_rmse": [
+                  0.5739601635808503,
+                  0.6532774987955888
+                ],
+                "spearman": 0.5367150502135007,
+                "n_train": 4101,
+                "n_test": 1025
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.18623595377978364,
+                "ci": [
+                  0.14566884916840686,
+                  0.22640168957316487
+                ],
+                "metric_a": 0.6136188311882196,
+                "metric_b": 0.7998547849680032,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1025,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.08102666135734526,
+                "ci": [
+                  0.04057745501665362,
+                  0.12253064323560067
+                ],
+                "metric_a": 0.6136188311882196,
+                "metric_b": 0.6946454925455648,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1025,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              }
+            }
+          },
+          "scaffold": {
+            "info": {
+              "split": "scaffold",
+              "generic_scaffold": false,
+              "n_scaffolds": 2404,
+              "n_train_scaffolds": 1379,
+              "n_test_scaffolds": 1025,
+              "n_unparsed": 35,
+              "n_train": 4101,
+              "n_test": 1025,
+              "frac_train_actual": 0.8000390167772142
+            },
+            "n_test_scaffold_in_train": 0,
+            "n_test": 1025,
+            "cells": {
+              "constant": {
+                "rmse": 0.7861432157067301,
+                "ci_rmse": [
+                  0.741923226540011,
+                  0.8303632048734492
+                ],
+                "spearman": null,
+                "n_train": 4101,
+                "n_test": 1025
+              },
+              "ridge": {
+                "rmse": 0.8902329213585428,
+                "ci_rmse": [
+                  0.8274335857010303,
+                  0.9530322570160553
+                ],
+                "spearman": 0.3446989733558439,
+                "n_train": 4101,
+                "n_test": 1025
+              },
+              "knn": {
+                "rmse": 0.7096495816813309,
+                "ci_rmse": [
+                  0.6591126703975168,
+                  0.760186492965145
+                ],
+                "spearman": 0.46337855126373123,
+                "n_train": 4101,
+                "n_test": 1025
+              },
+              "gbt": {
+                "rmse": 0.7178902631279552,
+                "ci_rmse": [
+                  0.6721850810616862,
+                  0.7635954451942243
+                ],
+                "spearman": 0.3129020230308567,
+                "n_train": 4101,
+                "n_test": 1025
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.06825295257877484,
+                "ci": [
+                  0.044878858533630335,
+                  0.09255556601915077
+                ],
+                "metric_a": 0.7178902631279552,
+                "metric_b": 0.7861432157067301,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1025,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.1723426582305876,
+                "ci": [
+                  0.12870895497252294,
+                  0.21922807701723104
+                ],
+                "metric_a": 0.7178902631279552,
+                "metric_b": 0.8902329213585428,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 1025,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "gbt_minus_ridge_spearman": {
+                "delta": -0.031796950324987194,
+                "ci": [
+                  -0.09131836925118336,
+                  0.023479569298629054
+                ],
+                "metric_a": 0.3446989733558439,
+                "metric_b": 0.3129020230308567,
+                "metric": "spearman",
+                "p_two_sided": 0.264,
+                "n_test": 1025,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": false
+              }
+            }
+          }
+        }
+      },
+      "cruzipain": {
+        "id": "CHEMBL3563",
+        "key": "cruzipain",
+        "name": "Trypanosoma cruzi cruzipain",
+        "organism": "Trypanosoma cruzi",
+        "regime": "target",
+        "role": "replication",
+        "mapped": true,
+        "pref_name": "Cruzipain",
+        "target_type": "SINGLE PROTEIN",
+        "organism_resolved": "Trypanosoma cruzi",
+        "pull": {
+          "n_activities": 31596,
+          "n_assays": 120,
+          "n_unjoined": 0,
+          "n_kept": 31596,
+          "min_confidence": null,
+          "n_dropped_low_confidence": 0,
+          "note": "confidence_score 0-9 describes how confidently the assay is assigned to a molecular target; 9 is direct single-protein, 8 homologous, below ~7 is not evidence about a named target",
+          "join": "activities_with_assay"
+        },
+        "filter_counts": {
+          "n_joined": 31596,
+          "n_kept_records": 31558,
+          "dropped_no_smiles": 38
+        },
+        "confidence_counts": {
+          "9": 31579,
+          "8": 17
+        },
+        "assay_type_counts": {
+          "B": 1030,
+          "F": 30566
+        },
+        "standard_type_counts_before_type_filter": {
+          "IC50": 693,
+          "Ki": 335,
+          "Potency": 30568
+        },
+        "data_validity_comment_counts": {
+          "None": 31596
+        },
+        "n_molecules_aggregated": 29531,
+        "n_molecules_pchembl_range_gt_2": 12,
+        "n_molecules_multiple_standard_types": 76,
+        "n_molecules_without_document": 0,
+        "n_fingerprint_failures": 0,
+        "n_acyclic": 81,
+        "n_scaffold_unparsed": 0,
+        "n_molecules": 29531,
+        "n_scaffolds": 16134,
+        "n_documents": 76,
+        "largest_scaffold_n": 178,
+        "largest_document_n": 28800,
+        "median_pchembl": 4.5,
+        "sd_pchembl": 0.49661186841790034,
+        "performance": {
+          "random": {
+            "info": {
+              "split": "random",
+              "n_train": 23625,
+              "n_test": 5906,
+              "frac_train_actual": 0.8000067725441062,
+              "seed": 20261016
+            },
+            "n_test_scaffold_in_train": 3474,
+            "n_test": 5906,
+            "cells": {
+              "constant": {
+                "rmse": 0.48992019979245816,
+                "ci_rmse": [
+                  0.4455962227968179,
+                  0.5342441767880984
+                ],
+                "spearman": null,
+                "n_train": 23625,
+                "n_test": 5906
+              },
+              "ridge": {
+                "rmse": 0.41041818770020455,
+                "ci_rmse": [
+                  0.39021341173894303,
+                  0.4306229636614661
+                ],
+                "spearman": 0.17169160083494137,
+                "n_train": 23625,
+                "n_test": 5906
+              },
+              "knn": {
+                "rmse": 0.38348926705691466,
+                "ci_rmse": [
+                  0.3633082562442382,
+                  0.40367027786959114
+                ],
+                "spearman": 0.28649091404102806,
+                "n_train": 23625,
+                "n_test": 5906
+              },
+              "gbt": {
+                "rmse": 0.3768674248785662,
+                "ci_rmse": [
+                  0.35561240027414515,
+                  0.3981224494829873
+                ],
+                "spearman": 0.19902805377890298,
+                "n_train": 23625,
+                "n_test": 5906
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.11305277491389193,
+                "ci": [
+                  0.07868642673141445,
+                  0.15019180550815436
+                ],
+                "metric_a": 0.3768674248785662,
+                "metric_b": 0.48992019979245816,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 5906,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.033550762821638325,
+                "ci": [
+                  0.02742181569674895,
+                  0.039515807298928333
+                ],
+                "metric_a": 0.3768674248785662,
+                "metric_b": 0.41041818770020455,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 5906,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              }
+            }
+          },
+          "scaffold": {
+            "info": {
+              "split": "scaffold",
+              "generic_scaffold": false,
+              "n_scaffolds": 16134,
+              "n_train_scaffolds": 10228,
+              "n_test_scaffolds": 5906,
+              "n_unparsed": 81,
+              "n_train": 23625,
+              "n_test": 5906,
+              "frac_train_actual": 0.8000067725441062
+            },
+            "n_test_scaffold_in_train": 0,
+            "n_test": 5906,
+            "cells": {
+              "constant": {
+                "rmse": 0.47329314766041014,
+                "ci_rmse": [
+                  0.4415222560241269,
+                  0.5050640392966933
+                ],
+                "spearman": null,
+                "n_train": 23625,
+                "n_test": 5906
+              },
+              "ridge": {
+                "rmse": 0.4611342610887441,
+                "ci_rmse": [
+                  0.4387062338661106,
+                  0.48356228831137765
+                ],
+                "spearman": 0.09850945483909432,
+                "n_train": 23625,
+                "n_test": 5906
+              },
+              "knn": {
+                "rmse": 0.45148901107884964,
+                "ci_rmse": [
+                  0.42892667172929116,
+                  0.4740513504284081
+                ],
+                "spearman": 0.14358609265137443,
+                "n_train": 23625,
+                "n_test": 5906
+              },
+              "gbt": {
+                "rmse": 0.4229761351607921,
+                "ci_rmse": [
+                  0.3992394635314349,
+                  0.44671280679014924
+                ],
+                "spearman": 0.13567541100416544,
+                "n_train": 23625,
+                "n_test": 5906
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.05031701249961806,
+                "ci": [
+                  0.02957459387028621,
+                  0.07362544861271682
+                ],
+                "metric_a": 0.4229761351607921,
+                "metric_b": 0.47329314766041014,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 5906,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.038158125927952036,
+                "ci": [
+                  0.032376510541476,
+                  0.04388551103605042
+                ],
+                "metric_a": 0.4229761351607921,
+                "metric_b": 0.4611342610887441,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 5906,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "gbt_minus_ridge_spearman": {
+                "delta": 0.03716595616507112,
+                "ci": [
+                  0.012155722660210583,
+                  0.06100791881621318
+                ],
+                "metric_a": 0.09850945483909432,
+                "metric_b": 0.13567541100416544,
+                "metric": "spearman",
+                "p_two_sided": 0.002,
+                "n_test": 5906,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              }
+            }
+          }
+        }
+      },
+      "smansoni_tgr": {
+        "id": "CHEMBL6110",
+        "key": "smansoni_tgr",
+        "name": "Schistosoma mansoni thioredoxin glutathione reductase",
+        "organism": "Schistosoma mansoni",
+        "regime": "target",
+        "role": "replication",
+        "mapped": true,
+        "pref_name": "Thioredoxin glutathione reductase",
+        "target_type": "SINGLE PROTEIN",
+        "organism_resolved": "Schistosoma mansoni",
+        "pull": {
+          "n_activities": 28538,
+          "n_assays": 7,
+          "n_unjoined": 0,
+          "n_kept": 28538,
+          "min_confidence": null,
+          "n_dropped_low_confidence": 0,
+          "note": "confidence_score 0-9 describes how confidently the assay is assigned to a molecular target; 9 is direct single-protein, 8 homologous, below ~7 is not evidence about a named target",
+          "join": "activities_with_assay"
+        },
+        "filter_counts": {
+          "n_joined": 28538,
+          "n_kept_records": 28483,
+          "dropped_no_smiles": 55
+        },
+        "confidence_counts": {
+          "9": 28538
+        },
+        "assay_type_counts": {
+          "B": 52,
+          "F": 28486
+        },
+        "standard_type_counts_before_type_filter": {
+          "IC50": 52,
+          "Potency": 28486
+        },
+        "data_validity_comment_counts": {
+          "None": 28538
+        },
+        "n_molecules_aggregated": 28380,
+        "n_molecules_pchembl_range_gt_2": 0,
+        "n_molecules_multiple_standard_types": 7,
+        "n_molecules_without_document": 0,
+        "n_fingerprint_failures": 0,
+        "n_acyclic": 36,
+        "n_scaffold_unparsed": 0,
+        "n_molecules": 28380,
+        "n_scaffolds": 16244,
+        "n_documents": 5,
+        "largest_scaffold_n": 616,
+        "largest_document_n": 28335,
+        "median_pchembl": 4.4,
+        "sd_pchembl": 0.5609494033194878,
+        "performance": {
+          "random": {
+            "info": {
+              "split": "random",
+              "n_train": 22704,
+              "n_test": 5676,
+              "frac_train_actual": 0.8,
+              "seed": 20261016
+            },
+            "n_test_scaffold_in_train": 3127,
+            "n_test": 5676,
+            "cells": {
+              "constant": {
+                "rmse": 0.5577103913725474,
+                "ci_rmse": [
+                  0.5403660233518665,
+                  0.5750547593932284
+                ],
+                "spearman": null,
+                "n_train": 22704,
+                "n_test": 5676
+              },
+              "ridge": {
+                "rmse": 0.5399150360770608,
+                "ci_rmse": [
+                  0.5229178983180398,
+                  0.5569121738360818
+                ],
+                "spearman": 0.2453114473814409,
+                "n_train": 22704,
+                "n_test": 5676
+              },
+              "knn": {
+                "rmse": 0.5329734946016084,
+                "ci_rmse": [
+                  0.5168954699206703,
+                  0.5490515192825465
+                ],
+                "spearman": 0.2822739763226863,
+                "n_train": 22704,
+                "n_test": 5676
+              },
+              "gbt": {
+                "rmse": 0.5341711561338166,
+                "ci_rmse": [
+                  0.5169744307019135,
+                  0.5513678815657197
+                ],
+                "spearman": 0.22673914455643715,
+                "n_train": 22704,
+                "n_test": 5676
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.023539235238730805,
+                "ci": [
+                  0.01898128638804505,
+                  0.028438740841939
+                ],
+                "metric_a": 0.5341711561338166,
+                "metric_b": 0.5577103913725474,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 5676,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.005743879943244212,
+                "ci": [
+                  0.0009893150050329757,
+                  0.010591310462591643
+                ],
+                "metric_a": 0.5341711561338166,
+                "metric_b": 0.5399150360770608,
+                "metric": "rmse",
+                "p_two_sided": 0.018,
+                "n_test": 5676,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              }
+            }
+          },
+          "scaffold": {
+            "info": {
+              "split": "scaffold",
+              "generic_scaffold": false,
+              "n_scaffolds": 16244,
+              "n_train_scaffolds": 10568,
+              "n_test_scaffolds": 5676,
+              "n_unparsed": 36,
+              "n_train": 22704,
+              "n_test": 5676,
+              "frac_train_actual": 0.8
+            },
+            "n_test_scaffold_in_train": 0,
+            "n_test": 5676,
+            "cells": {
+              "constant": {
+                "rmse": 0.5825381166053198,
+                "ci_rmse": [
+                  0.5660543559444405,
+                  0.5990218772661992
+                ],
+                "spearman": null,
+                "n_train": 22704,
+                "n_test": 5676
+              },
+              "ridge": {
+                "rmse": 0.5930972351360031,
+                "ci_rmse": [
+                  0.5770909421544173,
+                  0.6091035281175889
+                ],
+                "spearman": 0.12783725035908194,
+                "n_train": 22704,
+                "n_test": 5676
+              },
+              "knn": {
+                "rmse": 0.6055209480847175,
+                "ci_rmse": [
+                  0.5894941212307732,
+                  0.6215477749386618
+                ],
+                "spearman": 0.15168322262566425,
+                "n_train": 22704,
+                "n_test": 5676
+              },
+              "gbt": {
+                "rmse": 0.5713964423774723,
+                "ci_rmse": [
+                  0.5552288931720303,
+                  0.5875639915829144
+                ],
+                "spearman": 0.13562021330922455,
+                "n_train": 22704,
+                "n_test": 5676
+              }
+            },
+            "compare": {
+              "constant_minus_gbt": {
+                "delta": 0.011141674227847509,
+                "ci": [
+                  0.0076785826788063095,
+                  0.014743802365528101
+                ],
+                "metric_a": 0.5713964423774723,
+                "metric_b": 0.5825381166053198,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 5676,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "ridge_minus_gbt": {
+                "delta": 0.021700792758530763,
+                "ci": [
+                  0.016295997851625173,
+                  0.027051696701127323
+                ],
+                "metric_a": 0.5713964423774723,
+                "metric_b": 0.5930972351360031,
+                "metric": "rmse",
+                "p_two_sided": 0.0,
+                "n_test": 5676,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": true
+              },
+              "gbt_minus_ridge_spearman": {
+                "delta": 0.007782962950142608,
+                "ci": [
+                  -0.016363336892938143,
+                  0.03315135204609574
+                ],
+                "metric_a": 0.12783725035908194,
+                "metric_b": 0.13562021330922455,
+                "metric": "spearman",
+                "p_two_sided": 0.544,
+                "n_test": 5676,
+                "n_boot": 2000,
+                "conf": 0.95,
+                "clustered": true,
+                "excludes_zero": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "performance_primary": {
+      "random": {
+        "info": {
+          "split": "random",
+          "n_train": 6350,
+          "n_test": 1588,
+          "frac_train_actual": 0.799949609473419,
+          "seed": 20261016
+        },
+        "n_test_scaffold_in_train": 1036,
+        "n_test": 1588,
+        "cells": {
+          "constant": {
+            "rmse": 1.0905070975243567,
+            "ci_rmse": [
+              1.0271881524376654,
+              1.153826042611048
+            ],
+            "spearman": null,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "ridge": {
+            "rmse": 0.7463458289740194,
+            "ci_rmse": [
+              0.7114476918497076,
+              0.7812439660983311
+            ],
+            "spearman": 0.6672528039677942,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "knn": {
+            "rmse": 0.6388797278635964,
+            "ci_rmse": [
+              0.5981456830060706,
+              0.6796137727211221
+            ],
+            "spearman": 0.7689468924530819,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "gbt": {
+            "rmse": 0.7245008153217417,
+            "ci_rmse": [
+              0.6884057026096957,
+              0.7605959280337877
+            ],
+            "spearman": 0.663246045180271,
+            "n_train": 6350,
+            "n_test": 1588
+          }
+        },
+        "compare": {
+          "constant_minus_gbt": {
+            "delta": 0.366006282202615,
+            "ci": [
+              0.3050872642400934,
+              0.4281550775903646
+            ],
+            "metric_a": 0.7245008153217417,
+            "metric_b": 1.0905070975243567,
+            "metric": "rmse",
+            "p_two_sided": 0.0,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "ridge_minus_gbt": {
+            "delta": 0.021845013652277645,
+            "ci": [
+              -0.0038815593948621067,
+              0.0483217799057935
+            ],
+            "metric_a": 0.7245008153217417,
+            "metric_b": 0.7463458289740194,
+            "metric": "rmse",
+            "p_two_sided": 0.113,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          },
+          "gbt_minus_ridge_spearman": {
+            "delta": -0.0040067587875232125,
+            "ci": [
+              -0.030171693280615943,
+              0.02214806602141717
+            ],
+            "metric_a": 0.6672528039677942,
+            "metric_b": 0.663246045180271,
+            "metric": "spearman",
+            "p_two_sided": 0.81,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          }
+        }
+      },
+      "scaffold": {
+        "info": {
+          "split": "scaffold",
+          "generic_scaffold": false,
+          "n_scaffolds": 3640,
+          "n_train_scaffolds": 2052,
+          "n_test_scaffolds": 1588,
+          "n_unparsed": 47,
+          "n_train": 6350,
+          "n_test": 1588,
+          "frac_train_actual": 0.799949609473419
+        },
+        "n_test_scaffold_in_train": 0,
+        "n_test": 1588,
+        "cells": {
+          "constant": {
+            "rmse": 0.9583699388181719,
+            "ci_rmse": [
+              0.9281087399685427,
+              0.9886311376678011
+            ],
+            "spearman": null,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "ridge": {
+            "rmse": 0.9055761372797133,
+            "ci_rmse": [
+              0.8711913978179145,
+              0.9399608767415121
+            ],
+            "spearman": 0.41903400483838654,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "knn": {
+            "rmse": 0.8235628391325096,
+            "ci_rmse": [
+              0.7897254223554242,
+              0.857400255909595
+            ],
+            "spearman": 0.49426006969947206,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "gbt": {
+            "rmse": 0.7554275978586245,
+            "ci_rmse": [
+              0.7258171431852972,
+              0.7850380525319517
+            ],
+            "spearman": 0.5057022343735359,
+            "n_train": 6350,
+            "n_test": 1588
+          }
+        },
+        "compare": {
+          "constant_minus_gbt": {
+            "delta": 0.20294234095954744,
+            "ci": [
+              0.17192133334308857,
+              0.23403145622676194
+            ],
+            "metric_a": 0.7554275978586245,
+            "metric_b": 0.9583699388181719,
+            "metric": "rmse",
+            "p_two_sided": 0.0,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "ridge_minus_gbt": {
+            "delta": 0.15014853942108886,
+            "ci": [
+              0.11996544160517522,
+              0.17990406672488835
+            ],
+            "metric_a": 0.7554275978586245,
+            "metric_b": 0.9055761372797133,
+            "metric": "rmse",
+            "p_two_sided": 0.0,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "gbt_minus_ridge_spearman": {
+            "delta": 0.08666822953514935,
+            "ci": [
+              0.05156085957253707,
+              0.12175972027962041
+            ],
+            "metric_a": 0.41903400483838654,
+            "metric_b": 0.5057022343735359,
+            "metric": "spearman",
+            "p_two_sided": 0.0,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          }
+        }
+      },
+      "document": {
+        "info": {
+          "split": "grouped",
+          "n_groups": 502,
+          "n_train_groups": 188,
+          "n_test_groups": 314,
+          "n_train": 6350,
+          "n_test": 1588,
+          "frac_train_actual": 0.799949609473419
+        },
+        "n_test_scaffold_in_train": 326,
+        "n_test": 1588,
+        "cells": {
+          "constant": {
+            "rmse": 1.0784032170117863,
+            "ci_rmse": [
+              1.0073232133402443,
+              1.1494832206833283
+            ],
+            "spearman": null,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "ridge": {
+            "rmse": 1.0296166337964738,
+            "ci_rmse": [
+              0.9669690974577035,
+              1.0922641701352442
+            ],
+            "spearman": 0.2655069615204947,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "knn": {
+            "rmse": 0.8558263568905872,
+            "ci_rmse": [
+              0.794534010126563,
+              0.9171187036546113
+            ],
+            "spearman": 0.3090727175645403,
+            "n_train": 6350,
+            "n_test": 1588
+          },
+          "gbt": {
+            "rmse": 0.8679256606786785,
+            "ci_rmse": [
+              0.8086045617556654,
+              0.9272467596016916
+            ],
+            "spearman": 0.2248572458169216,
+            "n_train": 6350,
+            "n_test": 1588
+          }
+        },
+        "compare": {
+          "constant_minus_gbt": {
+            "delta": 0.21047755633310783,
+            "ci": [
+              0.15260101684365426,
+              0.2642432552826882
+            ],
+            "metric_a": 0.8679256606786785,
+            "metric_b": 1.0784032170117863,
+            "metric": "rmse",
+            "p_two_sided": 0.0,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "ridge_minus_gbt": {
+            "delta": 0.16169097311779534,
+            "ci": [
+              0.12152756564661507,
+              0.20358968205358638
+            ],
+            "metric_a": 0.8679256606786785,
+            "metric_b": 1.0296166337964738,
+            "metric": "rmse",
+            "p_two_sided": 0.0,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "gbt_minus_ridge_spearman": {
+            "delta": -0.04064971570357309,
+            "ci": [
+              -0.10681094033781481,
+              0.01950492269109208
+            ],
+            "metric_a": 0.2655069615204947,
+            "metric_b": 0.2248572458169216,
+            "metric": "spearman",
+            "p_two_sided": 0.197,
+            "n_test": 1588,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          }
+        }
+      }
+    },
+    "performance_pains": {
+      "random": {
+        "info": {
+          "split": "random",
+          "n_train": 5733,
+          "n_test": 1433,
+          "frac_train_actual": 0.8000279095729835,
+          "seed": 20261016
+        },
+        "n_test_scaffold_in_train": 928,
+        "n_test": 1433,
+        "cells": {
+          "constant": {
+            "rmse": 1.1046220042989456,
+            "ci_rmse": [
+              1.035553021019295,
+              1.1736909875785964
+            ],
+            "spearman": null,
+            "n_train": 5733,
+            "n_test": 1433
+          },
+          "ridge": {
+            "rmse": 0.7113623385834639,
+            "ci_rmse": [
+              0.6757736783390782,
+              0.7469509988278495
+            ],
+            "spearman": 0.7017795115632418,
+            "n_train": 5733,
+            "n_test": 1433
+          },
+          "knn": {
+            "rmse": 0.6367238087689003,
+            "ci_rmse": [
+              0.5943953071176921,
+              0.6790523104201086
+            ],
+            "spearman": 0.7640081407151178,
+            "n_train": 5733,
+            "n_test": 1433
+          },
+          "gbt": {
+            "rmse": 0.7123956657677148,
+            "ci_rmse": [
+              0.6767258920176418,
+              0.7480654395177879
+            ],
+            "spearman": 0.6760466451037744,
+            "n_train": 5733,
+            "n_test": 1433
+          }
+        },
+        "compare": {
+          "constant_minus_gbt": {
+            "delta": 0.3922263385312308,
+            "ci": [
+              0.33335127859920916,
+              0.4537621465837724
+            ],
+            "metric_a": 0.7123956657677148,
+            "metric_b": 1.1046220042989456,
+            "metric": "rmse",
+            "p_two_sided": 0.0,
+            "n_test": 1433,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "ridge_minus_gbt": {
+            "delta": -0.0010333271842509761,
+            "ci": [
+              -0.02558930774743289,
+              0.02184398187401047
+            ],
+            "metric_a": 0.7123956657677148,
+            "metric_b": 0.7113623385834639,
+            "metric": "rmse",
+            "p_two_sided": 0.917,
+            "n_test": 1433,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": false
+          }
+        }
+      },
+      "scaffold": {
+        "info": {
+          "split": "scaffold",
+          "generic_scaffold": false,
+          "n_scaffolds": 3350,
+          "n_train_scaffolds": 1917,
+          "n_test_scaffolds": 1433,
+          "n_unparsed": 47,
+          "n_train": 5733,
+          "n_test": 1433,
+          "frac_train_actual": 0.8000279095729835
+        },
+        "n_test_scaffold_in_train": 0,
+        "n_test": 1433,
+        "cells": {
+          "constant": {
+            "rmse": 0.9627181395696167,
+            "ci_rmse": [
+              0.9313930361859041,
+              0.9940432429533294
+            ],
+            "spearman": null,
+            "n_train": 5733,
+            "n_test": 1433
+          },
+          "ridge": {
+            "rmse": 0.9038602218750271,
+            "ci_rmse": [
+              0.8684917463335814,
+              0.9392286974164729
+            ],
+            "spearman": 0.43068593849954806,
+            "n_train": 5733,
+            "n_test": 1433
+          },
+          "knn": {
+            "rmse": 0.8265316109127963,
+            "ci_rmse": [
+              0.7906669512175679,
+              0.8623962706080246
+            ],
+            "spearman": 0.4986349389748731,
+            "n_train": 5733,
+            "n_test": 1433
+          },
+          "gbt": {
+            "rmse": 0.757885743151857,
+            "ci_rmse": [
+              0.7271727548986929,
+              0.788598731405021
+            ],
+            "spearman": 0.5101894709916962,
+            "n_train": 5733,
+            "n_test": 1433
+          }
+        },
+        "compare": {
+          "constant_minus_gbt": {
+            "delta": 0.20483239641775974,
+            "ci": [
+              0.17038305506489598,
+              0.23574856033823208
+            ],
+            "metric_a": 0.757885743151857,
+            "metric_b": 0.9627181395696167,
+            "metric": "rmse",
+            "p_two_sided": 0.0,
+            "n_test": 1433,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "ridge_minus_gbt": {
+            "delta": 0.14597447872317015,
+            "ci": [
+              0.11409433632201953,
+              0.17627294586968623
+            ],
+            "metric_a": 0.757885743151857,
+            "metric_b": 0.9038602218750271,
+            "metric": "rmse",
+            "p_two_sided": 0.0,
+            "n_test": 1433,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          },
+          "gbt_minus_ridge_spearman": {
+            "delta": 0.07950353249214814,
+            "ci": [
+              0.04023084714316114,
+              0.11773667749747456
+            ],
+            "metric_a": 0.43068593849954806,
+            "metric_b": 0.5101894709916962,
+            "metric": "spearman",
+            "p_two_sided": 0.0,
+            "n_test": 1433,
+            "n_boot": 2000,
+            "conf": 0.95,
+            "clustered": true,
+            "excludes_zero": true
+          }
+        }
+      }
+    },
+    "applicability": {
+      "k": 5,
+      "median_score": 0.45208133777169957,
+      "n_test": 1588,
+      "near": {
+        "n": 794,
+        "spearman": 0.5937187853358593,
+        "ci": [
+          0.5414174526277057,
+          0.6460201180440129
+        ]
+      },
+      "far": {
+        "n": 794,
+        "spearman": 0.378738449647972,
+        "ci": [
+          0.31414213949394204,
+          0.44333475980200193
+        ]
+      },
+      "holds_point_rule": true,
+      "ad_median_reported_by_helper": 0.45208133777169957,
+      "ad_q10": 0.28258177802564044,
+      "bins": [
+        {
+          "lo": 0.0,
+          "hi": 0.25,
+          "n": 65,
+          "mae": 0.6318847577365696,
+          "ci": [
+            0.5222817865524776,
+            0.7414877289206616
+          ]
+        },
+        {
+          "lo": 0.25,
+          "hi": 0.35,
+          "n": 406,
+          "mae": 0.6044281734389666,
+          "ci": [
+            0.5577123979313192,
+            0.651143948946614
+          ]
+        },
+        {
+          "lo": 0.35,
+          "hi": 0.45,
+          "n": 317,
+          "mae": 0.5826386032598725,
+          "ci": [
+            0.5362855691608318,
+            0.6289916373589132
+          ]
+        },
+        {
+          "lo": 0.45,
+          "hi": 0.55,
+          "n": 199,
+          "mae": 0.6307629937831396,
+          "ci": [
+            0.5663815807743504,
+            0.6951444067919288
+          ]
+        },
+        {
+          "lo": 0.55,
+          "hi": 0.7,
+          "n": 421,
+          "mae": 0.555624440139424,
+          "ci": [
+            0.5110087696842724,
+            0.6002401105945756
+          ]
+        },
+        {
+          "lo": 0.7,
+          "hi": 1.01,
+          "n": 180,
+          "mae": 0.6184797218414897,
+          "ci": [
+            0.5446951278470542,
+            0.6922643158359252
+          ]
+        }
+      ],
+      "score_mean": 0.47771132344225853
+    },
+    "conformal": {
+      "estimable": true,
+      "n_fit": 4762,
+      "n_cal": 1588,
+      "n_test": 1588,
+      "coverage": 0.9055415617128464,
+      "ci": [
+        0.891220614375984,
+        0.9198625090497088
+      ],
+      "mean_width": 2.6178975107164604,
+      "q": 1.3089487553582302,
+      "nominal": 0.9,
+      "bar": 0.8,
+      "n_cal_scaffolds": 1316,
+      "holds": true,
+      "split_info": {
+        "split": "grouped",
+        "n_groups": 2052,
+        "n_train_groups": 736,
+        "n_test_groups": 1316,
+        "n_train": 4762,
+        "n_test": 1588,
+        "frac_train_actual": 0.7499212598425197
+      }
+    },
+    "pains": {
+      "n_flagged": 772,
+      "n_molecules": 7938,
+      "n_kept": 7166
+    },
+    "regime_changes": {
+      "phenotypic": [
+        0.16306394124306756,
+        0.1179830012010088
+      ],
+      "target": [
+        0.06273576241427387,
+        0.012397561010883296
+      ]
+    },
+    "provenance": {
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 124,
+        "n_urls": 124,
+        "first_retrieved": "2026-10-16T18:52:57+00:00",
+        "last_retrieved": "2026-10-16T21:42:49+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/status.json",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&organism=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&organism=Leishmania+donovani",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&offset=0&organism=Schistosoma+mansoni",
+          "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1000&offset=0&pchembl_value__isnull=false&target_chembl_id=CHEMBL368"
+        ]
+      },
+      "log": [
+        "21:54:39 ChEMBL ChEMBL_37 2026-05-01",
+        "21:54:39 targets_for_organism Trypanosoma cruzi: 20",
+        "21:54:39 targets_for_organism Leishmania donovani: 6",
+        "21:54:39 targets_for_organism Schistosoma mansoni: 12",
+        "21:54:39 pull CHEMBL368 Trypanosoma cruzi whole-organism phenotypic",
+        "21:54:48 CHEMBL368: activities 12508 joined 12508 kept_records 12475 molecules 7938 in 9s",
+        "21:54:53 fitting CHEMBL368 splits ['random', 'scaffold', 'document'] n=7938",
+        "21:56:46 fitted CHEMBL368 in 112s",
+        "21:58:25 PAINS flagged 772 of 7938; refitting on 7166",
+        "21:58:29 fitting CHEMBL368 splits ['random', 'scaffold'] n=7166",
+        "21:59:40 fitted CHEMBL368 in 70s",
+        "22:00:12 applicability median k=5 Tanimoto 0.452 near 0.5937187853358593 far 0.378738449647972",
+        "22:00:44 conformal coverage 0.906 width 2.618 n_cal 1588",
+        "22:00:44 pull CHEMBL367 Leishmania donovani whole-organism phenotypic",
+        "22:00:50 CHEMBL367: activities 7884 joined 7884 kept_records 7851 molecules 5126 in 6s",
+        "22:00:53 fitting CHEMBL367 splits ['random', 'scaffold'] n=5126",
+        "22:01:45 fitted CHEMBL367 in 51s",
+        "22:02:01 pull CHEMBL3563 Trypanosoma cruzi cruzipain",
+        "22:02:37 CHEMBL3563: activities 31596 joined 31596 kept_records 31558 molecules 29531 in 36s",
+        "22:02:57 fitting CHEMBL3563 splits ['random', 'scaffold'] n=29531",
+        "22:08:36 fitted CHEMBL3563 in 339s",
+        "22:10:20 pull CHEMBL6110 Schistosoma mansoni thioredoxin glutathione reductase",
+        "22:10:50 CHEMBL6110: activities 28538 joined 28538 kept_records 28483 molecules 28380 in 30s",
+        "22:11:07 fitting CHEMBL6110 splits ['random', 'scaffold'] n=28380",
+        "22:16:11 fitted CHEMBL6110 in 304s",
+        "22:18:09 OpenAlex search failed: OpenAlex request failed (HTTP 429); set OPENALEX_API_KEY for a larger request budget: https://api.openalex.org/works?per-page=5&search=",
+        "22:18:12 related work kept 4 (verified 5, unchecked 0, rejected 0)"
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "S1 Replication across CHEMBL367, CHEMBL3563 and CHEMBL6110: sign of the scaffold-split delta RMSE (constant minus gbt) versus the primary dataset.",
+      "result": "Primary sign is positive. CHEMBL367 scaffold delta RMSE constant minus gbt = 0.0683 (95% CI 0.0449 to 0.0926); CHEMBL3563 scaffold delta RMSE constant minus gbt = 0.0503 (95% CI 0.0296 to 0.0736); CHEMBL6110 scaffold delta RMSE constant minus gbt = 0.0111 (95% CI 0.0077 to 0.0147). The sign matches on all three.",
+      "holds": true
+    },
+    {
+      "what": "S2 Grouped split by document_chembl_id on the primary dataset. The bootstrap still resamples scaffold labels, as pre-registered.",
+      "result": "Document-split delta RMSE constant minus gbt = 0.2105 (95% CI 0.1526 to 0.2642), n_test=1588. Rule (1) verdict matches the scaffold split. 326 of 1588 test molecules still share a Murcko scaffold with training.",
+      "holds": true
+    },
+    {
+      "what": "S3 Spearman rank correlation instead of RMSE for the nonlinear-versus-linear comparison on the primary scaffold split.",
+      "result": "Paired delta Spearman gbt minus ridge = 0.0867 (95% CI 0.0516 to 0.1218). RMSE says gbt beats ridge: True. Spearman says gbt beats ridge: True. The verdict matches.",
+      "holds": true
+    },
+    {
+      "what": "S4 Applicability domain: scaffold-split test molecules split at the median mean-Tanimoto to the 5 nearest training neighbours. Holds when near-half Spearman exceeds far-half Spearman.",
+      "result": "Median similarity 0.4521. Near half Spearman 0.5937 (95% CI 0.5414 to 0.6460, n=794). Far half Spearman 0.3787 (95% CI 0.3141 to 0.4433, n=794). Near half is higher.",
+      "holds": true
+    },
+    {
+      "what": "S5 Split-conformal 90% intervals for gbt, calibrated on a scaffold-disjoint subset of training scaffolds, measured on the scaffold test set. Bar is measured coverage 0.80.",
+      "result": "Measured coverage 0.9055 (95% CI 0.8912 to 0.9199), mean interval width 2.6179 pChEMBL units, n_cal=1588, n_test=1588, nominal 0.90. Coverage is at least 0.80.",
+      "holds": true
+    },
+    {
+      "what": "S6 Direction of the random-minus-scaffold change in delta RMSE (constant minus gbt), phenotypic targets versus target-based targets.",
+      "result": "Phenotypic changes (random delta minus scaffold delta): [0.1631, 0.118]. Target-based changes: [0.0627, 0.0124]. Regime signs 1 and 1. The two regimes move in the same direction.",
+      "holds": true
+    },
+    {
+      "what": "S7 Drop PAINS-flagged molecules from the primary dataset and recompute rules (1) and (2).",
+      "result": "PAINS flagged 772 of 7938 molecules. After exclusion, scaffold delta constant minus gbt = 0.2048 (95% CI 0.1704 to 0.2357); ridge minus gbt = 0.1460 (95% CI 0.1141 to 0.1763). Rule (1) True versus True; rule (2) True versus True. Both verdicts are unchanged.",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "ChEMBL stores what was published. Inactive molecules are largely absent, so the pChEMBL distribution on CHEMBL368 is a truncated one (standard deviation 1.092 on the analysed molecules) and every RMSE is an error among reported actives.",
+    "The pre-registered standard-type list pools IC50, EC50, Ki, Kd, GI50, XC50 and Potency. On CHEMBL368, 156 molecules carry more than one of those types, and the label is their median. That is a choice with consequences, not a claim that the assays are interchangeable.",
+    "63 primary-dataset molecules have a within-molecule pChEMBL range above 2. That spread is label noise no fingerprint model can remove, and the median does not make it go away.",
+    "The random-versus-scaffold premium compares two different test sets. It is reported as an unpaired difference. Only model-versus-model comparisons inside one split are paired.",
+    "Whole-organism targets are not assigned to a protein. min_confidence was not applied, because a confidence-score floor of 8 or 9 would delete the phenotypic sets. The confidence counts above are the assignment codes ChEMBL recorded, not a quality grade.",
+    "No second laboratory or database re-measured these activities. S6 compares assay regimes inside ChEMBL. Confidence is capped for that reason.",
+    "Hyperparameters are the library defaults. A tuned tree, a graph network, or a model trained on more than one target at once could move these deltas. The result is about these four fixed models.",
+    "The publication-split interval resamples scaffold labels, which is the pre-registered interval method, so molecules from the same paper that do not share a scaffold are treated as independent inside that interval.",
+    "Identifier mapping: 0 of 4 pre-specified target identifiers were absent from targets_for_organism for the three named species. Fingerprint failures on the primary set: 0. Scaffold parse failures among fingerprinted molecules: 0. Acyclic molecules, each its own singleton group: 47.",
+    "PAINS flags come from a catalogue built on AlphaScreen, applied here to phenotypic antiparasitic assays. S7 is a sensitivity, not a claim that every flagged molecule is an artefact. Promiscuity across unrelated targets was not computed; that would be one activity query per molecule.",
+    "Conformal coverage is measured under a scaffold split, which breaks exchangeability on purpose. The nominal 90% level is not a guarantee on this test set, and the measured coverage is the number.",
+    "Largest-scaffold and largest-document counts are reported with each dataset. CHEMBL3563 and CHEMBL6110 are each dominated by one document, so their positive signs are not three independent chemical collections. A scaffold split inside one screening deck still holds out scaffolds, and it does not create a second literature."
+  ],
+  "confidence": 0.5,
+  "figures": [
+    {
+      "file": "figures/rmse_by_model.png",
+      "caption": "Test RMSE in pChEMBL units for the constant, ridge, nearest-neighbour and gradient-boosted-tree models on CHEMBL368, under a row-wise random split (optimistic reference) and a Bemis-Murcko scaffold split. Intervals are 95% normal intervals from a bootstrap that resamples test scaffold clusters. n_test scaffold 1588, n_test random 1588."
+    },
+    {
+      "file": "figures/forest_constant_delta.png",
+      "caption": "Paired delta RMSE, constant minus gradient-boosted tree, so a positive value means the tree beats predicting the training mean. The primary scaffold split is blue. Intervals are 95% paired bootstrap intervals resampling test scaffolds, except that each row is a separate test set."
+    },
+    {
+      "file": "figures/error_vs_similarity.png",
+      "caption": "Mean absolute error of the gradient-boosted tree on the CHEMBL368 scaffold-split test set, within bins of mean Tanimoto similarity to the 5 nearest training molecules. Intervals are 95% normal intervals from a bootstrap within the bin. The median similarity used for S4 is 0.452."
+    },
+    {
+      "file": "figures/ridge_delta.png",
+      "caption": "Paired delta RMSE, ridge minus gradient-boosted tree, so a positive value means the tree beats the linear model. The primary comparison is the scaffold split."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "GT",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PY",
+    "SV",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1021/ci400084k",
+      "title": "Time-Split Cross-Validation as a Method for Estimating the Goodness of Prospective Prediction.",
+      "year": 2013,
+      "authors": [
+        "Sheridan RP."
+      ],
+      "relevance": "Agrees that a random split is an optimistic picture of performance on new chemistry. The realistic split here is a Bemis-Murcko scaffold split rather than a time split. Under that split the tree still beats both the constant baseline and ridge."
+    },
+    {
+      "doi": "10.1186/s13321-017-0232-0",
+      "title": "Beyond the hype: deep neural networks outperform established methods using a ChEMBL bioactivity benchmark set",
+      "year": 2017,
+      "authors": [
+        "Lenselink EB",
+        "Ten Dijke N",
+        "Bongers B",
+        "Papadatos G"
+      ],
+      "relevance": "Same direction as the scaffold-split model comparison here: a nonlinear model beats a simpler one on ChEMBL bioactivity. Extended by requiring the Bemis-Murcko split, the constant baseline, and neglected-disease phenotypic records, where that advantage remains."
+    },
+    {
+      "doi": "10.1039/c7sc02664a",
+      "title": "MoleculeNet: a benchmark for molecular machine learning",
+      "year": 2017,
+      "authors": [
+        "Wu Z",
+        "Ramsundar B",
+        "Feinberg EN",
+        "Gomes J"
+      ],
+      "relevance": "Agrees that separating chemical series, rather than splitting rows at random, is the harder evaluation: on the primary phenotypic set the random-split advantage over the constant baseline exceeds the scaffold-split advantage. The scaffold-split tree still beats ridge, which is the clause of the pre-registered hypothesis that failed."
+    },
+    {
+      "doi": "10.1002/minf.202400054",
+      "title": "Extended Activity Cliffs‐Driven Approaches on Data Splitting for the Study of Bioactivity Machine Learning Predictions",
+      "year": 2024,
+      "authors": [
+        "López-Pérez K",
+        "Miranda-Quintana RA."
+      ],
+      "relevance": "Related point about evaluation design: the split changes the apparent advantage. Here the random split inflates the advantage over the constant baseline, and the tree still beats ridge once scaffolds are separated."
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "d778811",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-16T22:18:13+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "2984b9fa60180b4e55a3a3ad7ab95eda6f612fc31babddece5a7485b8a733b63"
+  },
+  "runtime_s": 1414.9,
+  "model": "grok-4.7"
+}

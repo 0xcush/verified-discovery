@@ -1,0 +1,98 @@
+{
+  "slug": "cliff-rate-vs-noise-floor",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The ChEMBL pulls, organism-level phenotypic join, identical-fingerprint exclusion, and clustered bootstrap machinery are sound and reproduce exactly. The pre-registered primary contrast (0.1040, 95% CI [0.0529, 0.1432]) excludes zero, but the within-assay floor rests on 415 pairs in 21 assays (18 one-log false cliffs, 14 in CHEMBL2448754) while 469 of 482 one-log cliffs sit on assays that contributed no within-assay replicate pair—so the primary estimand transports a sparse floor onto unrelated cliff assays. The secondary T. cruzi-minus-human contrast includes zero ([-0.0011, 0.1024]), and PubChem triangulation does not hold.",
+  "strengths": [
+    "Correct use of activities_for_assay_organism for T. cruzi/L. donovani, functional-assay filter, no confidence_score cut on the primary phenotypic arm, and explicit histograms for annotation cost.",
+    "Identical-fingerprint cliffs counted and excluded (83 of 515 identical pairs at 1 log); module check against biotech.replicates on thrombin matches strata counts.",
+    "Honest reporting of overlap-restricted contrast (0.0804, CI [0.0010, 0.1514]), leave-one-assay/molecule floors, refused replicate groups, and worker confidence 0.46.",
+    "Re-run to _review regenerated identical key_findings and decision flags; prereg hash matches capsule."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The pre-registered primary contrast subtracts a within-assay false-cliff rate estimated on 21 assays (105 of 3270 structural-similar pairs; 13 of 482 one-log cliffs) from a cliff rate pooled across all included assays, so 469 one-log cliffs (brief.md lines 53–55; result.json floor_overlap.n_cliffs_outside_floor_assays) are compared against a floor that those assays never supplied. The overlap-restricted contrast is reported but not the decision estimand.",
+      "fix": "Either pre-register and lead with the overlap-restricted (same-assay) contrast as primary, or stratify cliff assays by whether they carry within-assay replicates and report separate contrasts with uncertainty for each stratum."
+    },
+    {
+      "severity": "major",
+      "text": "The T. cruzi within-assay false-cliff count at 1 log is only k=18 on 415 pairs (result.json primary.strata.within_assay.k), with 14 pairs in assay CHEMBL2448754 and 10 in parent CHEMBL2448750 (brief.md lines 57–61). Leave-one drops the floor to 0.0132–0.0203, so the pooled floor 0.0434 is fragile.",
+      "fix": "Report a sensitivity that excludes the dominant assay/parent from both floor and cliff arms jointly, and state whether the primary contrast interval still excludes zero without those clusters."
+    },
+    {
+      "severity": "major",
+      "text": "The task-facing 'fraction attributable to measurement noise' (prereg primary_metric attributable fraction) is summarized as rate ratio 0.2943 with 95% CI [0.0548, 0.6232] (key_findings[3])—too wide to support ordering decisions; the brief correctly warns but the opening question still frames a fraction answer.",
+      "fix": "Demote the ratio to descriptive text or report a one-sided bound only, and align the brief title with the pre-registered contrast decision."
+    },
+    {
+      "severity": "minor",
+      "text": "PubChem cross-AID triangulation (sensitivity holds: false) compares six named reference drugs to the ChEMBL within-assay floor; unpaired difference CI [-0.0912, 0.2491] includes zero (brief.md line 105). BENZNIDAZOLE dominates cross-AID pairs (189420 of 225310).",
+      "fix": "Keep as inconclusive triangulation (already stated) or match PubChem stratum to within-AID only with explicit n for cliff-like pairs."
+    },
+    {
+      "severity": "minor",
+      "text": "Three sensitivities beyond the eight listed in prereg.json (overlap cliff rate, leave-one-assay, leave-one-molecule) are not labeled exploratory in prereg.",
+      "fix": "Add them to prereg planned_sensitivity or mark them exploratory in brief.md."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "T. cruzi primary within-assay contrast 0.1040, 95% CI [0.0529, 0.1432], n=1807 clusters",
+      "verified": true,
+      "note": "Matches key_findings[0]; replication _review identical."
+    },
+    {
+      "claim": "469 of 482 one-log cliffs lie outside assays that supply within-assay replicate pairs",
+      "verified": true,
+      "note": "result.json floor_overlap.n_cliffs_outside_floor_assays=469, k_cliffs=482."
+    },
+    {
+      "claim": "Secondary T. cruzi minus human contrast 0.0563, CI [-0.0011, 0.1024] includes zero",
+      "verified": true,
+      "note": "decision.secondary_excludes_zero=false; Figure 2 error bar crosses zero."
+    },
+    {
+      "claim": "Marginal cliff-rate interval lies entirely above floor interval at cuts 0.5 and 1.0 only (2 of 6)",
+      "verified": true,
+      "note": "decision.n_cuts_nonoverlap=2; cuts_nonoverlap [0.5, 1.0]; at 1.0 cliff lower 0.1300 > floor upper 0.0912."
+    },
+    {
+      "claim": "Human within-assay floor 0.1062 matches published PANEL_MEASURED point inside recomputed CI",
+      "verified": true,
+      "note": "Sensitivity 'Human panel floor versus published six-target floor' holds: true."
+    },
+    {
+      "claim": "Pre-registered confidence_score>=8 sensitivity preserves phenotypic T. cruzi signal",
+      "verified": false,
+      "note": "Contrast not estimable; 0 rows on CHEMBL368; holds: false—correctly reported, not a positive claim."
+    }
+  ],
+  "prereg_deviations": [
+    "Phenotypic arm uses organism-wide T. cruzi assays (activities_for_assay_organism) rather than a single CHEMBL368 target; this follows task.md guidance added 2026-10-17 and is methodologically preferable.",
+    "Post-hoc sensitivities added: overlap-restricted cliff contrast, leave-one-assay floor, leave-one-molecule floor—not in prereg.json planned_sensitivity list.",
+    "Prereg secondary decision (T. cruzi contrast minus human-panel contrast excludes zero) was not met; brief reports this upfront (not a deviation in execution)."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.46,
+    "reviewer_confidence": 0.72,
+    "note": "Worker confidence is appropriately low given assay-transport and floor concentration. Reviewer is fairly confident in arithmetic and replication but not that the pre-registered primary estimand answers the operational question for most cliff-bearing assays."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T180931-review2-cliff-rate-vs-noise-floor.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

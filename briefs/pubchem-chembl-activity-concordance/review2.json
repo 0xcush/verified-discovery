@@ -1,0 +1,105 @@
+{
+  "slug": "pubchem-chembl-activity-concordance",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "The pre-registered excess-agreement estimand is implemented correctly, replicates identically, and the pooled AID-cluster interval [0.5504, 5.8933] lies above zero on 973 paired rows (114 AIDs). The practical message is weak: Cohen's kappa is 0.104, the margin over chance is only 2.79 percentage points, and removing BindingDB depositions collapses excess agreement to 0.0 with a degenerate bootstrap, so the headline reflects mostly literature-curation overlap on a human CA2-heavy panel rather than independent laboratory concordance for Latin American parasite targets.",
+  "strengths": [
+    "Pre-registration, capsule hash, and analysis re-run to _review reproduce primary excess 2.79066131913146 and all key findings without drift.",
+    "Chance-corrected null, AID-level clustering (not row-level), and explicit handling of ChEMBL mirrors, confidence_score 9, censored relations, and InChIKey mapping failures (527 of 8937 unresolved).",
+    "Limitations and confidence 0.4 honestly flag BindingDB–ChEMBL curation overlap, paired-set selection, PfDHFR-TS dropping out of the primary filter (0 paired rows), and four failed pre-registered sensitivities including missing-PubChem-as-inactive."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The pre-registered 'exclude BindingDB depositions' sensitivity yields point estimate 0.0000 percentage points excess on 175 paired rows and 9 clusters with a zero-width bootstrap interval (result.json sensitivity index 5, holds: false). Most non-mirror PubChem assays are BindingDB (e.g. cathepsin B source_counts BindingDB 27 of 32 downloaded AIDs). The supported pooled conclusion therefore depends on depositions that largely re-curate the same journal literature as ChEMBL, not on independent confirmatory screens.",
+      "fix": "Lead with the non-BindingDB stratum (or a pre-registered primary-screen subset) when stating trust implications; if n_clusters stays below 5, report inconclusive for independence rather than extrapolating from BindingDB-heavy pooled excess."
+    },
+    {
+      "severity": "major",
+      "text": "Latin America–relevant targets contribute almost nothing to the primary estimand: PfDHFR-TS has 0 paired rows because all 1003 InChIKey-bearing rows carry confidence_score 8 only (brief.md and result.json by_target pfdhfr); cruzipain has 17 paired rows and 2 PubChem AIDs with excess interval [0.0000, 3.1250] that includes zero. Carbonic anhydrase 2 supplies 740 of 973 paired rows (76.1%).",
+      "fix": "Separate headline reporting for kinetoplastid/malaria strata versus human comparators, or pre-register a panel where PfDHFR and cruzipain meet min_rows/min_aids under stated confidence rules before tying results to regional programme decisions."
+    },
+    {
+      "severity": "major",
+      "text": "PubChem calls 97.43% of paired rows active (948 of 973) versus ChEMBL 74.31%, so observed agreement 75.85% carries Cohen's kappa 0.104 despite high raw agreement. Disagreement is structurally driven by sub-threshold ChEMBL medians (bins 'below 5' and '5 to 6' show 66.67% and 96.68% disagreement on 39 and 211 rows). The brief's assay-type concentration claim is not quantified in prose; fig2 is counts only and Screening disagreement (66.7% on 12 rows) is too sparse to support strong typing statements.",
+      "fix": "State explicitly that concordance is threshold-asymmetric, report kappa beside observed agreement in the Results lede, and either add assay-type disagreement rates with intervals or narrow the question text to potency-driven discordance."
+    },
+    {
+      "severity": "minor",
+      "text": "Triangulation uses ChEMBL cross-document agreement (72.14% observed, CI lower bound 69.67%) as a ceiling—not an independent archive with Inactive outcomes (capability_gaps and limitations acknowledge this). sensitivity_holds is true for that entry but it does not validate PubChem independence.",
+      "fix": "Keep the ceiling label but avoid language that could be read as second-source confirmation of PubChem concordance."
+    },
+    {
+      "severity": "minor",
+      "text": "Related-work DOIs (Kim 2015, Zdrazil 2023, Papadatos 2015, Méndez 2018) are verified but cited only as generic curation context; none directly benchmark ChEMBL–PubChem active/inactive concordance on the same targets.",
+      "fix": "Add at least one paper that quantifies cross-database bioactivity agreement or discordance, or state in Related work that no direct concordance benchmark was found."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Pooled excess agreement 2.79 percentage points, 95% CI [0.5504, 5.8933], n=973 rows, 114 AIDs",
+      "verified": true,
+      "note": "Matches result.json primary.estimate and ci_text; replication _review run reproduced the same point estimate."
+    },
+    {
+      "claim": "Observed agreement 75.85%, chance 73.06%, ChEMBL active 74.31% (723/973), PubChem active 97.43% (948/973)",
+      "verified": true,
+      "note": "738/973 agrees = 75.85%; marginal product gives chance ≈73.06% as reported."
+    },
+    {
+      "claim": "Decision supported because excess-agreement interval lies entirely above zero",
+      "verified": true,
+      "note": "primary.holds_above_zero is true with ci lower 0.5504 > 0 per pre-registered decision_rule."
+    },
+    {
+      "claim": "Cohen's kappa 0.104 with CI [0.0211, 0.2047]",
+      "verified": true,
+      "note": "Consistent with skewed marginals at high PubChem active rate; matches kappa_detail in result.json."
+    },
+    {
+      "claim": "4 of 11 pre-registered sensitivity checks did not hold",
+      "verified": true,
+      "note": "BindingDB exclusion, missing-as-inactive, pChEMBL 5–7 band, and PAINS subset have holds false in result.json sensitivity."
+    },
+    {
+      "claim": "Mirror AIDs excluded: 2247; independent AIDs listed: 154; paired rows 973",
+      "verified": true,
+      "note": "Matches coverage.n_mirror_aids, n_independent_listed, and pair_info.n_paired_rows."
+    },
+    {
+      "claim": "Disagreement concentrates where ChEMBL median is below 6",
+      "verified": true,
+      "note": "Potency bins below 5 and 5 to 6 show 66.67% and 96.68% disagreement versus 2.01% for 6 to 7 on primary rows; bins are descriptive post-hoc strata."
+    },
+    {
+      "claim": "Independent PubChem depositions provide a laboratory-independent check on ChEMBL calls",
+      "verified": false,
+      "note": "BindingDB-heavy panel and 0.0 pp excess when BindingDB is removed undermine independence; limitations state shared literature curation."
+    }
+  ],
+  "prereg_deviations": [
+    "None material: panel, filters, bootstrap clustering, decision rule, and ordered sensitivity list match prereg.json; exploratory potency and assay-type strata answer the task question and are labelled descriptive in brief.md."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.4,
+    "reviewer_confidence": 0.42,
+    "note": "Worker confidence 0.4 is appropriate: statistical support is narrow (2.79 pp over chance, kappa 0.104), four sensitivities fail, PfDHFR and cruzipain are effectively absent from the primary estimand, and BindingDB removal nullifies excess agreement."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T122518-review2-pubchem-chembl-activity-concordance.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

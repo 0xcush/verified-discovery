@@ -1,0 +1,147 @@
+{
+  "slug": "pathogen-sequencing-capacity-latam",
+  "passed": true,
+  "n_critical_failed": 0,
+  "n_major_failed": 0,
+  "ran_at": "2026-10-17T08:13:53+00:00",
+  "checks": [
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 5,
+      "detail": "5 integer(s) unmatched (advisory, likely identifiers): 12637; 1773; 100,000; 100,000; 100,000",
+      "flagged": [],
+      "advisory": [
+        {
+          "value": "12637",
+          "context": "countries,   primary): taxids 5693 (*T. cruzi*), 5658 (*Leishmania*), 12637 (dengue virus), 1773 (*M. tuberculosis*)"
+        },
+        {
+          "value": "1773",
+          "context": "taxids 5693 (*T. cruzi*), 5658 (*Leishmania*), 12637 (dengue virus), 1773 (*M. tuberculosis*). Retrieved 2026-10-1"
+        },
+        {
+          "value": "100,000",
+          "context": "incident TB cases ( , primary for MTB correlations), TB incidence per 100,000 ( , triangulation), and reported leishma"
+        },
+        {
+          "value": "100,000",
+          "context": ".8123]**, n = 26). The same submission vector against **incidence per 100,000** gives ρ **0.1791** (CI **[-0.2371, 0."
+        },
+        {
+          "value": "100,000",
+          "context": "n:** Headline Spearman now uses WHO   (incident cases); incidence per 100,000 retained in  . - **Trials geography:**"
+        }
+      ],
+      "name": "number_provenance"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no key-finding value appears as a typed literal in analysis.py",
+      "flagged": [],
+      "name": "no_hardcoded_results"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all intervals ordered and containing their estimate",
+      "flagged": [],
+      "name": "ci_coherence"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all values within their declared ranges",
+      "flagged": [],
+      "name": "value_ranges"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no failed sensitivity analysis is described in affirmative language",
+      "flagged": [],
+      "name": "sensitivity_language"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "result.json is at least as new as analysis.py",
+      "name": "result_freshness"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "no interval is narrower than its stated n supports",
+      "flagged": [],
+      "name": "fake_precision"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "prereg hash matches; 0 of 4 findings share little vocabulary with the plan",
+      "flagged": [],
+      "name": "prereg_fidelity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "5 of 5 DOIs resolved in OpenAlex with matching titles",
+      "flagged": [],
+      "advisory": [],
+      "name": "citations"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "4 sources declared; 14410 cached API responses on disk across 31 source caches",
+      "flagged": [],
+      "name": "source_reality"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "4 figures present, all non-trivial and captioned",
+      "flagged": [],
+      "name": "figure_integrity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "randomness seeded from an integer (default_rng() at line 89)",
+      "name": "determinism"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "no predictive claim detected; section 3b does not apply",
+      "name": "predictive_rigour"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "1 of 4 sensitivity analyses did not hold",
+      "name": "sensitivity_majority"
+    },
+    {
+      "passed": true,
+      "severity": "minor",
+      "n_flagged": 0,
+      "detail": "4 sensitivity analyses, all with an explicit holds flag",
+      "name": "sensitivity_present"
+    }
+  ]
+}

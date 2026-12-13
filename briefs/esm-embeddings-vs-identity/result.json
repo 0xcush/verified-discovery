@@ -1,0 +1,517 @@
+{
+  "slug": "esm-embeddings-vs-identity",
+  "question": "For ChEMBL target proteins of Trypanosoma cruzi and Leishmania, do ESM-2 embedding distances recover shared target family membership better than pairwise sequence identity, measured as ROC AUC for the same-family versus different-family decision?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Difference in area under the ROC curve for the same-family versus different-family decision between ESM-2 (esm2_t12_35M_UR50D) embedding cosine similarity and pairwise global-alignment sequence identity, on the same pair set: the pre-registered superiority hypothesis is not supported: the interval spans zero and the point estimate favours sequence identity",
+      "value": -0.048,
+      "unit": "AUC difference",
+      "ci": "[-0.1465, 0.0042] 95%",
+      "n": 39,
+      "method": "percentile bootstrap, 2000 resamples, resampled by row",
+      "effect_size": "delta AUC -0.048 over 741 protein pairs (20 same-family)"
+    },
+    {
+      "claim": "Area under the ROC curve for ESM-2 embedding cosine similarity recovering shared protein family membership",
+      "value": 0.9458,
+      "unit": "AUC",
+      "ci": "[0.8481, 0.9991] 95%",
+      "n": 39,
+      "method": "ROC AUC over 741 pairs, bootstrap CI resampling proteins",
+      "effect_size": "permutation p = 0.0010 against shuffled family labels"
+    },
+    {
+      "claim": "Area under the ROC curve for pairwise global-alignment sequence identity recovering shared protein family membership",
+      "value": 0.9938,
+      "unit": "AUC",
+      "ci": "[0.9769, 1.0000] 95%",
+      "n": 39,
+      "method": "ROC AUC over 741 pairs, bootstrap CI resampling proteins",
+      "effect_size": "permutation p = 0.0010 against shuffled family labels"
+    },
+    {
+      "claim": "ChEMBL single-protein drug targets of Trypanosoma cruzi and Leishmania spp. that resolved to a UniProt sequence with a curated protein-family annotation and entered the pair set",
+      "value": 39,
+      "unit": "proteins",
+      "n": 48,
+      "method": "ChEMBL target.json target_type='SINGLE PROTEIN' over 15 pre-declared organism strings, mapped to UniProt accessions",
+      "effect_size": "26 distinct protein families, of which 19 have a single member"
+    },
+    {
+      "claim": "Evidence-bearing sensitivity analyses in which the sign of the embedding-minus-identity AUC difference is unchanged from the primary estimate. The denominator counts only checks that could be estimated and that are not a restatement of the primary labels: the infeasible >=4-member family check and the Pfam label set, which reproduces the UniProt family partition on every pair, are reported but excluded",
+      "value": 5,
+      "unit": "analyses",
+      "n": 7,
+      "method": "sign agreement with the primary delta_auc across 7 evidence-bearing sensitivity analyses of 9 reported"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL target endpoint",
+        "query": "target.json?target_type=SINGLE PROTEIN&organism=<each of 15 pre-declared Trypanosoma cruzi / Leishmania strings>",
+        "n_records": 48,
+        "retrieved_at": "2026-10-16T20:05:05+00:00"
+      },
+      {
+        "name": "UniProtKB search",
+        "query": "uniprotkb/search?query=accession:<batched ChEMBL target component accessions>",
+        "n_records": 48,
+        "retrieved_at": "2026-10-16T20:05:05+00:00"
+      },
+      {
+        "name": "ESM-2 embeddings (fair-esm, local CPU)",
+        "query": "esm2_t12_35M_UR50D and esm2_t30_150M_UR50D, mean-pooled, max 1022 residues",
+        "n_records": 39,
+        "retrieved_at": "2026-10-16T20:05:05+00:00"
+      }
+    ],
+    "n_records_analysed": 741,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL bioactivity database, REST API v2 (data release served at www.ebi.ac.uk/chembl/api/data)",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_records": 48
+      },
+      {
+        "key": "uniprot",
+        "title": "UniProtKB, REST API (rest.uniprot.org), entries retrieved 2026-10-16",
+        "url": "https://rest.uniprot.org",
+        "n_records": 48
+      },
+      {
+        "key": "esm2",
+        "title": "ESM-2 pretrained weights esm2_t12_35M_UR50D and esm2_t30_150M_UR50D (fair-esm 2.0.0)",
+        "url": "https://github.com/facebookresearch/esm",
+        "n_records": 39
+      },
+      {
+        "key": "blosum62",
+        "title": "BLOSUM62 substitution matrix via biotite 1.8.0 align_optimal global alignment",
+        "url": "https://www.biotite-python.org",
+        "n_records": 741
+      }
+    ],
+    "counts": {
+      "n_chembl_single_protein_targets": 48,
+      "n_targets_without_accession": 0,
+      "n_unique_accessions": 48,
+      "n_accessions_unresolved_in_uniprot": 0,
+      "n_accessions_without_sequence_returned": 5,
+      "n_accessions_without_family_annotation": 4,
+      "n_duplicate_sequences_dropped": 0,
+      "n_proteins_analysed": 39,
+      "n_families": 26,
+      "n_singleton_families": 19,
+      "n_pairs": 741,
+      "n_same_family_pairs": 20,
+      "n_truncated_at_1022_residues": 0,
+      "n_proteins_without_chembl_protein_class": 39,
+      "n_proteins_without_pfam_crossreference": 0,
+      "n_proteins_without_ec_number": 7,
+      "n_proteins_without_go_molecular_function": 0,
+      "n_pfam_sharing_pairs": 20,
+      "n_pairs_where_uniprot_and_pfam_labels_agree": 741,
+      "n_ec_sharing_pairs": 19,
+      "n_pairs_where_uniprot_and_ec_labels_agree": 730,
+      "n_go_sharing_pairs": 28,
+      "n_pairs_where_uniprot_and_go_labels_agree": 725,
+      "n_within_genus_pairs": 391,
+      "n_within_genus_same_family_pairs": 9,
+      "largest_family_size": 4,
+      "family_size_histogram": {
+        "1": 19,
+        "2": 2,
+        "3": 4,
+        "4": 1
+      },
+      "n_proteins_in_families_of_at_least": {
+        "2": 20,
+        "3": 16,
+        "4": 4,
+        "5": 0
+      },
+      "median_sequence_length": 451,
+      "n_sensitivity_analyses": 9,
+      "n_sensitivity_analyses_evidential": 7
+    },
+    "triangulation": {
+      "ec": {
+        "n_proteins": 32,
+        "n_same_label_pairs": 19,
+        "n_pairs_agreeing_with_uniprot_family": 730,
+        "auc_esm": 0.8886682114090256,
+        "auc_identity": 0.8431534811872448,
+        "delta_auc": 0.045514730221780875,
+        "ci": [
+          -0.08589327984784036,
+          0.22392041518764128
+        ]
+      },
+      "go_mf": {
+        "n_proteins": 39,
+        "n_same_label_pairs": 28,
+        "n_pairs_agreeing_with_uniprot_family": 725,
+        "auc_esm": 0.6748647565618112,
+        "auc_identity": 0.8181977559607294,
+        "delta_auc": -0.1433329993989182,
+        "ci": [
+          -0.30357011810902806,
+          0.030526359997333687
+        ]
+      },
+      "pfam": {
+        "n_proteins": 39,
+        "n_same_label_pairs": 20,
+        "n_pairs_agreeing_with_uniprot_family": 741,
+        "auc_esm": 0.945769764216366,
+        "auc_identity": 0.9937586685159501,
+        "delta_auc": -0.04798890429958402,
+        "ci": [
+          -0.14653835049694203,
+          0.004190481453358508
+        ]
+      }
+    },
+    "permutation": {
+      "p_esm": 0.000999000999000999,
+      "p_base": 0.000999000999000999,
+      "n_perm": 1000,
+      "seed": 20261016
+    },
+    "provenance": {
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 15,
+        "n_urls": 15,
+        "first_retrieved": "2026-10-16T17:59:57+00:00",
+        "last_retrieved": "2026-10-16T18:03:41+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=100&offset=0&organism=Trypanosoma+cruzi&target_type=SINGLE+PROTEIN",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=100&offset=0&organism=Leishmania+donovani&target_type=SINGLE+PROTEIN",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=100&offset=0&organism=Leishmania+major&target_type=SINGLE+PROTEIN",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=100&offset=0&organism=Leishmania+infantum&target_type=SINGLE+PROTEIN",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=100&offset=0&organism=Leishmania+infantum+JPCM5&target_type=SINGLE+PROTEIN"
+        ]
+      },
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 1,
+        "n_urls": 1,
+        "first_retrieved": "2026-10-16T19:12:51+00:00",
+        "last_retrieved": "2026-10-16T19:12:51+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?format=json&query=accession%3AA0A6L0XH39+OR+accession%3AA2TEF2+OR+accession%3AA4HSF7+OR+accession%3AA4I591+OR+accession%3AA5JV95+OR+accession%3AD5FGE8+OR+accession%3AO15826+OR+accession%3AO61059+OR+accession%3AO96394+OR+accession%3AO96526+OR+accession%3AO96673+OR+accession%3AO96999+OR+accession%3AP07382+OR+accession%3AP22513+OR+accession%3AP25779+OR+accession%3AP27116+OR+accession%3AP28593+OR+accession%3AP36400+OR+accession%3AP39050+OR+accession%3AP52270+OR+accession%3AP90627+OR+accession%3AQ01558+OR+accession%3AQ01782+OR+accession%3AQ09734+OR+accession%3AQ0GKD7+OR+accession%3AQ25270+OR+accession%3AQ26964+OR+accession%3AQ26966+OR+accession%3AQ27352+OR+accession%3AQ27686+OR+accession%3AQ27793+OR+accession%3AQ4E657+OR+accession%3AQ4Q090+OR+accession%3AQ4Q5S8+OR+accession%3AQ4Q5W4+OR+accession%3AQ4QBL1+OR+accession%3AQ4QE15+OR+accession%3AQ4QEW7+OR+accession%3AQ53I59+OR+accession%3AQ53I60+OR+accession%3AQ6QT93+OR+accession%3AQ6S996+OR+accession%3AQ8ST54+OR+accession%3AQ8WS26+OR+accession%3AQ95WR6+OR+accession%3AQ95Z89+OR+accession%3AQ964Q8+OR+accession%3AQ9U5N6&size=500"
+        ]
+      },
+      "esm_primary": {
+        "model": "esm2_t12_35M_UR50D",
+        "dim": 480,
+        "from_cache": 39,
+        "computed": 0,
+        "n_truncated": 0,
+        "truncated_accessions": []
+      },
+      "esm_large": {
+        "model": "esm2_t30_150M_UR50D",
+        "dim": 640,
+        "from_cache": 39,
+        "computed": 0,
+        "n_truncated": 0
+      },
+      "seed": 20261016,
+      "n_boot": 2000,
+      "n_perm": 1000,
+      "log": [
+        "alignment of 741 pairs took 12.7s"
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Larger protein language model (esm2_t30_150M_UR50D, 640 dims) in place of esm2_t12_35M_UR50D, same pair set",
+      "result": "delta_auc = -0.059 (95% CI -0.189 to 0.000); AUC(ESM-2 150M) = 0.935 vs AUC(identity) = 0.994",
+      "holds": true,
+      "evidential": true,
+      "delta_auc": -0.05880721220527052,
+      "ci": [
+        -0.18945119648961686,
+        0.0
+      ],
+      "auc_esm": 0.9349514563106796,
+      "auc_identity": 0.9937586685159501
+    },
+    {
+      "what": "Pre-registered: restricted to protein families with at least 4 members",
+      "result": "not evaluated: only 4 proteins qualify (family-size histogram, size: n_families = {1: 19, 2: 2, 3: 4, 4: 1}), too few to form a pair set with both classes present. The threshold was fixed in the pre-registration without a feasibility count; the feasible version of the same check is reported in the next entry",
+      "holds": false,
+      "evidential": false,
+      "n_proteins": 4
+    },
+    {
+      "what": "Post-hoc replacement for the infeasible >=4-member check: restricted to families with at least 2 analysed members, i.e. every singleton family dropped so that each retained protein can form at least one positive pair",
+      "result": "20 proteins in 7 families, 190 pairs (20 same-family); delta_auc = -0.034 (95% CI -0.093 to 0.005); AUC(ESM-2) = 0.962 vs AUC(identity) = 0.996",
+      "holds": true,
+      "evidential": true,
+      "delta_auc": -0.03382352941176481,
+      "ci": [
+        -0.09338290662650595,
+        0.004861878745526566
+      ],
+      "n_proteins": 20
+    },
+    {
+      "what": "Dropped the 0 protein(s) longer than 1022 residues, where embed() truncates and the embedding represents only the N-terminal fragment",
+      "result": "39 proteins retained; delta_auc = -0.048 (95% CI -0.147 to 0.004)",
+      "holds": true,
+      "evidential": true,
+      "delta_auc": -0.04798890429958402,
+      "ci": [
+        -0.14653835049694203,
+        0.004190481453358508
+      ],
+      "n_proteins": 39
+    },
+    {
+      "what": "Cross-genus orthologue confound: all pairs spanning Trypanosoma x Leishmania dropped, estimate recomputed on the pooled within-genus pairs of both genera (the pre-registered quantity)",
+      "result": "39 proteins, 391 within-genus pairs (9 same-family); delta_auc = -0.086 (95% CI -0.250 to 0.000); AUC(ESM-2) = 0.911 vs AUC(identity) = 0.996. Per-genus breakdown -- Leishmania: 25 proteins, 300 pairs, delta_auc = -0.088 (95% CI -0.277 to 0.000); Trypanosoma: 14 proteins, 91 pairs, delta_auc = -0.084 (95% CI -0.330 to 0.025)",
+      "holds": true,
+      "evidential": true,
+      "delta_auc": -0.08551483420593364,
+      "ci": [
+        -0.24960023157438718,
+        0.0
+      ],
+      "n_proteins": 39,
+      "n_pairs": 391,
+      "by_genus": [
+        {
+          "genus": "Leishmania",
+          "n_proteins": 25,
+          "n_same_family_pairs": 7,
+          "n_pairs": 300,
+          "delta_auc": -0.08824963432471966,
+          "ci": [
+            -0.27650357089533667,
+            0.0
+          ],
+          "estimable": true
+        },
+        {
+          "genus": "Trypanosoma",
+          "n_proteins": 14,
+          "n_same_family_pairs": 2,
+          "n_pairs": 91,
+          "delta_auc": -0.0842696629213483,
+          "ci": [
+            -0.32970588235294096,
+            0.025340798442064303
+          ],
+          "estimable": true
+        }
+      ]
+    },
+    {
+      "what": "Triangulation, label set 1 of 3: EC sub-subclass (class.subclass.sub-subclass, so 1.8.1.12 and 1.8.1.- both count as 1.8.1) from the UniProt protein description: two proteins share a label if they catalyse reactions of the same EC sub-subclass. Enzyme classification describes the reaction, not the sequence family, so unlike Pfam it is not a restatement of the primary labels",
+      "result": "32 of 39 proteins carry this annotation; the label set marks 19 pairs as same-label against 20 under the UniProt family label, and the two label sets give the same verdict on 730 of 741 pairs; AUC(ESM-2) = 0.889, AUC(identity) = 0.843, delta_auc = 0.046 (95% CI -0.086 to 0.224)",
+      "holds": false,
+      "evidential": true,
+      "delta_auc": 0.045514730221780875,
+      "ci": [
+        -0.08589327984784036,
+        0.22392041518764128
+      ],
+      "auc_esm": 0.8886682114090256,
+      "auc_identity": 0.8431534811872448,
+      "n_proteins": 32
+    },
+    {
+      "what": "Triangulation, label set 2 of 3: Shared GO molecular-function term from the UniProt GO cross-references: two proteins share a label if any molecular-function term is common to both. Function-based and deliberately coarser than family, so generic terms such as ATP binding link proteins across families",
+      "result": "39 of 39 proteins carry this annotation; the label set marks 28 pairs as same-label against 20 under the UniProt family label, and the two label sets give the same verdict on 725 of 741 pairs; AUC(ESM-2) = 0.675, AUC(identity) = 0.818, delta_auc = -0.143 (95% CI -0.304 to 0.031)",
+      "holds": true,
+      "evidential": true,
+      "delta_auc": -0.1433329993989182,
+      "ci": [
+        -0.30357011810902806,
+        0.030526359997333687
+      ],
+      "auc_esm": 0.6748647565618112,
+      "auc_identity": 0.8181977559607294,
+      "n_proteins": 39
+    },
+    {
+      "what": "Triangulation, label set 3 of 3: Shared Pfam domain membership (InterPro profile HMMs, via UniProt cross-references). Retained from the first version of this analysis as a label-quality control only: Pfam families are themselves sequence-similarity constructs, and on this set they reproduce the UniProt family partition exactly, so this check carries no independent evidence about delta_auc and is excluded from the count of sensitivities that hold",
+      "result": "39 of 39 proteins carry this annotation; the label set marks 20 pairs as same-label against 20 under the UniProt family label, and the two label sets give the same verdict on 741 of 741 pairs; AUC(ESM-2) = 0.946, AUC(identity) = 0.994, delta_auc = -0.048 (95% CI -0.147 to 0.004)",
+      "holds": true,
+      "evidential": false,
+      "delta_auc": -0.04798890429958402,
+      "ci": [
+        -0.14653835049694203,
+        0.004190481453358508
+      ],
+      "auc_esm": 0.945769764216366,
+      "auc_identity": 0.9937586685159501,
+      "n_proteins": 39
+    },
+    {
+      "what": "Alternative baseline: 3-mer composition cosine instead of global-alignment percent identity",
+      "result": "AUC(3-mer) = 0.877; delta_auc vs ESM-2 = 0.068 (95% CI -0.045 to 0.220)",
+      "holds": false,
+      "evidential": true,
+      "delta_auc": 0.06834257975034663,
+      "ci": [
+        -0.0447013309510487,
+        0.22036564287984745
+      ],
+      "auc_kmer": 0.8774271844660194
+    }
+  ],
+  "limitations": [
+    "ChEMBL target records are a record of what medicinal chemists chose to assay and publish, not of the parasite proteomes: the analysed set is a few dozen proteins, so the pair set is small and the bootstrap intervals are wide.",
+    "19 of 26 families have exactly one member here, so most pairs are negatives and the positive class is dominated by a few large families; a single family can move the AUC.",
+    "UniProt family annotations are themselves assigned by curators largely on the basis of sequence similarity, so the primary comparison asks whether embeddings reproduce a similarity-derived label better than similarity does, which gives the identity baseline a structural advantage. The EC-reaction and GO-molecular-function label sets are the control for this and they genuinely disagree with the family labels (11 and 16 of 741 pairs respectively), but EC and GO annotations in UniProt are themselves frequently transferred between homologues, so they reduce the circularity rather than removing it. Shared Pfam membership removes none of it: it reproduces the family partition on all 741 of 741 pairs.",
+    "Mean-pooled embeddings discard positional information and the primary model has 35M parameters, 100-400x smaller than the models published emergent-structure claims come from; results here do not transfer to larger models beyond the one 150M sensitivity run.",
+    "0 protein(s) exceed the 1022-residue ESM-2 limit and their embeddings represent only the N-terminal fragment; the identity baseline was computed on the same truncated sequences so the comparison is matched, but both scores are then about fragments.",
+    "Cosine similarity between pooled embeddings is not homology and is not reported as such; the claim is strictly about recovering a curated family label.",
+    "Identifier mapping losses: 0 of 48 ChEMBL component accession(s) failed to resolve in UniProt, 5 resolved to an entry that returned no sequence, and 4 carry no SIMILARITY family annotation; all are excluded, so the analysed set is 39 of 48 accessions.",
+    "The pre-registered triangulation source (ChEMBL protein_classifications) is not exposed by the ChEMBL target endpoint, so EC-reaction, GO-molecular-function and Pfam label sets were substituted; this is a deviation from the plan and is listed in prereg_deviations.",
+    "The three triangulation label sets are scored on the same 39 proteins and the same two similarity scores as the primary analysis, so they test the robustness of the comparison to the choice of ground truth, not to the choice of protein set; nothing here is an out-of-sample replication."
+  ],
+  "confidence": 0.6,
+  "figures": [
+    {
+      "file": "figures/roc.png",
+      "caption": "ROC curves for the same-family versus different-family decision over 741 protein pairs: ESM-2 esm2_t12_35M_UR50D cosine similarity (AUC 0.946) against global-alignment percent identity (AUC 0.994)."
+    },
+    {
+      "file": "figures/forest.png",
+      "caption": "Difference in AUC (ESM-2 cosine minus sequence identity) for the primary estimate and every estimable sensitivity analysis, pre-registered and post-hoc, with 95% bootstrap intervals obtained by resampling proteins rather than pairs. The Pfam row is a label-quality control, not independent evidence."
+    },
+    {
+      "file": "figures/pairs.png",
+      "caption": "Every analysed protein pair scored twice, by global-alignment identity (x) and ESM-2 cosine similarity (y), coloured by whether the two proteins share a curated UniProt family."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "GT",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PY",
+    "SV",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1101/2021.07.09.450648",
+      "title": "Language models enable zero-shot prediction of the effects of mutations on protein function",
+      "year": 2021,
+      "authors": [
+        "Joshua Meier",
+        "Roshan Rao",
+        "Robert Verkuil",
+        "Jason J. Liu"
+      ],
+      "relevance": "benchmarking or applying protein language model embeddings against sequence-similarity baselines, or target informatics for trypanosomatid parasites"
+    },
+    {
+      "doi": "10.1038/s41587-022-01432-w",
+      "title": "Single-sequence protein structure prediction using a language model and deep learning",
+      "year": 2022,
+      "authors": [
+        "Ratul Chowdhury",
+        "Nazim Bouatta",
+        "Surojit Biswas",
+        "Christina Floristean"
+      ],
+      "relevance": "benchmarking or applying protein language model embeddings against sequence-similarity baselines, or target informatics for trypanosomatid parasites"
+    },
+    {
+      "doi": "10.1093/nargab/lqae150",
+      "title": "Bilingual language model for protein sequence and structure",
+      "year": 2024,
+      "authors": [
+        "Michael Heinzinger",
+        "Konstantin Weißenow",
+        "Joaquín Gómez Sánchez",
+        "Adrian Henkel"
+      ],
+      "relevance": "benchmarking or applying protein language model embeddings against sequence-similarity baselines, or target informatics for trypanosomatid parasites"
+    },
+    {
+      "doi": "10.1038/s41467-024-46808-5",
+      "title": "PLMSearch: Protein language model powers accurate and fast sequence search for remote homology",
+      "year": 2024,
+      "authors": [
+        "Wei Liu",
+        "Ziye Wang",
+        "Ronghui You",
+        "Chenghan Xie"
+      ],
+      "relevance": "benchmarking or applying protein language model embeddings against sequence-similarity baselines, or target informatics for trypanosomatid parasites"
+    },
+    {
+      "doi": "10.1093/bioinformatics/btv413",
+      "title": "Application of learning to rank to protein remote homology detection",
+      "year": 2015,
+      "authors": [
+        "Bin Liu",
+        "Junjie Chen",
+        "Xiaolong Wang"
+      ],
+      "relevance": "benchmarking or applying protein language model embeddings against sequence-similarity baselines, or target informatics for trypanosomatid parasites"
+    }
+  ],
+  "capability_gaps": [
+    "bio.chembl.ChEMBL.targets_for_organism sends target_organism=, which the ChEMBL target endpoint ignores, so it returns all ~18.5k targets instead of the organism's; the analysis had to call _page with organism= directly",
+    "no HMM/profile search (HMMER, Pfam scan) in lib, so the only non-embedding homology baseline available is pairwise alignment identity, which is weaker than a profile method",
+    "no orthology assignment source (OrthoDB, OMA, TriTrypDB) in lib, so the cross-genus orthologue confound could only be handled by dropping cross-genus pairs wholesale",
+    "no ground-truth protein grouping in lib that is independent of sequence similarity (SCOP/CATH folds, Rhea/MetaCyc reactions, or ChEMBL component protein_classifications via a per-component endpoint); EC and GO annotations are the closest available and are themselves often transferred between homologues, which caps how far the circularity can be removed"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "prereg_deviations": [
+    "Planned sensitivity 5 named ChEMBL protein-classification labels as the independent second label set. The ChEMBL target endpoint does not inline target_component protein classifications (39 of 39 analysed proteins returned an empty class list), and per-component lookups were not affordable inside the time budget given the intermittent HTTP 500s the endpoint was returning. Three substitutes built from the UniProt entries already retrieved are reported instead: EC sub-subclass, shared GO molecular-function term, and shared Pfam domain.",
+    "Planned sensitivity 2 (families with at least 4 members) could not be estimated: only one family reaches 4 members in this target set, leaving too few proteins to form a pair set with both classes present. It is reported as holds=false rather than silently dropped, the family-size histogram is published in data.counts, and a post-hoc feasible version of the same check (families with at least 2 members) is reported alongside it.",
+    "Corrected in revision: the first version of this analysis implemented planned sensitivity 4 ('drop pairs that span the two genera and recompute on within-genus pairs only') as the single largest genus block, discarding the Trypanosoma block entirely; both reviewers flagged this as an undeclared deviation. The pre-registered quantity -- all within-genus pairs of both genera pooled, removing only the cross-genus pairs -- is now what the sensitivity reports, with the per-genus blocks given as a breakdown.",
+    "Added in revision, not pre-registered: two label sets (EC sub-subclass, GO molecular function) and the >=2-member family check are post-hoc additions prompted by review. They are labelled as such; the primary estimate and its decision rule are unchanged."
+  ],
+  "capsule": {
+    "git_commit": "8dcb6a4",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-16T20:05:05+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "4c14280d6f8a8fc63665cd8544eab03c6a7785829b86ae77f756e8d5e7de3c32"
+  },
+  "runtime_s": 232.4,
+  "model": "claude-opus-5-5 (autonomous research worker)",
+  "decision": {
+    "rule": "95% protein-level bootstrap CI of delta_auc excludes 0",
+    "met": false,
+    "identity_better": false,
+    "verdict": "the pre-registered superiority hypothesis is not supported: the interval spans zero and the point estimate favours sequence identity"
+  }
+}

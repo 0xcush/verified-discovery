@@ -1,0 +1,165 @@
+{
+  "slug": "conformal-coverage-under-shift",
+  "passed": false,
+  "n_critical_failed": 1,
+  "n_major_failed": 0,
+  "ran_at": "2026-10-17T07:55:51+00:00",
+  "checks": [
+    {
+      "passed": false,
+      "severity": "critical",
+      "n_flagged": 9,
+      "detail": "9 computed value(s) in the prose are absent from result.json: 559.3; 0.008815; 0.019898; 0.020062; 0.013513; 0.005799; 0.023180; 0.000377",
+      "flagged": [
+        {
+          "value": "559.3",
+          "context": "d split?  **Status:** completed · **Confidence:** 0.62 · **Runtime:** 559.3 s  ## Question  When potency is predict"
+        },
+        {
+          "value": "0.008815",
+          "context": "coverage 0.9055, coverage gap **+0.0055** proportion points (95% CI [−0.008815, 0.019898], n = 1588) — the interval **"
+        },
+        {
+          "value": "0.019898",
+          "context": ".9055, coverage gap **+0.0055** proportion points (95% CI [−0.008815, 0.019898], n = 1588) — the interval **includes**"
+        },
+        {
+          "value": "0.020062",
+          "context": "e interval **includes** zero. Random split: gap **−0.0033** (95% CI [−0.020062, 0.013513], n = 1588), also consistent"
+        },
+        {
+          "value": "0.013513",
+          "context": "**includes** zero. Random split: gap **−0.0033** (95% CI [−0.020062, 0.013513], n = 1588), also consistent with nomin"
+        },
+        {
+          "value": "0.005799",
+          "context": "tor on the **same** scaffold split achieved gap **+0.0087** (95% CI [−0.005799, 0.023180], width 2.9698) — coverage ne"
+        },
+        {
+          "value": "0.023180",
+          "context": "**same** scaffold split achieved gap **+0.0087** (95% CI [−0.005799, 0.023180], width 2.9698) — coverage near nominal"
+        },
+        {
+          "value": "0.000377",
+          "context": "fold-split measured coverage was **0.8193** (gap **+0.0193**, 95% CI [0.000377, 0.038162] — over-coverage above 0.80);"
+        },
+        {
+          "value": "0.038162",
+          "context": "measured coverage was **0.8193** (gap **+0.0193**, 95% CI [0.000377, 0.038162] — over-coverage above 0.80); random-sp"
+        }
+      ],
+      "advisory": [],
+      "name": "number_provenance"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no key-finding value appears as a typed literal in analysis.py",
+      "flagged": [],
+      "name": "no_hardcoded_results"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all intervals ordered and containing their estimate",
+      "flagged": [],
+      "name": "ci_coherence"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all values within their declared ranges",
+      "flagged": [],
+      "name": "value_ranges"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no interval is narrower than its stated n supports",
+      "flagged": [],
+      "name": "fake_precision"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no failed sensitivity analysis is described in affirmative language",
+      "flagged": [],
+      "name": "sensitivity_language"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "result.json is at least as new as analysis.py",
+      "name": "result_freshness"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "prereg hash matches; 0 of 3 findings share little vocabulary with the plan",
+      "flagged": [],
+      "name": "prereg_fidelity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "5 of 5 DOIs resolved in OpenAlex with matching titles",
+      "flagged": [],
+      "advisory": [],
+      "name": "citations"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "2 sources declared; 14174 cached API responses on disk across 31 source caches",
+      "flagged": [],
+      "name": "source_reality"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "3 figures present, all non-trivial and captioned",
+      "flagged": [],
+      "name": "figure_integrity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "randomness seeded from an integer (default_rng() at line 152)",
+      "name": "determinism"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "predictive claim detected; a model is fitted, and its split, baseline and difference interval are all present",
+      "flagged": [],
+      "name": "predictive_rigour"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "4 of 6 sensitivity analyses did not hold, and the brief acknowledges it",
+      "flagged": [],
+      "name": "sensitivity_majority"
+    },
+    {
+      "passed": true,
+      "severity": "minor",
+      "n_flagged": 0,
+      "detail": "6 sensitivity analyses, all with an explicit holds flag",
+      "name": "sensitivity_present"
+    }
+  ]
+}

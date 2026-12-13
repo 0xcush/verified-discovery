@@ -1,0 +1,1470 @@
+{
+  "slug": "latam-trial-share",
+  "question": "Among interventional trials with a start date in 2015-2025, what fraction list at least one site in a Latin American country, broken down by phase and sponsor class, and how does that fraction compare with the region's share of world population?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Share of interventional trial registrations (start date 2015-2025) listing at least one site in Latin America or the Caribbean",
+      "value": 3.986,
+      "unit": "% of registrations",
+      "ci": [
+        3.914,
+        4.059
+      ],
+      "n": 278412,
+      "method": "distinct NCT IDs with at least one location country in the 26-country list, over all interventional registrations in the same window; 95% Wilson interval. The year-cluster interval resamples the 11 start-years and is the one that respects within-year dependence.",
+      "effect_size": "0.489x the region's 8.152% share of world population",
+      "n_latam": 11097,
+      "year_cluster_bootstrap_ci": [
+        3.682,
+        4.328
+      ],
+      "benchmark_population_share_pct": 8.152,
+      "decision_rule_met": true
+    },
+    {
+      "value": 15.048,
+      "unit": "% of registrations",
+      "ci": [
+        14.581,
+        15.528
+      ],
+      "n": 21916,
+      "n_latam": 3298,
+      "method": "Wilson interval on the pre-registered overlapping phase stratum; 95% year-cluster interval stored alongside",
+      "claim": "Latin American inclusion share of Phase 3 registrations",
+      "year_cluster_bootstrap_ci": [
+        14.314,
+        15.687
+      ],
+      "site_share_pct": 5.272,
+      "site_share_year_cluster_ci": [
+        4.6,
+        5.906
+      ],
+      "n_sites": 772211,
+      "n_latam_sites": 40711
+    },
+    {
+      "value": 2.021,
+      "unit": "% of registrations",
+      "ci": [
+        1.878,
+        2.174
+      ],
+      "n": 34782,
+      "n_latam": 703,
+      "method": "Wilson interval on the pre-registered overlapping phase stratum; 95% year-cluster interval stored alongside",
+      "claim": "Latin American inclusion share of Phase 1 registrations",
+      "year_cluster_bootstrap_ci": [
+        1.751,
+        2.254
+      ],
+      "site_share_pct": 1.354,
+      "site_share_year_cluster_ci": [
+        1.111,
+        1.615
+      ],
+      "n_sites": 138379,
+      "n_latam_sites": 1873
+    },
+    {
+      "value": 4.885,
+      "unit": "% of registrations",
+      "ci": [
+        4.69,
+        5.087
+      ],
+      "n": 45447,
+      "n_latam": 2220,
+      "method": "Wilson interval on the pre-registered overlapping phase stratum; 95% year-cluster interval stored alongside",
+      "claim": "Latin American inclusion share of Phase 2 registrations",
+      "year_cluster_bootstrap_ci": [
+        4.488,
+        5.292
+      ],
+      "site_share_pct": 2.72,
+      "site_share_year_cluster_ci": [
+        2.258,
+        3.145
+      ],
+      "n_sites": 456153,
+      "n_latam_sites": 12408
+    },
+    {
+      "value": 1.194,
+      "unit": "% of registrations",
+      "ci": [
+        0.919,
+        1.551
+      ],
+      "n": 4606,
+      "n_latam": 55,
+      "method": "Wilson interval on the pre-registered overlapping phase stratum; 95% year-cluster interval stored alongside",
+      "claim": "Latin American inclusion share of Early Phase 1 registrations",
+      "year_cluster_bootstrap_ci": [
+        0.974,
+        1.49
+      ],
+      "site_share_pct": 1.01,
+      "site_share_year_cluster_ci": [
+        0.794,
+        1.315
+      ],
+      "n_sites": 5940,
+      "n_latam_sites": 60
+    },
+    {
+      "value": 3.857,
+      "unit": "% of registrations",
+      "ci": [
+        3.574,
+        4.162
+      ],
+      "n": 16540,
+      "n_latam": 638,
+      "method": "Wilson interval on the pre-registered overlapping phase stratum; 95% year-cluster interval stored alongside",
+      "claim": "Latin American inclusion share of Phase 4 registrations",
+      "year_cluster_bootstrap_ci": [
+        3.393,
+        4.312
+      ],
+      "site_share_pct": 2.996,
+      "site_share_year_cluster_ci": [
+        2.424,
+        3.566
+      ],
+      "n_sites": 64079,
+      "n_latam_sites": 1920
+    },
+    {
+      "value": 2.874,
+      "unit": "% of registrations",
+      "ci": [
+        2.796,
+        2.955
+      ],
+      "n": 168388,
+      "n_latam": 4840,
+      "method": "Wilson interval on the pre-registered overlapping phase stratum; 95% year-cluster interval stored alongside",
+      "claim": "Latin American inclusion share of Not applicable registrations",
+      "year_cluster_bootstrap_ci": [
+        2.535,
+        3.353
+      ],
+      "site_share_pct": 2.333,
+      "site_share_year_cluster_ci": [
+        2.098,
+        2.614
+      ],
+      "n_sites": 290125,
+      "n_latam_sites": 6770
+    },
+    {
+      "claim": "Phase 3 minus Phase 1 difference in Latin American inclusion share (H2)",
+      "value": 13.027,
+      "unit": "percentage points",
+      "ci": [
+        12.535,
+        13.527
+      ],
+      "n": 56698,
+      "method": "Newcombe (1998) method-10 interval, the pre-registered contrast. Zero registrations in the location-query set carry both PHASE1 and PHASE3. A year-cluster interval for the same difference is stored alongside. The difference is an inclusion-rate gap, not a site-share gap.",
+      "effect_size": "7.445x ratio of inclusion shares",
+      "year_cluster_bootstrap_ci": [
+        12.439,
+        13.576
+      ],
+      "n_tagged_both_phase1_and_phase3": 0,
+      "decision_rule_met": true
+    },
+    {
+      "claim": "Industry-led minus non-industry-led difference in Latin American inclusion share (H3)",
+      "value": 5.182,
+      "unit": "percentage points",
+      "ci": [
+        4.953,
+        5.416
+      ],
+      "n": 278412,
+      "method": "Newcombe method-10 interval for the pre-registered contrast; year-cluster interval alongside. industry n=58527 registrations, non-industry n=219885",
+      "industry_share_pct": 8.078,
+      "non_industry_share_pct": 2.897,
+      "fold_ratio": 2.789,
+      "fold_ratio_year_cluster_ci": [
+        2.322,
+        3.324
+      ],
+      "year_cluster_bootstrap_ci": [
+        4.362,
+        5.869
+      ],
+      "decision_rule_met": true
+    },
+    {
+      "claim": "Latin American inclusion share among industry-led Phase 3 registrations",
+      "value": 25.667,
+      "unit": "% of registrations",
+      "ci": [
+        24.836,
+        26.516
+      ],
+      "n": 10379,
+      "n_latam": 2664,
+      "method": "Wilson interval on the inclusion rate. This is not a site share and is not three times the population share. Year-cluster interval stored alongside.",
+      "year_cluster_bootstrap_ci": [
+        24.348,
+        26.999
+      ]
+    },
+    {
+      "claim": "Latin American inclusion share among non-industry Phase 3 registrations",
+      "value": 5.495,
+      "unit": "% of registrations",
+      "ci": [
+        4.553,
+        6.545
+      ],
+      "n": 11537,
+      "n_latam": 634,
+      "method": "95% year-cluster bootstrap (11 start-years). Wilson interval stored alongside. Non-industry is every lead-sponsor class other than INDUSTRY.",
+      "wilson_ci": [
+        5.094,
+        5.926
+      ],
+      "below_population_benchmark": true
+    },
+    {
+      "claim": "EXPLORATORY: Latin American share of listed sites on interventional registrations, 2015-2025",
+      "value": 3.747,
+      "unit": "% of listed sites",
+      "ci": [
+        3.403,
+        4.094
+      ],
+      "n": 1610050,
+      "n_latam_sites": 60325,
+      "method": "Each location row counts once. 95% year-cluster bootstrap over 11 start-years, not a Wilson interval on sites. Not pre-registered."
+    },
+    {
+      "claim": "EXPLORATORY: Latin American share of distinct country slots on interventional registrations",
+      "value": 4.366,
+      "unit": "% of country slots",
+      "ci": [
+        4.235,
+        4.53
+      ],
+      "n": 373448,
+      "n_latam_slots": 16305,
+      "method": "Numerator and denominator count each distinct country on a registration once. 95% year-cluster bootstrap. Not pre-registered."
+    },
+    {
+      "claim": "EXPLORATORY: Latin American share of listed sites on industry-led Phase 3 registrations",
+      "value": 6.187,
+      "unit": "% of listed sites",
+      "ci": [
+        5.521,
+        6.84
+      ],
+      "n": 619463,
+      "n_latam_sites": 38327,
+      "n_registrations": 10379,
+      "method": "Site share across all industry Phase 3 registrations, including those with no regional site. 95% year-cluster bootstrap. Not pre-registered.",
+      "country_slot_share_pct": 9.251,
+      "country_slot_year_cluster_ci": [
+        8.622,
+        9.88
+      ],
+      "null_inclusion_pct": 31.841,
+      "null_inclusion_year_cluster_ci": [
+        30.894,
+        32.712
+      ],
+      "inclusion_minus_null_pp": -6.174,
+      "inclusion_minus_null_year_cluster_ci": [
+        -7.611,
+        -4.757
+      ]
+    },
+    {
+      "claim": "EXPLORATORY: Phase 3 minus Phase 1 inclusion gap beyond the list-length null",
+      "value": 3.292,
+      "unit": "percentage points",
+      "ci": [
+        2.635,
+        3.96
+      ],
+      "n": 56698,
+      "method": "Observed inclusion gap minus the gap in mean independent-slot null probabilities. The null sets P(a listed country is regional) equal to the population share. 95% year-cluster bootstrap. Not pre-registered.",
+      "observed_gap_pp": 13.027,
+      "null_gap_pp": 9.735,
+      "decision_rule_met": true
+    },
+    {
+      "claim": "Brazil's share of interventional registrations that list at least one Brazilian site",
+      "value": 2.076,
+      "unit": "% of registrations",
+      "ci": [
+        2.024,
+        2.13
+      ],
+      "n": 278412,
+      "n_registrations": 5780,
+      "method": "Wilson interval for Brazil's share of all interventional registrations. The value is that share, so the interval contains it.",
+      "trials_per_million": 27.484
+    },
+    {
+      "claim": "EXPLORATORY (not pre-registered): trend in the Latin American inclusion share across start years 2015-2025",
+      "value": -0.1629,
+      "unit": "percentage points per year",
+      "ci": [
+        -0.219,
+        -0.1122
+      ],
+      "n": 11,
+      "method": "Theil-Sen slope on the 11 yearly inclusion shares; Kendall tau tau=-0.745, p=0.000760",
+      "effect_size": "4.729% in 2015 to 3.334% in 2025"
+    },
+    {
+      "claim": "Regional inclusion per person relative to the world rate",
+      "value": 0.489,
+      "unit": "ratio",
+      "ci": [
+        0.452,
+        0.531
+      ],
+      "n": 278412,
+      "method": "Inclusion rate divided by the fixed 2022 population share. The interval propagates the year-cluster bootstrap of the inclusion rate through that constant. A Wilson propagation is narrower and is stored alongside.",
+      "wilson_propagated_ci": [
+        0.48,
+        0.498
+      ],
+      "latam_per_million": 17.04,
+      "world_per_million": 34.851
+    },
+    {
+      "claim": "EXPLORATORY: median distinct countries listed on Phase 3 registrations",
+      "value": 1.0,
+      "unit": "countries",
+      "n": 21916,
+      "method": "Median over every Phase 3 registration, including those with no regional site. Not conditional on inclusion.",
+      "n_single_country": 14264
+    },
+    {
+      "claim": "EXPLORATORY: median distinct countries listed on Phase 1 registrations",
+      "value": 1.0,
+      "unit": "countries",
+      "n": 34782,
+      "method": "Median over every Phase 1 registration, including those with no regional site.",
+      "n_single_country": 28983
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ClinicalTrials.gov API v2 (global denominators)",
+        "query": "AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[2015-01-01,2025-12-31] ; count endpoint, also stratified by AREA[Phase], AREA[LeadSponsorClass] and start year",
+        "n_records": 278412,
+        "retrieved_at": "2026-10-17T09:45:41+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov API v2 (Latin American numerator, 2015-2025)",
+        "query": "AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[2015-01-01,2025-12-31] AND AREA[LocationCountry](Mexico OR Guatemala OR Belize OR Honduras OR El Salvador OR Nicaragua OR Costa Rica OR Panama OR Cuba OR Dominican Republic OR Haiti OR Jamaica OR Puerto Rico OR Trinidad and Tobago OR Colombia OR Venezuela OR Guyana OR Suriname OR Ecuador OR Peru OR Bolivia OR Brazil OR Paraguay OR Uruguay OR Argentina OR Chile)",
+        "n_records": 11097,
+        "retrieved_at": "2026-10-17T09:45:41+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov API v2 (full registration list, site and country denominators)",
+        "query": "AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[2015-01-01,2025-12-31] ; paged studies with LocationCountry until nextPageToken is exhausted",
+        "n_records": 278412,
+        "retrieved_at": "2026-10-17T09:45:41+00:00"
+      },
+      {
+        "name": "ClinicalTrials.gov API v2 (2020-2025 sensitivity window)",
+        "query": "AREA[StudyType]INTERVENTIONAL AND AREA[StartDate]RANGE[2020-01-01,2025-12-31] and the same query with AREA[LocationCountry](Mexico OR Guatemala OR Belize OR Honduras OR El Salvador OR Nicaragua OR Costa Rica OR Panama OR Cuba OR Dominican Republic OR Haiti OR Jamaica OR Puerto Rico OR Trinidad and Tobago OR Colombia OR Venezuela OR Guyana OR Suriname OR Ecuador OR Peru OR Bolivia OR Brazil OR Paraguay OR Uruguay OR Argentina OR Chile)",
+        "n_records": 171132,
+        "retrieved_at": "2026-10-17T09:45:41+00:00"
+      },
+      {
+        "name": "World Bank Indicators API SP.POP.TOTL 2022",
+        "query": "country/{ISO3}/indicator/SP.POP.TOTL?date=2022 for the 26 LATAM/Caribbean countries and WLD",
+        "n_records": 27,
+        "retrieved_at": "2026-10-17T09:45:41+00:00"
+      },
+      {
+        "name": "Europe PMC REST (triangulation)",
+        "query": "(PUB_TYPE:\"Clinical Trial\") AND (FIRST_PDATE:[2015-01-01 TO 2025-12-31]) with and without an OR of the 26 country names in AFF",
+        "n_records": 127630,
+        "retrieved_at": "2026-10-17T09:45:41+00:00"
+      }
+    ],
+    "n_records_analysed": 278412,
+    "datasets": [
+      {
+        "key": "clinicaltrials_gov_v2",
+        "title": "ClinicalTrials.gov study registry, API v2",
+        "url": "https://clinicaltrials.gov/api/v2",
+        "version": "v2 (accessed 2026-10-16)",
+        "n_records": 278412
+      },
+      {
+        "key": "worldbank_wdi",
+        "title": "World Bank World Development Indicators, SP.POP.TOTL",
+        "url": "https://api.worldbank.org/v2",
+        "version": "WDI, values for 2022",
+        "n_records": 27
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC literature index",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "version": "REST, accessed 2026-10-16",
+        "n_records": 127630
+      },
+      {
+        "key": "openalex",
+        "title": "OpenAlex (related-work DOI verification)",
+        "url": "https://api.openalex.org",
+        "version": "accessed 2026-10-16",
+        "n_records": 5
+      }
+    ],
+    "provenance": {
+      "clinicaltrials": {
+        "base": "https://clinicaltrials.gov/api/v2",
+        "n_calls_live": 0,
+        "n_calls_cached": 346,
+        "n_urls": 346,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:10:41+00:00",
+        "last_retrieved": "2026-10-16T21:56:19+00:00",
+        "sample_urls": [
+          "https://clinicaltrials.gov/api/v2/studies?countTotal=true&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2025-12-31%5D&pageSize=1",
+          "https://clinicaltrials.gov/api/v2/studies?fields=NCTId%7CPhase%7CLocationCountry%7CLeadSponsorClass%7CStartDate&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2025-12-31%5D+AND+AREA%5BLocationCountry%5D%28Mexico+OR+Guatemala+OR+Belize+OR+Honduras+OR+El+Salvador+OR+Nicaragua+OR+Costa+Rica+OR+Panama+OR+Cuba+OR+Dominican+Republic+OR+Haiti+OR+Jamaica+OR+Puerto+Rico+OR+Trinidad+and+Tobago+OR+Colombia+OR+Venezuela+OR+Guyana+OR+Suriname+OR+Ecuador+OR+Peru+OR+Bolivia+OR+Brazil+OR+Paraguay+OR+Uruguay+OR+Argentina+OR+Chile%29&pageSize=1000",
+          "https://clinicaltrials.gov/api/v2/studies?fields=NCTId%7CPhase%7CLocationCountry%7CLeadSponsorClass%7CStartDate&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2025-12-31%5D+AND+AREA%5BLocationCountry%5D%28Mexico+OR+Guatemala+OR+Belize+OR+Honduras+OR+El+Salvador+OR+Nicaragua+OR+Costa+Rica+OR+Panama+OR+Cuba+OR+Dominican+Republic+OR+Haiti+OR+Jamaica+OR+Puerto+Rico+OR+Trinidad+and+Tobago+OR+Colombia+OR+Venezuela+OR+Guyana+OR+Suriname+OR+Ecuador+OR+Peru+OR+Bolivia+OR+Brazil+OR+Paraguay+OR+Uruguay+OR+Argentina+OR+Chile%29&pageSize=1000&pageToken=ZVNj7o2Elu8o3lpzXcinvarumpOQJJxsY_ak1fAW",
+          "https://clinicaltrials.gov/api/v2/studies?fields=NCTId%7CPhase%7CLocationCountry%7CLeadSponsorClass%7CStartDate&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2025-12-31%5D+AND+AREA%5BLocationCountry%5D%28Mexico+OR+Guatemala+OR+Belize+OR+Honduras+OR+El+Salvador+OR+Nicaragua+OR+Costa+Rica+OR+Panama+OR+Cuba+OR+Dominican+Republic+OR+Haiti+OR+Jamaica+OR+Puerto+Rico+OR+Trinidad+and+Tobago+OR+Colombia+OR+Venezuela+OR+Guyana+OR+Suriname+OR+Ecuador+OR+Peru+OR+Bolivia+OR+Brazil+OR+Paraguay+OR+Uruguay+OR+Argentina+OR+Chile%29&pageSize=1000&pageToken=ZVNj7o2Elu8o3lpzXcinvarumpOQJJxoZ_Ki1fQW",
+          "https://clinicaltrials.gov/api/v2/studies?fields=NCTId%7CPhase%7CLocationCountry%7CLeadSponsorClass%7CStartDate&filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2015-01-01%2C2025-12-31%5D+AND+AREA%5BLocationCountry%5D%28Mexico+OR+Guatemala+OR+Belize+OR+Honduras+OR+El+Salvador+OR+Nicaragua+OR+Costa+Rica+OR+Panama+OR+Cuba+OR+Dominican+Republic+OR+Haiti+OR+Jamaica+OR+Puerto+Rico+OR+Trinidad+and+Tobago+OR+Colombia+OR+Venezuela+OR+Guyana+OR+Suriname+OR+Ecuador+OR+Peru+OR+Bolivia+OR+Brazil+OR+Paraguay+OR+Uruguay+OR+Argentina+OR+Chile%29&pageSize=1000&pageToken=ZVNj7o2Elu8o3lpzXcinvarumpOQJJxuZfik2PwfkA"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 3,
+        "n_urls": 3,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:11:26+00:00",
+        "last_retrieved": "2026-10-17T07:53:21+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/fields?format=json",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28PUB_TYPE%3A%22Clinical+Trial%22%29+AND+%28FIRST_PDATE%3A%5B2015-01-01+TO+2025-12-31%5D%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28PUB_TYPE%3A%22Clinical+Trial%22%29+AND+%28FIRST_PDATE%3A%5B2015-01-01+TO+2025-12-31%5D%29+AND+%28AFF%3A%22Mexico%22+OR+AFF%3A%22Guatemala%22+OR+AFF%3A%22Belize%22+OR+AFF%3A%22Honduras%22+OR+AFF%3A%22El+Salvador%22+OR+AFF%3A%22Nicaragua%22+OR+AFF%3A%22Costa+Rica%22+OR+AFF%3A%22Panama%22+OR+AFF%3A%22Cuba%22+OR+AFF%3A%22Dominican+Republic%22+OR+AFF%3A%22Haiti%22+OR+AFF%3A%22Jamaica%22+OR+AFF%3A%22Puerto+Rico%22+OR+AFF%3A%22Trinidad+and+Tobago%22+OR+AFF%3A%22Colombia%22+OR+AFF%3A%22Venezuela%22+OR+AFF%3A%22Guyana%22+OR+AFF%3A%22Suriname%22+OR+AFF%3A%22Ecuador%22+OR+AFF%3A%22Peru%22+OR+AFF%3A%22Bolivia%22+OR+AFF%3A%22Brazil%22+OR+AFF%3A%22Paraguay%22+OR+AFF%3A%22Uruguay%22+OR+AFF%3A%22Argentina%22+OR+AFF%3A%22Chile%22%29"
+        ]
+      },
+      "worldbank": {
+        "base": "https://api.worldbank.org/v2",
+        "n_calls_live": 0,
+        "n_calls_cached": 27,
+        "n_urls": 27,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:17:10+00:00",
+        "last_retrieved": "2026-10-16T17:17:25+00:00",
+        "sample_urls": [
+          "https://api.worldbank.org/v2/country/MEX/indicator/SP.POP.TOTL?date=2022&format=json&per_page=5",
+          "https://api.worldbank.org/v2/country/GTM/indicator/SP.POP.TOTL?date=2022&format=json&per_page=5",
+          "https://api.worldbank.org/v2/country/BLZ/indicator/SP.POP.TOTL?date=2022&format=json&per_page=5",
+          "https://api.worldbank.org/v2/country/HND/indicator/SP.POP.TOTL?date=2022&format=json&per_page=5",
+          "https://api.worldbank.org/v2/country/SLV/indicator/SP.POP.TOTL?date=2022&format=json&per_page=5"
+        ]
+      },
+      "latam_records_returned_by_api": 11097,
+      "latam_records_after_exact_country_match": 11097,
+      "latam_records_dropped_loose_match": 0,
+      "full_pull": {
+        "full_n": 278412,
+        "count_endpoint_n": 278412,
+        "full_latam_n": 11097,
+        "location_query_latam_n": 11097,
+        "only_in_full_pull": 0,
+        "only_in_location_query": 0,
+        "n_raw": 278412,
+        "n_duplicate_nct": 0,
+        "n_missing_nct": 0,
+        "matches_count_endpoint": true
+      },
+      "country_names_unmapped_in_world_bank": [],
+      "phase_strata_overlap": "registrations tagged with multiple phases (e.g. PHASE1|PHASE2) appear in both strata, in numerator and denominator alike",
+      "seed": 20261016,
+      "bootstrap_draws": 2000,
+      "n_year_clusters": 11
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Alternative window: start dates 2020-01-01 to 2025-12-31 only",
+      "result": "LATAM inclusion 3.657% (95% Wilson 3.569-3.747%, n=171132 registrations), versus 3.986% for 2015-2025; still below the 8.152% population benchmark",
+      "holds": true
+    },
+    {
+      "what": "Dominant-country exclusion: registrations whose only LATAM sites are Brazil (then Brazil and Mexico) removed from the numerator",
+      "result": "Inclusion falls from 3.986% to 2.492% without Brazil-only regional sites and to 1.931% without Brazil-only and Mexico-only regional sites. The pre-registration set no retention threshold; both excluded shares remain below the 8.152% population benchmark, so H1's direction survives. The level is concentrated: Brazil is listed on 5780 registrations.",
+      "holds": true
+    },
+    {
+      "what": "Phase-scope restriction: phased registrations only (PHASE 'NA' excluded from numerator and denominator)",
+      "result": "LATAM inclusion among phased registrations 5.683% (95% Wilson 5.548-5.822%, n=110024), higher than the all-interventional 3.986% but still below the population benchmark",
+      "holds": true
+    },
+    {
+      "what": "Year-block bootstrap (cluster = start year, 11 years, 2000 draws, seed 20261016)",
+      "result": "LATAM inclusion 3.986% (95% year-cluster bootstrap 3.682-4.328%), wider than the Wilson interval 3.914-4.059% and still excluding the 8.152% benchmark",
+      "holds": true
+    },
+    {
+      "what": "Sponsor stratification (H3): industry-led versus non-industry-led registrations",
+      "result": "industry 8.078% (n=58527) versus non-industry 2.897% (n=219885); difference +5.182 percentage points (95% Newcombe +4.953 to +5.416; 95% year-cluster +4.362 to +5.869). The ratio of the two inclusion rates is 2.789.",
+      "holds": true
+    },
+    {
+      "what": "Cross-source triangulation: Europe PMC publications typed Clinical Trial (2015-2025) with a Latin American country string in the affiliation field, as a share of all such publications",
+      "result": "Affiliation-string share 4.984% (95% Wilson 4.866-5.105%, n=127630 publications). The pre-registered rule is a within-factor-of-two direction check against the registry inclusion rate 3.986% (ratio 1.250) and a check that the affiliation-string share is below the population benchmark. This is not a second estimate of site inclusion: the field is author affiliation text, and a string such as New Mexico matches.",
+      "holds": true
+    },
+    {
+      "what": "EXPLORATORY: drop Puerto Rico-only registrations from the regional numerator (Puerto Rico is a US territory inside the 26-country list)",
+      "result": "812 of 11097 regional registrations list Puerto Rico and no other country on the list (1323 list Puerto Rico at all). Inclusion without those 812 registrations is 3.694% (95% Wilson 3.625-3.765; 95% year-cluster 3.428-3.981).",
+      "holds": true
+    },
+    {
+      "what": "EXPLORATORY: registry-wide share of listed sites in the 26-country list, beside the trial-inclusion rate",
+      "result": "Latin American locations are 3.747% of listed sites (95% year-cluster 3.403-4.094%, n_sites=1610050), against an inclusion rate of 3.986%. Distinct-country slots are 4.366% regional (95% year-cluster 4.235-4.530%). The site-share interval lies below the population benchmark.",
+      "holds": true
+    },
+    {
+      "what": "EXPLORATORY: industry Phase 3 site share compared with three times the population share",
+      "result": "Industry Phase 3 inclusion is 25.667% of 10379 registrations (2664 list the region). Listed sites in that stratum are 6.187% regional (38327 of 619463), and distinct-country slots are 9.251% regional. The industry Phase 3 site share is not three times the population benchmark. Three times 8.152% is 24.456%, and the year-cluster interval for the site share is 5.521-6.840%. The independent-slot null inclusion given list length is 31.841% (95% year-cluster 30.894-32.712); observed minus null is -6.174 percentage points (95% year-cluster -7.611 to -4.757).",
+      "holds": false
+    },
+    {
+      "what": "EXPLORATORY: Phase 3 minus Phase 1 inclusion gap after a list-length null",
+      "result": "The independent-slot null (each distinct country regional with probability 8.152%) predicts inclusion of 19.851% in Phase 3 and 10.116% in Phase 1, a gap of +9.735 percentage points against an observed inclusion gap of +13.027 percentage points. After subtracting that null, the Phase 3 minus Phase 1 gap is still +3.292 percentage points (95% year-cluster +2.635 to +3.960). Among single-country registrations the Phase 3 minus Phase 1 difference is +3.013 percentage points (95% Newcombe +2.669 to +3.375; 95% year-cluster +2.500 to +3.623; n_phase3=14264, n_phase1=28983).",
+      "holds": true
+    },
+    {
+      "what": "EXPLORATORY: Phase 3 minus Phase 1 inclusion among registrations that list exactly one country",
+      "result": "Single-country Phase 3 inclusion 4.206% (n=14264) versus single-country Phase 1 1.194% (n=28983). Difference +3.013 percentage points (95% year-cluster +2.500 to +3.623). The year-cluster interval excludes 0.",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "A registration count is not a count of trials conducted, sites opened or patients enrolled. ClinicalTrials.gov misses trials that appear only in ReBEC (Brazil), RPCEC (Cuba), REPEC (Peru) or other national registries, and the WHO ICTRP has no public API from this machine. National registries elsewhere (for example ChiCTR and CTRI) miss non-regional trials. Those two gaps push the share in opposite directions, so the sign of the net coverage bias is unidentified. The inclusion rate is not a lower bound on regional trial activity.",
+    "Listing a site is not enrolment. The API does not give participants by country. The site share counts location rows; several sites in one country each count. It is still not a participant share.",
+    "The population share is a crude benchmark. Disease burden, age structure, health-system capacity, regulatory timelines and funding all shift where trials can run. A share below the population share is under-siting relative to people on this registry, not proof of inequity.",
+    "The independent-slot null treats each distinct listed country as regional with probability equal to the population share, independently. Real country lists are drawn without replacement and not as Bernoulli trials. The null is a list-length baseline for the inclusion rate, not a structural model of site choice. Country-slot bins were set after review, not in the pre-registration.",
+    "Phase strata overlap (a PHASE1|PHASE2 registration is in both). Not applicable is a large share of interventional registrations and mixes behavioural, surgical, device and dietary studies.",
+    "Wilson and Newcombe intervals treat registrations as independent. Inside a fixed window the registry is a census, so those intervals describe binomial noise only. Year-cluster intervals resample 11 start-years; with so few clusters the interval is itself noisy, and it does not resample sponsors.",
+    "Country matching is exact against the 26 names in bio.regions. 0 of 11097 location-query rows were dropped as loose matches. French Guiana and the non-Hispanic Caribbean are outside the list. Puerto Rico is inside it and is a US territory.",
+    "The Europe PMC check matches country strings in affiliation text, including embedded names such as New Mexico. It was pre-registered as a within-factor-of-two direction check, not as a second measurement of the registry inclusion rate or of the site share.",
+    "The Theil-Sen slope, the site share, the country-slot share, the list-length null, the single-country phase contrast and the Puerto Rico-only exclusion were not in the pre-registration. They are exploratory."
+  ],
+  "confidence": 0.68,
+  "figures": [
+    {
+      "file": "figures/fig1_share_by_phase.png",
+      "caption": "Two estimands by phase stratum, interventional registrations with a start date in 2015-2025. Circles: trial-inclusion rate (at least one listed country in the 26-country list). Squares: share of listed sites (each location row counts once). Bars are 95% year-cluster bootstrap intervals (11 start-years, 2000 draws). Phase strata overlap. The dashed line is the region's 8.152% share of world population in 2022, not 8.3%."
+    },
+    {
+      "file": "figures/fig2_share_by_sponsor.png",
+      "caption": "Trial-inclusion rate by lead-sponsor class for classes with at least 500 interventional registrations in 2015-2025. Bars are 95% Wilson intervals. The dashed line is the 8.152% population share. These are inclusion rates, not site shares. NIH is labelled NIH, not title-cased."
+    },
+    {
+      "file": "figures/fig3_trials_per_million.png",
+      "caption": "Interventional registrations in 2015-2025 that list the country, divided by World Bank 2022 population. A registration is counted once per country it lists, so the country bars are not a partition of the 11097 distinct regional registrations (the country tallies sum to 16305). Bars that have a positive year-cluster lower bound show that interval. Puerto Rico is a US territory and stretches the axis. Cuba's bar counts ClinicalTrials.gov only; most Cuban trials are registered in RPCEC and are missing here. The dashed line is all interventional registrations divided by world population."
+    },
+    {
+      "file": "figures/fig4_share_by_year.png",
+      "caption": "Trial-inclusion rate by start year. The band is a within-year 95% Wilson interval, which describes binomial noise inside that year; the year-cluster interval for the pooled rate is wider and is reported with the headline. The dashed line is the 8.152% population share. 2025 is still accumulating registrations. The Theil-Sen slope drawn from these 11 points was not pre-registered."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CU",
+    "DO",
+    "HT",
+    "JM",
+    "PR",
+    "TT",
+    "CO",
+    "VE",
+    "GY",
+    "SR",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1371/journal.pone.0045984",
+      "authors": [
+        "Jarno Hoekman",
+        "Koen Frenken",
+        "Dick de Zeeuw",
+        "Hiddo J.L. Heerspink"
+      ],
+      "title": "The Geographical Distribution of Leadership in Globalized Clinical Trials",
+      "relevance": "Among 1445 registered trials matched to a primary publication, 50.3% of enrolment countries appeared as an author address (80.1% of sponsors did). Coverage was 39.9% in industry-funded trials versus 90.4% government and 93.7% not-for-profit, and 98.2% for the United States versus 27.3% for Poland. That is an authorship-coverage estimand, not a Phase 1 versus Phase 3 site-inclusion rate.",
+      "year": 2012,
+      "verified": true
+    },
+    {
+      "doi": "10.1200/go-25-00411",
+      "authors": [
+        "Rodrigo Paredes",
+        "Alexander B. Karol",
+        "Anneliese Markus",
+        "Anna Argulian"
+      ],
+      "title": "Evolving Trends in Latin American Participation in Global Oncology Clinical Trials: A Decade of Phase III Activity",
+      "relevance": "Among 172 phase III oncology trials that listed at least one Latin American site (2013-2022), 2609 of 29718 sites (8.8%) were in the region, and that site share moved from 7.1% in 2013 to 9.3% in 2021. This is a site share inside oncology trials that already include the region, not a trial-inclusion rate and not a phase contrast.",
+      "year": 2026,
+      "verified": true
+    },
+    {
+      "doi": "10.36401/jipo-23-42",
+      "authors": [
+        "Mirella Nardo",
+        "Camila Braganca Xavier",
+        "Fabio Andre Franke"
+      ],
+      "title": "Phase 1 Clinical Trials: Challenges and Opportunities in Latin America",
+      "relevance": "Commentary on scarce early-phase trial capacity in Latin America. It does not report a registry-wide Phase 1 inclusion rate; the Phase 1 rate in this brief is computed from ClinicalTrials.gov.",
+      "year": 2024,
+      "verified": true
+    },
+    {
+      "doi": "10.1001/jamaoncol.2017.5856",
+      "authors": [
+        "Pankaj Kumar Panda",
+        "Rakesh Jalali"
+      ],
+      "title": "Global Cancer Clinical Trials-Cooperation Between Investigators in High-Income Countries and Low- and Middle-Income Countries",
+      "relevance": "Describes investigator cooperation between high-income and low- and middle-income countries in cancer trials. It does not report the industry versus non-industry inclusion contrast computed in this brief.",
+      "year": 2018,
+      "verified": true
+    },
+    {
+      "doi": "10.1186/s12992-025-01167-8",
+      "authors": [
+        "Anil Babu Payedimarri",
+        "Samir Mouhssine",
+        "Saleh Aljadeeah",
+        "Blaise Mwizerwa Nkubito"
+      ],
+      "title": "Assessing patterns of authorship of low- and middle-income countries in global commercial clinical trials in oncology",
+      "relevance": "Of 302 publications from industry-sponsored breast, lung and colon cancer trials involving a middle-income country, 14% had a middle-income first author and 37% had no middle-income author. That is an authorship estimand, not a site-inclusion rate.",
+      "year": 2025,
+      "verified": true
+    }
+  ],
+  "capability_gaps": [
+    "No public WHO ICTRP API from this machine, so the net bias from national registries could not be signed or sized.",
+    "Registration records do not include enrolment by country, so site counts are not participant counts."
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "2905117",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T09:45:56+00:00",
+    "prereg_sha256": "04c4fd2fd0f5959a1f2bbe6b0c51a0c8a76b9a8e65e6ecf3b0137f68d4f9e71b",
+    "analysis_sha256": "795d9480e806879803c70cfea1df64a0749e40c35da09fadc48306d2610e39d2",
+    "analysis_path": "briefs/latam-trial-share/analysis.py",
+    "citations": {
+      "n": 5,
+      "n_verified": 5,
+      "unverified": [],
+      "verified": [
+        {
+          "doi": "10.1371/journal.pone.0045984",
+          "title": "The Geographical Distribution of Leadership in Globalized Clinical Trials",
+          "year": 2012
+        },
+        {
+          "doi": "10.1200/go-25-00411",
+          "title": "Evolving Trends in Latin American Participation in Global Oncology Clinical Trials: A Decade of Phase III Activity (2013-2022)",
+          "year": 2026
+        },
+        {
+          "doi": "10.36401/jipo-23-42",
+          "title": "Phase 1 Clinical Trials: Challenges and Opportunities in Latin America",
+          "year": 2024
+        },
+        {
+          "doi": "10.1001/jamaoncol.2017.5856",
+          "title": "Global Cancer Clinical Trials\u2014Cooperation Between Investigators in High-Income Countries and Low- and Middle-Income Countries",
+          "year": 2018
+        },
+        {
+          "doi": "10.1186/s12992-025-01167-8",
+          "title": "Assessing patterns of authorship of low- and middle-income countries in global commercial clinical trials in oncology",
+          "year": 2025
+        }
+      ],
+      "unchecked": [],
+      "n_unchecked": 0
+    },
+    "clinicaltrials_api": "v2"
+  },
+  "model": "grok-4.7 (revision after peer review)",
+  "hypothesis_outcomes": {
+    "H1_share_below_population_share": true,
+    "H2_phase3_above_phase1": true,
+    "H3_industry_differs_from_non_industry": true,
+    "exploratory_phase_gap_exceeds_list_length_null": true,
+    "exploratory_industry_phase3_site_share_exceeds_three_times_population": false
+  },
+  "tables": {
+    "per_country": {
+      "MX": {
+        "name": "Mexico",
+        "n_trials": 2877,
+        "share_pct": 1.0333606310072843,
+        "trials_per_million": 22.36941353345787,
+        "trials_per_million_year_cluster_ci": [
+          20.565359597030838,
+          24.134785567789326
+        ],
+        "population": 128613117.0,
+        "us_territory": false
+      },
+      "GT": {
+        "name": "Guatemala",
+        "n_trials": 146,
+        "share_pct": 0.05244026837923653,
+        "trials_per_million": 8.180244630775974,
+        "trials_per_million_year_cluster_ci": [
+          6.9476050288782245,
+          9.468913305487257
+        ],
+        "population": 17847877.0,
+        "us_territory": false
+      },
+      "BZ": {
+        "name": "Belize",
+        "n_trials": 8,
+        "share_pct": 0.0028734393632458373,
+        "trials_per_million": 19.864277325175735,
+        "trials_per_million_year_cluster_ci": [
+          4.966069331293934,
+          37.24551998470451
+        ],
+        "population": 402733.0,
+        "us_territory": false
+      },
+      "HN": {
+        "name": "Honduras",
+        "n_trials": 72,
+        "share_pct": 0.025860954269212533,
+        "trials_per_million": 6.880818113983046,
+        "trials_per_million_year_cluster_ci": [
+          4.778345912488226,
+          9.174424151977394
+        ],
+        "population": 10463872.0,
+        "us_territory": false
+      },
+      "SV": {
+        "name": "El Salvador",
+        "n_trials": 34,
+        "share_pct": 0.012212117293794808,
+        "trials_per_million": 5.41373774166567,
+        "trials_per_million_year_cluster_ci": [
+          4.139917096567865,
+          6.687558386763475
+        ],
+        "population": 6280319.0,
+        "us_territory": false
+      },
+      "NI": {
+        "name": "Nicaragua",
+        "n_trials": 10,
+        "share_pct": 0.0035917992040572964,
+        "trials_per_million": 1.485739721578319,
+        "trials_per_million_year_cluster_ci": [
+          0.7428698607891595,
+          2.3771835545253106
+        ],
+        "population": 6730654.0,
+        "us_territory": false
+      },
+      "CR": {
+        "name": "Costa Rica",
+        "n_trials": 90,
+        "share_pct": 0.032326192836515666,
+        "trials_per_million": 17.71038212117247,
+        "trials_per_million_year_cluster_ci": [
+          13.774741649800808,
+          21.84280461611271
+        ],
+        "population": 5081765.0,
+        "us_territory": false
+      },
+      "PA": {
+        "name": "Panama",
+        "n_trials": 152,
+        "share_pct": 0.05459534790167091,
+        "trials_per_million": 34.53938660321721,
+        "trials_per_million_year_cluster_ci": [
+          30.44919608441517,
+          38.40234431541913
+        ],
+        "population": 4400773.0,
+        "us_territory": false
+      },
+      "CU": {
+        "name": "Cuba",
+        "n_trials": 18,
+        "share_pct": 0.006465238567303133,
+        "trials_per_million": 1.6275129251651472,
+        "trials_per_million_year_cluster_ci": [
+          0.27125215419419124,
+          3.345443235061692
+        ],
+        "population": 11059820.0,
+        "us_territory": false
+      },
+      "DO": {
+        "name": "Dominican Republic",
+        "n_trials": 120,
+        "share_pct": 0.043101590448687555,
+        "trials_per_million": 10.684965025438231,
+        "trials_per_million_year_cluster_ci": [
+          8.99317889641051,
+          12.554833904889922
+        ],
+        "population": 11230734.0,
+        "us_territory": false
+      },
+      "HT": {
+        "name": "Haiti",
+        "n_trials": 31,
+        "share_pct": 0.011134577532577619,
+        "trials_per_million": 2.6948071761150376,
+        "trials_per_million_year_cluster_ci": [
+          1.8255145386585738,
+          3.3902412860802085
+        ],
+        "population": 11503606.0,
+        "us_territory": false
+      },
+      "JM": {
+        "name": "Jamaica",
+        "n_trials": 30,
+        "share_pct": 0.010775397612171889,
+        "trials_per_million": 10.56656513371636,
+        "trials_per_million_year_cluster_ci": [
+          7.396595593601451,
+          13.736534673831267
+        ],
+        "population": 2839144.0,
+        "us_territory": false
+      },
+      "PR": {
+        "name": "Puerto Rico",
+        "n_trials": 1323,
+        "share_pct": 0.4751950346967803,
+        "trials_per_million": 410.8506813972526,
+        "trials_per_million_year_cluster_ci": [
+          366.74556573176136,
+          454.3269439789724
+        ],
+        "population": 3220148.0,
+        "us_territory": true
+      },
+      "TT": {
+        "name": "Trinidad and Tobago",
+        "n_trials": 12,
+        "share_pct": 0.0043101590448687555,
+        "trials_per_million": 8.786027287936419,
+        "trials_per_million_year_cluster_ci": [
+          2.928675762645473,
+          14.643378813227365
+        ],
+        "population": 1365805.0,
+        "us_territory": false
+      },
+      "CO": {
+        "name": "Colombia",
+        "n_trials": 1096,
+        "share_pct": 0.3936611927646797,
+        "trials_per_million": 21.183679042213196,
+        "trials_per_million_year_cluster_ci": [
+          19.405003801465323,
+          22.9043697600353
+        ],
+        "population": 51737944.0,
+        "us_territory": false
+      },
+      "VE": {
+        "name": "Venezuela",
+        "n_trials": 34,
+        "share_pct": 0.012212117293794808,
+        "trials_per_million": 1.2051174817638255,
+        "trials_per_million_year_cluster_ci": [
+          0.7088926363316621,
+          1.7722315908291553
+        ],
+        "population": 28213017.0,
+        "us_territory": false
+      },
+      "GY": {
+        "name": "Guyana",
+        "n_trials": 2,
+        "share_pct": 0.0007183598408114593,
+        "trials_per_million": 2.434164965793897,
+        "trials_per_million_year_cluster_ci": [
+          0.0,
+          6.085412414484742
+        ],
+        "population": 821637.0,
+        "us_territory": false
+      },
+      "SR": {
+        "name": "Suriname",
+        "n_trials": 4,
+        "share_pct": 0.0014367196816229186,
+        "trials_per_million": 6.41885603147807,
+        "trials_per_million_year_cluster_ci": [
+          1.6047140078695175,
+          11.232998055086622
+        ],
+        "population": 623164.0,
+        "us_territory": false
+      },
+      "EC": {
+        "name": "Ecuador",
+        "n_trials": 64,
+        "share_pct": 0.022987514905966698,
+        "trials_per_million": 3.5906850224729197,
+        "trials_per_million_year_cluster_ci": [
+          2.5794022485655077,
+          4.768878545471846
+        ],
+        "population": 17823897.0,
+        "us_territory": false
+      },
+      "PE": {
+        "name": "Peru",
+        "n_trials": 505,
+        "share_pct": 0.18138585980489347,
+        "trials_per_million": 15.085687601757446,
+        "trials_per_million_year_cluster_ci": [
+          13.472564571074471,
+          17.028156584538188
+        ],
+        "population": 33475438.0,
+        "us_territory": false
+      },
+      "BO": {
+        "name": "Bolivia",
+        "n_trials": 19,
+        "share_pct": 0.006824418487708863,
+        "trials_per_million": 1.5732183261056372,
+        "trials_per_million_year_cluster_ci": [
+          0.8280096453187564,
+          2.4840289359562693
+        ],
+        "population": 12077154.0,
+        "us_territory": false
+      },
+      "BR": {
+        "name": "Brazil",
+        "n_trials": 5780,
+        "share_pct": 2.076059939945117,
+        "trials_per_million": 27.483707522664016,
+        "trials_per_million_year_cluster_ci": [
+          26.308874125404117,
+          28.8580117729647
+        ],
+        "population": 210306415.0,
+        "us_territory": false
+      },
+      "PY": {
+        "name": "Paraguay",
+        "n_trials": 63,
+        "share_pct": 0.022628334985560966,
+        "trials_per_million": 9.318886987638718,
+        "trials_per_million_year_cluster_ci": [
+          7.248023212607892,
+          11.389750762669545
+        ],
+        "population": 6760464.0,
+        "us_territory": false
+      },
+      "UY": {
+        "name": "Uruguay",
+        "n_trials": 24,
+        "share_pct": 0.008620318089737511,
+        "trials_per_million": 7.077739829951403,
+        "trials_per_million_year_cluster_ci": [
+          4.718493219967602,
+          9.436986439935204
+        ],
+        "population": 3390913.0,
+        "us_territory": false
+      },
+      "AR": {
+        "name": "Argentina",
+        "n_trials": 2292,
+        "share_pct": 0.8232403775699323,
+        "trials_per_million": 50.47579381774591,
+        "trials_per_million_year_cluster_ci": [
+          43.69283374101566,
+          56.79738047367259
+        ],
+        "population": 45407904.0,
+        "us_territory": false
+      },
+      "CL": {
+        "name": "Chile",
+        "n_trials": 1499,
+        "share_pct": 0.5384107006881887,
+        "trials_per_million": 76.66328645843029,
+        "trials_per_million_year_cluster_ci": [
+          64.84926432907913,
+          89.44902469365883
+        ],
+        "population": 19553036.0,
+        "us_territory": false
+      }
+    },
+    "per_country_registration_sum": 16305,
+    "top6_countries": [
+      "Brazil",
+      "Mexico",
+      "Argentina",
+      "Chile",
+      "Puerto Rico",
+      "Colombia"
+    ],
+    "top6_coverage_pct": 94.143,
+    "puerto_rico_any": 1323,
+    "puerto_rico_only": 812,
+    "inclusion_without_puerto_rico_only_pct": 3.694,
+    "inclusion_without_puerto_rico_only_year_cluster_ci": [
+      3.428,
+      3.981
+    ],
+    "site_share_excluding_puerto_rico_sites_pct": 3.587,
+    "site_share_excluding_puerto_rico_sites_year_cluster_ci": [
+      3.258,
+      3.905
+    ],
+    "share_by_phase_pct": {
+      "EARLY_PHASE1": 1.194,
+      "PHASE1": 2.021,
+      "PHASE2": 4.885,
+      "PHASE3": 15.048,
+      "PHASE4": 3.857,
+      "NA": 2.874
+    },
+    "site_share_by_phase_pct": {
+      "EARLY_PHASE1": 1.01,
+      "PHASE1": 1.354,
+      "PHASE2": 2.72,
+      "PHASE3": 5.272,
+      "PHASE4": 2.996,
+      "NA": 2.333
+    },
+    "share_by_phase_industry_pct": {
+      "EARLY_PHASE1": 2.243,
+      "PHASE1": 2.187,
+      "PHASE2": 9.026,
+      "PHASE3": 25.667,
+      "PHASE4": 8.144,
+      "NA": 2.898
+    },
+    "share_by_phase_nonindustry_pct": {
+      "EARLY_PHASE1": 1.056,
+      "PHASE1": 1.774,
+      "PHASE2": 2.781,
+      "PHASE3": 5.495,
+      "PHASE4": 3.23,
+      "NA": 2.872
+    },
+    "share_by_sponsor_pct": {
+      "INDUSTRY": 8.078,
+      "NIH": 7.921,
+      "FED": 0.623,
+      "OTHER_GOV": 5.5,
+      "INDIV": 4.587,
+      "NETWORK": 8.102,
+      "OTHER": 2.753,
+      "UNKNOWN": 0.0
+    },
+    "share_by_year_pct": {
+      "2015": 4.729,
+      "2016": 4.178,
+      "2017": 4.792,
+      "2018": 4.618,
+      "2019": 4.268,
+      "2020": 4.293,
+      "2021": 3.939,
+      "2022": 3.692,
+      "2023": 3.392,
+      "2024": 3.454,
+      "2025": 3.334
+    },
+    "global_counts_2015_2025": {
+      "total": 278412,
+      "phase": {
+        "EARLY_PHASE1": 4606,
+        "PHASE1": 34782,
+        "PHASE2": 45447,
+        "PHASE3": 21916,
+        "PHASE4": 16540,
+        "NA": 168388
+      },
+      "sponsor": {
+        "INDUSTRY": 58527,
+        "NIH": 1679,
+        "FED": 1927,
+        "OTHER_GOV": 7018,
+        "INDIV": 109,
+        "NETWORK": 1407,
+        "AMBIG": 0,
+        "OTHER": 207706,
+        "UNKNOWN": 39
+      },
+      "year": {
+        "2015": 18948,
+        "2016": 20371,
+        "2017": 21264,
+        "2018": 22869,
+        "2019": 23828,
+        "2020": 23596,
+        "2021": 28330,
+        "2022": 28112,
+        "2023": 29480,
+        "2024": 30664,
+        "2025": 30950
+      }
+    },
+    "latam_counts_2015_2025": {
+      "total": 11097,
+      "phase": {
+        "EARLY_PHASE1": 55,
+        "PHASE1": 703,
+        "PHASE2": 2220,
+        "PHASE3": 3298,
+        "PHASE4": 638,
+        "NA": 4840
+      },
+      "sponsor": {
+        "INDUSTRY": 4728,
+        "NIH": 133,
+        "FED": 12,
+        "OTHER_GOV": 386,
+        "INDIV": 5,
+        "NETWORK": 114,
+        "AMBIG": 0,
+        "OTHER": 5719,
+        "UNKNOWN": 0
+      },
+      "year": {
+        "2015": 896,
+        "2016": 851,
+        "2017": 1019,
+        "2018": 1056,
+        "2019": 1017,
+        "2020": 1013,
+        "2021": 1116,
+        "2022": 1038,
+        "2023": 1000,
+        "2024": 1059,
+        "2025": 1032
+      }
+    },
+    "window_2020_2025": {
+      "latam": 6258,
+      "global": 171132,
+      "share_pct": 3.657,
+      "ci_pct": [
+        3.569,
+        3.747
+      ]
+    },
+    "population": {
+      "latam_total": 651231350.0,
+      "world_total": 7988550201.0,
+      "latam_share_pct": 8.152,
+      "year": 2022
+    },
+    "geography_missing": {
+      "n_no_listed_country": 20664,
+      "pct_no_listed_country": 7.422,
+      "n_with_at_least_one_country": 257748,
+      "n_latam_among_with_country": 11097,
+      "inclusion_pct_among_with_country": 4.305,
+      "wilson_ci_pct": [
+        4.228,
+        4.384
+      ]
+    },
+    "europepmc_triangulation": {
+      "latam": 6361,
+      "all": 127630,
+      "share_pct": 4.984,
+      "ci_pct": [
+        4.866,
+        5.105
+      ],
+      "ratio_to_registry_inclusion": 1.25,
+      "estimand": "affiliation-string share of publications typed Clinical Trial"
+    },
+    "list_length": {
+      "phase1_all_trials_median_countries": 1.0,
+      "phase1_n": 34782,
+      "phase1_n_single_country": 28983,
+      "phase3_all_trials_median_countries": 1.0,
+      "phase3_n": 21916,
+      "phase3_n_single_country": 14264,
+      "industry_phase3_all_trials_median_countries": 1.0,
+      "industry_phase3_n": 10379,
+      "industry_phase3_n_single_country": 4679,
+      "conditional_on_inclusion": {
+        "phase1": {
+          "n": 703,
+          "median_countries": 2.0,
+          "mean_countries": 4.344238975817923,
+          "n_single_country": 346,
+          "latam_country_slots": 840,
+          "country_slots": 3054,
+          "latam_sites": 1873,
+          "sites": 13574
+        },
+        "phase3": {
+          "n": 3298,
+          "median_countries": 14.0,
+          "mean_countries": 14.300485142510613,
+          "n_single_country": 600,
+          "latam_country_slots": 7267,
+          "country_slots": 47163,
+          "latam_sites": 40711,
+          "sites": 445652
+        },
+        "industry_phase3": {
+          "n": 2664,
+          "median_countries": 17.0,
+          "mean_countries": 17.07882882882883,
+          "n_single_country": 152,
+          "latam_country_slots": 6533,
+          "country_slots": 45498,
+          "latam_sites": 38327,
+          "sites": 402134
+        },
+        "nonindustry_phase3": {
+          "n": 634,
+          "median_countries": 1.0,
+          "mean_countries": 2.6261829652996846,
+          "n_single_country": 448,
+          "latam_country_slots": 734,
+          "country_slots": 1665,
+          "latam_sites": 2384,
+          "sites": 43518
+        }
+      }
+    },
+    "k_bins": {
+      "PHASE1": {
+        "1": {
+          "n": 28983,
+          "n_latam": 346,
+          "inclusion_pct": 1.194,
+          "wilson_ci": [
+            1.075,
+            1.325
+          ]
+        },
+        "2": {
+          "n": 1561,
+          "n_latam": 82,
+          "inclusion_pct": 5.253,
+          "wilson_ci": [
+            4.252,
+            6.474
+          ]
+        },
+        "3-5": {
+          "n": 1409,
+          "n_latam": 74,
+          "inclusion_pct": 5.252,
+          "wilson_ci": [
+            4.204,
+            6.543
+          ]
+        },
+        "6-10": {
+          "n": 814,
+          "n_latam": 106,
+          "inclusion_pct": 13.022,
+          "wilson_ci": [
+            10.883,
+            15.509
+          ]
+        },
+        "11+": {
+          "n": 222,
+          "n_latam": 95,
+          "inclusion_pct": 42.793,
+          "wilson_ci": [
+            36.461,
+            49.369
+          ]
+        }
+      },
+      "PHASE3": {
+        "1": {
+          "n": 14264,
+          "n_latam": 600,
+          "inclusion_pct": 4.206,
+          "wilson_ci": [
+            3.889,
+            4.548
+          ]
+        },
+        "2": {
+          "n": 953,
+          "n_latam": 160,
+          "inclusion_pct": 16.789,
+          "wilson_ci": [
+            14.55,
+            19.294
+          ]
+        },
+        "3-5": {
+          "n": 1076,
+          "n_latam": 229,
+          "inclusion_pct": 21.283,
+          "wilson_ci": [
+            18.941,
+            23.828
+          ]
+        },
+        "6-10": {
+          "n": 1320,
+          "n_latam": 384,
+          "inclusion_pct": 29.091,
+          "wilson_ci": [
+            26.704,
+            31.599
+          ]
+        },
+        "11+": {
+          "n": 2677,
+          "n_latam": 1925,
+          "inclusion_pct": 71.909,
+          "wilson_ci": [
+            70.176,
+            73.579
+          ]
+        }
+      },
+      "phase3_minus_phase1_single_country_pp": {
+        "value": 3.013,
+        "newcombe_ci": [
+          2.669,
+          3.375
+        ],
+        "year_cluster_ci": [
+          2.5,
+          3.623
+        ]
+      },
+      "phase3_minus_phase1_eleven_plus_pp": {
+        "value": 29.116,
+        "newcombe_ci": [
+          22.315,
+          35.664
+        ],
+        "year_cluster_ci": [
+          24.677,
+          34.396
+        ]
+      }
+    },
+    "nonindustry_phase3": {
+      "n_latam": 634,
+      "n": 11537,
+      "inclusion_pct": 5.495,
+      "wilson_ci": [
+        5.094,
+        5.926
+      ],
+      "year_cluster_ci": [
+        4.553,
+        6.545
+      ],
+      "site_share_pct": 1.561,
+      "site_share_year_cluster_ci": [
+        1.123,
+        2.14
+      ]
+    },
+    "industry_phase3_conditional_on_inclusion": {
+      "n": 2664,
+      "median_countries": 17.0,
+      "mean_countries": 17.07882882882883,
+      "n_single_country": 152,
+      "latam_country_slots": 6533,
+      "country_slots": 45498,
+      "latam_sites": 38327,
+      "sites": 402134
+    },
+    "phase3_conditional_on_inclusion": {
+      "n": 3298,
+      "median_countries": 14.0,
+      "mean_countries": 14.300485142510613,
+      "n_single_country": 600,
+      "latam_country_slots": 7267,
+      "country_slots": 47163,
+      "latam_sites": 40711,
+      "sites": 445652
+    },
+    "phase1_conditional_on_inclusion": {
+      "n": 703,
+      "median_countries": 2.0,
+      "mean_countries": 4.344238975817923,
+      "n_single_country": 346,
+      "latam_country_slots": 840,
+      "country_slots": 3054,
+      "latam_sites": 1873,
+      "sites": 13574
+    }
+  },
+  "runtime_s": 15.1
+}

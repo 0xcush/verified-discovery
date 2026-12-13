@@ -1,0 +1,671 @@
+{
+  "slug": "tcruzi-dark-tractable",
+  "question": "Across the reviewed Trypanosoma cruzi proteome, what fraction of proteins have an experimental PDB structure, a confident AlphaFold model (mean pLDDT >= 70) and any ChEMBL bioactivity, and which proteins are structurally well covered yet have no reported ligand at all?",
+  "status": "completed",
+  "preregistered": true,
+  "exploratory": false,
+  "key_findings": [
+    {
+      "claim": "Of reviewed T. cruzi proteins that are structurally ready (confident AlphaFold model at mean pLDDT >= 70 and/or an experimental PDB structure), this percentage is chemically untouched: no ChEMBL activity record carrying a pchembl_value against any mapped ChEMBL target",
+      "value": 90.72,
+      "unit": "percent",
+      "ci": "[83.30, 95.04] 95%",
+      "n": 97,
+      "method": "Wilson score 95% CI",
+      "effect_size": "88 of 97 structurally ready reviewed proteins have no reported ligand"
+    },
+    {
+      "claim": "Percentage of the reviewed T. cruzi proteome with a confident AlphaFold model (mean pLDDT >= 70)",
+      "value": 83.48,
+      "unit": "percent",
+      "ci": "[75.63, 89.16] 95%",
+      "n": 115,
+      "method": "Wilson score 95% CI"
+    },
+    {
+      "claim": "Percentage of the reviewed T. cruzi proteome with at least one experimental PDB structure (UniProt PDB cross-reference)",
+      "value": 18.26,
+      "unit": "percent",
+      "ci": "[12.27, 26.31] 95%",
+      "n": 115,
+      "method": "Wilson score 95% CI"
+    },
+    {
+      "claim": "Percentage of the reviewed T. cruzi proteome with any ChEMBL bioactivity (pchembl-bearing activity against a mapped ChEMBL target)",
+      "value": 7.83,
+      "unit": "percent",
+      "ci": "[4.17, 14.21] 95%",
+      "n": 115,
+      "method": "Wilson score 95% CI"
+    },
+    {
+      "claim": "Percentage of the reviewed T. cruzi proteome that has an experimental PDB structure, a confident AlphaFold model and ChEMBL bioactivity simultaneously (the fully covered fraction asked for in the question)",
+      "value": 6.09,
+      "unit": "percent",
+      "ci": "[2.98, 12.03] 95%",
+      "n": 115,
+      "method": "Wilson score 95% CI"
+    },
+    {
+      "claim": "Percentage of the whole reviewed T. cruzi proteome that is both structurally ready and chemically dark",
+      "value": 76.52,
+      "unit": "percent",
+      "ci": "[68.00, 83.33] 95%",
+      "n": 115,
+      "method": "Wilson score 95% CI"
+    },
+    {
+      "claim": "Difference in ChEMBL chemical coverage between reviewed proteins that have an experimental PDB structure and those that do not (percentage points; positive means structure-bearing proteins are better covered)",
+      "value": 31.21,
+      "unit": "percentage points",
+      "ci": "[10.89, 52.94] 95%",
+      "n": 115,
+      "method": "percentile bootstrap, 5000 resamples, resampled by cluster; permutation test p = 0.0002 over 10000 permutations",
+      "effect_size": "permutation p = 0.0002"
+    },
+    {
+      "claim": "Chemically dark share of structurally ready reviewed proteins, re-estimated by resampling paralogue/gene families rather than individual accessions",
+      "value": 90.72,
+      "unit": "percent",
+      "ci": "[84.62, 96.00] 95%",
+      "n": 97,
+      "method": "percentile bootstrap, 5000 resamples, resampled by cluster; 86 gene-family clusters"
+    }
+  ],
+  "shortlist": [
+    {
+      "accession": "P33447",
+      "gene": null,
+      "name": "Tyrosine aminotransferase",
+      "plddt": 98.4,
+      "n_pdb": 1,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 94
+    },
+    {
+      "accession": "Q4DA80",
+      "gene": "PA45-A",
+      "name": "Proline racemase A",
+      "plddt": 97.8,
+      "n_pdb": 5,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 2
+    },
+    {
+      "accession": "Q868H8",
+      "gene": "PA45-B",
+      "name": "Proline racemase B",
+      "plddt": 97.6,
+      "n_pdb": 0,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 0
+    },
+    {
+      "accession": "Q4D3W2",
+      "gene": "pyr4",
+      "name": "Dihydroorotate dehydrogenase (fumarate)",
+      "plddt": 97.6,
+      "n_pdb": 58,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 3
+    },
+    {
+      "accession": "Q4DJ07",
+      "gene": "Tc00.1047053511287.49",
+      "name": "9,11-endoperoxide prostaglandin H2 reductase",
+      "plddt": 97.4,
+      "n_pdb": 2,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 1
+    },
+    {
+      "accession": "P90597",
+      "gene": "LPD",
+      "name": "Dihydrolipoyl dehydrogenase",
+      "plddt": 97.0,
+      "n_pdb": 1,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 68
+    },
+    {
+      "accession": "Q4DSA0",
+      "gene": "Tc00.1047053507031.90",
+      "name": "Formimidoylglutamase",
+      "plddt": 96.5,
+      "n_pdb": 6,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 0
+    },
+    {
+      "accession": "O96507",
+      "gene": null,
+      "name": "Arginine kinase",
+      "plddt": 96.0,
+      "n_pdb": 1,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 104
+    },
+    {
+      "accession": "O96876",
+      "gene": "TCP17",
+      "name": "Protein TCP17",
+      "plddt": 95.6,
+      "n_pdb": 0,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 1
+    },
+    {
+      "accession": "Q966X9",
+      "gene": "cha",
+      "name": "Chagasin",
+      "plddt": 95.4,
+      "n_pdb": 8,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 381
+    },
+    {
+      "accession": "Q4CY36",
+      "gene": "Tc00.1047053503971.40",
+      "name": "Methylthioribose-1-phosphate isomerase 1",
+      "plddt": 95.0,
+      "n_pdb": 0,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 2
+    },
+    {
+      "accession": "Q4D6B2",
+      "gene": "Tc00.1047053508269.30",
+      "name": "Methylthioribose-1-phosphate isomerase 2",
+      "plddt": 94.8,
+      "n_pdb": 0,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 0
+    },
+    {
+      "accession": "P51058",
+      "gene": "PEPCK",
+      "name": "Phosphoenolpyruvate carboxykinase (ATP), glycosomal",
+      "plddt": 94.5,
+      "n_pdb": 1,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 102
+    },
+    {
+      "accession": "P53477",
+      "gene": null,
+      "name": "Actin",
+      "plddt": 94.1,
+      "n_pdb": 0,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 3632
+    },
+    {
+      "accession": "Q4E123",
+      "gene": "Tc00.1047053506247.320",
+      "name": "Cap-specific mRNA (nucleoside-2'-O-)-methyltransferase 1",
+      "plddt": 93.6,
+      "n_pdb": 0,
+      "n_chembl_targets": 0,
+      "epmc_inhibitor_hits": 2
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "UniProtKB (Swiss-Prot reviewed)",
+        "query": "taxonomy_id:5693 AND reviewed:true",
+        "n_records": 115,
+        "retrieved_at": "2026-10-16T19:06:01+00:00"
+      },
+      {
+        "name": "UniProtKB (Swiss-Prot reviewed, species-level only)",
+        "query": "organism_id:5693 AND reviewed:true",
+        "n_records": 57,
+        "retrieved_at": "2026-10-16T19:06:01+00:00"
+      },
+      {
+        "name": "AlphaFold DB prediction API",
+        "query": "prediction/<accession> for every reviewed accession",
+        "n_records": 114,
+        "retrieved_at": "2026-10-16T19:06:01+00:00"
+      },
+      {
+        "name": "RCSB PDB search API",
+        "query": "reference_sequence_identifiers.database_accession exact_match <accession>",
+        "n_records": 170,
+        "retrieved_at": "2026-10-16T19:06:01+00:00"
+      },
+      {
+        "name": "ChEMBL target",
+        "query": "target.json?organism__icontains=Trypanosoma cruzi and target.json?target_components__accession__in=<reviewed accessions>",
+        "n_records": 29,
+        "retrieved_at": "2026-10-16T19:06:01+00:00"
+      },
+      {
+        "name": "ChEMBL activity",
+        "query": "activity.json?pchembl_value__isnull=false&target_chembl_id=<mapped target> (and assay_type__in=B,F)",
+        "n_records": 32487,
+        "retrieved_at": "2026-10-16T19:06:01+00:00"
+      },
+      {
+        "name": "ChEMBL assay",
+        "query": "assay.json?target_chembl_id=<mapped target>&confidence_score__gte=8",
+        "n_records": 639,
+        "retrieved_at": "2026-10-16T19:06:01+00:00"
+      },
+      {
+        "name": "Europe PMC",
+        "query": "(\"<gene or protein name>\") AND (\"Trypanosoma cruzi\" OR Chagas) AND (inhibitor OR inhibition OR \"drug target\")",
+        "n_records": 9815,
+        "retrieved_at": "2026-10-16T19:06:01+00:00"
+      }
+    ],
+    "n_records_analysed": 115,
+    "datasets": [
+      {
+        "key": "uniprotkb",
+        "title": "UniProtKB/Swiss-Prot reviewed entries for Trypanosoma cruzi (taxonomy 5693)",
+        "version": "accessed 2026-10-16T19:06:01+00:00",
+        "url": "https://rest.uniprot.org/uniprotkb/search",
+        "n_records": 115
+      },
+      {
+        "key": "alphafold",
+        "title": "AlphaFold Protein Structure Database",
+        "version": "latest model per accession, accessed 2026-10-16T19:06:01+00:00",
+        "url": "https://alphafold.ebi.ac.uk/api",
+        "n_records": 114
+      },
+      {
+        "key": "pdb",
+        "title": "RCSB Protein Data Bank (search API)",
+        "version": "accessed 2026-10-16T19:06:01+00:00",
+        "url": "https://search.rcsb.org/rcsbsearch/v2",
+        "n_records": 170
+      },
+      {
+        "key": "chembl",
+        "title": "ChEMBL bioactivity database",
+        "version": "REST API, accessed 2026-10-16T19:06:01+00:00",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_records": 32487
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC literature search",
+        "version": "accessed 2026-10-16T19:06:01+00:00",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_records": 9815
+      },
+      {
+        "key": "openalex",
+        "title": "OpenAlex works (related-work retrieval and DOI verification)",
+        "version": "accessed 2026-10-16T19:06:01+00:00",
+        "url": "https://api.openalex.org",
+        "n_records": 5
+      }
+    ],
+    "marginals_percent": {
+      "af_model": {
+        "estimate": 99.13,
+        "ci": [
+          95.24,
+          99.85
+        ],
+        "k": 114,
+        "n": 115
+      },
+      "af_confident": {
+        "estimate": 83.48,
+        "ci": [
+          75.63,
+          89.16
+        ],
+        "k": 96,
+        "n": 115
+      },
+      "af_strict": {
+        "estimate": 37.39,
+        "ci": [
+          29.09,
+          46.51
+        ],
+        "k": 43,
+        "n": 115
+      },
+      "exp_structure": {
+        "estimate": 18.26,
+        "ci": [
+          12.27,
+          26.31
+        ],
+        "k": 21,
+        "n": 115
+      },
+      "chem": {
+        "estimate": 7.83,
+        "ci": [
+          4.17,
+          14.21
+        ],
+        "k": 9,
+        "n": 115
+      },
+      "ready": {
+        "estimate": 84.35,
+        "ci": [
+          76.61,
+          89.86
+        ],
+        "k": 97,
+        "n": 115
+      },
+      "dark_of_all": {
+        "estimate": 76.52,
+        "ci": [
+          68.0,
+          83.33
+        ],
+        "k": 88,
+        "n": 115
+      },
+      "triple": {
+        "estimate": 6.09,
+        "ci": [
+          2.98,
+          12.03
+        ],
+        "k": 7,
+        "n": 115
+      }
+    },
+    "counts": {
+      "n_reviewed_primary": 115,
+      "n_reviewed_species_level": 57,
+      "n_structurally_ready": 97,
+      "n_dark_tractable": 88,
+      "n_dark_tractable_with_experimental_structure": 14,
+      "n_structurally_ready_plddt90": 48,
+      "n_dark_plddt90": 39,
+      "n_structurally_ready_species_level": 42,
+      "n_dark_species_level": 35,
+      "n_structurally_ready_strict_chem": 97,
+      "n_dark_strict_chem": 88,
+      "n_chembl_targets_tcruzi_organism": 29,
+      "n_chembl_targets_resolved": 29,
+      "n_chembl_targets_mapped_to_reviewed": 9,
+      "n_chembl_activities_mapped_targets": 32487,
+      "n_accessions_without_chembl_target": 106,
+      "n_accessions_without_alphafold_model": 1,
+      "n_rcsb_query_errors": 0,
+      "n_proteins_with_unknown_assay_confidence": 0,
+      "n_chembl_count_lookup_failures": 0,
+      "chembl_count_lookup_failures": [],
+      "n_structure_flag_agreements": 115,
+      "median_epmc_hits_dark": 2.0,
+      "median_epmc_hits_chemically_touched": 141.0
+    },
+    "provenance": {
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 2,
+        "n_urls": 2,
+        "first_retrieved": "2026-10-16T18:51:14+00:00",
+        "last_retrieved": "2026-10-16T19:02:32+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cprotein_name%2Cgene_names%2Cxref_pdb%2Corganism_name%2Clength&format=json&query=taxonomy_id%3A5693+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cprotein_name%2Cgene_names%2Cxref_pdb%2Corganism_name%2Clength&format=json&query=organism_id%3A5693+AND+reviewed%3Atrue&size=500"
+        ]
+      },
+      "alphafold": {
+        "base": "https://alphafold.ebi.ac.uk/api",
+        "n_calls_live": 0,
+        "n_calls_cached": 114,
+        "n_urls": 114,
+        "first_retrieved": "2026-10-16T17:04:56+00:00",
+        "last_retrieved": "2026-10-16T18:41:23+00:00",
+        "sample_urls": [
+          "https://alphafold.ebi.ac.uk/api/prediction/O00822",
+          "https://alphafold.ebi.ac.uk/api/prediction/O15885",
+          "https://alphafold.ebi.ac.uk/api/prediction/O15886",
+          "https://alphafold.ebi.ac.uk/api/prediction/O76240",
+          "https://alphafold.ebi.ac.uk/api/prediction/O96507"
+        ]
+      },
+      "pdb": {
+        "base": "https://data.rcsb.org/rest/v1",
+        "n_calls_live": 0,
+        "n_calls_cached": 0,
+        "n_urls": 0,
+        "first_retrieved": null,
+        "last_retrieved": null,
+        "sample_urls": [],
+        "search": {
+          "base": "https://search.rcsb.org/rcsbsearch/v2",
+          "n_calls_live": 0,
+          "n_calls_cached": 21,
+          "n_urls": 21,
+          "first_retrieved": "2026-10-16T17:04:57+00:00",
+          "last_retrieved": "2026-10-16T18:42:02+00:00",
+          "sample_urls": [
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query",
+            "https://search.rcsb.org/rcsbsearch/v2/query"
+          ]
+        }
+      },
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 34,
+        "n_urls": 34,
+        "first_retrieved": "2026-10-16T18:07:50+00:00",
+        "last_retrieved": "2026-10-16T19:01:24+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&organism__icontains=Trypanosoma+cruzi",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&target_components__accession__in=O00822%2CO15885%2CO15886%2CO76240%2CO96507%2CO96876%2CP05456%2CP06660%2CP07749%2CP08562%2CP0CH27%2CP14795%2CP18061%2CP18269%2CP18270%2CP18271%2CP20583%2CP22513%2CP23253%2CP23632",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&target_components__accession__in=P25779%2CP26643%2CP26795%2CP26796%2CP27795%2CP28593%2CP30190%2CP33447%2CP34715%2CP34827%2CP35066%2CP40268%2CP40269%2CP40270%2CP40273%2CP40274%2CP41048%2CP41049%2CP51058%2CP52270",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&target_components__accession__in=P53477%2CP84883%2CP90597%2CP92188%2CP98023%2CQ03877%2CQ09734%2CQ26327%2CQ27352%2CQ27793%2CQ2VLK6%2CQ2VLK8%2CQ4CNH2%2CQ4CNL4%2CQ4CQJ5%2CQ4CTY5%2CQ4CUJ8%2CQ4CUM2%2CQ4CWX1%2CQ4CY36",
+          "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1000&target_components__accession__in=Q4D248%2CQ4D2R9%2CQ4D321%2CQ4D3B7%2CQ4D3E8%2CQ4D3W2%2CQ4D4Y5%2CQ4D5J7%2CQ4D6B2%2CQ4D7L5%2CQ4D9P2%2CQ4DA80%2CQ4DBV7%2CQ4DBW3%2CQ4DBX5%2CQ4DC43%2CQ4DCH3%2CQ4DER6%2CQ4DHA1%2CQ4DHY2"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 115,
+        "n_urls": 115,
+        "first_retrieved": "2026-10-16T18:55:02+00:00",
+        "last_retrieved": "2026-10-16T18:55:47+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22Large+ribosomal+subunit+protein+eL28%22%29+AND+%28%22Trypanosoma+cruzi%22+OR+Chagas%29+AND+%28inhibitor+OR+inhibition+OR+%22drug+target%22%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22HSP100%22%29+AND+%28%22Trypanosoma+cruzi%22+OR+Chagas%29+AND+%28inhibitor+OR+inhibition+OR+%22drug+target%22%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22Variant-surface-glycoprotein+phospholipase+C%22%29+AND+%28%22Trypanosoma+cruzi%22+OR+Chagas%29+AND+%28inhibitor+OR+inhibition+OR+%22drug+target%22%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22S-adenosylmethionine+decarboxylase+proenzyme%22%29+AND+%28%22Trypanosoma+cruzi%22+OR+Chagas%29+AND+%28inhibitor+OR+inhibition+OR+%22drug+target%22%29",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%28%22Arginine+kinase%22%29+AND+%28%22Trypanosoma+cruzi%22+OR+Chagas%29+AND+%28inhibitor+OR+inhibition+OR+%22drug+target%22%29"
+        ]
+      },
+      "seed": 20261016
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "AlphaFold confidence threshold raised from mean pLDDT >= 70 to >= 90",
+      "result": "chemically dark share of structurally ready proteins = 81.25% [68.06, 89.81] on n = 48 (39 dark), versus 90.72% on n = 97 in the primary analysis",
+      "holds": true
+    },
+    {
+      "what": "Proteome scope narrowed to the species-level reviewed set (UniProt organism_id:5693), excluding strain-level reviewed entries",
+      "result": "chemically dark share = 83.33% [69.40, 91.68] on n = 42 structurally ready of 57 reviewed entries (35 dark)",
+      "holds": true
+    },
+    {
+      "what": "Chemical coverage restricted to binding/functional assays (assay_type B or F) against ChEMBL targets with at least one assay at confidence_score >= 8",
+      "result": "chemically dark share = 90.72% [83.30, 95.04] on n = 97 (88 dark); the stricter assay filter can only enlarge the dark set, and 0 protein(s) are counted dark here only because their ChEMBL assay-confidence lookup returned a server error (0 failed count queries in total)",
+      "holds": true
+    },
+    {
+      "what": "Uncertainty recomputed by resampling paralogue/gene families instead of individual accessions (reviewed entries include trans-sialidase and mucin families and strain duplicates)",
+      "result": "clustered bootstrap gives 90.72% [84.62, 96.00] over 86 families, versus the Wilson interval [83.30, 95.04] used for the headline",
+      "holds": true
+    },
+    {
+      "what": "Triangulation A: experimental-structure flag from the UniProt PDB cross-reference checked against an independent per-accession query of the RCSB PDB search API",
+      "result": "the two sources agree on 115 of 115 accessions (100.00% [96.77, 100.00])",
+      "holds": true
+    },
+    {
+      "what": "Triangulation B: Europe PMC medicinal-chemistry co-mentions for the chemically dark set versus the chemically touched set, testing whether ChEMBL emptiness reflects a real literature gap rather than a curation gap",
+      "result": "median Europe PMC inhibitor co-mention hits = 2.0 for the structurally ready dark set versus 141.0 for the chemically touched set; Cliff's delta = 0.664 (large) in favour of the touched set",
+      "holds": true
+    },
+    {
+      "what": "Null model: ChEMBL chemical coverage independent of experimental-structure status across the reviewed proteome (permutation test on the 2x2 table)",
+      "result": "proteins with an experimental PDB structure are 31.21 percentage points [10.89, 52.94] more likely to carry ChEMBL chemistry; permutation p = 0.0002 over 10000 permutations, so independence is rejected",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "Scope is the reviewed (Swiss-Prot) proteome only: 115 entries against roughly 19,242 in the T. cruzi CL Brener reference proteome UP000002296. Reviewed entries are curated because someone studied them, so this denominator is biased towards already-studied proteins and almost certainly understates how chemically dark the full proteome is.",
+    "Absence of a ChEMBL record is absence of a published, curated measurement, not evidence that no ligand exists. ChEMBL holds no negative results, so a protein counted as dark may have been screened unsuccessfully and never reported.",
+    "Identifier mapping is lossy and is reported rather than hidden: 106 of 115 reviewed accessions resolve to no ChEMBL target at all, 1 have no AlphaFold model, and only 9 ChEMBL targets could be mapped to the reviewed set out of 29 resolved target records.",
+    "A confident AlphaFold model means the fold is probably right, not that the protein has a druggable pocket. No pocket detection, docking or ligandability scoring was run, so 'structurally ready' here means 'a usable structure exists', not 'a binding site exists'.",
+    "Mean pLDDT is a whole-chain average, so a protein with a well-ordered domain and a long disordered tail can fall below the threshold while still being perfectly tractable at the domain level; per-domain confidence was not assessed.",
+    "ChEMBL target annotation is organism-string based, and a few T. cruzi activities are recorded against whole-organism or cell-based targets with no protein accession; those phenotypic screening data are invisible to a protein-level mapping and are excluded by construction.",
+    "0 ChEMBL count queries returned a persistent server error and are recorded as unknown rather than zero; the affected proteins are excluded from the strict-assay chemical-coverage definition, which makes that sensitivity analysis marginally conservative in the direction of the hypothesis.",
+    "The 95% Wilson intervals assume independent proteins; the clustered bootstrap over gene families is reported alongside because reviewed entries include paralogue families and strain duplicates."
+  ],
+  "capability_gaps": [
+    "no pocket-detection or ligandability scoring tool (fpocket/P2Rank equivalent), so structural readiness could not be upgraded to a druggability claim",
+    "no docking or pose-prediction tool to test whether the dark shortlist has tractable binding sites",
+    "bio.chembl has no accession-batched target lookup helper; the reverse mapping had to be built from target_components__accession__in by hand, and single-accession lookups take tens of seconds each",
+    "bio.targets.PDB.search_uniprot raises on HTTP 204 (an empty RCSB result set) instead of returning an empty list, so every caller must wrap it in a try/except",
+    "no TriTrypDB or TDR Targets client, which would give parasite-specific essentiality and phenotype evidence that UniProt and ChEMBL do not carry"
+  ],
+  "confidence": 0.72,
+  "figures": [
+    {
+      "file": "figures/coverage.png",
+      "caption": "Structural versus chemical coverage of the 115 reviewed T. cruzi proteins, as percentages of that proteome with Wilson 95% intervals. AlphaFold coverage is near-complete while ChEMBL chemical coverage is in the single digits."
+    },
+    {
+      "file": "figures/plddt_by_chemistry.png",
+      "caption": "AlphaFold mean pLDDT for reviewed proteins with and without ChEMBL bioactivity. Model confidence is high in both groups, so the chemical gap is not explained by poorer structures for the unstudied proteins."
+    },
+    {
+      "file": "figures/dark_shortlist.png",
+      "caption": "The 15 highest-confidence structurally ready, chemically dark reviewed T. cruzi proteins; orange bars additionally have an experimental PDB structure. These are the cheapest starting points for a screening campaign."
+    },
+    {
+      "file": "figures/sensitivity.png",
+      "caption": "Chemically dark share of structurally ready proteins under each pre-registered definition change, with Wilson 95% intervals and the 50% pre-registered reference line."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "BZ",
+    "CL",
+    "CO",
+    "CR",
+    "EC",
+    "SV",
+    "GT",
+    "GY",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PY",
+    "PE",
+    "SR",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.3389/fcimb.2022.944748",
+      "title": "The Use of AlphaFold for In Silico Exploration of Drug Targets in the Parasite Trypanosoma cruzi",
+      "year": 2022,
+      "authors": [
+        "Albert Ros-Lucas",
+        "Nieves Martínez-Peinado",
+        "Jaume Bastida",
+        "Joaquím Gascón"
+      ],
+      "relevance": "Prior AlphaFold-based exploration of T. cruzi drug targets; we extend it by joining model confidence to ChEMBL chemical coverage and quantifying the dark fraction with intervals."
+    },
+    {
+      "doi": "10.1371/journal.pntd.0014648",
+      "title": "Prioritization of chemical scaffolds using the TDR Targets database: An integrative workflow for Trypanosoma cruzi drug discovery",
+      "year": 2026,
+      "authors": [
+        "Lionel Urán Landaburu",
+        "Mercedes Didier Garnham",
+        "Emir Salas‐Sarduy",
+        "Fernán Agüero"
+      ],
+      "relevance": "TDR Targets scaffold prioritisation for T. cruzi; a complementary, chemistry-first route to the same prioritisation problem."
+    },
+    {
+      "doi": "10.1016/j.csbj.2025.05.002",
+      "title": "Identification of novel compounds against Trypanosoma cruzi using AlphaFold structures",
+      "year": 2025,
+      "authors": [
+        "Albert Ros-Lucas",
+        "Alejandra Saeteros",
+        "Juan Carlos Gabaldón-Figueira",
+        "Nieves Martínez-Peinado"
+      ],
+      "relevance": "Uses AlphaFold T. cruzi models for virtual screening, i.e. the downstream use case our shortlist is meant to feed."
+    },
+    {
+      "doi": "10.1038/s41579-022-00777-y",
+      "title": "Anti-trypanosomatid drug discovery: progress and challenges",
+      "year": 2022,
+      "authors": [
+        "Manu De Rycker",
+        "Susan Wyllie",
+        "David Horn",
+        "Kevin D. Read"
+      ],
+      "relevance": "Review establishing the thin anti-trypanosomatid pipeline that our chemical-coverage denominator measures directly."
+    },
+    {
+      "doi": "10.1371/journal.pone.0259871",
+      "title": "A resource for improved predictions of Trypanosoma and Leishmania protein three-dimensional structure",
+      "year": 2021,
+      "authors": [
+        "Richard John Wheeler"
+      ],
+      "relevance": "Earlier structure-prediction resource for Trypanosoma and Leishmania; our result quantifies how far structural coverage has since outrun chemical coverage."
+    }
+  ],
+  "runtime_s": 39.2,
+  "model": "claude-opus-5-5",
+  "decision": {
+    "rule": "hypothesis supported if the Wilson 95% CI lower bound on the chemically dark share of structurally ready proteins exceeds 50%",
+    "supported": true,
+    "refuted": false,
+    "lower_bound": 83.3
+  },
+  "capsule": {
+    "git_commit": "15cf422",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-16T19:06:40+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "f3c4f091cd3fb46fe7604019cd2f296de98cc00284bd0145ca3ee21db715d8b8"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "ntd-pipeline-attrition",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered contrast reproduces: NTD clinical entry is 72/5076 (1.42%) versus HIV-1 139/19338 (0.72%), a difference of +0.70 percentage points with document-cluster interval 0.17 to 1.41, so the written rule marks the lower-rate hypothesis falsified. That positive sign is carried by any-indication phase-4 labels (44 of the 72 NTD clinical compounds); after those labels are removed the interval is -0.07 to 0.45, and only 15 of the 72 have a Chagas or leishmaniasis indication. The ClinicalTrials.gov census points the other way (194 versus 4854 intervention names) and does not corroborate a higher NTD development rate.",
+  "strengths": [
+    "The comparator, the clinical-entry estimand, the document-cluster bootstrap (10000 resamples, seed 0) and the document permutation were fixed in prereg.json before the analysis, and the decision follows that rule when the interval lies above zero.",
+    "Cached activity pages for Trypanosoma cruzi, Leishmania donovani and Human immunodeficiency virus 1 have minimum pchembl 6.0 and a matching target_organism. Phase pulls return the full total_count at 0.5, 1, 2, 3 and 4 (25, 1613, 9054, 1892, 4225). Re-aggregation from the cache gives 5076 NTD parents, 72 with max_phase >= 1 and 44 at phase 4. Benznidazole (CHEMBL110), nifurtimox (CHEMBL290960) and miltefosine (CHEMBL125) are in that set at phase 4.",
+    "Sensitivities that include zero are reported as such, including functional assays (-0.24 to 1.18) and frequent-hitter removal (-0.12 to 0.60). Replication is identical, and the limitations state that a drug-library screen inflates max_phase."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The falsifying difference is an any-indication max_phase contrast, and phase-4 records carry it. Approved compounds are 44/5076 (0.87%) in the NTD set versus 64/19338 (0.33%) for HIV-1, about 0.54 of the 0.70 percentage-point gap. The additional cut that removes max_phase >= 4 leaves 28/5032 versus 75/19274, difference 0.17 percentage points, interval -0.07 to 0.45. Of the 44 approved NTD parents, 10 have a Chagas or leishmaniasis indication row (including benznidazole, nifurtimox, miltefosine, paromomycin CHEMBL370143 and pentamidine CHEMBL55) and 34 do not. Cache pref_names for non-indicated phase-4 parents include furazolidone (CHEMBL1103), tioconazole (CHEMBL1200438), clofazimine (CHEMBL1292), auranofin (CHEMBL1366), the bisphosphonates pamidronic acid (CHEMBL834), alendronic acid (CHEMBL870), risedronic acid (CHEMBL923) and zoledronic acid (CHEMBL924), plus methyldopa (CHEMBL459), nialamide (CHEMBL1256841) and pyrithione (CHEMBL1356238). The pre-registration said any-indication phase 'biases the primary test toward the null'. Drug-library screens bias the NTD rate upward and can reverse the sign. The pre-registered on-disease share of clinical compounds goes the other way and the intervals do not overlap: 15/72 = 20.83% (12.35 to 31.48) versus 80/139 = 57.55% (48.15 to 67.23). On-disease yield of every potent parent is 0.30% versus 0.41%, with no interval on that difference. The functional-assay sensitivity, which still covers 4447 of 5076 NTD compounds, is 0.36 percentage points with interval -0.24 to 1.18. The related-work paragraph says this comparison conflicts with the translational-bottleneck literature; the phase-4 composition does not support that reading. The results lead still states the hypothesis as falsified.",
+      "fix": "Keep the any-indication contrast as a description. Do not treat it as a completed falsification of an antiparasitic development gap. Pre-specify a disease-specific numerator (indication phase >= 1, or approval year after the first antiparasitic document) and put a document-cluster interval on that difference. Rewrite the literature sentence so it matches the on-disease result."
+    },
+    {
+      "severity": "major",
+      "text": "S5 is scored holds true because Chagas plus leishmaniasis have 194 distinct drug or biological intervention names across 220 interventional registrations, against 4854 names across 8215 HIV registrations (ratio 0.040, under the pre-registered 0.5 cutoff). That absolute census is about 25-fold smaller for the NTDs, which is the opposite direction from the ChEMBL rate reversal. The hold rule was written to confirm a smaller NTD pipeline, so a true flag here does not show that the higher ChEMBL clinical-entry share is free of curation or denominator artefacts. Figure 4 draws those name counts with no uncertainty. Names are free text, and query.cond is not an ingredient-resolved registry.",
+      "fix": "Report S5 as a second-source description that disagrees with the rate reversal, with holds false for the headline. Compare a rate, or collapse names to ingredients, before calling the sources concordant."
+    },
+    {
+      "severity": "major",
+      "text": "Figure 3 paints the complement of the indication match as 'Clinical for another indication'. Of the 72 clinical NTD parents, 15 are in the chagas/trypanosom/leishman indication pull and 57 have no row in that pull, so the pale bar is absence of a matching record. The error bar is the interval on the total clinical rate (0.91% to 2.11%, drawn as about 9 to 21 per 1,000), not on the on-disease slice (15/5076 = 2.96 per 1,000). The caption is closer to the data than the legend is.",
+      "fix": "Label the pale segment 'no matching ChEMBL indication record' and draw the interval on the quantity it belongs to, including a separate interval for the on-disease yield."
+    },
+    {
+      "severity": "minor",
+      "text": "Document CHEMBL1201862 is titled 'PubChem BioAssay data set'. It contributes 466 NTD parents, of which 432 have no other document, including 7 clinical parents whose only annotation is standard_type Potency (all 519 Potency rows in the NTD pull come from this document). Those seven include methyldopa, nialamide and pyrithione at phase 4, and CHEMBL265502, which is one of the 15 on-disease clinical ids. Dropping the document leaves 65/4644 clinical (1.40%), so it does not create the sign of the primary difference. S4 instead drops CHEMBL1862790 ('Optimisation of fenarimol series for the treatment of Chagas disease', 611 compounds, 1 clinical) and leaves the PubChem deposit in. 1499 NTD parents have no document year; 432 of them are this PubChem-only set, and the year-block bootstrap places all 1499 in one cluster.",
+      "fix": "Add a sensitivity that drops CHEMBL1201862, or standard_type Potency, and say how many clinical parents rest on that deposit alone."
+    },
+    {
+      "severity": "minor",
+      "text": "The HIV target search fetched 5000 of 5035 hits. Dropped strings include 'HIV-1 M:B_Lai' and bare 'Human immunodeficiency virus' (one target each in the fetched pages). Six NTD parents occur only under Leishmania tarentolae, Leishmania martiniquensis or 'Leishmania sp.' The phase-complement spot check is the 10 lowest ChEMBL ids among 5004 NTD parents absent from the phase map, not a draw from that set (0/20 contradicted). One of the 15 on-disease clinical ids, CHEMBL633, matches mesh 'Chagas Cardiomyopathy' at indication phase 3; CHEMBL6067487 is counted as on-disease clinical with leishmaniasis max_phase_for_ind 0.5 while its compound max_phase is 4. The 'what would change our mind' sentence still says an interval that includes zero would withdraw support, which is the supported-hypothesis template, while decision is falsified. Sensitivity holds is defined as 'interval entirely below zero', so S1, binding-only S2 and S4 are holds false even though their intervals lie above zero and agree with the reversal.",
+      "fix": "State the search cap and the dropped HIV-1 synonym, redraw the spot check, require indication phase >= 1 for the on-disease count, and define holds as agreement with the reported direction rather than support for the original lower-rate hypothesis."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "NTD minus HIV-1 clinical-entry difference is 0.70 percentage points (72/5076 versus 139/19338), interval 0.17 to 1.41.",
+      "verified": true,
+      "note": "72/5076 = 1.418% and 139/19338 = 0.719%, difference 0.700 percentage points. Re-aggregation of cached pchembl>=6 activity rows and the phase map reproduced 5076 parents, 72 with max_phase >= 1 and 44 at phase 4. The interval was not re-simulated; replication.json reports no key-finding diffs."
+    },
+    {
+      "claim": "The lower-tail permutation probability is 0.9996 and the upper-tail probability is 0.0005.",
+      "verified": true,
+      "note": "(9996+1)/10001 = 0.9996 and (4+1)/10001 = 0.0005, matching permutation_hits and permutation_hits_high. The lower tail is the probability of a difference at least as small as a positive estimate, so it does not test the observed reversal; the upper tail does."
+    },
+    {
+      "claim": "15/72 clinical NTD compounds and 80/139 clinical HIV-1 compounds have an on-disease indication.",
+      "verified": true,
+      "note": "The chagas/trypanosom/leishman indication cache intersects the 72 clinical ids in exactly 15 parents. The other 57 clinical NTD parents have no row in that pull. HIV 80/139 was not re-derived from indication rows in this review; the stored fraction 80/139 = 57.55% matches the text."
+    },
+    {
+      "claim": "Benznidazole, nifurtimox and miltefosine are in the NTD set at phase 4.",
+      "verified": true,
+      "note": "CHEMBL110, CHEMBL290960 and CHEMBL125 are in the re-aggregated phase-4 set, and cached molecule records name them BENZNIDAZOLE, NIFURTIMOX and MILTEFOSINE, each with a Chagas or leishmaniasis indication at phase 4."
+    },
+    {
+      "claim": "After removing max_phase >= 4 the difference interval includes zero (-0.07 to 0.45).",
+      "verified": true,
+      "note": "Point counts match the complement of the phase table: 28/5032 and 75/19274. The interval is the one stored in result.json; replication reported no diffs."
+    },
+    {
+      "claim": "ClinicalTrials.gov triangulation holds at 194 versus 4854 names, ratio 0.040.",
+      "verified": true,
+      "note": "194/4854 = 0.03997, and 58+162 = 220 registrations, with truncated false in the stored paging counts. This review did not re-page the registry. The true hold flag answers the absolute-count rule and does not support the ChEMBL rate reversal."
+    },
+    {
+      "claim": "The comparison conflicts with the literature claim that clinical translation is the scarce step for these diseases.",
+      "verified": false,
+      "note": "The any-indication share is higher, but 34/44 approved NTD parents have no Chagas or leishmaniasis indication, the on-disease share of clinical compounds is lower (intervals 12.35-31.48 versus 48.15-67.23), and the registry name count is far smaller for the NTDs."
+    }
+  ],
+  "prereg_deviations": [
+    "The hypothesis sentence says an interval that includes zero falsifies the claim; the decision rule calls that case inconclusive. The analysis follows the decision rule. The observed interval lies above zero, so both wordings agree on this run.",
+    "S1 refilters the downloaded pchembl>=6 table at pchembl>=7 rather than issuing a second activity query.",
+    "Frequent-hitter screening counts distinct targets at pchembl>=6 on parent_molecule_chembl_id instead of calling ChEMBL.promiscuity. The >10 target rule and the cap of 120 match the plan. HIV screened 120 of 139 clinical parents, so 19 unscreened clinical HIV parents stayed in the numerator.",
+    "African-trypanosomiasis-only indication rows were excluded from the on-disease set (20 molecule ids). None of the 72 clinical NTD parents were in that class alone, so the 15/72 count is unchanged.",
+    "A year-block bootstrap and a max_phase>=4 removal were added after pre-registration and are outside the decision rule. The phase-4 removal is what brings the interval across zero.",
+    "The upper-tail permutation probability is reported beside the pre-registered lower tail and is not used in the decision.",
+    "The HIV target search stopped at 5000 of 5035 hits, a cap that is not in the data plan."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.36,
+    "reviewer_confidence": 0.28,
+    "note": "0.36 matches a fragile ChEMBL description: the document-cluster interval on the pre-registered any-indication difference really sits above zero, and the brief already shows that phase-4 removal and two pre-registered sensitivities include zero. It is high for a completed falsification of the development-bottleneck claim, because that sign is the approved-drug composition and the on-disease and registry contrasts go the other way."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T090023-review-ntd-pipeline-attrition.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

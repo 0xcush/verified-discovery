@@ -1,0 +1,120 @@
+{
+  "slug": "pathogen-sequencing-capacity-latam",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 2,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "ENA country totals and correlations reproduce from cache (M. tuberculosis 21,246 read_runs; headline Spearman 0.5602 on WHO incident cases). The confirmatory estimand in prereg.json nevertheless specifies MDG_0000000020 incidence per 100,000 and per-country rate ratios with Poisson intervals—neither drives key_findings[0], and the registered rate correlation (0.1791, 95% CI includes zero) undercuts a burden-alignment reading. Archive-versus-burden limitations and collection_date sensitivity failure are handled honestly, but the headline still over-interprets a loose H1 rule (upper bound < 0.9) while moderate positive associations persist for three pathogens.",
+  "strengths": [
+    "Primary archive geography uses structured ENA sample country fields with tax_tree versus tax_eq documented (Brazil T. cruzi 316 vs 232; Leishmania tax_eq LATAM total 0 vs tax_tree 1,050).",
+    "Replication re-run to _review/ matches all four key_findings values; cached pulls sum to the published country tables.",
+    "Pre-registered sensitivity on collection_date versus first_public is reported as failed (2 of 4 pathogens; MTB window delta −388 under collection_date), and foreign-center deposits in Peru are discussed in revision notes.",
+    "NCBI SRA triangulation preserves Brazil > Chile ordering for T. cruzi (ENA 316 vs 10; SRA 383 vs 10), with homonym handling caveated in limitations."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "key_findings[0] reports Spearman ρ = 0.5602 [0.1813, 0.8123] between log1p(ENA read_runs) and log1p(WHO TB_e_inc_num incident cases), n = 26. prereg.json null_model and data_plan fix M. tuberculosis burden as MDG_0000000020 (incidence per 100,000). The analysis stores the registered scale as correlations_mtb_incidence_rate: ρ = 0.1791 [−0.2371, 0.5488], which includes zero. brief.md revision notes admit the swap but the capsule still marks preregistered: true with key_finding[0] on the post-hoc scale.",
+      "fix": "Restore MDG_0000000020 as the confirmatory burden for MTB in key_findings[0] (or re-preregister with justification before claiming confirmatory status). Keep TB_e_inc_num as a labelled sensitivity and report country-level read_runs per incident case (e.g. Haiti 7/27,000 → 0.26 per 1,000 cases; Suriname 368/190 → 1,936.8 per 1,000)."
+    },
+    {
+      "severity": "major",
+      "text": "prereg.json primary_metric (A) requires rate_{c} = read_runs / burden with Poisson exact intervals on the numerator; task.md also lists submissions per unit burden as the primary metric. No key_finding or figure presents these rates—only Spearman correlations on log scales—so the brief does not answer its own stated comparison in the pre-registered form.",
+      "fix": "Add a table or key_finding for per-country submission rates with Poisson CIs on counts (burden fixed), and use that for the burden comparison narrative."
+    },
+    {
+      "severity": "major",
+      "text": "Leishmania Spearman uses n = 18 because eight countries lack finite NTD_LEISHCNUM/NTD_LEISHVNUM; Belize has 152 of 1,050 tax_tree read_runs (14.5%) but NaN burden. The bootstrap upper bound 0.8967 is only 0.003 below the pre-registered 0.9 threshold. brief.md reports ρ = 0.6443 with CI excluding zero without naming Belize or showing a missing-burden sensitivity.",
+      "fix": "Flag Belize explicitly; report an all-26-country sensitivity (e.g. impute zero or exclude runs from denominator) and do not treat Leishmania as stable evidence that burden tracking is weak."
+    },
+    {
+      "severity": "major",
+      "text": "Dominant-submitter exclusion drops one UK center label in Peru (9,354 → 7,457) but leaves every country rank unchanged (7,457 still exceeds Brazil 5,854), so Spearman ρ stays 0.5602 by construction. ENA country is sample origin, not sequencing centre; the sensitivity cannot test local capacity.",
+      "fix": "State rank invariance explicitly; pursue centre-country fields or aggregate by submitting institution before interpreting Peru’s total as regional participation."
+    },
+    {
+      "severity": "minor",
+      "text": "key_findings[2] gives LATAM MTB total 21,246 with country-bootstrap sum CI [3716.8, 46536.1] although the total is an exact census over 26 enumerated country counts (Peru + Brazil = 71.6% of the sum). The interval reflects resampling skew, not sampling uncertainty about the total.",
+      "fix": "Report 21,246 as a fixed sum; if uncertainty is needed, bootstrap at study or centre cluster level, not country resampling of a complete enumeration."
+    },
+    {
+      "severity": "minor",
+      "text": "figures/tcruzi_ena_ncbi_triangulation.png still draws Poisson error bars on ENA bars (316 and 10) while brief.md revision notes say misleading Poisson intervals on census counts were removed; NCBI bars remain point counts without intervals as stated in the caption.",
+      "fix": "Remove Poisson whiskers from ENA bars or relabel them as a illustrative model inconsistent with the brief text."
+    },
+    {
+      "severity": "minor",
+      "text": "H2 on first_public meets the pre-registered slope rule for T. cruzi, Leishmania and M. tuberculosis (e.g. MTB Theil–Sen 92.75, year-block CI [31.0, 393.9]), but decision.h2_trend_pathogens is empty because code additionally requires collection_date slopes—stricter than the registered decision_rule. Only 13,317 of 21,246 MTB read_runs fall in the 2010–2024 first_public annual series (62.7%).",
+      "fix": "Report H2 per the registered first_public rule separately from the collection_date robustness check; state the fraction of records outside the annual window."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Headline MTB Spearman ρ = 0.5602 [0.1813, 0.8123] vs WHO incident TB cases across 26 countries.",
+      "verified": true,
+      "note": "Point estimate matches data.correlations.mtb; replication _review/ reproduces 0.5602. Burden series is TB_e_inc_num, not preregistered MDG_0000000020."
+    },
+    {
+      "claim": "MTB Spearman vs incidence per 100,000 is ρ = 0.1791 [−0.2371, 0.5488].",
+      "verified": true,
+      "note": "Matches correlations_mtb_incidence_rate; interval includes zero."
+    },
+    {
+      "claim": "LATAM MTB submitted read_runs total 21,246; Peru 9,354.",
+      "verified": true,
+      "note": "Sum of data.ena_counts_tax_tree.mtb country cells."
+    },
+    {
+      "claim": "Brazil T. cruzi read_runs 316 (tax_tree) vs 232 (tax_eq); LATAM pathogen totals 935 / 1,050 / 1,533 / 21,246.",
+      "verified": true,
+      "note": "Sums of ena_counts_tax_tree; tax_eq Leishmania sum 0."
+    },
+    {
+      "claim": "Weak burden-tracking criterion (bootstrap Spearman high < 0.9) met for 4 of 4 pathogens.",
+      "verified": false,
+      "note": "Arithmetic on published upper bounds holds, but Leishmania bound 0.8967 is threshold-sensitive with n = 18 and Belize omitted; T. cruzi ρ = 0.3182 has CI [−0.1436, 0.6742] including zero. Plain-language 'weak tracking' conflicts with ρ = 0.64 for Leishmania and excludes-zero flags for MTB/dengue/leish."
+    },
+    {
+      "claim": "Under first_public, MTB 2010–2014 vs 2020–2024 window rises by +11,080 (17 → 11,097); under collection_date it falls by −388.",
+      "verified": true,
+      "note": "Matches period_window_deltas.mtb."
+    },
+    {
+      "claim": "Dominant center exclusion: Peru 9,354 → 7,457; LATAM 21,246 → 19,349; ρ unchanged at 0.5602.",
+      "verified": true,
+      "note": "Sensitivity entry; rank invariance explains unchanged Spearman."
+    },
+    {
+      "claim": "NCBI homonym-excluded SRA Brazil > Chile for T. cruzi (383 vs 10), consistent with ENA (316 vs 10).",
+      "verified": true,
+      "note": "Cached counts in ncbi_tcruzi_triangulation; exclude_organism flag did not change counts versus unfiltered queries in cache."
+    }
+  ],
+  "prereg_deviations": [
+    "M. tuberculosis burden in headline correlation and burdens.mtb uses TB_e_inc_num; prereg.json specifies MDG_0000000020 incidence per 100,000.",
+    "Primary metric (A)—per-country read_runs/burden with Poisson intervals—not reported in key_findings or brief Results.",
+    "H2 evaluation in code requires collection_date Theil–Sen CI excluding zero in addition to first_public; prereg decision_rule references first_public annual slope only.",
+    "tax_eq Spearman sensitivity computed for lead pathogen only, not all four taxa as planned.",
+    "ClinicalTrials burden uses Trials.by_country (AREA[LocationCountry]) rather than query.locn listed in data_plan—methodologically preferable but a deviation."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.58,
+    "reviewer_confidence": 0.72,
+    "note": "Worker confidence 0.58 is appropriate: archive totals and taxon-scope splits are reliable, but burden comparators are mismatched for confirmatory MTB, trial proxies mix research registration with deposits, and time-field sensitivity fails for half the panel. Reviewer confidence is higher in the descriptive archive geography than in the confirmatory H1 narrative."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T083146-review2-pathogen-sequencing-capacity-latam.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

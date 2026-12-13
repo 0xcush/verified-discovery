@@ -1,0 +1,120 @@
+{
+  "slug": "tcruzi-dark-tractable",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 8,
+  "verdict": "accept",
+  "summary": "The pre-registered census is arithmetically right: 88 of 97 structurally ready Swiss-Prot T. cruzi proteins (90.72%, Wilson 95% CI 83.30–95.04) have no ChEMBL target with a pchembl activity, and the lower bound stays above 50% at mean pLDDT ≥ 90 (68.06%) and on the species-level subset (69.40%). That 88/97 figure is a mapping result — every dark protein has an empty ChEMBL target list — and the pLDDT-ranked shortlist plus the Europe PMC triangulation overstate how chemically untouched the named proteins are. An independent re-run matched every key finding, and the decision rule was applied as registered.",
+  "strengths": [
+    "The primary estimand, 50% reference, Wilson decision rule, pLDDT 70 vs 90, and taxonomy-wide vs organism_id:5693 scope were fixed in prereg.json, and the capsule hash matches the file.",
+    "Wilson intervals recompute exactly from the published counts (88/97, 9/115, 7/115, 39/48, 35/42). The species-level 57 accessions are a subset of the 115.",
+    "Cache reconstruction of the ChEMBL organism query returns 29 targets; exactly nine component accessions sit in the reviewed set (P25779, Q7Z1V1, P28593, Q27793, P22513, P52270, Q4E657, Q27352, Q09734), and their pchembl counts sum to 32,487.",
+    "UniProt PDB cross-references and RCSB hit counts agree on the dark shortlist, including dihydroorotate dehydrogenase Q4D3W2 at 58 and 58. AlphaFold globalMetricValue is on the 0–100 pLDDT scale (the missing model is the 13-residue peptide P84883).",
+    "Limitations state the reviewed-proteome bias, the lack of pocket detection, whole-chain mean pLDDT, and the exclusion of accession-free phenotypic assays. The _review re-run reproduced key_findings and counts."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "All 88 chemically dark proteins have chembl_targets: [] in shortlist_full.json. None is a mapped target with zero pchembl rows. The nine touched proteins are exactly the reviewed accessions that resolve to a ChEMBL target, and each of those targets has ≥1 pchembl activity. The Results sentence that 90.72% (88 of 97) 'have no reported ligand in ChEMBL at all' is an accession-mapping statement. CHEMBL3563 (cruzipain) contributes 31,596 of the 32,487 mapped pchembl rows (97.3%), largely PubChem qHTS including rows commented Inconclusive, and the organism target CHEMBL368 carries another 12,508 pchembl rows that protein mapping never sees. Eighteen other single-protein T. cruzi targets (hexokinase Q8ST54, farnesyl diphosphate synthase Q8WS26, trans-sialidases Q26966 and Q26964, and others) sit on accessions outside the 115 and are out of the denominator by design.",
+      "fix": "Lead Results with 106/115 accessions having no ChEMBL target and 0/88 dark proteins having a target with zero activities. Keep 88/97 as the pre-registered estimand and state that it counts missing target annotation. Break the 32,487 activities out by target_chembl_id."
+    },
+    {
+      "severity": "major",
+      "text": "Triangulation B sets the query term to the gene symbol whenever one exists (analysis.py: term = r['gene'] or r['name']). Thirty-one of the 88 dark proteins are queried as Tc00 locus IDs and return median 0 Europe PMC hits (mean 0.6); that pulls the published dark median of 2.0. Excluding those 31, the dark median is 10 (n=57), which is still below the touched median of 141, so the pre-registered inequality holds, and it does not show that the literature is empty. Thirteen dark proteins have ≥50 inhibitor co-mentions, including names the brief and Figure 3 promote: chagasin Q966X9 381 hits and 8 PDB entries, arginine kinase O96507 104, tyrosine aminotransferase P33447 94, glycosomal PEPCK P51058 102, dihydrolipoyl dehydrogenase P90597 68, trypanothione synthetase Q9GT49 108. Dihydroorotate dehydrogenase Q4D3W2 (pLDDT 97.6, 58 PDB entries) is queried as pyr4 (3 hits) and proline racemase A as PA45-A (2 hits). The dark_shortlist.png caption calls this pLDDT ranking 'the cheapest starting points for a screening campaign', which also includes actin P53477 (3,632 hits). The limitations mention actin and DHODH; the figure caption does not.",
+      "fix": "Query the recommended protein name, and use a gene symbol only when it is not a locus identifier. Report the median after dropping systematic IDs. Rank the shortlist by ascending literature hits and remove the screening-campaign caption for high-hit proteins and for chagasin."
+    },
+    {
+      "severity": "major",
+      "text": "figures/plddt_by_chemistry.png is titled 'Model confidence does not separate studied from unstudied proteins.' The plotted medians are 85.7 (n=105, no ChEMBL activity) and 94.2 (n=9, ChEMBL activity). A permutation test on those globalMetricValue lists gives a mean difference of 10.5 pLDDT points, p=0.0047 (10,000 permutations, seed 20261016), Cliff's delta 0.67. Eighteen no-ChEMBL models are below 70 and none of the nine touched models are. The pLDDT ≥ 90 sensitivity still finds 81.25% dark (39/48, Wilson lower bound 68.06), so low confidence does not create the headline; the figure title states a null the plotted points reject.",
+      "fix": "Retitle the figure with the two medians and a test, and say that the dark share remains high inside the confident subset."
+    },
+    {
+      "severity": "minor",
+      "text": "The clustered interval is described as 86 gene/paralogue families (90.72% [84.62, 96.00]). cluster_key() strips a trailing number from the gene symbol, otherwise it keeps the first word of the protein name, which merges seven histones under 'histone' and five different ribosomal proteins under 'large'. Sensitivity text says the reviewed entries include 'trans-sialidase and mucin families'; the 115 names include four sialidases (P23253, P18269, P18270, P18271) and no mucin. The bootstrap interval is narrower than the Wilson interval [83.30, 95.04]. Strain duplication is small (three shared protein names). The association sentence that crystal structures explain the chemistry also skips the complement: 14 of 21 proteins with an experimental PDB structure are still in the dark set (7/21 touched vs 2/94 without a structure, difference 31.21 percentage points).",
+      "fix": "Drop the family-bootstrap wording or cluster on a real identifier, delete the mucin clause, and report 14/21 beside the 31.21 percentage-point contrast."
+    },
+    {
+      "severity": "minor",
+      "text": "brief.md assigns 10.3389/fcimb.2022.944748 to Pedro-Rodríguez et al.; related_work lists Ros-Lucas, Martínez-Peinado, Bastida and Gascón. It assigns 10.1038/s41579-022-00777-y to Field et al.; related_work lists De Rycker, Wyllie, Horn and Read. That review is about the clinical pipeline, and the sentence that the 7.83% ChEMBL figure 'agrees and gives it a number' attaches the citation to a different quantity. The B/F confidence ≥ 8 sensitivity is identical to the primary (88/97) and, as pre-registered, can only move proteins into the dark set, so it cannot fail once the primary lower bound is 83.30%.",
+      "fix": "Use the related_work surnames, narrow each relevance sentence to what that paper measured, and label the strict-assay arm as one-sided."
+    },
+    {
+      "severity": "minor",
+      "text": "provenance.pdb.search records 21 cached RCSB queries, the same count as accessions with a hit. Empty searches are HTTP 204, returned as None, and not written to the cache, so the 94 absences behind '115 of 115' (100.00% [96.77, 100.00]) are not replayable from disk. The _review re-run still reported 115 agreements with n_calls_live 0, because 204 responses never enter the provenance log.",
+      "fix": "Cache empty RCSB responses and report 115 search attempts in provenance."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "90.72% (95% CI 83.30–95.04) of 97 structurally ready reviewed proteins are chemically untouched (88/97)",
+      "verified": true,
+      "note": "Wilson score on 88/97 recomputes to 90.72% [83.30, 95.04]. Decision lower_bound 83.3 exceeds 50."
+    },
+    {
+      "claim": "Any ChEMBL bioactivity exists for 7.83% (4.17–14.21), 9 of 115 proteins, and the triple overlap is 6.09% (2.98–12.03), 7 of 115",
+      "verified": true,
+      "note": "marginals_percent.chem k=9 and triple k=7. The nine accessions are the full intersection of the reviewed set with ChEMBL target components, and each has a positive pchembl count."
+    },
+    {
+      "claim": "Proteins with an experimental PDB structure are 31.21 percentage points (10.89–52.94) more likely to carry ChEMBL chemistry; permutation p = 0.0002",
+      "verified": true,
+      "note": "Table is 7/21 versus 2/94, difference 31.21 percentage points. Fourteen of those 21 crystal structures are still ChEMBL-dark."
+    },
+    {
+      "claim": "UniProt PDB flags and per-accession RCSB searches agree on 115 of 115 accessions",
+      "verified": true,
+      "note": "Published counts and the dark-shortlist PDB counts match (Q4D3W2 58=58). Only the 21 non-empty searches are in the cache; the 94 empty HTTP 204 responses are not stored."
+    },
+    {
+      "claim": "pLDDT ≥ 90 leaves a dark share of 81.25% (68.06–89.81) on n=48 (39 dark), and the species-level set is 83.33% (69.40–91.68) on n=42 (35 dark)",
+      "verified": true,
+      "note": "Both Wilson intervals recompute from those counts. The 57 organism_id:5693 accessions are a subset of the 115."
+    },
+    {
+      "claim": "Europe PMC medians of 2.0 versus 141.0 (Cliff's delta 0.664) show that ChEMBL emptiness tracks a real absence of medicinal-chemistry literature",
+      "verified": false,
+      "note": "The medians match the output. Thirty-one dark proteins were queried as Tc00 IDs (median 0). Thirteen dark proteins have ≥50 hits, including trypanothione synthetase (108), chagasin (381), arginine kinase (104) and DHODH queried as pyr4 (3)."
+    },
+    {
+      "claim": "Model confidence does not separate studied from unstudied proteins",
+      "verified": false,
+      "note": "Figure medians are 85.7 (n=105) versus 94.2 (n=9). Reviewer permutation p=0.0047, Cliff's delta 0.67, on the cached globalMetricValue lists."
+    },
+    {
+      "claim": "The strict binding/functional, confidence ≥ 8 filter leaves the dark share at 90.72% (88 of 97) because all nine touched proteins survive",
+      "verified": true,
+      "note": "Each of the nine targets has a cached assay with confidence_score ≥ 8, so the target-level rule flips nobody. The arm cannot fall below the primary once that primary lower bound exceeds 50%."
+    },
+    {
+      "claim": "Pedro-Rodríguez et al. (2022) and Field et al. (2022) are the authors of the two cited reviews",
+      "verified": false,
+      "note": "related_work authors for 10.3389/fcimb.2022.944748 are Ros-Lucas et al., and for 10.1038/s41579-022-00777-y are De Rycker et al."
+    }
+  ],
+  "prereg_deviations": [
+    "Triangulation B was specified as Europe PMC co-mentions of the protein/gene name. The code uses the gene symbol whenever it is present, so 31 dark proteins were searched as Tc00 locus IDs (median 0 hits) rather than the protein name.",
+    "A clustered bootstrap, reported as 86 paralogue/gene families and marked holds:true, is not in planned_sensitivity. The cluster key is a trimmed gene symbol or the first word of the protein name, and the sensitivity text invokes mucin families that are not in the 115 names.",
+    "figures/plddt_by_chemistry.png states that model confidence does not separate chemical groups. That comparison was not a pre-registered test, and the plotted values reject it.",
+    "Widening the primary population from task.md organism_id:5693 (57) to taxonomy_id:5693 (115) was written into prereg.json before the analysis and checked as a sensitivity; it is not a silent deviation."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.72,
+    "reviewer_confidence": 0.64,
+    "note": "The pre-registered claim that the Wilson lower bound exceeds 50% is well supported (83.30% on 88/97; 68.06% at pLDDT ≥ 90; 69.40% on the species-level set). Worker confidence 0.72 fits that estimand. It is high for the screening-shortlist and for the sentence that ChEMBL emptiness tracks a literature gap, which the Europe PMC counts contradict for the named proteins. Reviewer confidence 0.64 is for the census, not for the campaign list."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261016T214412-review2-tcruzi-dark-tractable.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

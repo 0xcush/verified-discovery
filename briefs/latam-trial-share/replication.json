@@ -1,0 +1,12 @@
+{
+  "slug": "latam-trial-share",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T09:46:32+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 5.25,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 16.9
+}

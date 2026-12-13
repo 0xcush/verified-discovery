@@ -1,0 +1,944 @@
+{
+  "slug": "scaffold-promiscuity-confound",
+  "question": "Among scaffolds that look potent against Trypanosoma cruzi or Leishmania, what share of their apparent advantage disappears once promiscuous compounds and PAINS-flagged structures are removed, and does the ranking of the top scaffolds survive?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Spearman rank correlation of scaffold median pChEMBL before versus after removing PAINS-flagged or promiscuous molecules, for Trypanosoma cruzi or Leishmania scaffolds that keep at least 3 molecules",
+      "value": 0.9860057009158149,
+      "unit": "spearman rho",
+      "ci": "[0.967740, 0.997995] 95%",
+      "n": 303,
+      "method": "percentile bootstrap, 2000 resamples, resampled by row, 95% CI; seed 7"
+    },
+    {
+      "claim": "Change in median scaffold pChEMBL after the PAINS and promiscuity filter, on the same intersection of Trypanosoma cruzi or Leishmania scaffolds",
+      "value": 0.0,
+      "unit": "pChEMBL",
+      "ci": "[-0.025000, 0.025000] 95%",
+      "n": 303,
+      "method": "percentile bootstrap, 2000 resamples, resampled by row, 95% CI; seed 7"
+    },
+    {
+      "claim": "Share of the top-20 scaffold potency advantage that disappears after the PAINS and promiscuity filter, resampling qualifying Trypanosoma cruzi or Leishmania scaffolds",
+      "value": 0.030154621143216986,
+      "unit": "share of advantage",
+      "ci": "[-0.001418, 0.135815] 95%",
+      "n": 342,
+      "method": "percentile bootstrap, 2000 resamples, resampled by row, 95% CI; seed 7"
+    }
+  ],
+  "decision": {
+    "rule": "Spearman 95% CI lies entirely below 0.9",
+    "met": false,
+    "entirely_above_bar": true,
+    "share_ci_includes_zero": true,
+    "bar": 0.9,
+    "rho": 0.9860057009158149,
+    "ci": "[0.967740, 0.997995] 95%"
+  },
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL assay and activity endpoints",
+        "query": "assay_organism in the seven pre-registered species; activities with pChEMBL >= 6 joined by assay_chembl_id",
+        "n_records": 7739,
+        "retrieved_at": "2026-10-17T10:58:00+00:00"
+      },
+      {
+        "name": "ChEMBL activity endpoint, promiscuity panel",
+        "query": "molecule_chembl_id__in panel, pchembl_value >= 6",
+        "n_records": 28931,
+        "retrieved_at": "2026-10-17T10:58:00+00:00"
+      },
+      {
+        "name": "PubChem PUG-REST compound and assay summary",
+        "query": "SMILES to CID, then assay hit rate for a seeded sample of promiscuous and single-target molecules",
+        "n_records": 16,
+        "retrieved_at": "2026-10-17T11:01:32+00:00"
+      }
+    ],
+    "n_records_analysed": 2202,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL bioactivity database",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "version": "ChEMBL_37 released 2026-05-01",
+        "doi_display": null,
+        "n_records": 7739
+      },
+      {
+        "key": "rdkit-pains",
+        "title": "RDKit FilterCatalog PAINS",
+        "url": "https://www.rdkit.org",
+        "version": "FilterCatalogs.PAINS",
+        "doi_display": "10.1021/jm901137j",
+        "n_records": 158
+      },
+      {
+        "key": "rdkit-brenk",
+        "title": "RDKit FilterCatalog BRENK",
+        "url": "https://www.rdkit.org",
+        "version": "FilterCatalogs.BRENK",
+        "doi_display": "10.1002/cmdc.200700139",
+        "n_records": 854
+      },
+      {
+        "key": "pubchem",
+        "title": "PubChem PUG-REST bioassay summary",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+        "version": "PUG-REST",
+        "doi_display": null,
+        "n_records": 16
+      }
+    ],
+    "provenance": {
+      "chembl": {
+        "base": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_calls_live": 0,
+        "n_calls_cached": 701,
+        "n_urls": 701,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-16T17:48:03+00:00",
+        "last_retrieved": "2026-10-17T10:58:00+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/chembl/api/data/status.json",
+          "https://www.ebi.ac.uk/chembl/api/data/assay.json?assay_organism=Trypanosoma+cruzi&limit=1",
+          "https://www.ebi.ac.uk/chembl/api/data/assay.json?assay_organism=Trypanosoma+cruzi&limit=1000&offset=0",
+          "https://www.ebi.ac.uk/chembl/api/data/assay.json?assay_organism=Trypanosoma+cruzi&limit=1000&offset=1000",
+          "https://www.ebi.ac.uk/chembl/api/data/assay.json?assay_organism=Trypanosoma+cruzi&limit=1000&offset=2000"
+        ]
+      },
+      "pubchem": {
+        "base": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+        "n_calls_live": 0,
+        "n_calls_cached": 48,
+        "n_urls": 48,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T11:00:59+00:00",
+        "last_retrieved": "2026-10-17T11:01:32+00:00",
+        "sample_urls": [
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/CC%5BC%40%40H%5D%28CO%29Nc1ccc2ncc%28-c3cccc%28NC%28C%29%3DO%29c3%29n2n1/cids/JSON",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/137635926/property/MolecularFormula,CanonicalSMILES,Title/JSON",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/137635926/assaysummary/JSON",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/NS%28%3DO%29%28%3DO%29c1ccc%28C%5BTe%5Dc2ccccc2%29cc1/cids/JSON",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/155512211/property/MolecularFormula,CanonicalSMILES,Title/JSON"
+        ]
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Promiscuity threshold 10 targets at pChEMBL >= 6",
+      "result": "Spearman rho 0.989155, 95% CI [0.973933, 0.999208] 95%, n=316 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 26. Top-20 emptied: 0. Top-20 below the size minimum: 1.",
+      "holds": false
+    },
+    {
+      "what": "Promiscuity threshold 3 targets at pChEMBL >= 6",
+      "result": "Spearman rho 0.989919, 95% CI [0.974712, 0.997762] 95%, n=261 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 81. Top-20 emptied: 1. Top-20 below the size minimum: 4.",
+      "holds": false
+    },
+    {
+      "what": "Brenk alerts instead of PAINS, same promiscuity rule",
+      "result": "Spearman rho 0.991592, 95% CI [0.983359, 0.997198] 95%, n=176 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 166. Top-20 emptied: 5. Top-20 below the size minimum: 8.",
+      "holds": false
+    },
+    {
+      "what": "PAINS only, no promiscuity filter",
+      "result": "Spearman rho 0.994605, 95% CI [0.982546, 0.999969] 95%, n=319 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 23. Top-20 emptied: 0. Top-20 below the size minimum: 0.",
+      "holds": false
+    },
+    {
+      "what": "Promiscuity only, no PAINS filter",
+      "result": "Spearman rho 0.992380, 95% CI [0.980999, 0.998873] 95%, n=322 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 20. Top-20 emptied: 0. Top-20 below the size minimum: 2.",
+      "holds": false
+    },
+    {
+      "what": "Minimum scaffold size 5 molecules",
+      "result": "Spearman rho 0.996908, 95% CI [0.991356, 0.999563] 95%, n=136 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 18. Top-20 emptied: 0. Top-20 below the size minimum: 1.",
+      "holds": false
+    },
+    {
+      "what": "confidence_score >= 8 only",
+      "result": "Spearman rho 0.998166, 95% CI [0.987750, 1.000000] 95%, n=32 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 6. Top-20 emptied: 0. Top-20 below the size minimum: 4.",
+      "holds": false
+    },
+    {
+      "what": "Trypanosoma cruzi assays only",
+      "result": "Spearman rho 0.988901, 95% CI [0.968102, 0.999365] 95%, n=207 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 21. Top-20 emptied: 0. Top-20 below the size minimum: 1.",
+      "holds": false
+    },
+    {
+      "what": "Leishmania species assays only",
+      "result": "Spearman rho 0.975669, 95% CI [0.943024, 0.996706] 95%, n=114 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 23. Top-20 emptied: 7. Top-20 below the size minimum: 9.",
+      "holds": false
+    },
+    {
+      "what": "Drop the single largest document",
+      "result": "Spearman rho 0.983402, 95% CI [0.962618, 0.997201] 95%, n=256 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 39. Top-20 emptied: 0. Top-20 below the size minimum: 2.",
+      "holds": false
+    },
+    {
+      "what": "Include Ki with IC50 and EC50",
+      "result": "Spearman rho 0.985915, 95% CI [0.969333, 0.996963] 95%, n=326 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 45. Top-20 emptied: 3. Top-20 below the size minimum: 6.",
+      "holds": false
+    },
+    {
+      "what": "Generic Bemis-Murcko carbon skeleton instead of the atom-typed scaffold",
+      "result": "Spearman rho 0.980567, 95% CI [0.963798, 0.992827] 95%, n=281 scaffolds in the intersection (2000 of 2000 resamples finite). The interval lies entirely below 0.9: false. Scaffolds lost below the size minimum: 39. Top-20 emptied: 0. Top-20 below the size minimum: 3.",
+      "holds": false
+    },
+    {
+      "what": "PubChem assay hit-rate contrast of promiscuous versus single-target molecules",
+      "result": "Mean PubChem assay hit rate, ChEMBL-promiscuous minus single-target: -0.209950 (promiscuous mean 0.790050, n=8 molecules, median assay denominator 19.5, sum of denominators 1459; single-target mean 1.000000, n=8 molecules, median assay denominator 2.0, sum of denominators 15). 95% CI [-0.445190, -0.021959] 95%, resampling molecules within class, 2000 resamples, seed 7. The interval lies entirely above 0: false. This null is a difference of 0, which is not the Spearman bar. An unweighted mean gives a molecule tested in one assay the same weight as one tested in several hundred.",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "ChEMBL stores published measurements. Rows below pChEMBL 6 were not pulled, so the potency distribution is truncated by the pre-registered floor and by the absence of negatives.",
+    "A promiscuity count is a count of distinct ChEMBL targets with a published pChEMBL >= 6. It is not a count of targets the molecule was tested against and failed. Related targets in one family are not collapsed.",
+    "Whole-organism phenotypic assays are kept in the primary set. Their confidence_score is often 1 because no molecular target was assigned. Filtering at confidence_score >= 8 is a sensitivity, and it answers a target-assigned question rather than the phenotypic one.",
+    "Molecules inside a scaffold often share a document. The bootstrap resamples scaffolds, which respects that a scaffold is one shortlist entry, and it does not remove the fact that one paper can still create several scaffolds.",
+    "The single largest primary document is CHEMBL1862790 with 657 IC50 or EC50 rows. Dropping it is a pre-registered sensitivity.",
+    "PAINS alerts were derived from an AlphaScreen panel. Applying them to whole-cell Trypanosoma and Leishmania assays is an extrapolation. Brenk is the pre-registered alternative alert set.",
+    "An unmeasured promiscuity status removes the molecule from every filter that uses the promiscuity rule. Those removals are unclassified, not evidence of promiscuity.",
+    "Ki is excluded from the primary median because a Ki and an IC50 are different measurements. The pre-registered sensitivity puts Ki back in.",
+    "The analysis is not country-specific. all LATAM is the scope sentinel, not a sample of national laboratories.",
+    "The top-20 cutoff, the size minimum of 3, and the rank bar of 0.9 are pre-registered choices. A different shortlist length would be a different estimand.",
+    "Spearman rho is computed only on scaffolds that still have at least 3 molecules after the filter. Scaffolds that shrink below that minimum leave the correlation, so a high rho does not by itself say the top of the shortlist was untouched. The advantage share is the estimand that keeps the original top 20, including scaffolds that empty.",
+    "In the PubChem sample the single-target class has median assay denominator 2.0 and the promiscuous class 19.5. A hit rate of 1 on a denominator of 1 or 2 is not a selectivity measurement. The unweighted mean gives those molecules the same weight as a compound with hundreds of assays, so this contrast does not corroborate the ChEMBL target counts."
+  ],
+  "confidence": 0.42,
+  "figures": [
+    {
+      "file": "figures/fig1_scaffold_before_after.png",
+      "caption": "Each point is one Bemis-Murcko scaffold that still has at least 3 molecules after PAINS-or-promiscuity removal. The diagonal is unchanged median pChEMBL. Orange points are scaffolds that were in the unfiltered top 20 and remain in the intersection."
+    },
+    {
+      "file": "figures/fig2_spearman_intervals.png",
+      "caption": "Spearman rho of scaffold median pChEMBL before versus after each pre-registered filter variant. Bars are percentile bootstrap 95% intervals resampling scaffolds, 2000 resamples, seed 7. The vertical line is the pre-registered bar of 0.9. Scenarios whose intersection is below 8 scaffolds are omitted."
+    },
+    {
+      "file": "figures/fig3_top20_medians.png",
+      "caption": "The 20 scaffolds with the highest unfiltered median pChEMBL among those with at least 3 molecules. After the filter, a scaffold with no remaining molecule has no orange point. The headline uncertainty for this shortlist is the scaffold bootstrap of the advantage share, not a per-scaffold bar."
+    }
+  ],
+  "countries": [
+    "all LATAM"
+  ],
+  "related_work": [
+    {
+      "doi": "10.3390/ecmc2019-06378",
+      "title": "Drugs and PAINs: A DrugBank analysis of pan-assay interference compounds",
+      "year": 2019,
+      "authors": [
+        "Daniel Ion",
+        "George Mihai Ni\u021bulescu"
+      ],
+      "venue": "International Electronic Conference on Medicinal Chemistry (ECMC)",
+      "relevance": "Addresses pan-assay interference or frequent-hitter behaviour, which is the confound this brief quantifies on parasite scaffolds."
+    },
+    {
+      "doi": "10.1021/acs.jcim.7b00313",
+      "title": "Comment on The Ecstasy and Agony of Assay Interference Compounds",
+      "year": 2017,
+      "authors": [
+        "Peter W. Kenny"
+      ],
+      "venue": "Journal of Chemical Information and Modeling",
+      "relevance": "Addresses pan-assay interference or frequent-hitter behaviour, which is the confound this brief quantifies on parasite scaffolds."
+    },
+    {
+      "doi": "10.1021/acsmedchemlett.8b00097",
+      "title": "Investigating the Behavior of Published PAINS Alerts Using a Pharmaceutical Company Data Set",
+      "year": 2018,
+      "authors": [
+        "Lewis R. Vidler",
+        "Ian A. Watson",
+        "Brandon J. Margolis",
+        "David J. Cummins"
+      ],
+      "venue": "ACS Medicinal Chemistry Letters",
+      "relevance": "Addresses pan-assay interference or frequent-hitter behaviour, which is the confound this brief quantifies on parasite scaffolds."
+    },
+    {
+      "doi": "10.1039/c7ra06736d",
+      "title": "Activity profiles of analog series containing pan assay interference compounds",
+      "year": 2017,
+      "authors": [
+        "Erik Gilberg",
+        "Dagmar Stumpfe",
+        "J\u00fcrgen Bajorath"
+      ],
+      "venue": "RSC Advances",
+      "relevance": "Addresses pan-assay interference or frequent-hitter behaviour, which is the confound this brief quantifies on parasite scaffolds."
+    }
+  ],
+  "capability_gaps": [
+    "ChEMBL promiscuity_panel counts published targets and has no tested-but-inactive denominator; PubChem supplies that only for compounds that were in a deposited library.",
+    "lib.bio.pubchem has no SMILES-to-CID method, so CID resolution is one PUG-REST GET per molecule and was capped.",
+    "Protein-family collapse of the promiscuity count was not run; related targets are counted separately."
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "runtime_s": 165.0,
+  "model": "cursor-composer",
+  "parameters": {
+    "rank_bar": 0.9,
+    "promiscuity_targets": 5,
+    "pchembl_min": 6.0,
+    "min_scaffold_size": 3,
+    "top_k": 20,
+    "n_boot": 2000,
+    "seed": 7,
+    "pubchem_attempt_cap": 24,
+    "pubchem_measured_cap": 8,
+    "min_intersection": 8
+  },
+  "cohort": {
+    "chembl_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "n_activity_rows_all_types": 7739,
+    "n_activity_rows_primary": 6477,
+    "n_rows_confidence_ge_8": 882,
+    "n_smiles_primary": 4368,
+    "n_parse_failures": 0,
+    "n_acyclic": 50,
+    "n_scaffolds_any_size": 2129,
+    "n_qualifying": 342,
+    "n_intersection": 303,
+    "n_molecules_qualifying": 2202,
+    "n_lost": 39,
+    "n_top_empty": 0,
+    "n_top_below_min": 2,
+    "bucket_counts": {
+      "alert": 145,
+      "both": 13,
+      "kept": 1970,
+      "promiscuous": 74
+    },
+    "per_organism_activity_rows_pchembl_ge_6": {
+      "Trypanosoma cruzi": 4588,
+      "Leishmania donovani": 1360,
+      "Leishmania infantum": 548,
+      "Leishmania major": 613,
+      "Leishmania amazonensis": 240,
+      "Leishmania braziliensis": 46,
+      "Leishmania mexicana": 344
+    },
+    "assay_infos": {
+      "Trypanosoma cruzi": {
+        "n_assays_matched": 4384,
+        "n_assays_queried": 4384,
+        "n_assays_with_activity": 536,
+        "n_activities": 4588,
+        "assay_type_histogram": {
+          "F": 3468,
+          "B": 1120
+        },
+        "confidence_score_histogram": {
+          "1": 2874,
+          "9": 1177,
+          "0": 304,
+          "8": 233
+        }
+      },
+      "Leishmania donovani": {
+        "n_assays_matched": 2464,
+        "n_assays_queried": 2464,
+        "n_assays_with_activity": 405,
+        "n_activities": 1360,
+        "assay_type_histogram": {
+          "F": 1224,
+          "B": 136
+        },
+        "confidence_score_histogram": {
+          "1": 1223,
+          "0": 133,
+          "9": 3,
+          "8": 1
+        }
+      },
+      "Leishmania infantum": {
+        "n_assays_matched": 843,
+        "n_assays_queried": 843,
+        "n_assays_with_activity": 162,
+        "n_activities": 548,
+        "assay_type_histogram": {
+          "F": 528,
+          "B": 20
+        },
+        "confidence_score_histogram": {
+          "1": 514,
+          "9": 28,
+          "0": 6
+        }
+      },
+      "Leishmania major": {
+        "n_assays_matched": 591,
+        "n_assays_queried": 591,
+        "n_assays_with_activity": 130,
+        "n_activities": 613,
+        "assay_type_histogram": {
+          "B": 343,
+          "F": 270
+        },
+        "confidence_score_histogram": {
+          "1": 270,
+          "8": 178,
+          "9": 137,
+          "0": 28
+        }
+      },
+      "Leishmania amazonensis": {
+        "n_assays_matched": 817,
+        "n_assays_queried": 817,
+        "n_assays_with_activity": 116,
+        "n_activities": 240,
+        "assay_type_histogram": {
+          "F": 232,
+          "B": 8
+        },
+        "confidence_score_histogram": {
+          "1": 232,
+          "9": 5,
+          "0": 3
+        }
+      },
+      "Leishmania braziliensis": {
+        "n_assays_matched": 284,
+        "n_assays_queried": 284,
+        "n_assays_with_activity": 24,
+        "n_activities": 46,
+        "assay_type_histogram": {
+          "F": 46
+        },
+        "confidence_score_histogram": {
+          "1": 46
+        }
+      },
+      "Leishmania mexicana": {
+        "n_assays_matched": 213,
+        "n_assays_queried": 213,
+        "n_assays_with_activity": 34,
+        "n_activities": 344,
+        "assay_type_histogram": {
+          "F": 278,
+          "B": 66
+        },
+        "confidence_score_histogram": {
+          "1": 148,
+          "8": 92,
+          "0": 57,
+          "9": 47
+        }
+      }
+    },
+    "confidence_histogram": {
+      "1": 5291,
+      "9": 572,
+      "0": 304,
+      "8": 310
+    },
+    "assay_type_histogram": {
+      "F": 5554,
+      "B": 923
+    },
+    "standard_type_histogram_all_pulled_rows": {
+      "IC50": 5284,
+      "Kd": 77,
+      "EC50": 1198,
+      "Ki": 693,
+      "Potency": 476,
+      "AC50": 10,
+      "ED50": 1
+    },
+    "dropped_primary": {
+      "other_standard_type": 1257,
+      "no_smiles_or_id": 5
+    },
+    "largest_document": "CHEMBL1862790",
+    "largest_document_rows": 657,
+    "n_documents_primary": 686,
+    "promiscuity": {
+      "n_requested": 4785,
+      "n_measured": 4785,
+      "n_zero": 0,
+      "n_unknown_to_chembl": 0,
+      "n_unresolved": 0,
+      "n_activities": 28931,
+      "n_truncated_pages": 0,
+      "pchembl_min": 6.0
+    },
+    "pubchem": {
+      "n_promiscuous_candidates": 87,
+      "n_single_target_candidates": 1333,
+      "attempt_cap": 24,
+      "measured_cap": 8,
+      "n_cid_ambiguous": 0,
+      "n_cid_unresolved": 3,
+      "n_not_a_measurement": 0,
+      "promiscuous": [
+        {
+          "mol": "CHEMBL4061526",
+          "cid": 137635926,
+          "hit_rate": 1.0,
+          "k": 24,
+          "n": 24,
+          "formula": "C18H21N5O2",
+          "title": "N-[3-[6-[[(2S)-1-hydroxybutan-2-yl]amino]imidazo[1,2-b]pyridazin-3-yl]phenyl]acetamide",
+          "n_targets_chembl": 16
+        },
+        {
+          "mol": "CHEMBL4436859",
+          "cid": 155512211,
+          "hit_rate": 1.0,
+          "k": 15,
+          "n": 15,
+          "formula": "C13H13NO2STe",
+          "title": "4-(Phenyltellanylmethyl)benzenesulfonamide",
+          "n_targets_chembl": 7
+        },
+        {
+          "mol": "CHEMBL315530",
+          "cid": 44322558,
+          "hit_rate": 1.0,
+          "k": 8,
+          "n": 8,
+          "formula": "C23H23N3",
+          "title": "1-N-acridin-9-yl-4-N,4-N-diethylbenzene-1,4-diamine",
+          "n_targets_chembl": 5
+        },
+        {
+          "mol": "CHEMBL528694",
+          "cid": 972880,
+          "hit_rate": 0.18193891102257637,
+          "k": 137,
+          "n": 753,
+          "formula": "C14H12N4S",
+          "title": "(3-Methyl-pyridin-2-yl)-(4-pyridin-2-yl-thiazol-2-yl)-amine",
+          "n_targets_chembl": 13
+        },
+        {
+          "mol": "CHEMBL1214186",
+          "cid": 65482,
+          "hit_rate": 0.8243243243243243,
+          "k": 61,
+          "n": 74,
+          "formula": "C15H23N7O5",
+          "title": "Sinefungin",
+          "n_targets_chembl": 8
+        },
+        {
+          "mol": "CHEMBL267099",
+          "cid": 6245,
+          "hit_rate": 0.31413612565445026,
+          "k": 180,
+          "n": 573,
+          "formula": "C11H14N4O4",
+          "title": "Tubercidin",
+          "n_targets_chembl": 30
+        },
+        {
+          "mol": "CHEMBL4871173",
+          "cid": 164619830,
+          "hit_rate": 1.0,
+          "k": 6,
+          "n": 6,
+          "formula": "C13H13FN4O3",
+          "title": "(2R,3S,4S,5R)-2-(4-amino-5-ethynylpyrrolo[2,3-d]pyrimidin-7-yl)-4-fluoro-5-(hydroxymethyl)oxolan-3-ol",
+          "n_targets_chembl": 6
+        },
+        {
+          "mol": "CHEMBL1232702",
+          "cid": 23629645,
+          "hit_rate": 1.0,
+          "k": 6,
+          "n": 6,
+          "formula": "C22H26N8O3",
+          "title": "Methyl 1-(4-(((2,4-diaminopteridin-6-yl)methyl)(methyl)amino)benzoyl)piperidine-4-carboxylate",
+          "n_targets_chembl": 5
+        }
+      ],
+      "single_target": [
+        {
+          "mol": "CHEMBL4175815",
+          "cid": 140936622,
+          "hit_rate": 1.0,
+          "k": 3,
+          "n": 3,
+          "formula": "C17H18N2O",
+          "title": "9-[2-(Dimethylamino)ethylamino]phenalen-1-one",
+          "n_targets_chembl": 1
+        },
+        {
+          "mol": "CHEMBL484493",
+          "cid": 44158376,
+          "hit_rate": 1.0,
+          "k": 1,
+          "n": 1,
+          "formula": "C26H25N3O2",
+          "title": "Methyl 4-[[3-[(4-methylphenyl)methyl]imidazol-4-yl]methylamino]-2-phenylbenzoate",
+          "n_targets_chembl": 1
+        },
+        {
+          "mol": "CHEMBL495868",
+          "cid": 44158298,
+          "hit_rate": 1.0,
+          "k": 1,
+          "n": 1,
+          "formula": "C25H23N3O2",
+          "title": "Methyl 4-[(3-benzylimidazol-4-yl)methylamino]-2-phenylbenzoate",
+          "n_targets_chembl": 1
+        },
+        {
+          "mol": "CHEMBL4245372",
+          "cid": 112915721,
+          "hit_rate": 1.0,
+          "k": 2,
+          "n": 2,
+          "formula": "C19H20N4O",
+          "title": "2-N-benzyl-4-N-(3-methoxyphenyl)-6-methylpyrimidine-2,4-diamine",
+          "n_targets_chembl": 1
+        },
+        {
+          "mol": "CHEMBL1863362",
+          "cid": 56669052,
+          "hit_rate": 1.0,
+          "k": 2,
+          "n": 2,
+          "formula": "C24H28F3N5",
+          "title": "N-[(1-propan-2-ylpyrazol-4-yl)-pyridin-3-ylmethyl]-1-[4-(trifluoromethyl)phenyl]piperidin-4-amine",
+          "n_targets_chembl": 1
+        },
+        {
+          "mol": "CHEMBL1863449",
+          "cid": 56679215,
+          "hit_rate": 1.0,
+          "k": 2,
+          "n": 2,
+          "formula": "C22H28ClN3O2",
+          "title": "Tert-butyl 4-[[(4-chlorophenyl)-pyridin-3-ylmethyl]amino]piperidine-1-carboxylate",
+          "n_targets_chembl": 1
+        },
+        {
+          "mol": "CHEMBL1862902",
+          "cid": 56676124,
+          "hit_rate": 1.0,
+          "k": 3,
+          "n": 3,
+          "formula": "C19H17ClN2O3S",
+          "title": "N-[4-[(4-chlorophenyl)-hydroxy-pyridin-3-ylmethyl]phenyl]methanesulfonamide",
+          "n_targets_chembl": 1
+        },
+        {
+          "mol": "CHEMBL4519061",
+          "cid": 129051376,
+          "hit_rate": 1.0,
+          "k": 1,
+          "n": 1,
+          "formula": "C17H22N4O3",
+          "title": "N-[3-(4-ethylcyclohexyl)-2,4-dioxo-1H-pyrido[2,3-d]pyrimidin-6-yl]acetamide",
+          "n_targets_chembl": 1
+        }
+      ],
+      "pubchem_provenance": {
+        "base": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+        "n_calls_live": 0,
+        "n_calls_cached": 48,
+        "n_urls": 48,
+        "n_negative": 0,
+        "n_corrupt_cache_entries": 0,
+        "first_retrieved": "2026-10-17T11:00:59+00:00",
+        "last_retrieved": "2026-10-17T11:01:32+00:00",
+        "sample_urls": [
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/CC%5BC%40%40H%5D%28CO%29Nc1ccc2ncc%28-c3cccc%28NC%28C%29%3DO%29c3%29n2n1/cids/JSON",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/137635926/property/MolecularFormula,CanonicalSMILES,Title/JSON",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/137635926/assaysummary/JSON",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/NS%28%3DO%29%28%3DO%29c1ccc%28C%5BTe%5Dc2ccccc2%29cc1/cids/JSON",
+          "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/155512211/property/MolecularFormula,CanonicalSMILES,Title/JSON"
+        ]
+      },
+      "estimable": true,
+      "difference": -0.20995007987483116,
+      "ci": [
+        -0.4451895732949528,
+        -0.02195945945945943
+      ],
+      "ci_text": "[-0.445190, -0.021959] 95%",
+      "holds": false,
+      "mean_promiscuous": 0.7900499201251688,
+      "mean_single": 1.0,
+      "n": 16,
+      "median_denominator_promiscuous": 19.5,
+      "median_denominator_single": 2.0,
+      "sum_denominator_promiscuous": 1459,
+      "sum_denominator_single": 15,
+      "result": "Mean PubChem assay hit rate, ChEMBL-promiscuous minus single-target: -0.209950 (promiscuous mean 0.790050, n=8 molecules, median assay denominator 19.5, sum of denominators 1459; single-target mean 1.000000, n=8 molecules, median assay denominator 2.0, sum of denominators 15). 95% CI [-0.445190, -0.021959] 95%, resampling molecules within class, 2000 resamples, seed 7. The interval lies entirely above 0: false. This null is a difference of 0, which is not the Spearman bar. An unweighted mean gives a molecule tested in one assay the same weight as one tested in several hundred."
+    },
+    "top20": [
+      {
+        "rank": 1,
+        "n": 4,
+        "n_clean": 3,
+        "score_before": 9.275,
+        "score_after": 9.31,
+        "n_docs": 1
+      },
+      {
+        "rank": 2,
+        "n": 3,
+        "n_clean": 3,
+        "score_before": 9.08,
+        "score_after": 9.08,
+        "n_docs": 1
+      },
+      {
+        "rank": 3,
+        "n": 10,
+        "n_clean": 7,
+        "score_before": 8.85,
+        "score_after": 8.1,
+        "n_docs": 1
+      },
+      {
+        "rank": 4,
+        "n": 4,
+        "n_clean": 4,
+        "score_before": 8.7375,
+        "score_after": 8.7375,
+        "n_docs": 1
+      },
+      {
+        "rank": 5,
+        "n": 3,
+        "n_clean": 3,
+        "score_before": 8.59,
+        "score_after": 8.59,
+        "n_docs": 1
+      },
+      {
+        "rank": 6,
+        "n": 3,
+        "n_clean": 2,
+        "score_before": 8.575,
+        "score_after": 8.2325,
+        "n_docs": 1
+      },
+      {
+        "rank": 7,
+        "n": 3,
+        "n_clean": 3,
+        "score_before": 8.52,
+        "score_after": 8.52,
+        "n_docs": 1
+      },
+      {
+        "rank": 8,
+        "n": 35,
+        "n_clean": 34,
+        "score_before": 8.49,
+        "score_after": 8.5,
+        "n_docs": 2
+      },
+      {
+        "rank": 9,
+        "n": 22,
+        "n_clean": 22,
+        "score_before": 8.309999999999999,
+        "score_after": 8.309999999999999,
+        "n_docs": 1
+      },
+      {
+        "rank": 10,
+        "n": 8,
+        "n_clean": 8,
+        "score_before": 8.29,
+        "score_after": 8.29,
+        "n_docs": 1
+      },
+      {
+        "rank": 11,
+        "n": 3,
+        "n_clean": 3,
+        "score_before": 8.21,
+        "score_after": 8.21,
+        "n_docs": 1
+      },
+      {
+        "rank": 12,
+        "n": 18,
+        "n_clean": 18,
+        "score_before": 8.185,
+        "score_after": 8.185,
+        "n_docs": 2
+      },
+      {
+        "rank": 13,
+        "n": 3,
+        "n_clean": 1,
+        "score_before": 8.17,
+        "score_after": 8.17,
+        "n_docs": 1
+      },
+      {
+        "rank": 14,
+        "n": 5,
+        "n_clean": 5,
+        "score_before": 8.115,
+        "score_after": 8.115,
+        "n_docs": 2
+      },
+      {
+        "rank": 15,
+        "n": 8,
+        "n_clean": 8,
+        "score_before": 8.11,
+        "score_after": 8.11,
+        "n_docs": 2
+      },
+      {
+        "rank": 16,
+        "n": 4,
+        "n_clean": 4,
+        "score_before": 8.065,
+        "score_after": 8.065,
+        "n_docs": 1
+      },
+      {
+        "rank": 17,
+        "n": 4,
+        "n_clean": 4,
+        "score_before": 8.055,
+        "score_after": 8.055,
+        "n_docs": 1
+      },
+      {
+        "rank": 18,
+        "n": 3,
+        "n_clean": 3,
+        "score_before": 8.04,
+        "score_after": 8.04,
+        "n_docs": 2
+      },
+      {
+        "rank": 19,
+        "n": 4,
+        "n_clean": 4,
+        "score_before": 8.035,
+        "score_after": 8.035,
+        "n_docs": 1
+      },
+      {
+        "rank": 20,
+        "n": 27,
+        "n_clean": 23,
+        "score_before": 8.03,
+        "score_after": 8.0,
+        "n_docs": 2
+      }
+    ]
+  },
+  "prereg_hypothesis": "Among Bemis-Murcko scaffolds with at least 3 distinct canonical SMILES whose median IC50 or EC50 pChEMBL is built from ChEMBL assays performed on Trypanosoma cruzi or a pre-registered Leishmania species (rows with pChEMBL >= 6), removing molecules that carry a PAINS alert or are active at pChEMBL >= 6 against 5 or more distinct ChEMBL targets lowers the Spearman rank correlation of scaffold median pChEMBL, on the intersection of scaffolds that still have at least 3 molecules, so that the scaffold-resampled 95% CI lies entirely below 0.9.",
+  "forest": [
+    {
+      "label": "Primary",
+      "rho": 0.9860057009158149,
+      "lo": 0.9677404759826522,
+      "hi": 0.9979946417939295
+    },
+    {
+      "label": "Promiscuity threshold 10 targets at pChEMB",
+      "rho": 0.9891546218790315,
+      "lo": 0.97393330283851,
+      "hi": 0.9992081159755172
+    },
+    {
+      "label": "Promiscuity threshold 3 targets at pChEMBL",
+      "rho": 0.989918574015235,
+      "lo": 0.974711676476676,
+      "hi": 0.9977619004032187
+    },
+    {
+      "label": "Brenk alerts instead of PAINS",
+      "rho": 0.9915918336892505,
+      "lo": 0.9833590312435153,
+      "hi": 0.9971984217363818
+    },
+    {
+      "label": "PAINS only",
+      "rho": 0.9946054178363506,
+      "lo": 0.9825456107919388,
+      "hi": 0.9999693119483957
+    },
+    {
+      "label": "Promiscuity only",
+      "rho": 0.9923796917029479,
+      "lo": 0.9809992580857828,
+      "hi": 0.9988725503201408
+    },
+    {
+      "label": "Minimum scaffold size 5 molecules",
+      "rho": 0.9969082383764846,
+      "lo": 0.9913559181364724,
+      "hi": 0.9995634446918078
+    },
+    {
+      "label": "confidence_score >= 8 only",
+      "rho": 0.9981663194057083,
+      "lo": 0.9877498357570599,
+      "hi": 1.0
+    },
+    {
+      "label": "Trypanosoma cruzi assays only",
+      "rho": 0.9889006870128296,
+      "lo": 0.9681018693878498,
+      "hi": 0.9993645714108474
+    },
+    {
+      "label": "Leishmania species assays only",
+      "rho": 0.9756694449935542,
+      "lo": 0.9430240926315782,
+      "hi": 0.9967059745532972
+    },
+    {
+      "label": "Drop the single largest document",
+      "rho": 0.983402074828117,
+      "lo": 0.9626180263519961,
+      "hi": 0.9972010398366985
+    },
+    {
+      "label": "Include Ki with IC50 and EC50",
+      "rho": 0.985914927025931,
+      "lo": 0.9693330668171162,
+      "hi": 0.9969629382953141
+    },
+    {
+      "label": "Generic Bemis-Murcko carbon skeleton inste",
+      "rho": 0.980566533606977,
+      "lo": 0.9637984043721198,
+      "hi": 0.9928266215059736
+    }
+  ],
+  "capsule": {
+    "git_commit": "9ad88d6",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T11:06:11+00:00",
+    "prereg_sha256": "dc11983177b1277daed3dc01f1cccdcec5d39b55805588c2b06ce8dcebf32ab1",
+    "analysis_sha256": "9b1e639d4a136871af9413d244bbf44406eed8c7c4ca08cb99a3fa5400161f24",
+    "analysis_path": "briefs/scaffold-promiscuity-confound/analysis.py"
+  }
+}

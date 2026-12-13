@@ -1,0 +1,93 @@
+{
+  "slug": "latam-trial-share",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 2,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "The pre-registered inclusion estimate holds: 11,097 of 278,412 interventional ClinicalTrials.gov registrations with a start date in 2015–2025 list a site in the 26-country set (3.986%, Wilson 3.914–4.059; year-cluster 3.682–4.328), below the World Bank 2022 population share of 8.152%. A cache re-parse reproduced the full pull (278,412 unique NCT IDs, 0 duplicates), 60,325 regional location rows (3.747% of 1,610,050), and zero registrations tagged both NA and another phase. H2 and H3 meet their inclusion decision rules, and the brief now keeps site share separate from inclusion; the industry pooled rate and the list-length residual are still written so a reader can take a mixture, or a difference of two deficits, as a within-stratum excess.",
+  "strengths": [
+    "Filters survive a full re-parse. AREA[LocationCountry] plus exact re-match dropped 0 of 11,097 rows; the paged pull equals the count endpoint at 278,412; the 26 ClinicalTrials.gov country strings match bio.regions (Bolivia and Venezuela included). French Guiana, Guadeloupe, and Martinique contribute 22, 42, and 42 location rows and are disclosed as outside the list.",
+    "Uncertainty follows the pre-registration: Wilson and Newcombe intervals, a seeded year-cluster bootstrap (11 start-years, 2,000 draws, seed 20261016), and H1 held on both the Wilson interval and the year-cluster interval 3.682–4.328, both excluding 8.152%.",
+    "Record-bias checks are in the result, not only the plan: 2020–2025 inclusion 3.657% (n=171,132), phased-only 5.683% (n=110,024), Brazil-only then Brazil-and-Mexico-only removals to 2.492% and 1.931%, no-country rows 20,664/278,412 (7.422%) with inclusion 4.305% among the rest, and an honest failed check (industry Phase 3 site share 6.187% versus 3×8.152%=24.456%, holds false).",
+    "Figure 1 plots inclusion and site share on one axis with year-cluster bars; Phase 3 inclusion 15.048% (n=21,916) sits above the 8.152% line while Phase 3 site share 5.272% of 772,211 sites sits below it. Related-work sentences stay on the estimand each paper actually reports."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "brief.md reports industry inclusion 8.078% (n=58,527) as compatible with the 8.152% population benchmark because the Wilson interval is 7.860–8.302. That pooled rate is a phase mixture. A re-parse of the cached studies, in a mutually exclusive hierarchy (Phase 3 if tagged Phase 3, else Phase 1 or Early Phase 1, else Phase 2, else Phase 4, else NA), gives industry Phase 3 inclusion 2,664/10,379 = 25.667% against non-industry 634/11,537 = 5.495%, while the NA stratum, which does not overlap other phases (0 such registrations) and is 168,388/278,412 = 60.482% of the registry, is 417/14,388 = 2.898% industry versus 4,423/154,000 = 2.872% non-industry (difference +0.026 pp). Industry is 10,379/21,916 = 47.358% of Phase 3 registrations and 58,527/278,412 = 21.022% of all registrations. Weighting the stratum-specific risk differences by each stratum's share of 278,412 leaves about +2.82 pp of the crude +5.182 pp H3 gap. The pre-registered crude contrast still excludes 0; the sentence that industry matches the benchmark does not survive inside the large strata.",
+      "fix": "Place the NA contrast (2.898% vs 2.872%) and the phase-mix weights next to the pooled 8.078% in Results. Report a phase-standardized industry-minus-non-industry difference beside the pre-registered crude +5.182 pp, and keep 8.078% labelled as the mixture of Phase 3 inclusion 25.667% and NA inclusion 2.898%."
+    },
+    {
+      "severity": "major",
+      "text": "brief.md Results says the list-length null attributes +9.74 pp of the Phase 3 minus Phase 1 inclusion gap to longer country lists and that a residual +3.29 pp (year-cluster +2.64–3.96) remains. The stored null levels are Phase 3 inclusion predicted at 19.851% versus observed 15.048% (excess −4.803 pp) and Phase 1 predicted at 10.116% versus observed 2.021% (excess −8.095 pp). The +3.292 pp residual is (−4.803) − (−8.095), a smaller deficit, not Phase 3 inclusion above the null. The single-country contrast that follows (+3.013 pp; Phase 3 4.206% of 14,264 versus Phase 1 1.194% of 28,983) is the cleaner within-list-length result, and both of those rates are below 8.152%.",
+      "fix": "Quote the null levels 19.851% and 10.116% in the same sentence as +3.292 pp, and state that both phase excesses are negative. Keep the single-country +3.013 pp contrast as the list-length check that does not depend on setting P(country is regional) to 8.152%."
+    },
+    {
+      "severity": "minor",
+      "text": "prereg.json planned sensitivity says recompute p_LATAM after dropping Brazil, then Brazil and Mexico. analysis.py removes registrations whose only regional countries are in that set. Brazil is listed on 5,780 registrations; removing all of them leaves 5,317/278,412 = 1.910%, still below 8.152%. The published 2.492% and 1.931% are the Brazil-only and Brazil-and-Mexico-only figures, which the brief table names correctly.",
+      "fix": "Add the all-listings exclusion (1.910% after removing every registration that lists Brazil) beside the Brazil-only figure, or state in prereg_deviations that the implemented rule keeps a trial that lists Brazil and another regional country."
+    },
+    {
+      "severity": "minor",
+      "text": "Figure 3 draws a year-cluster interval only when the lower bound is positive. Guyana is 2 trials, 2.434 per million, with year-cluster interval [0.0, 6.085], so the widest relative interval on the chart is omitted. The caption states the rule; the bar still reads as a point estimate.",
+      "fix": "Draw the Guyana interval, including a lower bound at 0, or mark that country as interval-not-shown."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "11,097/278,412 = 3.986% list a regional site (Wilson 3.914–4.059; year-cluster 3.682–4.328) versus population share 8.152%; H1 decision_rule_met true.",
+      "verified": true,
+      "note": "Wilson recomputed as 3.914–4.059. Cache re-parse returned 278,412 studies, 0 duplicate NCT IDs, and 0 start years outside 2015–2025. Regional location rows sum to 60,325/1,610,050 = 3.747%."
+    },
+    {
+      "claim": "Phase 3 inclusion 15.048% (3,298/21,916) minus Phase 1 2.021% (703/34,782) is +13.027 pp, a 7.445× ratio; H2 supported on the pre-registered inclusion rule.",
+      "verified": true,
+      "note": "15.048366 − 2.021160 = 13.027 pp and the ratio is 7.445. Site shares from result.json are 5.272% (Phase 3) and 1.354% (Phase 1), both below 8.152%."
+    },
+    {
+      "claim": "Industry inclusion 8.078% is compatible with the 8.152% population benchmark, and H3 is +5.182 pp versus non-industry 2.897%.",
+      "verified": true,
+      "note": "Industry Wilson interval recomputed as 7.860–8.302, which contains 8.152. The pooled compatibility is a phase mixture: NA is 2.898% vs 2.872%, and a phase-weighted risk difference is about +2.82 pp rather than +5.182 pp."
+    },
+    {
+      "claim": "The list-length null leaves a +3.292 pp Phase 3 excess over Phase 1.",
+      "verified": false,
+      "note": "The gap decomposition 13.027 − 9.735 = 3.292 is arithmetic. Phase 3 observed 15.048% is below its null of 19.851% (excess −4.803 pp); Phase 1 observed 2.021% is below its null of 10.116% (excess −8.095 pp). The positive residual is a smaller shortfall."
+    },
+    {
+      "claim": "Industry Phase 3 inclusion 25.667% (2,664/10,379) is not a site share of three times the population benchmark; site share 6.187% (38,327/619,463), sensitivity holds false.",
+      "verified": true,
+      "note": "3 × 8.152 = 24.456. Conditional on inclusion, those 2,664 trials have median 17 countries and 152 are single-country (tables.list_length)."
+    },
+    {
+      "claim": "Europe PMC affiliation-string share is 6,361/127,630 = 4.984% (ratio 1.250 to registry inclusion) and is a direction check, not a second site-inclusion estimate.",
+      "verified": true,
+      "note": "6361/127630 = 0.049840. The brief states the New Mexico string match and the factor-of-two rule. Five of five related-work DOIs were verified by the pre-check; the relevance text does not attribute this brief's phase or sponsor contrast to those papers."
+    }
+  ],
+  "prereg_deviations": [
+    "Site share, country-slot share, k-country bins, the independent-slot null, Puerto Rico-only exclusion, the industry Phase 3 site-share versus 3× population check, and the Theil–Sen slope were added after prereg.json. result.json labels them exploratory and brief.md lists them as post-registration work. The primary estimand is still trial inclusion.",
+    "data_plan listed OverallStatus among retrieved fields. analysis.py FIELDS is NCTId, Phase, LocationCountry, LeadSponsorClass, and StartDate, so status was not used. The brief discloses that omission. The decision rule did not condition on status.",
+    "Dominant-country sensitivity was pre-registered as dropping Brazil, then Brazil and Mexico. The code drops Brazil-only listings, then Brazil-only and Mexico-only listings, and keeps a registration that also lists another regional country. Removing every registration that lists Brazil leaves 1.910% (5,317/278,412), which still lies below 8.152%."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.68,
+    "reviewer_confidence": 0.72,
+    "note": "0.68 matches H1 on this registry: both pre-registered intervals, the 2020–2025 window (3.657%), and the site-share interval 3.403–4.094 all exclude 8.152%, and the re-parse did not move the counts. Reviewer confidence in that registry claim is 0.72. It stays well below 0.9 because ReBEC, RPCEC, and REPEC coverage bias is unsigned, listing is not enrolment, and the pooled industry-versus-benchmark sentence is a phase mixture."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T094649-review-latam-trial-share.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

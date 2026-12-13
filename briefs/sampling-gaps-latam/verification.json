@@ -1,0 +1,121 @@
+{
+  "slug": "sampling-gaps-latam",
+  "passed": false,
+  "n_critical_failed": 1,
+  "n_major_failed": 2,
+  "ran_at": "2026-10-16T20:25:44+00:00",
+  "checks": [
+    {
+      "passed": false,
+      "severity": "critical",
+      "detail": "brief.md missing",
+      "n_flagged": 1,
+      "name": "number_provenance"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no key-finding value appears as a typed literal in analysis.py",
+      "flagged": [],
+      "name": "no_hardcoded_results"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all intervals ordered and containing their estimate",
+      "flagged": [],
+      "name": "ci_coherence"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all values within their declared ranges",
+      "flagged": [],
+      "name": "value_ranges"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no failed sensitivity analysis is described in affirmative language",
+      "flagged": [],
+      "name": "sensitivity_language"
+    },
+    {
+      "passed": false,
+      "severity": "major",
+      "n_flagged": 1,
+      "detail": "no prereg.json and the brief is not declared exploratory",
+      "name": "prereg_fidelity"
+    },
+    {
+      "passed": false,
+      "severity": "major",
+      "n_flagged": 1,
+      "detail": "no related work listed; a completed brief needs >=3 verified DOIs",
+      "name": "citations"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "no interval is narrower than its stated n supports",
+      "flagged": [],
+      "name": "fake_precision"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "9 sources declared; 6279 cached API responses on disk across 20 source caches",
+      "flagged": [],
+      "name": "source_reality"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "4 figures present, all non-trivial and captioned",
+      "flagged": [],
+      "name": "figure_integrity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "randomness seeded from an integer (default_rng() at line 1197)",
+      "name": "determinism"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "no predictive claim detected; section 3b does not apply",
+      "name": "predictive_rigour"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "result.json is at least as new as analysis.py",
+      "name": "result_freshness"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "no sensitivity analyses with an explicit holds flag",
+      "name": "sensitivity_majority"
+    },
+    {
+      "passed": false,
+      "severity": "minor",
+      "n_flagged": 6,
+      "detail": "6 sensitivity entries lack a holds flag",
+      "name": "sensitivity_present"
+    }
+  ]
+}

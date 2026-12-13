@@ -1,0 +1,97 @@
+{
+  "slug": "cliff-rate-vs-noise-floor",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered Trypanosoma cruzi contrast reproduces from the cached ChEMBL 37 pull: 482/3270 minus 18/415 equals 0.1040, with a molecule-clustered 95% interval [0.0529, 0.1432] (1807 clusters), and the secondary contrast versus the human panel, 0.0563 [-0.0011, 0.1024], correctly includes zero. That primary interval still compares cliffs from 111 assays with a false-cliff numerator whose 14 of 18 events sit in assay CHEMBL2448754, including 10 pairs from one parent whose seven identical-SMILES IC50s run from 0.26 nM to 45 nM. The overlap analysis does not repair this: that assay contributes 0 of the 13 overlap cliffs, so the reported attributable ratio 0.294 [0.0548, 0.6232] is not the fraction of these cliffs that is measurement noise.",
+  "strengths": [
+    "The organism-level functional pull is the right population: 41866 pChEMBL activities, 0 of 69 activity batches capped, IC50/EC50 kept without a confidence cut, and 10621 of 11272 kept rows are CHEMBL368 at confidence 1.",
+    "Identical fingerprints are removed before the rate (515 pairs, 83 of them 1-log gaps, 0 same-SMILES), and the pair loop matches activity_cliffs on CHEMBL3110415 (80/203) and CHEMBL2028073 (0/5).",
+    "The human within-assay floor recomputes to 238/2241 = 0.1062 and the cross-document rate to 991/4086 = 0.2425, the same pair counts as PANEL_MEASURED, and the thrombin replicate-group strata match the library.",
+    "Results lead with the failed secondary decision, the ratio interval is left wide, pair-level Wilson intervals are not substituted for the clustered ones, and worker confidence is 0.46 rather than a confident shortlist claim in the key findings."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Brief line 55 calls the overlap contrast 'the same-assay reading,' but the events on the two sides are still different assays. Of 18 within-assay pairs at or above 1 log, 14 are in CHEMBL2448754, which has 12 structural similar pairs and 0 cliffs. The 13 overlap cliffs are in CHEMBL5318226 (6), CHEMBL3137395 (3), CHEMBL3137484 (3) and CHEMBL4030301 (1). Only CHEMBL3137395 contributes both cliffs and 1-log replicate pairs (3 cliffs and 2 false cliffs). The restricted contrast 0.0804 has 95% interval [0.0010, 0.1514] (seed 7; still above zero at 4000 resamples, lower bound 0.0038), while the marginal intervals overlap: cliff [0.0673, 0.1889] versus floor [0.0080, 0.0912]. Separately, 469 of 482 cliffs, including all 80 in CHEMBL3110415, sit outside the 21 floor assays. The pre-registered 0.1040 interval therefore does not show that cliff assays clear the noise of those same plates.",
+      "fix": "Cross-tabulate 1-log cliffs and 1-log replicate pairs by assay. Estimate the contrast only on assays that contain both, and stop describing the 21-assay pool as a same-plate result. Keep the pooled 0.1040 interval only as the pre-registered transport estimand."
+    },
+    {
+      "severity": "major",
+      "text": "The floor point 0.0434 (18/415) is not a typical within-assay error rate. Median absolute delta on those 415 pairs is 0.0800, but 10 of the 18 one-log pairs are parent CHEMBL2448750 in document CHEMBL2448688: seven rows with one SMILES and IC50s 45, 38, 34, 28, 5.6, 0.31 and 0.26 nM (pChEMBL 7.35 to 9.59). Dropping that assay leaves 4/303 = 0.0132; dropping that parent leaves 8/394 = 0.0203. Against the unchanged cliff rate 0.1474 those floors are ratios 0.090 and 0.138, not the key-finding ratio 0.2943. The published ratio interval [0.0548, 0.6232] is wide enough to cover that swing, so 0.294 is not an identified answer to the question's fraction.",
+      "fix": "Quote the seven IC50s in Results. Recompute the attributable ratio after dropping CHEMBL2448754 and after dropping CHEMBL2448750, and treat 0.294 as the estimate that includes this one bimodal deposit rather than as the fraction of the cliff rate."
+    },
+    {
+      "severity": "major",
+      "text": "The duplicate-deposition sensitivity is vacuous on the phenotypic arm (0 rows flagged potential_duplicate) and is scored as holding because it returns the same interval as the primary. The cross-document stratum the task flagged is where redeposition actually sits: 328/1205 size-capped cross-document pairs are exact value ties (fraction 0.2722), and 355 of 413 benznidazole IC50 rows repeat a pChEMBL value (151 distinct values, 246 documents). Figure 3's diamond, 17250/94798 = 0.1820, gives 84627 of those pairs to benznidazole alone. Its percentile interval [0.0926, 0.1863] places the estimate 0.004 below the upper endpoint, which is the skewed-cluster failure mode, not a centered 95% interval. The within-assay bar is unaffected (only 5/415 exact ties), but this was the sensitivity that was supposed to stress the floor.",
+      "fix": "Add an exact-value-tie sensitivity beside the potential_duplicate flag. For the diamond, report a rate that is not pair-weighted by one reference drug, and do not present [0.0926, 0.1863] as a standard percentile CI when one of 524 clusters holds 89% of the pairs."
+    },
+    {
+      "severity": "minor",
+      "text": "What would change our mind says the primary interval is 'support for a 1-log shortlist.' Limitations correctly say a conventional dataset-wide cliff, one median per compound across laboratories, is a different estimand. Figure 2 draws the secondary contrast as a positive bar whose whisker meets zero; the stored interval is [-0.0011, 0.1024] and includes zero. The Leishmania bar is a cliff interval shifted by a Wilson upper bound of 0.0217 on a 0/179 floor, and that arm is scored as holding.",
+      "fix": "Reserve the shortlist sentence for the within-assay estimand, mark the fourth bar as including zero, and do not score the Wilson-shifted Leishmania interval under the same hold rule as the joint cluster bootstrap."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "T. cruzi within-assay contrast 0.1040, 95% CI [0.0529, 0.1432], n = 1807 clusters; primary decision met",
+      "verified": true,
+      "note": "482/3270 - 18/415 = 0.104027. Cache recomputation of the overlap bootstrap at seed 7 returned [0.0010, 0.1514], matching result.json. Replication.json reports no key-finding diffs."
+    },
+    {
+      "claim": "Cliff rate 0.1474 (482 of 3270) and within-assay floor 0.0434 (18 of 415)",
+      "verified": true,
+      "note": "Both fractions match the primary arm after identical-fingerprint removal and the 350-parent cap. false_cliff_rate is checked against the floor point in analysis.py."
+    },
+    {
+      "claim": "Secondary T. cruzi minus human contrast 0.0563, 95% CI [-0.0011, 0.1024], decision not met",
+      "verified": true,
+      "note": "0.104027 - 0.047713 = 0.056314. Human pieces are 6482/42114 and 238/2241."
+    },
+    {
+      "claim": "The overlap contrast is the same-assay reading (brief: 13 of 105 similar pairs, contrast 0.0804 [0.0010, 0.1514])",
+      "verified": false,
+      "note": "The 21-assay pool is the right row filter, but 14 of 18 false cliffs are in CHEMBL2448754, which has 0 of the 13 cliffs. Only CHEMBL3137395 has both (3 cliffs, 2 false cliffs). Marginal intervals overlap even though the joint interval excludes zero."
+    },
+    {
+      "claim": "14 of 18 one-log replicate pairs are in CHEMBL2448754 and 10 are parent CHEMBL2448750",
+      "verified": true,
+      "note": "Those 10 pairs are the cross of IC50s 45, 38, 34, 28 and 5.6 nM with 0.31 and 0.26 nM, one SMILES, document CHEMBL2448688. The other 4 in that assay are CHEMBL2448705 (2) and CHEMBL2448749 (2)."
+    },
+    {
+      "claim": "Human within-assay floor 0.1062 agrees with the published six-target floor, and marginal separation holds only at cuts 0.5 and 1.0",
+      "verified": true,
+      "note": "Recomputed 238/2241 and cross-document 991/4086 match PANEL_MEASURED pair counts. At 1.0, cliff lower 0.1300 is above floor upper 0.0912; at 1.5, cliff lower 0.0466 is below floor upper 0.0631."
+    },
+    {
+      "claim": "Pooled T. cruzi cross-document rate 0.1820 with 95% CI [0.0926, 0.1863] on 94798 pairs",
+      "verified": true,
+      "note": "17250/94798 = 0.181966, and the interval is what the script stored. The estimate sits 0.004 under the upper bound because benznidazole contributes 84627 pairs; calling that interval a stable 95% CI overstates it. Phenotypic potential_duplicate flags are 0."
+    }
+  ],
+  "prereg_deviations": [
+    "The null model says a zero contrast would mean the cliff rate is what experimental spread produces on the same assays. The decision rule tests the pooled contrast. 469 of 482 cliffs are outside the 21 assays that supply the within-assay floor, and the assay-restricted contrast was not a planned sensitivity.",
+    "The written hold rule, that a sensitivity holds only when its own contrast or difference interval excludes zero, is not the rule applied throughout. Potency excludes zero (0.1092 [0.0751, 0.1379]) but holds is false because the 350-parent cap removes 30204 of 30566 Potency rows. The published-floor entry holds is true even though its difference interval [-0.0148, 0.0166] includes zero. Leave-one-assay and leave-one-molecule are scored by marginal non-overlap against the full cliff interval, not by a contrast interval. The Leishmania hold uses a Wilson-shifted bound, not the joint cluster bootstrap."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.46,
+    "reviewer_confidence": 0.4,
+    "note": "0.46 matches a result whose secondary comparison includes zero and whose ratio interval runs from 0.05 to 0.62. It is high for treating 0.294, or the primary interval, as support for a 1-log shortlist: the same-assay joint interval starts at 0.0010, the marginal intervals overlap, and 10 of 18 false cliffs are one bimodal deposit."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T175052-review-cliff-rate-vs-noise-floor.log",
+  "citations": {
+    "n": 4,
+    "n_verified": 4,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

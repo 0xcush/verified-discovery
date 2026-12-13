@@ -1,0 +1,628 @@
+{
+  "slug": "ntd-interaction-evidence-gap",
+  "question": "Across matched protein panels in Trypanosoma cruzi, Leishmania infantum, Trypanosoma brucei and Homo sapiens, what fraction of STRING interaction partners are supported by curated experimental or database evidence rather than text-mining, and how large is the gap versus human?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Difference in mean curated STRING partner fraction: human minus unweighted mean of T. cruzi, L. infantum and T. brucei panels (escore+dscore \u2265 0.4)",
+      "value": -5.517275607225006,
+      "unit": "percentage points",
+      "ci": [
+        -15.515995987512381,
+        4.154009279420774
+      ],
+      "n": 125,
+      "method": "Top 200 STRING partners per protein (required_score=0, ranked by combined score); percentile bootstrap over proteins (n_boot=2000, seed 20261017), resampling within each species panel",
+      "effect_size": "human 22.53% vs NTD mean 28.05%",
+      "decision_rule_met": false
+    },
+    {
+      "claim": "Mean curated partner fraction \u2014 Homo sapiens",
+      "value": 22.530490771629715,
+      "unit": "percent of partners",
+      "ci": [
+        16.24049467751027,
+        28.966115223128515
+      ],
+      "n": 47,
+      "method": "Panel n=47; bootstrap over proteins"
+    },
+    {
+      "claim": "Mean curated partner fraction \u2014 Trypanosoma cruzi",
+      "value": 27.85754842901016,
+      "unit": "percent of partners",
+      "ci": [
+        16.88477307760453,
+        40.56465991908808
+      ],
+      "n": 25,
+      "method": "Panel n=25; bootstrap over proteins"
+    },
+    {
+      "claim": "Mean curated partner fraction \u2014 Leishmania infantum",
+      "value": 28.213459849329414,
+      "unit": "percent of partners",
+      "ci": [
+        16.01334370829955,
+        40.9064073532144
+      ],
+      "n": 32,
+      "method": "Panel n=32; bootstrap over proteins"
+    },
+    {
+      "claim": "Mean curated partner fraction \u2014 Trypanosoma brucei",
+      "value": 28.07229085822459,
+      "unit": "percent of partners",
+      "ci": [
+        14.803147012083812,
+        42.672419497902276
+      ],
+      "n": 21,
+      "method": "Panel n=21; bootstrap over proteins"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "UniProtKB reviewed entries",
+        "query": "taxonomy_id:{9606,5693,5671,5691} AND reviewed:true; length>=100; panel sample",
+        "n_records": 125,
+        "retrieved_at": "2026-10-17T07:25:42.159493+00:00"
+      },
+      {
+        "name": "STRING interaction_partners",
+        "query": "limit=200, required_score=0, species taxon per organism",
+        "n_records": 20611,
+        "retrieved_at": "2026-10-17T07:25:42.159493+00:00"
+      },
+      {
+        "name": "Europe PMC search hitCount",
+        "query": "quoted UniProt accession per panel protein",
+        "n_records": 125,
+        "retrieved_at": "2026-10-17T07:25:42.159493+00:00"
+      }
+    ],
+    "n_records_analysed": 20611,
+    "datasets": [
+      {
+        "key": "uniprotkb",
+        "title": "UniProtKB (Swiss-Prot reviewed proteomes)",
+        "url": "https://rest.uniprot.org",
+        "n_records": 125
+      },
+      {
+        "key": "string",
+        "title": "STRING database REST API v12",
+        "url": "https://string-db.org/api",
+        "n_records": 20611
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC REST search",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_records": 125
+      }
+    ],
+    "provenance": {
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 44,
+        "n_urls": 44,
+        "first_retrieved": "2026-10-17T06:44:07+00:00",
+        "last_retrieved": "2026-10-17T06:45:33+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Clength%2Cprotein_name%2Cgene_names%2Corganism_id&format=json&query=taxonomy_id%3A9606+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&fields=accession,length,protein_name,gene_names,organism_id&query=taxonomy_id%3A9606%20AND%20reviewed%3Atrue&cursor=c9bacmxsqhkqgdwiuhth8jj7to99rnaxe9saf&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&fields=accession,length,protein_name,gene_names,organism_id&query=taxonomy_id%3A9606%20AND%20reviewed%3Atrue&cursor=28m7xk8oeejl5mhhia7xkf502a6dxq5prk1jpys&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&fields=accession,length,protein_name,gene_names,organism_id&query=taxonomy_id%3A9606%20AND%20reviewed%3Atrue&cursor=28ndf240hnvwz75t62jfi0e8b1wc71g3byxboft&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?format=json&fields=accession,length,protein_name,gene_names,organism_id&query=taxonomy_id%3A9606%20AND%20reviewed%3Atrue&cursor=2a980kt2mw2stfh9qk68jg9ixphgnvgg3zc1r3t&size=500"
+        ]
+      },
+      "string": {
+        "base": "https://string-db.org/api",
+        "n_calls_live": 0,
+        "n_calls_cached": 129,
+        "n_urls": 129,
+        "first_retrieved": "2026-10-17T00:38:00+00:00",
+        "last_retrieved": "2026-10-17T06:48:58+00:00",
+        "sample_urls": [
+          "https://string-db.org/api/json/get_string_ids?caller_identity=latam-autonomous-biotech&identifiers=A6NFY4%0DH3BPF8%0DO00212%0DO00270%0DO14508%0DO14994%0DO60921%0DO75530%0DO95153%0DP0CL85%0DP30411%0DP40123%0DP40126%0DP43080%0DQ00013%0DQ08357%0DQ13614%0DQ14CS0%0DQ3LIE5%0DQ58A44%0DQ5T8A7%0DQ6BAA4%0DQ6NUK1%0DQ6NVV1%0DQ6P1Q9%0DQ6P995%0DQ6ZNQ3%0DQ76N89%0DQ7L8A9%0DQ7Z7A4%0DQ8IWT3%0DQ8N8A6%0DQ8NBN7%0DQ8ND07%0DQ8NGY6%0DQ8TBY0%0DQ92616%0DQ92784%0DQ96PN7%0DQ9BYT5%0DQ9C030%0DQ9C0H5%0DQ9GZN6%0DQ9GZP7%0DQ9H6S0%0DQ9HAF1%0DQ9HCN6%0DQ9UHK0%0DQ9ULM2%0DQ9Y2I1&species=9606",
+          "https://string-db.org/api/json/get_string_ids?caller_identity=latam-autonomous-biotech&identifiers=O00822%0DO15885%0DO15886%0DO96507%0DO96876%0DP05456%0DP07749%0DP14795%0DP20583%0DP27795%0DP28593%0DP33447%0DP34715%0DP34827%0DP41048%0DP41049%0DP51058%0DP53477%0DP92188%0DQ2VLK6%0DQ2VLK8%0DQ4CNH2%0DQ4CNL4%0DQ4CQJ5%0DQ4CTY5%0DQ4D3E8%0DQ4D3W2%0DQ4D4Y5%0DQ4D5J7%0DQ4D6B2%0DQ4DBV7%0DQ4DBW3%0DQ4DC43%0DQ4DCH3%0DQ4DHA1%0DQ4DHY3%0DQ4DJ07%0DQ4DKF7%0DQ4DLX3%0DQ4DRX4%0DQ4DZ41%0DQ4DZ91%0DQ4DZP2%0DQ4E097%0DQ4E4I4%0DQ5J7P3%0DQ7Z1V1%0DQ94776%0DQ966X9%0DQ9XYP3&species=5693",
+          "https://string-db.org/api/json/get_string_ids?caller_identity=latam-autonomous-biotech&identifiers=A4HRK0%0DA4HS78%0DA4HSC9%0DA4HT41%0DA4HU65%0DA4HU70%0DA4HUV2%0DA4HUY0%0DA4HVP7%0DA4HVU6%0DA4HW65%0DA4HWD2%0DA4HWE9%0DA4HWF0%0DA4HWT0%0DA4HXU4%0DA4HY57%0DA4HYT9%0DA4I1F7%0DA4I1H7%0DA4I2L4%0DA4I3R0%0DA4I4C5%0DA4I7K1%0DA4I9M7%0DA4IAU0%0DA4IAU1%0DA4ICE5%0DA4IDS4%0DE9AGH7%0DO43938%0DO44012%0DP27891%0DP27892%0DP39097%0DP40285%0DP62884%0DQ06382%0DQ06383%0DQ25293%0DQ9N9V4%0DQ9NGA0%0DQ9NGD0&species=5671",
+          "https://string-db.org/api/json/get_string_ids?caller_identity=latam-autonomous-biotech&identifiers=A0A120KVW2%0DC7AJA4%0DC9ZUU9%0DO15648%0DO15909%0DP02898%0DP04478%0DP04540%0DP09791%0DP10097%0DP11145%0DP13377%0DP15594%0DP17843%0DP17958%0DP26331%0DP30616%0DP51408%0DP86933%0DQ03253%0DQ04933%0DQ09037%0DQ26677%0DQ26695%0DQ26710%0DQ381F9%0DQ381X9%0DQ386F1%0DQ387Y5%0DQ388N2%0DQ38BU9%0DQ38BX0%0DQ38CE9%0DQ38DX5%0DQ38E53%0DQ38E56%0DQ57UP6%0DQ57UP7%0DQ57YD9%0DQ580W5%0DQ581Z0%0DQ584D1%0DQ585F3%0DQ585H6%0DQ586F4%0DQ8IEW1%0DQ8T8E7%0DQ8WQX5%0DQ99396%0DQ9BPQ5&species=5691",
+          "https://string-db.org/api/json/interaction_partners?caller_identity=latam-autonomous-biotech&identifiers=A6NFY4&limit=200&required_score=0&species=9606"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 125,
+        "n_urls": 125,
+        "first_retrieved": "2026-10-16T18:37:23+00:00",
+        "last_retrieved": "2026-10-17T06:47:06+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22A6NFY4%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22H3BPF8%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22O00212%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22O00270%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22O14508%22"
+        ]
+      }
+    },
+    "panel_meta": {
+      "human": {
+        "n_reviewed": 20432,
+        "n_eligible": 19675,
+        "n_panel": 50,
+        "uniprot_truncated": false
+      },
+      "tcruzi": {
+        "n_reviewed": 115,
+        "n_eligible": 106,
+        "n_panel": 50,
+        "uniprot_truncated": false
+      },
+      "linf": {
+        "n_reviewed": 46,
+        "n_eligible": 43,
+        "n_panel": 43,
+        "uniprot_truncated": false
+      },
+      "tbrucei": {
+        "n_reviewed": 328,
+        "n_eligible": 317,
+        "n_panel": 50,
+        "uniprot_truncated": false
+      }
+    },
+    "uniprot_taxon_tabulation": {
+      "human": {
+        "sampled_by_source_taxon": {
+          "9606": 50
+        },
+        "mapped_by_source_taxon": {
+          "9606": 47
+        }
+      },
+      "tcruzi": {
+        "sampled_by_source_taxon": {
+          "5693": 23,
+          "353153": 27
+        },
+        "mapped_by_source_taxon": {
+          "353153": 25
+        }
+      },
+      "linf": {
+        "sampled_by_source_taxon": {
+          "5671": 43
+        },
+        "mapped_by_source_taxon": {
+          "5671": 32
+        }
+      },
+      "tbrucei": {
+        "sampled_by_source_taxon": {
+          "5702": 25,
+          "679716": 1,
+          "31286": 2,
+          "31285": 1,
+          "185431": 21
+        },
+        "mapped_by_source_taxon": {
+          "185431": 21
+        }
+      }
+    },
+    "median_contrast": {
+      "human_median_curated_fraction_pct": 16.0,
+      "ntd_mean_of_species_medians_pct": 14.939799331103679,
+      "delta_median_minus_ntd_medians_pp": 1.0602006688963217
+    },
+    "mapping_meta": {
+      "human": {
+        "n_input": 50,
+        "n_unresolved": 3,
+        "resolved_taxa": {
+          "9606": 47
+        },
+        "retention_fraction": 0.94
+      },
+      "tcruzi": {
+        "n_input": 50,
+        "n_unresolved": 25,
+        "resolved_taxa": {
+          "353153": 25
+        },
+        "retention_fraction": 0.5
+      },
+      "linf": {
+        "n_input": 43,
+        "n_unresolved": 11,
+        "resolved_taxa": {
+          "5671": 32
+        },
+        "retention_fraction": 0.7441860465116279
+      },
+      "tbrucei": {
+        "n_input": 50,
+        "n_unresolved": 29,
+        "resolved_taxa": {
+          "185431": 21
+        },
+        "retention_fraction": 0.42
+      }
+    },
+    "run_meta": {
+      "n_truncated": 89,
+      "n_truncated_by_species": {
+        "human": 41,
+        "tcruzi": 17,
+        "linf": 21,
+        "tbrucei": 10
+      },
+      "n_zero_partners": 0,
+      "string_taxa": {
+        "human": 9606,
+        "tcruzi": 353153,
+        "linf": 5671,
+        "tbrucei": 185431
+      },
+      "required_score": 0,
+      "min_combined_score": 0.15,
+      "n_truncated_marginal_combined_ge_0.4": 18,
+      "tscore_dominant_non_curated_pct": {
+        "human": 75.61863173216885,
+        "tcruzi": 54.97118155619597,
+        "linf": 42.46214614878209,
+        "tbrucei": 27.029914529914528
+      },
+      "tscore_dominant_non_curated_pct_rounded": {
+        "human": 75.62,
+        "tcruzi": 54.97,
+        "linf": 42.46,
+        "tbrucei": 27.03
+      }
+    },
+    "per_species": {
+      "human": {
+        "mean_curated_partner_fraction": 0.22530490771629716,
+        "median_curated_partner_fraction": 0.16,
+        "edge_pooled_curated_fraction": 0.23334449280214262,
+        "median_n_partners": 200.0,
+        "median_epmc_hits": 6.0,
+        "n_epmc_zero": 4,
+        "fraction_non_curated_tscore_dominant": 0.7561863173216885,
+        "n_non_curated_edges": 6870,
+        "n_truncated_at_limit": 41,
+        "n_proteins": 47,
+        "n_finite": 47,
+        "mean_ci": [
+          0.1624049467751027,
+          0.28966115223128514
+        ],
+        "mean_estimate": 0.22530490771629716
+      },
+      "tcruzi": {
+        "mean_curated_partner_fraction": 0.2785754842901016,
+        "median_curated_partner_fraction": 0.23,
+        "edge_pooled_curated_fraction": 0.32605001213886864,
+        "median_n_partners": 200.0,
+        "median_epmc_hits": 0.0,
+        "n_epmc_zero": 18,
+        "fraction_non_curated_tscore_dominant": 0.5497118155619597,
+        "n_non_curated_edges": 2776,
+        "n_truncated_at_limit": 17,
+        "n_proteins": 25,
+        "n_finite": 25,
+        "mean_ci": [
+          0.1688477307760453,
+          0.4056465991908808
+        ],
+        "mean_estimate": 0.2785754842901016
+      },
+      "linf": {
+        "mean_curated_partner_fraction": 0.28213459849329414,
+        "median_curated_partner_fraction": 0.10819397993311036,
+        "edge_pooled_curated_fraction": 0.3670833333333333,
+        "median_n_partners": 200.0,
+        "median_epmc_hits": 0.0,
+        "n_epmc_zero": 22,
+        "fraction_non_curated_tscore_dominant": 0.42462146148782093,
+        "n_non_curated_edges": 3038,
+        "n_truncated_at_limit": 21,
+        "n_proteins": 32,
+        "n_finite": 32,
+        "mean_ci": [
+          0.16013343708299552,
+          0.40906407353214397
+        ],
+        "mean_estimate": 0.28213459849329414
+      },
+      "tbrucei": {
+        "mean_curated_partner_fraction": 0.2807229085822459,
+        "median_curated_partner_fraction": 0.11,
+        "edge_pooled_curated_fraction": 0.314536799707067,
+        "median_n_partners": 196.0,
+        "median_epmc_hits": 0.0,
+        "n_epmc_zero": 15,
+        "fraction_non_curated_tscore_dominant": 0.2702991452991453,
+        "n_non_curated_edges": 1872,
+        "n_truncated_at_limit": 10,
+        "n_proteins": 21,
+        "n_finite": 21,
+        "mean_ci": [
+          0.14803147012083812,
+          0.42672419497902275
+        ],
+        "mean_estimate": 0.2807229085822459
+      }
+    },
+    "matched_delta": {
+      "estimate": -0.29434177791756794,
+      "ci": [
+        null,
+        null
+      ],
+      "ci_note": "interval omitted: bins need >=2 proteins per species present (usable_bins=2/7)",
+      "n_proteins_in_contrast": 67,
+      "n_bins": 7,
+      "n_bins_used": 2,
+      "estimable": false,
+      "ntd_species_in_bins": [
+        "linf",
+        "tbrucei",
+        "tcruzi"
+      ],
+      "per_bin": [
+        {
+          "bin": "0_2",
+          "counts": {
+            "human": 1,
+            "tcruzi": 6,
+            "linf": 9,
+            "tbrucei": 3
+          },
+          "usable": false
+        },
+        {
+          "bin": "0_3",
+          "counts": {
+            "human": 1,
+            "tcruzi": 1,
+            "linf": 1,
+            "tbrucei": 0
+          },
+          "usable": false
+        },
+        {
+          "bin": "1_2",
+          "counts": {
+            "human": 2,
+            "tcruzi": 6,
+            "linf": 3,
+            "tbrucei": 3
+          },
+          "usable": true
+        },
+        {
+          "bin": "1_3",
+          "counts": {
+            "human": 3,
+            "tcruzi": 1,
+            "linf": 0,
+            "tbrucei": 2
+          },
+          "usable": false
+        },
+        {
+          "bin": "2_3",
+          "counts": {
+            "human": 3,
+            "tcruzi": 0,
+            "linf": 2,
+            "tbrucei": 1
+          },
+          "usable": false
+        },
+        {
+          "bin": "3_2",
+          "counts": {
+            "human": 3,
+            "tcruzi": 4,
+            "linf": 5,
+            "tbrucei": 2
+          },
+          "usable": true
+        },
+        {
+          "bin": "3_3",
+          "counts": {
+            "human": 4,
+            "tcruzi": 1,
+            "linf": 0,
+            "tbrucei": 0
+          },
+          "usable": false
+        }
+      ],
+      "estimate_all_bins": -0.29434177791756794
+    },
+    "spearman_epmc_tscore": {
+      "human": 0.35263379625111674,
+      "tcruzi": 0.35005070943394995,
+      "linf": -0.07796341059358992,
+      "tbrucei": 0.3927937789126661
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Curated threshold 0.3 (escore+dscore >= 0.3)",
+      "result": "delta_curated=-0.0891, 95% CI [-0.1942, 0.0093]",
+      "holds": false
+    },
+    {
+      "what": "Curated threshold 0.5 (escore+dscore >= 0.5)",
+      "result": "delta_curated=-0.1169, 95% CI [-0.2017, -0.0357]",
+      "holds": false
+    },
+    {
+      "what": "Channel set: escore only (experiments)",
+      "result": "delta_curated=-0.0376, 95% CI [-0.1200, 0.0418]; human=0.1357, tcruzi=0.1785, linf=0.2326, tbrucei=0.1090",
+      "holds": false
+    },
+    {
+      "what": "New World NTD only: human minus mean(T. cruzi, L. infantum)",
+      "result": "delta_curated=-0.0551, 95% CI [-0.1688, 0.0482]",
+      "holds": false
+    },
+    {
+      "what": "Partner window PARTNER_LIMIT=100",
+      "result": "delta_curated=-0.0024, 95% CI [-0.1192, 0.1170]; primary CI excludes 0: False",
+      "holds": true
+    },
+    {
+      "what": "Panel cap n=30 for human and T. brucei",
+      "result": "delta_curated=-0.0555, 95% CI [-0.1675, 0.0587]",
+      "holds": true
+    },
+    {
+      "what": "Length and Europe PMC mention quintile matching (joint bins, min 2 proteins per species per bin)",
+      "result": "delta_curated_matched=-0.2943, 95% CI omitted (interval omitted: bins need >=2 proteins per species present (usable_bins=2/7)), n_bins=7, n_bins_used=2, n_proteins_in_contrast=67, estimable=False",
+      "holds": false
+    },
+    {
+      "what": "Triangulation: Europe PMC hits vs tscore partner fraction (Spearman rho by species)",
+      "result": "human rho=0.353; tcruzi rho=0.350; linf rho=-0.078; tbrucei rho=0.393; primary curated gap CI excludes 0: False",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "Panels are UniProt reviewed (Swiss-Prot) proteins, which over-represent proteins someone already studied; the human proteome panel is a seeded subsample of up to 50 eligible entries while L. infantum includes almost the entire reviewed proteome (46 proteins).",
+    "STRING mapping left 68 of 193 panel accessions unmapped; 0 proteins returned zero partners at limit=200; 89 proteins hit the partner cap (required_score=0).",
+    "STRING still returns edges with combined score \u2265 0.150 (required_score=0 is not a zero floor). Among 89 proteins truncated at 200 partners, 18 have the marginal partner at combined score \u2265 0.4, so the cap can hide curated neighbours for those proteins only.",
+    "Europe PMC accession queries undercount papers that cite gene names only, weakening the mention-matching sensitivity toward the null.",
+    "Mapped parasite panels are reference-strain subsets: T. cruzi \u2192 STRING taxon 353153 (CL Brener), T. brucei \u2192 185431 (TREU927); retention after mapping was human 47/50, T. cruzi 25/50, L. infantum 32/43, T. brucei 21/50.",
+    "Europe PMC mention bins collapse at zero for parasites (median 0 hits) versus human (median 6 on the analyzed panel), so length\u00d7mention matching has limited common support; matched_delta reports per-bin counts and omits a bootstrap CI when bins are too sparse.",
+    "High escore on conserved parasite proteins (e.g. ribosomal neighbourhoods with zero accession-level Europe PMC hits) can inflate protein-mean curated fractions; medians and edge-pooled fractions are lower than means for several species \u2014 see per_species in result.json."
+  ],
+  "confidence": 0.45,
+  "figures": [
+    {
+      "file": "figures/curated_fraction_by_species.png",
+      "caption": "Mean fraction of top STRING partners clearing curated-only score 0.4, with bootstrap 95% intervals."
+    },
+    {
+      "file": "figures/curated_fraction_distribution.png",
+      "caption": "Per-protein curated partner fractions in each species panel."
+    },
+    {
+      "file": "figures/epmc_vs_tscore.png",
+      "caption": "Europe PMC mention count versus text-mining (tscore) partner fraction by species."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "DO",
+    "EC",
+    "GT",
+    "HN",
+    "HT",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PY",
+    "SV",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1590/0074-02760180506",
+      "title": "Protein-protein interactions of the nicotinamide/nicotinate mononucleotide adenylyltransferase of Leishmania braziliensis",
+      "year": 2019,
+      "authors": [
+        "Lesly Johanna Ortiz-Joya",
+        "Luis Ernesto Contreras-Rodr\u00edguez",
+        "Mar\u00eda Helena Ram\u00edrez-Hern\u00e1ndez"
+      ],
+      "relevance": "Regional L. braziliensis PPI study; agrees that parasite networks can be built but does not test species-mean curated fractions."
+    },
+    {
+      "doi": "10.1186/s12859-018-2105-6",
+      "title": "Building protein-protein interaction networks for Leishmania species through protein structural information",
+      "year": 2018,
+      "authors": [
+        "Crhisllane Rafaele dos Santos Vasconcelos",
+        "T\u00falio de Lima Campos",
+        "Ant\u00f4nio Mauro Rezende"
+      ],
+      "relevance": "Leishmania PPI network from structure; complements STRING on a targeted gene set, not this Swiss-Prot panel."
+    },
+    {
+      "doi": "10.1371/journal.pntd.0004533",
+      "title": "A Protein Complex Map of Trypanosoma brucei",
+      "year": 2016,
+      "authors": [
+        "Vahid Gazestani",
+        "Najmeh Nikpour",
+        "Vaibhav Mehta",
+        "Hamed Shateri Najafabadi"
+      ],
+      "relevance": "Independent T. brucei complex map \u2014 experimental PPI layer we did not merge with STRING channels."
+    },
+    {
+      "doi": "10.5772/38463",
+      "title": "Analysis of Protein Interaction Networks to Prioritize Drug Targets of Neglected-Diseases Pathogens",
+      "year": 2012,
+      "authors": [
+        "Aldo Segura\u2010Cabrera",
+        "A. Carlos",
+        "Mario A.",
+        "Xianwu Guo"
+      ],
+      "relevance": "Pathogen PPI / network evidence in NTD research."
+    },
+    {
+      "doi": "10.1093/nar/gkr1053",
+      "title": "TDR Targets: a chemogenomics resource for neglected diseases",
+      "year": 2011,
+      "authors": [
+        "Mar\u00eda Paula Magari\u00f1os",
+        "Santiago J. Carmona",
+        "Gregory J. Crowther",
+        "Stuart A. Ralph"
+      ],
+      "relevance": "TDR Targets chemogenomics \u2014 target prioritisation context, not STRING channel decomposition."
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "runtime_s": 4.7,
+  "model": "composer-2.5 (autonomous research worker)",
+  "capsule": {
+    "git_commit": "6384341",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T07:25:42+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "7daee6875b7cbcafb511b2ebd148387926e2f023116d15b7e51b953a7cd138a6"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "vl-trial-sites-vs-cases",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The ClinicalTrials.gov census holds: all 26 structured LocationCountry queries return zero visceral-leishmaniasis interventional studies started in 2015–2025, and the 11 registrations from the pre-registered condition pair have no Latin American site. The pre-registered difference is 0.0 percentage points (case share and population share both 100% on 13 countries; Brazil 2526/2590 = 97.529% in 2019), so key finding 3’s 100% and the leave-Brazil-out flag holds:true do not measure a placement gap. Inconclusive is the right status; Europe PMC affiliation totals do not check whether trials were registered.",
+  "strengths": [
+    "Structured AREA[LocationCountry] counts are zero for every LATAM country in the window, for both pre-registered condition strings and for any study type; the 11 NCT records and their sites (India, Bangladesh, Ethiopia, Kenya, Sudan, Uganda, China, United States, France, United Kingdom) match the brief.",
+    "WHO NTD_LEISHVNUM is one country-year row: Brazil 2019 is 2526, the 13-country included total is 2590, and the 2015–2024 sum is Brazil 24266 of 25419 (95.464%). WHS9_86 is empty for Brazil; the oral-health population series is total population in thousands (Brazil 213196.304).",
+    "The country bootstrap is degenerate at [0.0, 0.0] (5000 draws, seed 20261017) and is not published as a zero-width interval. The cutaneous analogue recomputes to Δ = −18.0175 pp with CI [−42.5419, 6.1693] on n = 18, which includes 0.",
+    "Limitations name ReBEC/RPCEC, the pre-2015 Brazilian trials (NCT01310738 started 2011-02), the English-affiliation bias (Brasil token 848 beside Brazil 3631), and the New Mexico homonym (13 of Mexico’s 133 hits)."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Key finding 3 reports 100% of included cases in countries with zero VL NCTs (result.json value 100.0; brief.md results: “100% of included cases (2590 of 2590)”). Recomputing placement_delta gives case share 100%, population share 100%, and Δ = 0.0 pp, because n_no_trial = n_countries = 13. primary_estimand.delta_pp is null. The 100% figure is the case total restated under universal non-exposure, and a downstream quote of finding 3 reads as a placement gap.",
+      "fix": "Publish the pre-registered Δ as 0.0 pp with no interval and the degenerate-bootstrap reason. Keep 100% only beside the matching 100% population share, in the same claim, and do not list it as evidence the decision rule was informative."
+    },
+    {
+      "severity": "major",
+      "text": "Leave-Brazil-out is marked holds:true (brief.md sensitivity table; result.json) while its result string says “not estimable for sign test” and both Δ values are 0.0 pp. analysis.py sets holds to True whenever the registry pull has no LATAM sites. Industry-only and the fractional multi-country split are the same saturated contrast and are hardcoded holds:false. Sign agreement of two zeros is not a robustness check, and it is the only sensitivity flagged true.",
+      "fix": "Set holds false, or drop the flag, when trial exposure does not vary. Apply that rule to leave-Brazil-out, industry-only, and the fractional split alike."
+    },
+    {
+      "severity": "major",
+      "text": "The triangulation row does not test site placement. Spearman ρ is undefined because every included country’s NCT count is 0. The Europe PMC figures are overlapping affiliation queries (sum 4915), not trials: Brazil English AFF is 3631 against 848 for the Portuguese token, and Mexico’s 133 includes 13 New Mexico hits. A kala-azar condition query does return Brazilian interventional studies in the window, but their condition lists are cutaneous or mucosal, so they do not fill the VL site gap; national registries are still unchecked.",
+      "fix": "State that the planned correlation is unidentified. Triangulate the zero-site census with a screened trial-publication search or an ICTRP/ReBEC/RPCEC count, and keep affiliation hit counts as a bibliography audit only."
+    },
+    {
+      "severity": "minor",
+      "text": "The denominator 11 includes NCT03303898, whose condition list is Leishmaniasis, Cutaneous, whose site is France, and whose title is an asymptomatic L. infantum immune-response study. The classifier labels it other_non_patient, so the patient subset 0 of 4 is unaffected, but the study is not a visceral-leishmaniasis registration.",
+      "fix": "Drop studies whose condition list has no visceral term, report the exclusion, and quote the census as 0 of the remaining visceral registrations."
+    },
+    {
+      "severity": "minor",
+      "text": "figures/pubs_vs_trials.png labels the axis “summed query per country”, but each bar is one country’s hit count (Brazil at 3631, not the cross-country sum 4915). The Mexico bar is drawn at the raw 133. The Brazil bar omits the Portuguese AFF:\"Brasil\" count of 848. figures/cases_by_country.png’s symlog panel stretches Venezuela (23) and Paraguay (22) relative to Brazil (2526); the linear panel is the readable one.",
+      "fix": "Relabel the literature axis as hits for that country’s AFF query, plot the Mexico homonym as a deducted or hatched portion, and note the Brasil-token undercount on the Brazil bar."
+    },
+    {
+      "severity": "minor",
+      "text": "The included n = 13 counts four countries with an explicit 2019 zero (Costa Rica, Nicaragua, El Salvador, Uruguay). Uruguay’s series is 1 case in 2018 and 2 in 2020. The anchor year also shrinks Paraguay from 525 summed cases (2015–2024) to 22 and Bolivia from 31 to 1. Brazil’s share stays dominant (97.529% in 2019; 95.464% summed), so the snapshot does not create the zero-site result, but n = 13 is not 13 endemic countries.",
+      "fix": "Report how many included countries are explicit zeros, and give the anchor-year versus 2015–2024 case totals for Paraguay, Bolivia, and Uruguay next to the Brazil swing already in the limitations."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "0 of 11 deduplicated interventional VL NCTs started 2015-01-01 to 2025-10-17 list a Latin American site (0 of 4 patient-treatment studies).",
+      "verified": true,
+      "note": "Recounted from cache. Both condition strings have totalCount 11. AREA[LocationCountry] for each of the 26 LATAM names is 0 in the window, including any study type for Brazil. Historical Brazil interventional VL studies are NCT01138956 (2010), NCT00378495 (2005), NCT01032187 (2007), and NCT01310738 (2011)."
+    },
+    {
+      "claim": "Enrollment split is 4 patient VL treatment, 5 healthy-volunteer or bioequivalence, 1 vector-control, 1 other.",
+      "verified": true,
+      "note": "Re-ran _enrollment_category on the 11 titles. NCT02431143 (miltefosine PK in children with VL) is in the patient four. NCT03303898 is the other."
+    },
+    {
+      "claim": "Brazil holds 97.529% of included 2019 cases (2526 of 2590) across 13 countries.",
+      "verified": true,
+      "note": "GHO Brazil 2019 NumericValue is 2526. Sum of the country_inclusion cases is 2590. 2526/2590 = 97.52896%, rounded to 97.529. The other 12 countries contribute 64 cases."
+    },
+    {
+      "claim": "100% of included cases sit in countries with no registered VL site, as a placement-gap finding.",
+      "verified": false,
+      "note": "The percentage is arithmetically true and the population share is also 100%, so Δ = 0.0. The bootstrap interval is degenerate [0.0, 0.0] and was stored as null. This does not show that case share exceeds population share."
+    },
+    {
+      "claim": "Cutaneous analogue Δ = −18.0175 pp, country-bootstrap [−42.5419, 6.1693], n = 18, interval includes 0.",
+      "verified": true,
+      "note": "Recomputed with seed 20261017 and 5000 draws. Trial countries are Brazil 7, Bolivia 5, Colombia 4, Peru 2, Panama 1 (15 of 37 NCTs). Mexico is 21.54% of included population, 2.46% of cutaneous cases, and has 0 leishmaniasis interventional trials in the window."
+    },
+    {
+      "claim": "Multi-year burden: Brazil 95.4640% of 25419 summed cases (24266).",
+      "verified": true,
+      "note": "Annual Brazil values 2015–2024 sum to 24266. Included-country decade sum is 25419. This sensitivity is not in prereg.json planned_sensitivity."
+    },
+    {
+      "claim": "Europe PMC audit: sum of 26 country queries 4915; Brazil AFF 3631; Brasil token 848; New Mexico 13.",
+      "verified": true,
+      "note": "Recounted. Mexico is 133, of which 13 also match AFF New Mexico (Mexico NOT New Mexico = 120). All 26 countries have at least one hit, so the literature chart is not a map of case countries."
+    },
+    {
+      "claim": "Romero & Boelaert (2010) documented scarce drug-trial evidence for VL therapy in the Americas through November 2008.",
+      "verified": true,
+      "note": "The paper’s abstract states searches of MEDLINE, LILACS, and Cochrane from 1960 to November 2008 and a striking lack of clinical-trial evidence for drug therapy. Lindoso 2014, Ready 2014, and Lainson & Rangel 2005 are background and do not test registry geography."
+    },
+    {
+      "claim": "Thirteen countries lack NTD_LEISHVNUM rows and only Puerto Rico lacks the population series.",
+      "verified": true,
+      "note": "No 2015–2024 case rows for BZ, PA, CU, DO, HT, JM, PR, TT, GY, SR, EC, PE, CL. ORALHEALTH_DENOMINATOR_TTLPOP is missing only for Puerto Rico."
+    }
+  ],
+  "prereg_deviations": [
+    "The pre-registered primary metric is Δ in percentage points. The computed value is 0.0 with a degenerate interval; result.json stores delta_pp null and key finding 3 is the 100% case share instead.",
+    "Summing NTD_LEISHVNUM over 2015–2024 is reported as a sensitivity and is not in planned_sensitivity.",
+    "The 4/5/1/1 enrollment split is a post-hoc title and primaryPurpose heuristic, not in the data plan.",
+    "Leave-Brazil-out was pre-registered as holds false if the sign changes. The code forces holds true when no Latin American site exists, which treats Δ = 0 versus Δ = 0 as confirmation."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.58,
+    "reviewer_confidence": 0.5,
+    "note": "About 0.85 for the narrow claim that this ClinicalTrials.gov window contains no Latin American visceral-leishmaniasis site, which the structured country recount matches. About 0.3 for the question of whether trial sites reach the countries that report the cases: exposure does not vary, four Brazilian interventional VL registrations start before 2015, and ReBEC/RPCEC were not searched. The worker’s 0.58 sits between those and is acceptable only as confidence in an inconclusive census, not in a placement gap."
+  },
+  "reproducible": true,
+  "reviewer_model": "grok-4.7-xhigh",
+  "review_run": "runs/logs/20261017T161725-review-vl-trial-sites-vs-cases.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

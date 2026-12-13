@@ -1,0 +1,78 @@
+{
+  "slug": "plddt-predicts-ligandability",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 2,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "A fresh rerun to `_review` reproduced key findings and sensitivity outputs exactly (including AUC 0.8425, 95% CI [0.7316, 0.9356], n=160), and figure hashes were identical. The analysis is unusually well-calibrated for this system: it reports `inconclusive` despite both decision-rule arms being met because positives are only 9. The main remaining concern is endpoint wording and scope framing, not numeric instability.",
+  "strengths": [
+    "Reproducibility is strong: `analysis.py --out .../_review` returned `validator: OK` and reproduced key findings/sensitivity entries bit-for-bit.",
+    "Record-bias handling is explicit: reviewed-proteome denominator is stated, effort proxies are modeled, and triangulation with an independent PDB-derived label is reported with uncertainty.",
+    "Comparative predictive claims are now tested with paired bootstrap deltas (not overlapping marginal CIs), and out-of-sample evaluation includes a realistic family-grouped split plus constant baseline.",
+    "Calibration is conservative: status remains `inconclusive` because positives are below the pre-registered minimum (9 < 15), despite supportive point estimates."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "One key finding text is endpoint-inconsistent: it claims a \"Group mean ... for proteins carrying a ChEMBL target cross-reference\" with value 93.73 (n=9), but the analysis label for n=9 is the ChEMBL assay-filtered label, while the true cross-reference-positive count is 8. This does not change the number, but it blurs the distinction between pre-registered and revised endpoints.",
+      "fix": "Edit that claim string to refer to the assay-filtered ChEMBL label (or provide both cross-reference and assay-filtered group means explicitly)."
+    },
+    {
+      "severity": "minor",
+      "text": "The pooled two-organism framing can be read too broadly: all positives are from T. cruzi (9/9), with 0 positives in L. infantum, so cross-organism generalization is unevaluable by design.",
+      "fix": "State the headline in T. cruzi-specific terms in the opening sentence and keep L. infantum as a failed externalization/sensitivity stratum."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Primary discrimination result: mean pLDDT AUC 0.8425 [0.7316, 0.9356], n=160.",
+      "verified": true,
+      "note": "Recomputed from `proteins.json` and reproduced exactly in `_review/result.json`."
+    },
+    {
+      "claim": "Positive class prevalence is 9/160 (5.625%, Wilson 95% CI [2.987, 10.344]).",
+      "verified": true,
+      "note": "Matches result and independent count from per-protein rows."
+    },
+    {
+      "claim": "Incremental out-of-sample value over effort-only model is small: delta AUC +0.0348 [0.0000, 0.0903] on family-grouped split.",
+      "verified": true,
+      "note": "Value and CI reproduced exactly from rerun provenance."
+    },
+    {
+      "claim": "Cross-organism generalization is not demonstrated.",
+      "verified": true,
+      "note": "Sensitivity entry reports 0/46 positives in L. infantum test set; AUC undefined by construction."
+    },
+    {
+      "claim": "Group mean pLDDT claim refers to cross-reference positives.",
+      "verified": false,
+      "note": "Claim text says cross-reference, but n=9 corresponds to assay-filtered ChEMBL positives; cross-reference positives are 8."
+    }
+  ],
+  "prereg_deviations": [
+    "Primary endpoint changed from the pre-registered UniProt ChEMBL cross-reference label to a ChEMBL-derived assay-filtered label (disclosed and justified).",
+    "Head-to-head paired AUC comparisons (pLDDT vs confident fraction / effort proxies) were added post hoc and were not specified in preregistration.",
+    "Realistic family-grouped out-of-sample evaluation was added after preregistration; the pre-registered random hold-out remains as optimistic reference."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.6,
+    "reviewer_confidence": 0.78,
+    "note": "High confidence in numerical reproducibility and in the conservative `inconclusive` interpretation; moderate concern remains about endpoint wording precision and species-scope framing."
+  },
+  "reproducible": true,
+  "reviewer_model": "gpt-5.3-codex-high",
+  "review_run": "runs/logs/20261016T200743-review-plddt-predicts-ligandability.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

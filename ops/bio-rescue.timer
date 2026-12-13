@@ -1,0 +1,12 @@
+[Unit]
+Description=bio: sweep for recoverable research runs every 15 minutes
+OnFailure=bio-alert@%n.service
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+Persistent=true
+Unit=bio-rescue.service
+
+[Install]
+WantedBy=timers.target

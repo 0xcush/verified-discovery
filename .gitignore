@@ -1,0 +1,16 @@
+.venv/
+data/cache/
+__pycache__/
+*.pyc
+briefs/*/data/
+briefs/*/_replication/
+dashboard/site/
+.vercel/
+runs/logs/
+briefs/*/_scratch/
+briefs/*/_review/
+runs/.locks/
+
+.env
+.env.*
+!.env.example

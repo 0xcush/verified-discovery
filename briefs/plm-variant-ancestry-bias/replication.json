@@ -1,0 +1,12 @@
+{
+  "slug": "plm-variant-ancestry-bias",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T13:02:23+00:00",
+  "attempts": 1,
+  "mem_available_gb_at_start": 5.37,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 76.4
+}

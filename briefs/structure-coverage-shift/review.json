@@ -1,0 +1,108 @@
+{
+  "slug": "structure-coverage-shift",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 2,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "The pre-registered census of 266 Swiss-Prot entries for three neglected pathogens is executed carefully: PDB release dating, per-residue pLDDT from AlphaFold DB, Wilson intervals, and five sensitivity checks all support a large post-AlphaFold coverage shift (~71% newly covered at the primary threshold). The brief correctly refuses tractability/ligandability claims and reports null H2/H3 with appropriate caveats. Minor presentation and pooling issues do not undermine the headline.",
+  "strengths": [
+    "Complete reviewed-proteome pull via UniProt stream (115/46/105) with mapping failures counted (5 without AFDB model, 34 without family annotation).",
+    "Pre-AlphaFold experimental coverage uses RCSB release dates with a conservative rule for undated PDB ids (none here); triangulation against RCSB search agreed on all 266 proteins.",
+    "Record-bias control (Europe PMC accession mentions) and unreviewed TrEMBL sample (n=300, pre-AlphaFold experimental 0.33%) directly address Swiss-Prot curation bias noted in task.md.",
+    "Pre-registration, decision rules (H1 Wilson lower bound >0.20; H2 BH-FDR; H3 bootstrap), and sensitivity analyses match analysis.py; independent re-run to `_review` reproduced all key_findings bit-for-bit.",
+    "Limitations and confidence (0.78) explicitly separate structural coverage from drug-target tractability and note domain-level PDB coverage."
+  ],
+  "issues": [
+    {
+      "severity": "minor",
+      "text": "Figure `gain_by_family.png` x-axis reads \"% of family newly covered by a confident predicted model\" but `newly_covered` counts proteins with post-cutoff experimental structure OR confident AlphaFold (analysis.py `covered_now` / `newly_covered`); experimental contribution is small (~0.75 pp) but the label is inaccurate.",
+      "fix": "Change the axis/caption to \"experimental or confident predicted\" to match the pre-registered definition."
+    },
+    {
+      "severity": "minor",
+      "text": "Pooled headline Wilson CIs treat 266 proteins as one binomial sample without clustering by species; with only three pathogens reported separately this is acceptable but slightly overstates precision on the pooled line.",
+      "fix": "Add a species-cluster bootstrap for the pooled proportion or state explicitly that the pooled interval is descriptive."
+    },
+    {
+      "severity": "minor",
+      "text": "RCSB triangulation uses `pdb.search_uniprot(..., rows=50)` while the client default is 100; a protein with >50 PDB entries could be under-counted (unlikely in this set but uncapped in principle).",
+      "fix": "Paginate RCSB search until exhaustion or set rows to the API maximum and document."
+    },
+    {
+      "severity": "minor",
+      "text": "Task/brief title frames \"target tractability\" but the measurable outcome is structural coverage; the body disclaims ligandability, yet readers may over-interpret H1 (>20% newly covered) as therapeutic tractability.",
+      "fix": "Retitle to \"structural coverage\" or add a one-line subtitle in the brief title block."
+    },
+    {
+      "severity": "minor",
+      "text": "Related work entry DOI 10.64898/2026.03.27.714458 is a 2026 bioRxiv-style deposit; METHODS §5 asks for peer-reviewed papers (brief.md prose cites only journal articles).",
+      "fix": "Drop or label the preprint as non-peer-reviewed in `related_work` and keep ≥3 journal DOIs."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Pre-AlphaFold experimental coverage 15.8% (95% CI 11.9–20.7, n=266)",
+      "verified": true,
+      "note": "Matches `result.json` key_findings and re-run `before=0.158`."
+    },
+    {
+      "claim": "Total structural coverage today 86.8% (82.3–90.4); newly covered fraction 71.1% (65.3–76.2)",
+      "verified": true,
+      "note": "Replicated; newly covered equals now_total − before_fraction (0.711) because post-cutoff experimental gain is ~0.75 pp."
+    },
+    {
+      "claim": "H1 supported (Wilson lower bound > 0.20)",
+      "verified": true,
+      "note": "`decisions.H1_newly_covered_above_threshold` true; lower CI 0.653 > 0.20."
+    },
+    {
+      "claim": "RCSB search vs UniProt PDB xref agree on all 266 proteins; experimental coverage 16.5% both ways",
+      "verified": true,
+      "note": "`n_rcsb_uniprot_disagreements`: 0, `rcsb_uniprot_agreement_fraction`: 1.0."
+    },
+    {
+      "claim": "Unreviewed sample newly covered 63.3% with pre-AlphaFold experimental 0.33%",
+      "verified": true,
+      "note": "Sensitivity block `before_fraction` 0.00333, `newly_covered_fraction` 0.633."
+    },
+    {
+      "claim": "H3: gain larger without Europe PMC mention (9.06 pp; CI includes 0)",
+      "verified": true,
+      "note": "Bootstrap CI [-1.86, 20.08] percentage points; `H3_gain_larger_without_literature_mention` false as pre-registered."
+    },
+    {
+      "claim": "98.1% have any AlphaFold model; 86.5% meet ≥50% residues pLDDT≥70",
+      "verified": true,
+      "note": "From `estimates.pooled.alphafold_model_fraction` 0.981 and `confident_model_fraction` 0.865."
+    },
+    {
+      "claim": "Brief prose numbers trace to result.json",
+      "verified": true,
+      "note": "Automated number_provenance check passed (103 numbers); spot-checked headline percentages."
+    }
+  ],
+  "prereg_deviations": [
+    "Figure 3 displays families with n≥3 for description while the BH-FDR scan remains n≥5 as pre-registered (code comment lines 440–441); confirmatory family tests unchanged.",
+    "OpenAlex year filtering done client-side after API filter failure (documented in capability_gaps), not in the written data plan."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.78,
+    "reviewer_confidence": 0.82,
+    "note": "Worker confidence is appropriate: H1 is robust across sensitivities but measures catalogue coverage on curated proteins, not pockets or tractability; H2/H3 are correctly reported as unsupported. Reviewer is slightly higher on reproducibility and data plumbing, slightly cautious on pooled inference and figure labeling."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261016T203439-review-structure-coverage-shift.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

@@ -1,0 +1,37 @@
+{
+  "claude-opus-5-thinking-high": {
+    "seen_at": 1792261758.886429,
+    "iso": "2026-10-17T18:29:18+00:00",
+    "note": "878e-8cdd45cb171f\"}\nActionRequiredError: You've hit your usage limit for Opus You've saved $547 on API model usage this month with Ultra. Switch to a different model or set a Spend"
+  },
+  "claude-sonnet-5-thinking-high": {
+    "seen_at": 1792255901.1987448,
+    "iso": "2026-10-17T16:51:41+00:00",
+    "note": "827f-87d5dcddc6a9\"}\nActionRequiredError: You've hit your usage limit You've saved $527 on API model usage this month with Ultra. Switch to a different model or set a Spend Limit to"
+  },
+  "gpt-5.6-sol-high": {
+    "seen_at": 1792261768.6472452,
+    "iso": "2026-10-17T18:29:28+00:00",
+    "note": "92d3-6be9ee599843\"}\nActionRequiredError: You've hit your usage limit You've saved $547 on API model usage this month with Ultra. Switch to a different model or set a Spend Limit to"
+  },
+  "gpt-5.3-codex-high": {
+    "seen_at": 1792259313.2421284,
+    "iso": "2026-10-17T17:48:33+00:00",
+    "note": "a224-f2be61c29f54\"}\nActionRequiredError: You've hit your usage limit You've saved $539 on API model usage this month with Ultra. Switch to a different model or set a Spend Limit to"
+  },
+  "claude-fable-5-thinking-high": {
+    "seen_at": 1792182660.5991473,
+    "iso": "2026-10-16T20:31:00+00:00",
+    "note": "monthly cycle ends 11/16/2026; probed 2026-10-16T20:40Z"
+  },
+  "gemini-3.7-flash-high": {
+    "seen_at": 1792182660.6041033,
+    "iso": "2026-10-16T20:31:00+00:00",
+    "note": "monthly cycle ends 11/16/2026; probed 2026-10-16T20:40Z"
+  },
+  "gpt-5.6-luna-high": {
+    "seen_at": 1792182660.6101677,
+    "iso": "2026-10-16T20:31:00+00:00",
+    "note": "monthly cycle ends 11/16/2026; probed 2026-10-16T20:40Z"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "scaffold-promiscuity-confound",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T18:20:48+00:00",
+  "attempts": 1,
+  "seeded_inputs": [
+    "prereg.json",
+    "task.md"
+  ],
+  "mem_available_gb_at_start": 4.39,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 180.2
+}

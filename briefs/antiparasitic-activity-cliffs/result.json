@@ -1,0 +1,1340 @@
+{
+  "slug": "antiparasitic-activity-cliffs",
+  "question": "Within antiparasitic bioactivity series against Trypanosoma cruzi, what fraction of highly similar compound pairs (Tanimoto >= 0.8) differ in potency by at least one log unit, and is that activity-cliff rate higher than in a comparator target class with commercial medicinal chemistry behind it?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Difference in the pooled activity-cliff rate, Trypanosoma cruzi minus the human protein-kinase comparator, among same-assay compound pairs with Morgan Tanimoto >= 0.8 and absolute pChEMBL difference >= 1.0",
+      "value": 1.3853536616896172,
+      "unit": "percentage points",
+      "ci": "[-2.611422, 5.804446] 95%",
+      "n": 67669,
+      "method": "percentile bootstrap of the arm difference, 10000 resamples, seed 20261016, assays resampled independently within each arm",
+      "effect_size": "+1.3854 percentage points; rate ratio 1.1008"
+    },
+    {
+      "claim": "Pooled activity-cliff rate for Trypanosoma cruzi same-assay compound pairs at the pre-registered Morgan Tanimoto and pChEMBL thresholds",
+      "value": 15.126416739319966,
+      "unit": "percent",
+      "ci": "[11.941179, 18.902781] 95%",
+      "n": 4588,
+      "method": "percentile bootstrap, 10000 resamples, resampled by cluster"
+    },
+    {
+      "claim": "Pooled activity-cliff rate for the human protein-kinase comparator arm at the same Tanimoto and pChEMBL thresholds",
+      "value": 13.741063077630349,
+      "unit": "percent",
+      "ci": "[11.607034, 15.987092] 95%",
+      "n": 63081,
+      "method": "percentile bootstrap, 10000 resamples, resampled by cluster"
+    },
+    {
+      "claim": "Median SALI of Trypanosoma cruzi activity-cliff pairs, the structure-activity landscape index of absolute pChEMBL difference divided by one minus Tanimoto",
+      "value": 8.745000000000001,
+      "unit": "SALI",
+      "ci": "[8.314667, 9.291000] 95%",
+      "n": 600,
+      "method": "percentile bootstrap, 10000 resamples, resampled by cluster"
+    },
+    {
+      "claim": "Activity-cliff rate in the Leishmania donovani replication arm at the same Tanimoto and pChEMBL thresholds",
+      "value": 5.481239804241436,
+      "unit": "percent",
+      "ci": "[4.148956, 6.944953] 95%",
+      "n": 3065,
+      "method": "percentile bootstrap, 10000 resamples, resampled by cluster"
+    }
+  ],
+  "numbers": {
+    "sim_primary": 0.8,
+    "sim_low": 0.7,
+    "sim_high": 0.85,
+    "dpot": 1.0,
+    "radius": 2,
+    "radius_alt": 3,
+    "nbits": 2048,
+    "min_mols": 10,
+    "max_group": 800,
+    "n_boot": 10000,
+    "seed": 20261016,
+    "frequent_hitter_bar": 10,
+    "pchembl_hit": 6.0,
+    "direction": "no_difference",
+    "decision_met": false,
+    "diff_estimate": 1.3853536616896172,
+    "diff_ci_low": -2.611422088808466,
+    "diff_ci_high": 5.8044464664021875,
+    "rate_ratio": 1.1008185213809907,
+    "unweighted_tcruzi": 12.016679921405753,
+    "unweighted_tcruzi_lo": 9.948160964792425,
+    "unweighted_tcruzi_hi": 14.230600141651703,
+    "unweighted_kinase": 15.694249449669902,
+    "unweighted_kinase_lo": 14.64679167457559,
+    "unweighted_kinase_hi": 16.77744976969878,
+    "unweighted_diff": -3.677569528264149,
+    "unweighted_diff_lo": -6.02043809179659,
+    "unweighted_diff_hi": -1.2655698687183228,
+    "sali_tc_lo": 8.314666666666664,
+    "sali_tc_hi": 9.291,
+    "sali_tc_clusters": 131,
+    "sali_kinase_median": 8.280000000000006,
+    "sali_kinase_lo": 7.924971590909088,
+    "sali_kinase_hi": 8.678888888888888,
+    "sali_kinase_n": 8006,
+    "sali_kinase_clusters": 796,
+    "replicate": {
+      "tcruzi": {
+        "n_molecules_with_replicates": 261,
+        "n_range_ge_1": 6,
+        "median_range": 0.03999999999999915
+      },
+      "kinase": {
+        "n_molecules_with_replicates": 1891,
+        "n_range_ge_1": 306,
+        "median_range": 0.1900000000000004
+      },
+      "ldonovani": {
+        "n_molecules_with_replicates": 171,
+        "n_range_ge_1": 0,
+        "median_range": 0.040000000000000036
+      }
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.7,
+        "tcruzi": {
+          "estimate": 15.778142881423149,
+          "ci_low": 13.092761873925708,
+          "ci_high": 19.006111084318828,
+          "n_similar": 17651
+        },
+        "kinase": {
+          "estimate": 16.000384011864643,
+          "ci_low": 12.682718828752014,
+          "ci_high": 19.595472583335646,
+          "n_similar": 302074
+        }
+      },
+      {
+        "threshold": 0.8,
+        "tcruzi": {
+          "estimate": 15.126416739319966,
+          "ci_low": 11.941179074617574,
+          "ci_high": 18.90278068994438,
+          "n_similar": 4588
+        },
+        "kinase": {
+          "estimate": 13.741063077630349,
+          "ci_low": 11.6070340125341,
+          "ci_high": 15.987092085724017,
+          "n_similar": 63081
+        }
+      },
+      {
+        "threshold": 0.85,
+        "tcruzi": {
+          "estimate": 14.515343399902582,
+          "ci_low": 10.73159645232816,
+          "ci_high": 18.935951099193638,
+          "n_similar": 2053
+        },
+        "kinase": {
+          "estimate": 13.24680023517706,
+          "ci_low": 11.499165333204258,
+          "ci_high": 15.103806747895208,
+          "n_similar": 22111
+        }
+      }
+    ],
+    "n_sensitivity_holds": 9,
+    "n_sensitivity": 14,
+    "diagnostics": {
+      "floors": [
+        {
+          "min_similar_pairs": 10,
+          "n_groups_tcruzi": 140,
+          "n_groups_kinase": 803,
+          "n_assays_tcruzi": 140,
+          "n_assays_kinase": 799,
+          "n_similar_tcruzi": 3914,
+          "n_similar_kinase": 60949,
+          "n_cliffs_tcruzi": 624,
+          "n_cliffs_kinase": 8345,
+          "unweighted_tcruzi": 15.122971242620029,
+          "unweighted_kinase": 15.457081740473404,
+          "unweighted_diff": -0.3341104978533753,
+          "pair_weighted_tcruzi": 15.942769545222278,
+          "pair_weighted_kinase": 13.691775090649559,
+          "pair_weighted_diff": 2.2509944545727194,
+          "unweighted_diff_ci_low": -3.0238263078342613,
+          "unweighted_diff_ci_high": 2.5206573589707966,
+          "pair_weighted_diff_ci_low": -2.2627968759238604,
+          "pair_weighted_diff_ci_high": 6.981689315341666,
+          "sign_holds": false,
+          "interval_holds": false
+        },
+        {
+          "min_similar_pairs": 20,
+          "n_groups_tcruzi": 55,
+          "n_groups_kinase": 484,
+          "n_assays_tcruzi": 55,
+          "n_assays_kinase": 484,
+          "n_similar_tcruzi": 2802,
+          "n_similar_kinase": 56535,
+          "n_cliffs_tcruzi": 465,
+          "n_cliffs_kinase": 7664,
+          "unweighted_tcruzi": 16.023371377397165,
+          "unweighted_kinase": 15.494146373665684,
+          "unweighted_diff": 0.5292250037314812,
+          "pair_weighted_tcruzi": 16.595289079229122,
+          "pair_weighted_kinase": 13.556204121340762,
+          "pair_weighted_diff": 3.0390849578883596,
+          "unweighted_diff_ci_low": -3.2121796111843226,
+          "unweighted_diff_ci_high": 4.469670190684396,
+          "pair_weighted_diff_ci_low": -2.711943239412147,
+          "pair_weighted_diff_ci_high": 9.502419117957281,
+          "sign_holds": true,
+          "interval_holds": false
+        }
+      ],
+      "small_groups_tcruzi": {
+        "max_similar_pairs": 5,
+        "n_groups": 123,
+        "n_groups_total": 307,
+        "share_of_groups": 0.4006514657980456,
+        "share_of_groups_percent": 40.06514657980456,
+        "n_similar": 342,
+        "share_of_similar_pairs": 0.07454228421970358,
+        "share_of_similar_pairs_percent": 7.454228421970358
+      },
+      "small_groups_kinase": {
+        "max_similar_pairs": 5,
+        "n_groups": 267,
+        "n_groups_total": 1257,
+        "share_of_groups": 0.21241050119331742,
+        "share_of_groups_percent": 21.241050119331742,
+        "n_similar": 749,
+        "share_of_similar_pairs": 0.011873622802428624,
+        "share_of_similar_pairs_percent": 1.1873622802428623
+      },
+      "identity": {
+        "tcruzi_stored_pairs": 507,
+        "tcruzi_stored_cliffs": 94,
+        "kinase_stored_pairs": 3731,
+        "kinase_stored_cliffs": 662,
+        "tcruzi_primary_pairs": 507,
+        "tcruzi_primary_cliffs": 94,
+        "kinase_primary_pairs": 3731,
+        "kinase_primary_cliffs": 662,
+        "tcruzi_counts_match": true,
+        "kinase_counts_match": true,
+        "tcruzi_identity_cliff_percent": 13.544668587896254,
+        "kinase_identity_cliff_percent": 7.637286571296723
+      },
+      "modality": {
+        "tcruzi_n_similar": 4588,
+        "kinase_n_similar": 63081,
+        "tcruzi_functional_n": 3965,
+        "tcruzi_functional_percent": 86.42109851787271,
+        "tcruzi_binding_n": 623,
+        "tcruzi_binding_percent": 13.57890148212729,
+        "kinase_functional_n": 561,
+        "kinase_functional_percent": 0.8893327626385124,
+        "kinase_binding_n": 61832,
+        "kinase_binding_percent": 98.02000602400089,
+        "tcruzi_confidence1_n": 3745,
+        "tcruzi_confidence1_percent": 81.6259808195292,
+        "kinase_confidence8_n": 24534,
+        "kinase_confidence8_percent": 38.89285204736767,
+        "kinase_confidence9_n": 38547,
+        "kinase_confidence9_cliffs": 5700,
+        "kinase_confidence9_rate": 14.787142968324384
+      },
+      "kinase_confidence8": {
+        "confidence_score": 8,
+        "n_assays": 935,
+        "n_assays_null_organism": 878,
+        "n_activity_rows": 25106,
+        "n_activity_rows_null_organism": 22078,
+        "n_assays_missing_metadata": 0,
+        "null_organism_assay_percent": 93.90374331550802,
+        "null_organism_row_percent": 87.9391380546483,
+        "organisms_by_activity_rows": [
+          {
+            "assay_organism": "Homo sapiens",
+            "n_activity_rows": 2986
+          },
+          {
+            "assay_organism": "Cricetulus griseus",
+            "n_activity_rows": 30
+          },
+          {
+            "assay_organism": "Hofmanni bacterium",
+            "n_activity_rows": 5
+          },
+          {
+            "assay_organism": "Marthasterias glacialis",
+            "n_activity_rows": 3
+          },
+          {
+            "assay_organism": "Rattus norvegicus",
+            "n_activity_rows": 2
+          },
+          {
+            "assay_organism": "Agrobacterium sp.",
+            "n_activity_rows": 1
+          },
+          {
+            "assay_organism": "Mus musculus",
+            "n_activity_rows": 1
+          }
+        ],
+        "nonhuman_examples": [
+          {
+            "assay": "CHEMBL674009",
+            "assay_organism": "Cricetulus griseus",
+            "n_activity_rows": 30
+          },
+          {
+            "assay": "CHEMBL4380726",
+            "assay_organism": "Hofmanni bacterium",
+            "n_activity_rows": 5
+          },
+          {
+            "assay": "CHEMBL885131",
+            "assay_organism": "Rattus norvegicus",
+            "n_activity_rows": 2
+          },
+          {
+            "assay": "CHEMBL5445993",
+            "assay_organism": "Mus musculus",
+            "n_activity_rows": 1
+          },
+          {
+            "assay": "CHEMBL658109",
+            "assay_organism": "Marthasterias glacialis",
+            "n_activity_rows": 1
+          },
+          {
+            "assay": "CHEMBL658933",
+            "assay_organism": "Marthasterias glacialis",
+            "n_activity_rows": 1
+          }
+        ]
+      },
+      "dominant_document_tcruzi": {
+        "document_chembl_id": "CHEMBL1201862",
+        "n_rows": 30594,
+        "n_rows_total": 44789,
+        "share_percent": 68.30695036727768,
+        "n_assays": 5,
+        "top_assays": [
+          {
+            "assay": "CHEMBL1613769",
+            "n_rows": 28226
+          },
+          {
+            "assay": "CHEMBL1614195",
+            "n_rows": 1978
+          },
+          {
+            "assay": "CHEMBL1614202",
+            "n_rows": 362
+          },
+          {
+            "assay": "CHEMBL1738182",
+            "n_rows": 26
+          },
+          {
+            "assay": "CHEMBL1613958",
+            "n_rows": 2
+          }
+        ]
+      },
+      "subsample_descriptions": [
+        {
+          "arm": "tcruzi",
+          "assay": "CHEMBL1613769",
+          "standard_type": "Potency",
+          "n_before": 27983,
+          "n_after": 800,
+          "description": "PUBCHEM_BIOASSAY: qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (without detergent). (Class of assay: confirmatory) [Related pubchem assays: 2158 (Confirmation qHTS Assay for Inhibitors of Cruzain), 2249 (Probe Development Summary of Promiscuous Inhibitors (Artifacts) of Cruzain), 2161 (qHTS Assay for Inhibitors of Papain: Counterscreen for Cruzain Assay), 1478 (qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (with detergent))]",
+          "description_short": "PUBCHEM_BIOASSAY: qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (without detergent).",
+          "assay_organism": "Trypanosoma cruzi",
+          "document_chembl_id": "CHEMBL1201862",
+          "confidence_score": 9
+        },
+        {
+          "arm": "tcruzi",
+          "assay": "CHEMBL1614195",
+          "standard_type": "Potency",
+          "n_before": 1949,
+          "n_after": 800,
+          "description": "PUBCHEM_BIOASSAY: qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (with detergent). (Class of assay: confirmatory) [Related pubchem assays: 2158 (Confirmation qHTS Assay for Inhibitors of Cruzain), 2249 (Probe Development Summary of Promiscuous Inhibitors (Artifacts) of Cruzain), 2161 (qHTS Assay for Inhibitors of Papain: Counterscreen for Cruzain Assay), 1476 (qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (without detergent))]",
+          "description_short": "PUBCHEM_BIOASSAY: qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (with detergent).",
+          "assay_organism": "Trypanosoma cruzi",
+          "document_chembl_id": "CHEMBL1201862",
+          "confidence_score": 9
+        },
+        {
+          "arm": "kinase",
+          "assay": "CHEMBL5730501",
+          "standard_type": "IC50",
+          "n_before": 1061,
+          "n_after": 800,
+          "description": "Raf Activity Assay: Raf and biotinylated Mek, kinase dead, were combined at 2x final concentrations in assay buffer (50 mM Tris, pH 7.5, 15 mM MgCl2, 0.01% BSA and 1 mM DTT) and dispensed 5 ml per well in assay plates (Greiner white 384 well assay plates #781207) containing 0.25 ml of 40x of a Raf kinase inhibitor test compound diluted in 100% DMSO. The plate was incubated for 60 minutes at room temperature. The Raf kinase activity reaction was started by the addition of 5 mL per well of 2xATP diluted in assay buffer. After 3 hours (b-Raf(V600E)) or 1 hour (c-Raf). The reactions were stopped and the phosphorylated product was measured using a rabbit anti-p-MEK (Cell Signaling, #9121) antibody and the Alpha Screen IgG (ProteinA) detection Kit (PerkinElmer #6760617R), by the addition of 10 mL to the well of a mixture of the antibody (1:2000 dilution) and detection beads (1:2000 dilution of both beads) in Stop/bead buffer (25 mM EDTA, 50 mM Tris, pH 7.5, 0.01% Tween20). The additions were carried out under dark conditions to protect the detection beads from light. A lid was placed on top of the plate and incubated for 1 hour at room temperature, then the luminescence was read on a PerkinElmer Envision instrument. The concentration of each compound for 50% inhibition (IC50) was calculated by non-linear regression using XL Fit data analysis software.",
+          "description_short": "Raf Activity Assay: Raf and biotinylated Mek, kinase dead, were combined at 2x final concentrations in assay buffer (50 mM Tris, pH 7.5, 15 mM MgCl2, 0.01% BSA and 1 mM DTT) and dispensed 5 ml per well in assay plates (Greiner white 384 well assay plates #781207) containing 0.25 ml of 40x of a Raf kinase inhibitor",
+          "assay_organism": null,
+          "document_chembl_id": "CHEMBL5725296",
+          "confidence_score": 8
+        },
+        {
+          "arm": "kinase",
+          "assay": "CHEMBL5733308",
+          "standard_type": "IC50",
+          "n_before": 1057,
+          "n_after": 800,
+          "description": "In Vitro Raf Activity: Raf and biotinylated Mek, kinase dead, were combined at 2\u00d7 final concentrations in assay buffer (50 mM Tris, pH 7.5, 15 mM MgCl2, 0.01% BSA and 1 mM DTT) and dispensed 5 ml per well in assay plates (Greiner white 384 well assay plates #781207) containing 0.25 ml of 40\u00d7 of a Raf kinase inhibitor test compound diluted in 100% DMSO. The plate was incubated for 60 minutes at room temperature. The Raf kinase activity reaction was started by the addition of 5 mL per well of 2\u00d7ATP diluted in assay buffer. After 3 hours (b-Raf(V600E)) or 1 hour (c-Raf). The reactions were stopped and the phosphorylated product was measured using a rabbit anti-p-MEK (Cell Signaling, #9121) antibody and the Alpha Screen IgG (ProteinA) detection Kit (PerkinElmer #6760617R), by the addition of 10 mL to the well of a mixture of the antibody (1:2000 dilution) and detection beads (1:2000 dilution of both beads) in Stop/bead buffer (25 mM EDTA, 50 mM Tris, pH 7.5, 0.01% Tween20). The additions were carried out under dark conditions to protect the detection beads from light. A lid was placed on top of the plate and incubated for 1 hour at room temperature, then the luminescence was read on a PerkinElmer Envision instrument. The concentration of each compound for 50% inhibition (IC50) was calculated by non-linear regression using XL Fit data analysis software.",
+          "description_short": "In Vitro Raf Activity: Raf and biotinylated Mek, kinase dead, were combined at 2\u00d7 final concentrations in assay buffer (50 mM Tris, pH 7.5, 15 mM MgCl2, 0.01% BSA and 1 mM DTT) and dispensed 5 ml per well in assay plates (Greiner white 384 well assay plates #781207) containing 0.25 ml of 40\u00d7 of a Raf kinase inhibitor",
+          "assay_organism": null,
+          "document_chembl_id": "CHEMBL5726773",
+          "confidence_score": 8
+        },
+        {
+          "arm": "kinase",
+          "assay": "CHEMBL5736995",
+          "standard_type": "IC50",
+          "n_before": 902,
+          "n_after": 800,
+          "description": "High Throughput Biochemical Assay: EGFR activity was measured using KinEASE (Cisbio), a time-resolved fluorescence resonance energy transfer (TR-FRET) immunoassay. In this assay, EGFR-catalyzes the phosphorylation of a universal Tyrosine kinase peptide substrate labeled with XL665. Europium conjugated phosphor-tyrosine specific antibody binds the resulting phosphorylated peptide. Formation of phosphorylated peptide is quantified by TR-FRET with Europium as the donor and XL665 the acceptor. The assay was performed in two main steps. The first step is the kinase reaction step and the second step is the detection step with TR-FRET reagents. In brief, test compounds 1:3 serially diluted in DMSO were delivered into Corning white, low volume, non-binding 384 well plates using the Echo 550 acoustic liquid dispenser (Labcyte\u00ae). EGFR enzyme (Human EGFR, cytoplasmic domain [669-1210] from Carna Biosciences Cat. No. 08-115) and substrates TK substrate-biotin (included in Cisbio HTRF KinEASE-TK kit Cat. No. 62TK0PEJ) were dispensed into assay plates using a Multi-Flo (Bio-Tek Instruments). The standard 10 \u03bcL reaction mixture contained 6 \u03bcM ATP (1\u00d7Km) or 12 \u03bcM ATP (2\u00d7Km), 1 \u03bcM biotinylated peptide, 0.3 nM EGFR (for 1\u00d7Km ATP) or 0.1 nM EGFR (for 2\u00d7Km ATP) in reaction buffer (10 mM MOPs, pH 7.0, 1.5% Glycerol, 0.5 mg/ml BSA, 10 mM Mg-Acetate, 1 mM DTT, 0.025% NP-40). After 60 min of incubation at room temperature, 10 \u03bcL of Stop and Detect Solution (1:400 Europium Cryptate labeled anti-phosphorylated peptide antibody solution and 125 nM strepavidin-XL665 Tracer in a 50 mM Hepes pH 7.0 detection buffer containing sufficient EDTA) was added. The plate was then further incubated for over 60 minutes at room temperature and read using an Envision 2103 Multilabeled reader (PerkinElmer) with excitation/emission/FRET emission at 340 nm/615 nm/665 nm, respectively.",
+          "description_short": "High Throughput Biochemical Assay: EGFR activity was measured using KinEASE (Cisbio), a time-resolved fluorescence resonance energy transfer (TR-FRET) immunoassay. In this assay, EGFR-catalyzes the phosphorylation of a universal Tyrosine kinase peptide substrate labeled with XL665.",
+          "assay_organism": "Homo sapiens",
+          "document_chembl_id": "CHEMBL5728555",
+          "confidence_score": 9
+        }
+      ],
+      "n_prereg_rate": 6,
+      "n_prereg_rate_sign_holds": 3,
+      "n_prereg_rate_interval_holds": 0,
+      "n_revision": 7,
+      "n_revision_sign_holds": 6,
+      "n_revision_interval_holds": 0,
+      "n_assays_joined": 7007,
+      "promiscuity_n_compounds": 8,
+      "promiscuity_n_zero_targets": 2,
+      "promiscuity_max_targets": 4,
+      "promiscuity_max_sali": 145.58,
+      "unweighted_excludes_zero": true
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL activity (Trypanosoma cruzi)",
+        "query": "activity.json?target_organism=Trypanosoma cruzi&pchembl_value__isnull=false",
+        "n_records": 44789,
+        "retrieved_at": "2026-10-17T00:51:05+00:00"
+      },
+      {
+        "name": "ChEMBL activity (human protein kinases EGFR, ABL1, CDK2, JAK2, BRAF, PIM1)",
+        "query": "activity.json?target_chembl_id__in=CHEMBL203,CHEMBL1862,CHEMBL301,CHEMBL2971,CHEMBL5145,CHEMBL2147&pchembl_value__isnull=false",
+        "n_records": 67071,
+        "retrieved_at": "2026-10-17T00:51:05+00:00"
+      },
+      {
+        "name": "ChEMBL activity (Leishmania donovani)",
+        "query": "activity.json?target_organism=Leishmania donovani&pchembl_value__isnull=false",
+        "n_records": 8005,
+        "retrieved_at": "2026-10-17T00:51:05+00:00"
+      },
+      {
+        "name": "ChEMBL target (comparator identifier resolution)",
+        "query": "target/{CHEMBL203,CHEMBL1862,CHEMBL301,CHEMBL2971,CHEMBL5145,CHEMBL2147}.json",
+        "n_records": 6,
+        "retrieved_at": "2026-10-17T00:51:05+00:00"
+      },
+      {
+        "name": "ChEMBL assay (confidence_score and assay_organism for assays in the three pulls)",
+        "query": "assay.json?assay_chembl_id__in=<pulled assays>&only=confidence_score,assay_organism",
+        "n_records": 7007,
+        "retrieved_at": "2026-10-17T00:51:05+00:00"
+      },
+      {
+        "name": "ChEMBL status (release identity)",
+        "query": "status.json",
+        "n_records": 1,
+        "retrieved_at": "2026-10-17T00:51:05+00:00"
+      }
+    ],
+    "n_records_analysed": 74312,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL bioactivity database",
+        "version": "ChEMBL_37",
+        "release_date": "2026-05-01",
+        "url": "https://www.ebi.ac.uk/chembl/api/data",
+        "n_records": 119865,
+        "doi_display": "ChEMBL_37, release date 2026-05-01, no separate dataset DOI; cited by API URL"
+      },
+      {
+        "key": "openalex",
+        "title": "OpenAlex works (related-work search)",
+        "version": "api",
+        "url": "https://api.openalex.org",
+        "n_records": 4,
+        "doi_display": "no dataset DOI; works cited individually"
+      }
+    ],
+    "arms": {
+      "tcruzi": {
+        "n_declared": 44789,
+        "n_activity_rows": 44789,
+        "n_paging_gap": 0,
+        "n_assay_groups": 383,
+        "n_molecule_slots": 13064,
+        "n_groups_subsampled": 2,
+        "n_molecules_excluded_by_cap": 28332,
+        "n_documents": 604,
+        "n_smiles_parse_failures": 0,
+        "n_similar_pairs": 4588,
+        "n_cliff_pairs": 694,
+        "n_assay_clusters": 307,
+        "estimate": 15.126416739319966,
+        "ci_low": 11.941179074617574,
+        "ci_high": 18.90278068994438,
+        "ci_method": "percentile bootstrap, 10000 resamples, resampled by cluster",
+        "n_identity_pairs_stored": 507,
+        "n_identity_cliffs_primary": 94,
+        "dominant_group": {
+          "assay": "CHEMBL1863510",
+          "standard_type": "IC50",
+          "n_similar": 238,
+          "n_cliffs": 16,
+          "share_of_similar_pairs": 0.05187445510026155,
+          "share_percent": 5.187445510026155
+        },
+        "standard_types": [
+          {
+            "standard_type": "IC50",
+            "n_similar": 3179,
+            "n_cliffs": 456
+          },
+          {
+            "standard_type": "EC50",
+            "n_similar": 959,
+            "n_cliffs": 179
+          },
+          {
+            "standard_type": "Ki",
+            "n_similar": 221,
+            "n_cliffs": 49
+          },
+          {
+            "standard_type": "Potency",
+            "n_similar": 220,
+            "n_cliffs": 9
+          },
+          {
+            "standard_type": "AC50",
+            "n_similar": 9,
+            "n_cliffs": 1
+          }
+        ],
+        "assay_type_pairs": {
+          "B": {
+            "n_similar": 623,
+            "n_cliffs": 128
+          },
+          "F": {
+            "n_similar": 3965,
+            "n_cliffs": 566
+          }
+        },
+        "confidence": {
+          "by_score": {
+            "1": 321,
+            "8": 1,
+            "9": 61
+          },
+          "n_groups_missing_score": 0,
+          "n_groups": 383
+        },
+        "similar_by_confidence": {
+          "1": {
+            "n_similar": 3745,
+            "n_cliffs": 557
+          },
+          "8": {
+            "n_similar": 1,
+            "n_cliffs": 0
+          },
+          "9": {
+            "n_similar": 842,
+            "n_cliffs": 137
+          }
+        },
+        "qc": {
+          "n_rows_censored_relation": 0,
+          "n_rows_no_smiles_or_id": 43,
+          "n_rows_bad_potency": 0,
+          "n_molecules_conflicting_smiles": 0,
+          "n_assays_conflicting_assay_type": 0,
+          "n_groups_below_min_mols": 818,
+          "n_groups_subsampled": 2,
+          "n_molecules_excluded_by_cap": 28332,
+          "subsample_log": [
+            {
+              "assay": "CHEMBL1613769",
+              "standard_type": "Potency",
+              "n_before": 27983,
+              "n_after": 800
+            },
+            {
+              "assay": "CHEMBL1614195",
+              "standard_type": "Potency",
+              "n_before": 1949,
+              "n_after": 800
+            }
+          ],
+          "n_unique_molecules_with_smiles": 37670,
+          "n_documents": 604,
+          "n_molecules_with_replicates_in_included_groups": 261,
+          "n_molecules_replicate_range_ge_1": 6,
+          "median_replicate_range": 0.03999999999999915,
+          "n_assay_groups_included": 383,
+          "n_molecule_slots": 13064
+        }
+      },
+      "kinase": {
+        "n_declared": 67071,
+        "n_activity_rows": 67071,
+        "n_paging_gap": 0,
+        "n_assay_groups": 1400,
+        "n_molecule_slots": 54925,
+        "n_groups_subsampled": 3,
+        "n_molecules_excluded_by_cap": 620,
+        "n_documents": 2411,
+        "n_smiles_parse_failures": 0,
+        "n_similar_pairs": 63081,
+        "n_cliff_pairs": 8668,
+        "n_assay_clusters": 1253,
+        "estimate": 13.741063077630349,
+        "ci_low": 11.6070340125341,
+        "ci_high": 15.987092085724017,
+        "ci_method": "percentile bootstrap, 10000 resamples, resampled by cluster",
+        "n_identity_pairs_stored": 3731,
+        "n_identity_cliffs_primary": 662,
+        "dominant_group": {
+          "assay": "CHEMBL5731935",
+          "standard_type": "Ki",
+          "n_similar": 3008,
+          "n_cliffs": 29,
+          "share_of_similar_pairs": 0.047684722816695994,
+          "share_percent": 4.7684722816696
+        },
+        "standard_types": [
+          {
+            "standard_type": "IC50",
+            "n_similar": 47653,
+            "n_cliffs": 7246
+          },
+          {
+            "standard_type": "Ki",
+            "n_similar": 13619,
+            "n_cliffs": 1285
+          },
+          {
+            "standard_type": "Kd",
+            "n_similar": 1016,
+            "n_cliffs": 39
+          },
+          {
+            "standard_type": "EC50",
+            "n_similar": 793,
+            "n_cliffs": 98
+          }
+        ],
+        "assay_type_pairs": {
+          "A": {
+            "n_similar": 672,
+            "n_cliffs": 110
+          },
+          "B": {
+            "n_similar": 61832,
+            "n_cliffs": 8453
+          },
+          "F": {
+            "n_similar": 561,
+            "n_cliffs": 101
+          },
+          "T": {
+            "n_similar": 16,
+            "n_cliffs": 4
+          }
+        },
+        "confidence": {
+          "by_score": {
+            "8": 386,
+            "9": 1014
+          },
+          "n_groups_missing_score": 0,
+          "n_groups": 1400
+        },
+        "similar_by_confidence": {
+          "8": {
+            "n_similar": 24534,
+            "n_cliffs": 2968
+          },
+          "9": {
+            "n_similar": 38547,
+            "n_cliffs": 5700
+          }
+        },
+        "qc": {
+          "n_rows_censored_relation": 0,
+          "n_rows_no_smiles_or_id": 60,
+          "n_rows_bad_potency": 0,
+          "n_molecules_conflicting_smiles": 0,
+          "n_assays_conflicting_assay_type": 0,
+          "n_groups_below_min_mols": 3789,
+          "n_groups_subsampled": 3,
+          "n_molecules_excluded_by_cap": 620,
+          "subsample_log": [
+            {
+              "assay": "CHEMBL5730501",
+              "standard_type": "IC50",
+              "n_before": 1061,
+              "n_after": 800
+            },
+            {
+              "assay": "CHEMBL5733308",
+              "standard_type": "IC50",
+              "n_before": 1057,
+              "n_after": 800
+            },
+            {
+              "assay": "CHEMBL5736995",
+              "standard_type": "IC50",
+              "n_before": 902,
+              "n_after": 800
+            }
+          ],
+          "n_unique_molecules_with_smiles": 38806,
+          "n_documents": 2411,
+          "n_molecules_with_replicates_in_included_groups": 1891,
+          "n_molecules_replicate_range_ge_1": 306,
+          "median_replicate_range": 0.1900000000000004,
+          "n_assay_groups_included": 1400,
+          "n_molecule_slots": 54925
+        },
+        "targets_resolved": {
+          "CHEMBL203": {
+            "symbol": "EGFR",
+            "pref_name": "Epidermal growth factor receptor",
+            "organism": "Homo sapiens",
+            "target_type": "SINGLE PROTEIN"
+          },
+          "CHEMBL1862": {
+            "symbol": "ABL1",
+            "pref_name": "Tyrosine-protein kinase ABL1",
+            "organism": "Homo sapiens",
+            "target_type": "SINGLE PROTEIN"
+          },
+          "CHEMBL301": {
+            "symbol": "CDK2",
+            "pref_name": "Cyclin-dependent kinase 2",
+            "organism": "Homo sapiens",
+            "target_type": "SINGLE PROTEIN"
+          },
+          "CHEMBL2971": {
+            "symbol": "JAK2",
+            "pref_name": "Tyrosine-protein kinase JAK2",
+            "organism": "Homo sapiens",
+            "target_type": "SINGLE PROTEIN"
+          },
+          "CHEMBL5145": {
+            "symbol": "BRAF",
+            "pref_name": "Serine/threonine-protein kinase B-raf",
+            "organism": "Homo sapiens",
+            "target_type": "SINGLE PROTEIN"
+          },
+          "CHEMBL2147": {
+            "symbol": "PIM1",
+            "pref_name": "Serine/threonine-protein kinase pim-1",
+            "organism": "Homo sapiens",
+            "target_type": "SINGLE PROTEIN"
+          }
+        },
+        "n_targets_unresolved": 0,
+        "unresolved": [],
+        "n_nonhuman_rows_dropped": 0
+      },
+      "ldonovani": {
+        "n_declared": 8005,
+        "n_activity_rows": 8005,
+        "n_paging_gap": 0,
+        "n_assay_groups": 215,
+        "n_molecule_slots": 6323,
+        "n_groups_subsampled": 0,
+        "n_molecules_excluded_by_cap": 0,
+        "n_documents": 393,
+        "n_smiles_parse_failures": 0,
+        "n_similar_pairs": 3065,
+        "n_cliff_pairs": 168,
+        "n_assay_clusters": 185,
+        "estimate": 5.481239804241436,
+        "ci_low": 4.148956264504471,
+        "ci_high": 6.94495323335304,
+        "ci_method": "percentile bootstrap, 10000 resamples, resampled by cluster",
+        "n_identity_pairs_stored": 505,
+        "n_identity_cliffs_primary": 33,
+        "dominant_group": {
+          "assay": "CHEMBL1058992",
+          "standard_type": "IC50",
+          "n_similar": 220,
+          "n_cliffs": 15,
+          "share_of_similar_pairs": 0.07177814029363784,
+          "share_percent": 7.177814029363784
+        },
+        "standard_types": [
+          {
+            "standard_type": "IC50",
+            "n_similar": 2668,
+            "n_cliffs": 150
+          },
+          {
+            "standard_type": "EC50",
+            "n_similar": 395,
+            "n_cliffs": 17
+          },
+          {
+            "standard_type": "Ki",
+            "n_similar": 2,
+            "n_cliffs": 1
+          }
+        ],
+        "assay_type_pairs": {
+          "B": {
+            "n_similar": 44,
+            "n_cliffs": 9
+          },
+          "F": {
+            "n_similar": 3021,
+            "n_cliffs": 159
+          }
+        },
+        "confidence": {
+          "by_score": {
+            "1": 211,
+            "8": 4
+          },
+          "n_groups_missing_score": 0,
+          "n_groups": 215
+        },
+        "similar_by_confidence": {
+          "1": {
+            "n_similar": 3018,
+            "n_cliffs": 157
+          },
+          "8": {
+            "n_similar": 47,
+            "n_cliffs": 11
+          }
+        },
+        "qc": {
+          "n_rows_censored_relation": 0,
+          "n_rows_no_smiles_or_id": 34,
+          "n_rows_bad_potency": 0,
+          "n_molecules_conflicting_smiles": 0,
+          "n_assays_conflicting_assay_type": 0,
+          "n_groups_below_min_mols": 455,
+          "n_groups_subsampled": 0,
+          "n_molecules_excluded_by_cap": 0,
+          "subsample_log": [],
+          "n_unique_molecules_with_smiles": 5220,
+          "n_documents": 393,
+          "n_molecules_with_replicates_in_included_groups": 171,
+          "n_molecules_replicate_range_ge_1": 0,
+          "median_replicate_range": 0.040000000000000036,
+          "n_assay_groups_included": 215,
+          "n_molecule_slots": 6323
+        }
+      }
+    },
+    "sali": {
+      "tcruzi": {
+        "n": 600,
+        "median": 8.745000000000001,
+        "mean": 11.096907157039583,
+        "p90": 16.589999999999996,
+        "n_clusters": 131,
+        "method": "percentile bootstrap, 10000 resamples, resampled by cluster",
+        "n_valid": 10000
+      },
+      "tcruzi_ci": [
+        8.314666666666664,
+        9.291
+      ],
+      "kinase": {
+        "n": 8006,
+        "median": 8.280000000000006,
+        "mean": 10.232169494886133,
+        "p90": 15.972000000000001,
+        "n_clusters": 796,
+        "method": "percentile bootstrap, 10000 resamples, resampled by cluster",
+        "n_valid": 10000
+      },
+      "kinase_ci": [
+        7.924971590909088,
+        8.678888888888888
+      ]
+    },
+    "assay_filters": {
+      "potency_field": "pchembl_value",
+      "standard_relation": "=",
+      "comparability_unit": "(assay_chembl_id, standard_type)",
+      "assay_types_included": "all, recorded per row; not filtered in the primary analysis",
+      "confidence_score": "joined and reported; not used as an inclusion filter, because T. cruzi phenotypic assays are whole-organism and carry a low score by construction",
+      "fingerprint": "Morgan radius 2, 2048 bits",
+      "similarity_threshold": 0.8,
+      "cliff_threshold_log_units": 1.0,
+      "min_molecules_per_group": 10,
+      "max_molecules_per_group": 800
+    },
+    "implementation_cross_check": {
+      "assay": "CHEMBL1863510",
+      "standard_type": "IC50",
+      "n_molecules": 674,
+      "n_cliffs": 16,
+      "n_similar": 238,
+      "library_n_cliffs": 16,
+      "library_n_similar": 238
+    },
+    "promiscuity_check": [
+      {
+        "arm": "tcruzi",
+        "molecule": "CHEMBL591771",
+        "n_targets_pchembl_ge_6": 0,
+        "n_activities": 0,
+        "truncated": false,
+        "sali": 80.85
+      },
+      {
+        "arm": "tcruzi",
+        "molecule": "CHEMBL592646",
+        "n_targets_pchembl_ge_6": 3,
+        "n_activities": 4,
+        "truncated": false,
+        "sali": 80.85
+      },
+      {
+        "arm": "tcruzi",
+        "molecule": "CHEMBL515337",
+        "n_targets_pchembl_ge_6": 2,
+        "n_activities": 3,
+        "truncated": false,
+        "sali": 71.5
+      },
+      {
+        "arm": "tcruzi",
+        "molecule": "CHEMBL518756",
+        "n_targets_pchembl_ge_6": 0,
+        "n_activities": 0,
+        "truncated": false,
+        "sali": 71.5
+      },
+      {
+        "arm": "kinase",
+        "molecule": "CHEMBL3890528",
+        "n_targets_pchembl_ge_6": 4,
+        "n_activities": 10,
+        "truncated": false,
+        "sali": 145.58
+      },
+      {
+        "arm": "kinase",
+        "molecule": "CHEMBL3954643",
+        "n_targets_pchembl_ge_6": 2,
+        "n_activities": 3,
+        "truncated": false,
+        "sali": 145.58
+      },
+      {
+        "arm": "kinase",
+        "molecule": "CHEMBL2347961",
+        "n_targets_pchembl_ge_6": 1,
+        "n_activities": 2,
+        "truncated": false,
+        "sali": 143.48
+      },
+      {
+        "arm": "kinase",
+        "molecule": "CHEMBL2347962",
+        "n_targets_pchembl_ge_6": 1,
+        "n_activities": 1,
+        "truncated": false,
+        "sali": 143.48
+      }
+    ],
+    "decision": {
+      "rule": "The hypothesis is supported only if the 95% percentile-bootstrap CI of (cliff rate in T. cruzi minus cliff rate in the human-kinase arm) lies entirely above 0, where the bootstrap resamples whole assay groups (clusters) with replacement independently within each arm, 10000 resamples, seed 20261016. If the CI contains 0 the result is reported as 'no detectable difference' and the status is inconclusive for the comparative claim; if the CI lies entirely below 0 the hypothesis is refuted and that is reported as the finding. The absolute T. cruzi cliff rate with its clustered 95% CI is reported regardless of the comparison outcome.",
+      "met": false,
+      "direction": "no_difference",
+      "difference_pp": 1.3853536616896172,
+      "ci_pp": [
+        -2.611422088808466,
+        5.8044464664021875
+      ]
+    },
+    "provenance": {
+      "base": "https://www.ebi.ac.uk/chembl/api/data",
+      "n_calls_live": 176,
+      "n_calls_cached": 140,
+      "n_urls": 316,
+      "first_retrieved": "2026-10-16T17:04:44+00:00",
+      "last_retrieved": "2026-10-17T00:51:05+00:00",
+      "sample_urls": [
+        "https://www.ebi.ac.uk/chembl/api/data/status.json",
+        "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL203.json",
+        "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL1862.json",
+        "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL301.json",
+        "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2971.json"
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Similarity threshold: repeat the whole comparison at Tanimoto >= 0.70 and >= 0.85 (holds if the sign of the arm difference is unchanged at both)",
+      "family": "prereg_rate",
+      "result": "At Tanimoto 0.70, T. cruzi 15.78% versus kinase 16.00%, difference -0.22 percentage points, 95% CI -4.88 to 4.32. At Tanimoto 0.85, T. cruzi 14.52% versus kinase 13.25%, difference 1.27 percentage points, 95% CI -3.07 to 5.94. The 0.70 interval does not exclude 0. The 0.85 interval does not exclude 0. The pre-registered sign rule requires both cuts to lie on the same side of 0 as the primary point estimate. At 0.70 that sign rule is not met. At 0.85 that sign rule is met. The interval rule is not met. It is not the case that both cuts support a higher T. cruzi rate unless both the sign rule and the interval rule are met.",
+      "holds": false,
+      "sign_holds": false,
+      "interval_holds": false,
+      "estimate_low": -0.2222411304414944,
+      "ci_low_low": -4.88452496856767,
+      "ci_low_high": 4.321837438955857,
+      "estimate_high": 1.2685431647255214,
+      "ci_high_low": -3.0700529988498015,
+      "ci_high_high": 5.94195472744887
+    },
+    {
+      "what": "Fingerprint: repeat at Morgan radius 3 (2048 bits) instead of radius 2 (holds if the sign of the arm difference is unchanged)",
+      "family": "prereg_rate",
+      "result": "Morgan radius 3: T. cruzi 15.00% versus kinase 13.34%, difference 1.66 percentage points, 95% CI -2.89 to 6.53. This interval does not exclude 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 1.65618837233656,
+      "ci_low": -2.888054931942751,
+      "ci_high": 6.529033803753436
+    },
+    {
+      "what": "PAINS: recompute both arms after dropping every compound with >= 1 PAINS substructure alert (holds if the sign of the arm difference is unchanged)",
+      "family": "prereg_rate",
+      "result": "Dropped 843 of 9486 T. cruzi molecules and 1948 of 35345 kinase molecules with a PAINS alert. Groups falling below the minimum size: 46 and 88. T. cruzi 15.72% versus kinase 13.86%, difference 1.87 percentage points, 95% CI -2.45 to 6.56. This interval does not exclude 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 1.8664623332070853,
+      "ci_low": -2.450758189166424,
+      "ci_high": 6.558488293850216,
+      "n_flagged_tcruzi": 843,
+      "n_flagged_kinase": 1948,
+      "n_screened_tcruzi": 9486,
+      "n_screened_kinase": 35345
+    },
+    {
+      "what": "Dominant-group leave-one-out: drop the assay group contributing the most similar pairs in each arm and recompute (holds if the sign of the arm difference is unchanged)",
+      "family": "prereg_rate",
+      "result": "Dropped CHEMBL1863510 / IC50 (238 similar pairs) from T. cruzi and CHEMBL5731935 / Ki (3008 similar pairs) from kinases. T. cruzi 15.59% versus kinase 14.38%, difference 1.21 percentage points, 95% CI -2.70 to 5.38. This interval does not exclude 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 1.2053702478076964,
+      "ci_low": -2.697494109678231,
+      "ci_high": 5.381286935678475
+    },
+    {
+      "what": "Assay-modality restriction: recompute restricted to assay_type == 'F' in both arms, since whole-organism antiparasitic potency is functional and kinase data is largely binding; this is the main confound of the primary comparison (holds if the sign of the arm difference is unchanged)",
+      "family": "prereg_rate",
+      "result": "Functional assays only: T. cruzi 14.27% (n_pairs 3965, n_assays 264) versus kinase 18.00% (n_pairs 561, n_assays 29), difference -3.73 percentage points, 95% CI -10.92 to 6.75. This interval does not exclude 0. The pre-registered sign rule is not met because the point estimate does not lie above 0 with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate. The kinase functional arm is small, so this check does not separate assay format from organism.",
+      "holds": false,
+      "estimate": -3.7286596399421867,
+      "ci_low": -10.916466861255712,
+      "ci_high": 6.7470972519132255,
+      "sign_holds": false,
+      "interval_holds": false
+    },
+    {
+      "what": "Independent-organism replication: run the identical pipeline on Leishmania donovani (target_organism) and check that a second neglected-parasite arm falls on the same side of the kinase comparator as T. cruzi (holds if it does)",
+      "family": "prereg_rate",
+      "result": "L. donovani 5.48% versus kinase 13.74%, difference -8.26 percentage points, 95% CI -10.82 to -5.71. This interval lies entirely below 0. The pre-registered sign rule is not met because the point estimate does not lie above 0 with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate. This second parasite does not fall on the kinase side occupied by the T. cruzi point estimate.",
+      "holds": false,
+      "sign_holds": false,
+      "interval_holds": false,
+      "estimate": -8.259823273388914,
+      "ci_low": -10.818074061517947,
+      "ci_high": -5.712145303354637
+    },
+    {
+      "what": "Promiscuity: for the compounds appearing in the highest-SALI cliff pairs of each arm, query ChEMBL promiscuity (distinct targets with pChEMBL >= 6) and report the counts, so that no cliff is attributed to chemistry when a frequent-hitter signature is the simpler explanation",
+      "family": "diagnostic",
+      "result": "Checked 8 compounds from the two highest-SALI pairs in each arm (0 queries failed). Maximum distinct targets at pChEMBL >= 6 was 4. Compounds with 0 targets at that cut: 2. Highest SALI among the checked pairs: 145.58. The frequent-hitter bar on ChEMBL.promiscuity is more than 10 targets. No checked compound is above that bar and no count was truncated. A count of 0 means the screen did not see that compound. This row is a diagnostic on a near-neighbour SALI tail, not a cliff-rate contrast, so it does not count as support for a higher T. cruzi rate and it does not test discordant replicates.",
+      "holds": false,
+      "sign_holds": false,
+      "interval_holds": false,
+      "max_targets": 4,
+      "n_compounds": 8,
+      "n_compounds_zero_targets": 2,
+      "max_sali": 145.58
+    },
+    {
+      "what": "Identity-fingerprint pairs removed from numerator and denominator (added after review; not pre-registered). Morgan fingerprints here do not set a chirality flag.",
+      "family": "revision",
+      "result": "T. cruzi 14.70% (600 cliffs, 4081 pairs) versus kinase 13.49% (8006 cliffs, 59350 pairs), difference 1.21 percentage points, 95% CI -2.68 to 5.39. This interval does not exclude 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 1.2128096030116353,
+      "ci_low": -2.680139848377041,
+      "ci_high": 5.386482101620156,
+      "tcruzi_rate": 14.70227885322225,
+      "kinase_rate": 13.489469250210615,
+      "tcruzi_n_similar": 4081,
+      "tcruzi_n_cliffs": 600,
+      "kinase_n_similar": 59350,
+      "kinase_n_cliffs": 8006
+    },
+    {
+      "what": "Kinase arm restricted to confidence_score 9 (direct single-protein assignment), compared with all T. cruzi pairs (added after review; not pre-registered).",
+      "family": "revision",
+      "result": "Kinase confidence_score 9 rate 14.79% (5700 cliffs, 38547 pairs, 933 assays) versus all T. cruzi 15.13%, difference 0.34 percentage points, 95% CI -4.08 to 4.98. This interval does not exclude 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 0.3392737709955824,
+      "ci_low": -4.078387745006202,
+      "ci_high": 4.975284670410192,
+      "kinase_rate": 14.787142968324384,
+      "kinase_n_similar": 38547,
+      "kinase_n_cliffs": 5700,
+      "kinase_n_assays": 933
+    },
+    {
+      "what": "Both arms restricted to confidence_score 9 (added after review; not pre-registered). This is the target-assigned slice. It is not the pre-registered comparison.",
+      "family": "revision",
+      "result": "T. cruzi confidence_score 9 16.27% (137 cliffs, 842 pairs, 45 assays) versus kinase confidence_score 9 14.79%, difference 1.48 percentage points, 95% CI -4.34 to 9.52. This interval does not exclude 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 1.4836408796566136,
+      "ci_low": -4.3354150600314885,
+      "ci_high": 9.515035778724933,
+      "tcruzi_rate": 16.270783847980997,
+      "tcruzi_n_similar": 842,
+      "tcruzi_n_cliffs": 137,
+      "tcruzi_n_assays": 45,
+      "kinase_rate": 14.787142968324384,
+      "kinase_n_similar": 38547,
+      "kinase_n_cliffs": 5700,
+      "kinase_n_assays": 933
+    },
+    {
+      "what": "Binding assays only, assay_type B in both arms (added after review; not pre-registered).",
+      "family": "revision",
+      "result": "T. cruzi binding 20.55% (n_pairs 623, n_assays 43) versus kinase binding 13.67% (n_pairs 61832, n_assays 1183), difference 6.87 percentage points, 95% CI 1.53 to 13.30. This interval lies entirely above 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 6.8748316517371055,
+      "ci_low": 1.532167014790817,
+      "ci_high": 13.303967690252286,
+      "tcruzi_rate": 20.545746388443018,
+      "tcruzi_n_similar": 623,
+      "tcruzi_n_assays": 43,
+      "kinase_rate": 13.670914736705912,
+      "kinase_n_similar": 61832,
+      "kinase_n_assays": 1183
+    },
+    {
+      "what": "Equal-weight mean of per-group cliff rates, groups with at least 10 similar pairs (added after review; not pre-registered). Not the pair-weighted estimand.",
+      "family": "revision",
+      "result": "Unweighted T. cruzi 15.12% (140 groups) versus kinase 15.46%, difference -0.33 percentage points, 95% CI -3.02 to 2.52. Pair-weighted difference on the same groups: 2.25 percentage points, 95% CI -2.26 to 6.98. This interval does not exclude 0. The pre-registered sign rule is not met because the point estimate does not lie above 0 with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate. The equal-weight contrast is descriptive. The inferential contrast remains pair-weighted.",
+      "holds": false,
+      "sign_holds": false,
+      "interval_holds": false,
+      "estimate": -0.3341104978533753,
+      "ci_low": -3.0238263078342613,
+      "ci_high": 2.5206573589707966,
+      "min_similar_pairs": 10,
+      "pair_weighted_diff": 2.2509944545727194,
+      "pair_weighted_ci_low": -2.2627968759238604,
+      "pair_weighted_ci_high": 6.981689315341666,
+      "n_groups_tcruzi": 140,
+      "n_groups_kinase": 803
+    },
+    {
+      "what": "Equal-weight mean of per-group cliff rates, groups with at least 20 similar pairs (added after review; not pre-registered). Not the pair-weighted estimand.",
+      "family": "revision",
+      "result": "Unweighted T. cruzi 16.02% (55 groups) versus kinase 15.49%, difference 0.53 percentage points, 95% CI -3.21 to 4.47. Pair-weighted difference on the same groups: 3.04 percentage points, 95% CI -2.71 to 9.50. This interval does not exclude 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate. The equal-weight contrast is descriptive. The inferential contrast remains pair-weighted.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 0.5292250037314812,
+      "ci_low": -3.2121796111843226,
+      "ci_high": 4.469670190684396,
+      "min_similar_pairs": 20,
+      "pair_weighted_diff": 3.0390849578883596,
+      "pair_weighted_ci_low": -2.711943239412147,
+      "pair_weighted_ci_high": 9.502419117957281,
+      "n_groups_tcruzi": 55,
+      "n_groups_kinase": 484
+    },
+    {
+      "what": "Subsampled T. cruzi groups removed (added after review; not pre-registered). A rerun without the molecule cap was not computed, because pair counts grow with the square of group size.",
+      "family": "revision",
+      "result": "After removal, T. cruzi 15.25% (4550 pairs) versus kinase 13.74%, difference 1.51 percentage points, 95% CI -2.56 to 5.92. The removed groups still contribute 38 similar pairs and 0 cliffs under the cap. This interval does not exclude 0. The pre-registered sign rule is met because the point estimate lies above 0, with the primary point estimate. The interval rule is not met, so this contrast does not support a higher T. cruzi rate.",
+      "holds": true,
+      "sign_holds": true,
+      "interval_holds": false,
+      "estimate": 1.5116841751169048,
+      "ci_low": -2.5612748610816807,
+      "ci_high": 5.92028779517954,
+      "tcruzi_rate": 15.252747252747254,
+      "tcruzi_n_similar": 4550,
+      "removed_n_similar": 38,
+      "removed_n_cliffs": 0
+    }
+  ],
+  "limitations": [
+    "ChEMBL records published assays, so inactive analogues are largely absent and every cliff rate is a lower bound on the discontinuity of the underlying series. That hole is not symmetric: kinase series publish weak analogues more often than phenotypic parasite screens, so missing inactives would raise the T. cruzi rate more than the kinase rate. An interval that includes 0 is not an equivalence result.",
+    "The primary comparison is mixed-modality. Most T. cruzi similar pairs are functional whole-organism assays (confidence_score 1, no target assignment). Most kinase similar pairs are binding assays, and a large share are confidence_score 8 homologous assignments, many with a null assay_organism. target_organism Homo sapiens on the activity row is the assigned target, not proof the protein in the well was human. A confidence cut at 8 or 9 would delete the phenotypic T. cruzi set, so confidence_score is reported rather than used as a primary filter.",
+    "The equal-weight mean of per-group rates is not the pre-registered estimand. Groups with few similar pairs sit at the extremes of the rate and can make that mean exclude 0 when the pair-weighted difference does not. The pair-weighted difference is the only inferential contrast.",
+    "Pairs are formed only inside (assay, standard_type) groups of at least 10 molecules, and groups above 800 molecules are a seeded subsample. A no-cap rerun was not computed because pair counts grow with the square of group size. Assays that share a paper are still dependent, so the assay-clustered interval can remain somewhat narrow.",
+    "No second independently curated bioactivity database was available, so the cliff rate was not triangulated outside ChEMBL. The L. donovani arm repeats the pipeline on another organism inside the same curation. Confidence is capped for that reason. Confidence here is confidence that the pre-registered interval includes 0, not confidence that the landscapes are equivalent.",
+    "A one-unit pChEMBL gap sits near ordinary assay noise. Within-group replicate spans are reported; they are not an inter-laboratory variance. Identity-fingerprint cliffs can be stereoisomers, salts or registry duplicates, because the Morgan fingerprint does not set a chirality flag. The promiscuity audit is a diagnostic on a few high-SALI pairs, not a rate contrast. PAINS flags were derived on AlphaScreen data and are an extrapolation on phenotypic parasite assays."
+  ],
+  "confidence": 0.42,
+  "figures": [
+    {
+      "file": "figures/cliff_rate_by_arm.png",
+      "caption": "Activity-cliff rate for T. cruzi, L. donovani and the human-kinase comparator. Intervals are assay-clustered 95% bootstrap intervals at Tanimoto >= 0.80 and |delta pChEMBL| >= 1."
+    },
+    {
+      "file": "figures/threshold_sweep.png",
+      "caption": "Cliff rate at Tanimoto 0.70, 0.80 and 0.85 for the T. cruzi and kinase arms. Bands are assay-clustered 95% bootstrap intervals."
+    },
+    {
+      "file": "figures/per_assay_rates.png",
+      "caption": "Cliff rate of each comparability group against the number of similar pairs it contributes. Dashed lines are the pair-weighted pooled rates. Dotted vertical lines mark 10 and 20 similar pairs. Groups to the left sit at the extremes of the rate axis and pull an equal-weight mean."
+    },
+    {
+      "file": "figures/sensitivity_forest.png",
+      "caption": "Difference in cliff rate (first arm minus comparator) for the primary analysis, the pre-registered checks that produce an interval, and the revision checks. The line at 0 is no difference. An interval that crosses 0 does not support a higher T. cruzi rate. Promiscuity is a count, not a rate difference, and is not on this figure."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CU",
+    "DO",
+    "HT",
+    "JM",
+    "PR",
+    "TT",
+    "CO",
+    "VE",
+    "GY",
+    "SR",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.3390/molecules26164916",
+      "title": "Interpretation of Ligand-Based Activity Cliff Prediction Models Using the Matched Molecular Pair Kernel",
+      "year": 2021,
+      "authors": [
+        "Shunsuke Tamura",
+        "Swarit Jasial",
+        "Tomoyuki Miyao",
+        "Kimito Funatsu"
+      ],
+      "relevance": "Activity-cliff literature that treats a cliff rate as a limit on potency prediction. This paper does not report a T. cruzi versus human-kinase cliff-rate contrast. Our interval includes 0, so this dataset does not establish which arm is rougher."
+    },
+    {
+      "doi": "10.60084/hjas.v4i2.462",
+      "title": "Activity Cliffs and Machine Learning Generalization in QSAR: Why Similar Molecules Remain Difficult to Predict",
+      "year": 2026,
+      "authors": [
+        "Teuku Rizky Noviandy",
+        "Mohsina Patwekar",
+        "Faheem Patwekar"
+      ],
+      "relevance": "Activity-cliff literature that treats a cliff rate as a limit on potency prediction. This paper does not report a T. cruzi versus human-kinase cliff-rate contrast. Our interval includes 0, so this dataset does not establish which arm is rougher."
+    },
+    {
+      "doi": "10.1021/ci7004093",
+      "title": "Structure\u2212Activity Landscape Index: Identifying and Quantifying Activity Cliffs",
+      "year": 2008,
+      "authors": [
+        "Rajarshi Guha",
+        "John H. Van Drie"
+      ],
+      "relevance": "Activity-cliff literature that treats a cliff rate as a limit on potency prediction. This paper does not report a T. cruzi versus human-kinase cliff-rate contrast. Our interval includes 0, so this dataset does not establish which arm is rougher."
+    },
+    {
+      "doi": "10.1371/journal.pntd.0000740",
+      "title": "In Vitro and In Vivo High-Throughput Assays for the Testing of Anti-Trypanosoma cruzi Compounds",
+      "year": 2010,
+      "authors": [
+        "Adriana Monte Cassiano Canavaci",
+        "Juan Manuel Bustamante",
+        "Angel Marcelo Padilla",
+        "Cecilia P\u00e9rez Brand\u00e1n"
+      ],
+      "relevance": "Neglected-disease chemistry context for the T. cruzi arm. This paper does not report a T. cruzi versus human-kinase cliff-rate contrast. Our interval includes 0, so this dataset does not establish which arm is rougher."
+    }
+  ],
+  "capability_gaps": [
+    "no PubChem BioAssay client, so a ChEMBL cliff rate cannot be checked against an independently curated bioactivity source",
+    "no matched-molecular-pair transform, so a cliff is a fingerprint neighbourhood rather than a single chemical substitution",
+    "no inter-laboratory potency-variance table, so the noise floor under a 1-log cliff cut is only partly visible from within-assay replicates"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "6d2107a",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T01:01:28+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "614ebbd5de5126efb9df28885c658dd437db9e7e3c3f440a93f3fc3f34a12435",
+    "seed": 20261016,
+    "decision_rule_met": false,
+    "direction": "no_difference"
+  },
+  "runtime_s": 821.3,
+  "model": "grok-4.7"
+}

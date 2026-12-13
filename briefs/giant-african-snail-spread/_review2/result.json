@@ -1,0 +1,1869 @@
+{
+  "slug": "giant-african-snail-spread",
+  "question": "In GBIF, when was Lissachatina fulica (including the synonym Achatina fulica) first recorded in each of BR, CO, VE, EC, PE, AR, PY, CU, DO, MX, GT, CR, and PA, and what scenario range of ordinary-least-squares rates (km/yr) summarises the georeferenced envelope under the two stated rules for an isolated early record?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Width of the OLS envelope-rate scenario between dropping and retaining the isolated 1969 Colombia record",
+      "value": 149.5,
+      "n": 5118,
+      "unit": "km/yr",
+      "method": "upper scenario 269.5 km/yr (n=5118) minus lower scenario 120.0 km/yr (n=5119). Filter gap, not a sampling interval."
+    },
+    {
+      "claim": "OLS envelope rate when the isolated 1969 Colombia record is dropped (upper scenario)",
+      "value": 269.5,
+      "n": 5118,
+      "unit": "km/yr",
+      "ci": [
+        136.5,
+        283.1
+      ],
+      "method": "Upper scenario: isolated first year dropped, OLS of cumulative max haversine km on years since 2005. ci is the widest cluster bootstrap (dataset, seed 54, 13 clusters, 1993 kept), not the row bootstrap 233.1 to 304.9"
+    },
+    {
+      "claim": "OLS envelope rate when the isolated 1969 Colombia record is retained (lower scenario)",
+      "value": 120.0,
+      "n": 5119,
+      "unit": "km/yr",
+      "ci": [
+        117.2,
+        293.0
+      ],
+      "method": "same estimator with origin 1969; ci is the wider of the row interval 117.2 to 293.0 and the dataset cluster interval 119.9 to 263.4 (seed 62)"
+    },
+    {
+      "claim": "OLS envelope rate on non-iNaturalist coordinates only",
+      "value": 190.9,
+      "n": 140,
+      "unit": "km/yr",
+      "ci": [
+        111.8,
+        277.8
+      ],
+      "method": "separate outcome, countries BR, CO, EC; ci is the dataset cluster bootstrap, seed 72"
+    },
+    {
+      "claim": "Increase in cumulative maximum distance from the last long step to 2025",
+      "value": 1.0,
+      "n": 6,
+      "unit": "km",
+      "method": "observed change from 2019 (6508.7 km) to 2025 (6509.7 km)",
+      "distance_span_km": [
+        6508.7,
+        6509.7
+      ]
+    },
+    {
+      "claim": "Cumulative maximum distance from the 2005 centroid in 2025",
+      "value": 6509.7,
+      "n": 5118,
+      "unit": "km",
+      "ci": [
+        4008.2,
+        6509.7
+      ],
+      "method": "haversine; ci is the dataset cluster bootstrap of the 2025 maximum. Row-bootstrap interval was 6428.3 to 6600.1"
+    },
+    {
+      "claim": "Lambert azimuthal equal-area convex-hull area of georeferenced records in 2025, ocean included",
+      "value": 18976148,
+      "n": 5118,
+      "unit": "km2",
+      "ci": [
+        18492562,
+        18976148
+      ],
+      "method": "lower bound is the bootstrap 2.5 percentile (seed 49); upper bound is the observed area because resampling the same coordinates cannot enlarge a convex hull"
+    },
+    {
+      "claim": "OLS slope of convex-hull area against years since 2005",
+      "value": 897607,
+      "n": 5118,
+      "unit": "km2/yr",
+      "ci": [
+        815980,
+        1101771
+      ],
+      "method": "same hull series; bootstrap percentile interval, seed 49"
+    },
+    {
+      "claim": "OLS rate of the cumulative maximum distance using only Brazilian georeferenced points",
+      "value": 108.9,
+      "n": 2298,
+      "unit": "km/yr",
+      "ci": [
+        93.4,
+        152.7
+      ],
+      "method": "same estimator; ci is the wider of the row interval 93.4 to 152.7 and the dataset cluster interval 103.9 to 120.7 (seed 82)"
+    },
+    {
+      "claim": "Median lag of filtered GBIF first years behind literature anchors",
+      "value": 3.0,
+      "n": 5,
+      "unit": "years",
+      "method": "median lag in years (positive means GBIF is later) across the point-year anchors; 5 of 5 pass the early-date rule (Wilson interval on that proportion 0.5655 to 1.0)",
+      "pass_proportion_ci": [
+        0.5655,
+        1.0
+      ]
+    },
+    {
+      "claim": "Share of scoped taxon-key records in the iNaturalist research-grade dataset",
+      "value": 0.9666,
+      "n": 6498,
+      "unit": "proportion",
+      "ci": [
+        0.962,
+        0.9707
+      ],
+      "method": "Wilson interval"
+    },
+    {
+      "claim": "Countries in the scope list with at least one name-matched L. fulica record",
+      "value": 11,
+      "n": 13,
+      "unit": "countries",
+      "ci": [
+        0.5777,
+        0.9567
+      ],
+      "method": "Wilson interval on the proportion; value is the count, ci is on the proportion"
+    },
+    {
+      "claim": "Stylommatophora share of L. fulica, pooled 2015-2025, per 1000 dated land-snail records",
+      "value": 173.3,
+      "n": 29053,
+      "unit": "per_1000",
+      "ci": [
+        168.99,
+        177.7
+      ],
+      "method": "Wilson interval; numerator is taxon-key records with a year"
+    },
+    {
+      "claim": "Fold change in the Stylommatophora share from 2005-2014 to 2015-2025",
+      "value": 6.84,
+      "n": 32607,
+      "unit": "fold",
+      "ci": [
+        5.57,
+        8.4
+      ],
+      "method": "log-scale interval for a ratio of binomial proportions"
+    },
+    {
+      "claim": "Fold change in the human-observation Stylommatophora share from 2005-2014 to 2015-2025",
+      "value": 2.51,
+      "n": 29020,
+      "unit": "fold",
+      "ci": [
+        2.02,
+        3.12
+      ],
+      "method": "log-scale interval; basisOfRecord HUMAN_OBSERVATION"
+    },
+    {
+      "claim": "Median lag from the first year with at least 50 dated Stylommatophora records to the first L. fulica year",
+      "value": 90.5,
+      "n": 10,
+      "unit": "years",
+      "ci": [
+        70.0,
+        97.5
+      ],
+      "method": "percentile interval from 2000 country resamples, seed 51; Paraguay excluded because it never reaches 50"
+    },
+    {
+      "claim": "Add-one upper-tail probability that a row-wise coordinate permutation matches or exceeds the upper-scenario slope",
+      "value": 0.0005,
+      "n": 2000,
+      "unit": "probability",
+      "method": "row-exchangeability diagnostic, seed 43; not the uncertainty on the slope",
+      "null_slope_percentiles": [
+        38.2,
+        194.8
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Brazil",
+      "value": 2000,
+      "n": 3190,
+      "unit": "year",
+      "method": "year_span is [first year, first calendar year with at least 3 name-matched records], not a sampling interval",
+      "year_span": [
+        2000,
+        2002
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Colombia",
+      "value": 1969,
+      "n": 1188,
+      "unit": "year",
+      "method": "year_span is [first year, first calendar year with at least 3 name-matched records], not a sampling interval",
+      "year_span": [
+        1969,
+        2016
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Venezuela",
+      "value": 2008,
+      "n": 163,
+      "unit": "year",
+      "method": "year_span is [first year, first calendar year with at least 3 name-matched records], not a sampling interval",
+      "year_span": [
+        2008,
+        2011
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Ecuador",
+      "value": 2008,
+      "n": 1565,
+      "unit": "year",
+      "method": "year_span is [first year, first calendar year with at least 3 name-matched records], not a sampling interval",
+      "year_span": [
+        2008,
+        2009
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Peru",
+      "value": 2019,
+      "n": 224,
+      "unit": "year",
+      "method": "year_span is [first year, first calendar year with at least 3 name-matched records], not a sampling interval",
+      "year_span": [
+        2019,
+        2019
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Argentina",
+      "value": 2019,
+      "n": 48,
+      "unit": "year",
+      "method": "year_span is [first year, first calendar year with at least 3 name-matched records], not a sampling interval",
+      "year_span": [
+        2019,
+        2019
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Paraguay",
+      "value": 2025,
+      "n": 1,
+      "unit": "year",
+      "method": "singleton; no second year exists",
+      "year_span": [
+        2025,
+        2025
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Cuba",
+      "value": 2019,
+      "n": 29,
+      "unit": "year",
+      "method": "year_span is [first year, first calendar year with at least 3 name-matched records], not a sampling interval",
+      "year_span": [
+        2019,
+        2023
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Dominican Republic",
+      "value": 2016,
+      "n": 51,
+      "unit": "year",
+      "method": "year_span is [first year, first calendar year with at least 3 name-matched records], not a sampling interval",
+      "year_span": [
+        2016,
+        2024
+      ]
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Mexico",
+      "value": 1983,
+      "n": 1,
+      "unit": "year",
+      "method": "singleton; no second year exists",
+      "year_span": [
+        1983,
+        1983
+      ]
+    },
+    {
+      "claim": "Name-matched L. fulica records in Guatemala",
+      "value": 0,
+      "n": 0,
+      "unit": "records",
+      "method": "count is zero"
+    },
+    {
+      "claim": "Name-matched L. fulica records in Costa Rica",
+      "value": 0,
+      "n": 0,
+      "unit": "records",
+      "method": "count is zero"
+    },
+    {
+      "claim": "First GBIF year of name-matched L. fulica in Panama",
+      "value": 2025,
+      "n": 1,
+      "unit": "year",
+      "method": "singleton; no second year exists",
+      "year_span": [
+        2025,
+        2025
+      ]
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "GBIF backbone match, Lissachatina fulica",
+        "query": "https://api.gbif.org/v1/species/match?name=Lissachatina%20fulica",
+        "n_records": 35018,
+        "retrieved_at": "2026-10-16T16:07:21.955514+00:00"
+      },
+      {
+        "name": "GBIF occurrence search, taxonKey 8790531, scope countries",
+        "query": "https://api.gbif.org/v1/occurrence/search?country=BR&country=CO&country=VE&country=EC&country=PE&country=AR&country=PY&country=CU&country=DO&country=MX&country=GT&country=CR&country=PA&taxonKey=8790531&limit=0",
+        "n_records": 6498,
+        "retrieved_at": "2026-10-16T16:15:23.288058+00:00"
+      },
+      {
+        "name": "GBIF occurrence search, taxonKey 8790531, scope countries, hasCoordinate true",
+        "query": "occurrence/search?taxonKey=8790531&country=<13 ISO2>&hasCoordinate=true&limit=300 paging",
+        "n_records": 6430,
+        "retrieved_at": "2026-10-16T16:15:33.227308+00:00"
+      },
+      {
+        "name": "GBIF occurrence search, taxonKey 8790531, scope countries, hasCoordinate false",
+        "query": "occurrence/search?taxonKey=8790531&country=<13 ISO2>&hasCoordinate=false&limit=300 paging",
+        "n_records": 68,
+        "retrieved_at": "2026-10-16T16:44:44.271132+00:00"
+      },
+      {
+        "name": "GBIF year facet, Stylommatophora orderKey 1456, one request per scope country",
+        "query": "occurrence/search?orderKey=1456&country=<ISO2>&facet=year&facetLimit=500&limit=0",
+        "n_records": 93022,
+        "retrieved_at": "2026-10-16T16:19:32.232187+00:00"
+      },
+      {
+        "name": "GBIF year facet, Gastropoda classKey 225, one request per scope country",
+        "query": "occurrence/search?classKey=225&country=<ISO2>&facet=year&facetLimit=500&limit=0",
+        "n_records": 500324,
+        "retrieved_at": "2026-10-16T16:19:31.660216+00:00"
+      },
+      {
+        "name": "OpenAlex works search, L. fulica invasion chronology",
+        "query": "https://api.openalex.org/works?per-page=5&search=Rapid+spread+of+an+invasive+snail+in+South+America+giant+African+snail&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index",
+        "n_records": 29,
+        "retrieved_at": "2026-10-16T17:41:31.302687+00:00"
+      }
+    ],
+    "n_records_analysed": 6493,
+    "datasets": [
+      {
+        "key": "gbif-occurrence",
+        "name": "GBIF Occurrence API",
+        "title": "GBIF Occurrence API",
+        "version": "v1",
+        "url": "https://api.gbif.org/v1/",
+        "n_records": 6498
+      },
+      {
+        "key": "gbif-backbone",
+        "name": "GBIF Backbone Taxonomy",
+        "title": "GBIF Backbone Taxonomy",
+        "version": "species/match Lissachatina fulica usageKey 8790531",
+        "url": "https://api.gbif.org/v1/species/match",
+        "n_records": 2
+      },
+      {
+        "key": "openalex",
+        "name": "OpenAlex",
+        "title": "OpenAlex works",
+        "version": "works search API",
+        "url": "https://api.openalex.org/works",
+        "n_records": 29
+      },
+      {
+        "key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+        "name": "iNaturalist Research-grade Observations",
+        "title": "iNaturalist Research-grade Observations",
+        "doi": "10.15468/ab3s5x",
+        "version": "10.15468/ab3s5x",
+        "url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+        "n_records": 6281,
+        "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode"
+      },
+      {
+        "key": "ffe38a37-d659-4b1a-a935-5a5264e3cc0a",
+        "name": "ICMBio | Dados de ocorrência de espécies do Sistema de Autorização e Informações de Biodiversidade (SISBio) do ICMBio",
+        "title": "ICMBio | Dados de ocorrência de espécies do Sistema de Autorização e Informações de Biodiversidade (SISBio) do ICMBio",
+        "doi": "10.71819/wrldzz",
+        "version": "10.71819/wrldzz",
+        "url": "https://www.gbif.org/dataset/ffe38a37-d659-4b1a-a935-5a5264e3cc0a",
+        "n_records": 67,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": "3f26f7da-27ff-4a74-aa8f-7357234a790f",
+        "name": "Mollusca Collection - Museu Nacional/UFRJ",
+        "title": "Mollusca Collection - Museu Nacional/UFRJ",
+        "doi": "10.15468/g5ykee",
+        "version": "10.15468/g5ykee",
+        "url": "https://www.gbif.org/dataset/3f26f7da-27ff-4a74-aa8f-7357234a790f",
+        "n_records": 48,
+        "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode"
+      },
+      {
+        "key": "528d764c-c43f-46d7-b192-27361ea378f5",
+        "name": "Registros del inventario y monitoreo de la Biodiversidad en la Jurisdicción de la Corporación Autónoma Regional de Cundinamarca CAR",
+        "title": "Registros del inventario y monitoreo de la Biodiversidad en la Jurisdicción de la Corporación Autónoma Regional de Cundinamarca CAR",
+        "doi": "10.15472/wuexrk",
+        "version": "10.15472/wuexrk",
+        "url": "https://www.gbif.org/dataset/528d764c-c43f-46d7-b192-27361ea378f5",
+        "n_records": 40,
+        "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode"
+      },
+      {
+        "key": "14060458-0ad8-4f09-965f-a402d81dc9cd",
+        "name": "Registros de fauna y flora semestral tomados en la jurisdicción de la Corporación Autónoma Regional de Cundinamarca - CAR en los años 2016 - 2025",
+        "title": "Registros de fauna y flora semestral tomados en la jurisdicción de la Corporación Autónoma Regional de Cundinamarca - CAR en los años 2016 - 2025",
+        "doi": "10.15472/hgw1sp",
+        "version": "10.15472/hgw1sp",
+        "url": "https://www.gbif.org/dataset/14060458-0ad8-4f09-965f-a402d81dc9cd",
+        "n_records": 9,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": "bc2c3c27-97b6-473e-abe0-6f8478b3e2f8",
+        "name": "Colección de Invertebrados del Instituto de Investigación de Recursos Biológicos Alexander von Humboldt (IAvH-I)",
+        "title": "Colección de Invertebrados del Instituto de Investigación de Recursos Biológicos Alexander von Humboldt (IAvH-I)",
+        "doi": "10.15472/qyqrvg",
+        "version": "10.15472/qyqrvg",
+        "url": "https://www.gbif.org/dataset/bc2c3c27-97b6-473e-abe0-6f8478b3e2f8",
+        "n_records": 9,
+        "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode"
+      },
+      {
+        "key": "6197c830-d9c7-11de-b793-b8a03c50a862",
+        "name": "Museo Argentino de Ciencias Naturales \"Bernardino Rivadavia\" (MACN). Invertebrates National Collection (MACNIn)",
+        "title": "Museo Argentino de Ciencias Naturales \"Bernardino Rivadavia\" (MACN). Invertebrates National Collection (MACNIn)",
+        "doi": "10.15468/uuz636",
+        "version": "10.15468/uuz636",
+        "url": "https://www.gbif.org/dataset/6197c830-d9c7-11de-b793-b8a03c50a862",
+        "n_records": 7,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+        "name": "NABU|naturgucker",
+        "title": "NABU|naturgucker",
+        "doi": "10.15468/uc1apo",
+        "version": "10.15468/uc1apo",
+        "url": "https://www.gbif.org/dataset/6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+        "n_records": 5,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    ],
+    "provenance": {
+      "api": "https://api.gbif.org/v1",
+      "n_calls_live": 0,
+      "n_calls_cached": 106,
+      "n_urls": 106,
+      "first_retrieved": "2026-10-16T16:07:21.955514+00:00",
+      "last_retrieved": "2026-10-16T17:57:32.357995+00:00",
+      "sample_urls": [
+        "https://api.gbif.org/v1/species/match?name=Lissachatina+fulica",
+        "https://api.gbif.org/v1/species/match?name=Achatina+fulica",
+        "https://api.gbif.org/v1/occurrence/search?limit=0&taxonKey=8790531",
+        "https://api.gbif.org/v1/occurrence/search?country=BR&country=CO&country=VE&country=EC&country=PE&country=AR&country=PY&country=CU&country=DO&country=MX&country=GT&country=CR&country=PA&limit=0&taxonKey=8790531",
+        "https://api.gbif.org/v1/occurrence/search?country=BR&country=CO&country=VE&country=EC&country=PE&country=AR&country=PY&country=CU&country=DO&country=MX&country=GT&country=CR&country=PA&hasCoordinate=true&limit=0&taxonKey=8790531"
+      ]
+    },
+    "dataset_titles": {
+      "50c9509d-22c7-4a22-a47d-8c48425ef4a7": "iNaturalist Research-grade Observations"
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Count a country-year toward the envelope only when it has at least 3 georeferenced records",
+      "result": "Slope 194.0 km/yr (row-bootstrap interval 171.9 to 242.3), R2 0.733, origin 2007, 2025 distance 6248.8 km, n=5090. Relative change from the upper scenario 0.28. Stays inside the scenario range 120.0 to 269.5.",
+      "holds": true
+    },
+    {
+      "what": "Exclude iNaturalist research-grade observations (dataset 50c9509d-22c7-4a22-a47d-8c48425ef4a7) and still read a regional front",
+      "result": "Separate outcome: slope 190.9 km/yr (cluster interval 111.8 to 277.8), R2 0.547, origin 2006, 2025 distance 4880.5 km, n=140, countries BR, CO, EC. Countries lost from the coordinate set: Argentina, Cuba, Dominican Republic, Panama, Peru, Paraguay, Venezuela. The regional outer steps do not survive this filter.",
+      "holds": false
+    },
+    {
+      "what": "Retain the isolated 1969 Colombia record and still treat the upper-scenario slope as the single rate",
+      "result": "Slope 120.0 km/yr (cluster interval 119.9 to 263.4), R2 0.702, origin 1969, 2025 distance 4926.8 km, n=5119. Relative change 0.555. This value is the lower bound of the scenario, not a confirmation of 269.5.",
+      "holds": false
+    },
+    {
+      "what": "Include the partial year 2026 in the upper-scenario envelope",
+      "result": "Slope 255.2 km/yr (row-bootstrap interval 222.4 to 285.5), 2026 distance 6509.7 km, n=6420. Relative change 0.053 against the rule 0.15.",
+      "holds": true
+    },
+    {
+      "what": "Drop points with coordinateUncertaintyInMeters above 100000, keeping points with no uncertainty filled",
+      "result": "Removed 25 points. Slope 269.5 km/yr (row-bootstrap interval 230.0 to 303.3), n=5093. Relative change 0.0 against the rule 0.05.",
+      "holds": true
+    },
+    {
+      "what": "Resample the upper-scenario slope by cluster instead of by row",
+      "result": "Headline unit dataset: 136.5 to 283.1 km/yr (width 146.6, 13 clusters). Row interval 233.1 to 304.9 (width 71.8). Cluster interval is 2.04 times as wide. All three units: locality-year, or a 0.01-degree cell when locality text is blank 233.9 to 303.0 (width 69.1, 3442 clusters, seed 52, 2000 kept); dataset × country × year 196.1 to 304.8 (width 108.7, 126 clusters, seed 53, 2000 kept); datasetKey 136.5 to 283.1 (width 146.6, 13 clusters, seed 54, 1993 kept).",
+      "holds": true
+    },
+    {
+      "what": "Compare filtered GBIF first years with literature anchors (OpenAlex abstracts)",
+      "result": "Median lag 3.0 years on 5 point-year anchors (5 pass the early-date rule of 2 years). Tested anchors passing: 7 of 7. Raw Colombia lag versus the 2010 alert is -41 and does not pass.",
+      "holds": true
+    },
+    {
+      "what": "Read the upper-scenario OLS slope as spread since the Brazilian introduction",
+      "result": "Colley and Fischer place the introduction in the 1980s. GBIF's first Brazilian year 2000 is 11 years after 1989, and the coordinate origin is 2005. The slope is not time since introduction.",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "This brief is exploratory and not pre-registered. Thresholds for establishment, isolated first years, long steps, coordinate uncertainty and the literature early-date rule were analyst-selected. No prereg.json was backfilled.",
+    "GBIF dates are detection and digitising dates. Sampling follows access and, after 2015, iNaturalist. A first year is not an introduction year. The literature comparison is the second source; countries without an abstract anchor were not triangulated.",
+    "iNaturalist is 0.9666 of the 6498 scoped taxon-key records. The preserved-specimen share of land snails does not rise (fold 0.62). Outer-front countries are absent from the non-iNaturalist coordinate set.",
+    "Ungeoreferenced Brazilian specimens already name 8 states in 2000-2004, including Ceará in 2000, so the 2005 southeastern centroid is not the first evidence of an occupied range.",
+    "The distance curve is a staircase. The scenario width is 149.5 km/yr. The headline cluster interval is 136.5 to 283.1. Hull-area intervals remain row-bootstrapped. Locality text is filled on 59 of 5118 envelope points.",
+    "Convex-hull area includes ocean and uses a Lambert azimuthal equal-area projection centred on the origin. Gastropoda facets mix marine and terrestrial collections. establishmentMeans is mostly empty. Guatemala and Costa Rica zeros are absences from GBIF, read against their land-snail totals, not proof of absence on the ground."
+  ],
+  "confidence": 0.38,
+  "figures": [
+    {
+      "file": "figures/first_year_by_country.png",
+      "caption": "First name-matched GBIF year of L. fulica by country; squares are the first year with at least 3 records."
+    },
+    {
+      "file": "figures/front_distance.png",
+      "caption": "Step curve of the cumulative maximum distance from the 2005 centroid. The faint dotted line is a descriptive linear summary across the observed years only. The band is the headline cluster-bootstrap percentile. The orange segment marks the years after the last long step."
+    },
+    {
+      "file": "figures/record_map.png",
+      "caption": "Georeferenced L. fulica records coloured by year; the cross is the 2005 origin centroid."
+    },
+    {
+      "file": "figures/effort_share.png",
+      "caption": "L. fulica per 1000 dated Stylommatophora records; preserved-specimen years with fewer than 50 records are omitted."
+    }
+  ],
+  "countries": [
+    "BR",
+    "CO",
+    "VE",
+    "EC",
+    "PE",
+    "AR",
+    "PY",
+    "CU",
+    "DO",
+    "MX",
+    "GT",
+    "CR",
+    "PA"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1590/s1984-46702009000400012",
+      "title": "Avaliação dos problemas enfrentados no manejo do caramujo gigante africano Achatina fulica (Gastropoda: Pulmonata) no Brasil",
+      "year": 2009,
+      "authors": [
+        "Eduardo Colley",
+        "Marta Luciane Fischer"
+      ],
+      "relevance": "States that A. fulica was introduced into Paraná in the 1980s. GBIF's first Brazilian year is 2000, which is 11 years after 1989. Agrees that GBIF is not the introduction date. Conflicts with reading the post-2005 slope as spread since introduction."
+    },
+    {
+      "doi": "10.1590/s0034-89101997000300014",
+      "title": "Registro de Achatina fulica Bowdich, 1822 (Mollusca, Gastropoda) no Brasil: caramujo hospedeiro intermediário da angiostrongilíase",
+      "year": 1997,
+      "authors": [
+        "Horácio Manuel Santana Teles",
+        "Jorge Faria Vaz",
+        "Luiz Roberto Fontes",
+        "Maria de Fátima Domingos"
+      ],
+      "relevance": "Literature anchor 1997 (published_detection). Filtered GBIF year 2000 (lag 3); raw GBIF year 2000 (lag 3). Passes the early-date rule on the filtered year."
+    },
+    {
+      "doi": "10.1007/s10530-006-9069-6",
+      "title": "Rapid spread of an invasive snail in South America: the giant African snail, Achatina fulica, in Brasil",
+      "year": 2006,
+      "authors": [
+        "Silvana Carvalho Thiengo",
+        "Fábio André Faraco",
+        "Norma Campos Salgado",
+        "Robert H. Cowie"
+      ],
+      "relevance": "Peer-reviewed synthesis of the Brazilian spread, OpenAlex publication_year 2006. The GBIF coordinate origin is 2005, so the envelope slope starts during an invasion this paper already treats as widespread."
+    },
+    {
+      "doi": "10.21068/bc.v13i2.270",
+      "title": "Registro del caracol africano gigante Achatina fulica (Bowdich 1822) (Mollusca: Gastropoda-Achatinidae) en Sincelejo, costa Caribe de Colombia",
+      "year": 2012,
+      "authors": [
+        "Alejandro De La Ossa-Lacayo",
+        "Jaime De La Ossa V",
+        "Carlos Andrés Lasso"
+      ],
+      "relevance": "Abstract dates the first Colombian invasion alert to 2010. Raw GBIF year 1969 is -41 years relative to that alert and fails the early-date rule. The year kept after the isolated-year filter is 2010 (lag 0), which matches the alert year."
+    },
+    {
+      "doi": "10.15381/rpb.v26i1.14628",
+      "title": "Área de vida de la especia invasora Achatina fulica Browdich, 1822 (Gastropoda: Achatinidae) en un área de conservación de bosque seco ecuatoriano",
+      "year": 2019,
+      "authors": [
+        "Jessica Cuasapaz-Sarabia",
+        "Jaime Antonio Salas"
+      ],
+      "relevance": "Abstract says the snail arrived in Ecuador about 10 years before this 2019 paper, coded here as 2009. Filtered GBIF year 2008 differs by -1 years. Approximate agreement on the detection window, not a specimen date."
+    },
+    {
+      "doi": "10.1080/13235818.2014.977837",
+      "title": "First record of the invasive land snailAchatina(Lissachatina)fulica(Bowdich, 1822) (Gastropoda: Achatinidae), vector ofAngiostrongylus cantonensis(Nematoda: Angiostrongylidae), in Havana, Cuba",
+      "year": 2014,
+      "authors": [
+        "Antonio Alejandro Vázquez",
+        "Jorge Sánchez"
+      ],
+      "relevance": "Literature anchor 2014 (published_detection). Filtered GBIF year 2019 (lag 5); raw GBIF year 2019 (lag 5). Passes the early-date rule on the filtered year."
+    },
+    {
+      "doi": "10.5281/zenodo.18192973",
+      "title": "Expansión del rango de distribución de Achatina fulica Bowdich, 1822 (Gastropoda) en la Argentina y su concordancia con modelos predictivos",
+      "year": 2013,
+      "authors": [
+        "Diego E. Gutiérrez Gregoric",
+        "Ariel A. Beltramino",
+        "Roberto E. Vogler"
+      ],
+      "relevance": "Literature anchor 2010 (stated_detection). Filtered GBIF year 2019 (lag 9); raw GBIF year 2019 (lag 9). Passes the early-date rule on the filtered year."
+    },
+    {
+      "doi": "10.4003/006.029.0205",
+      "title": "Invasion of the Argentinean Paranense Rainforest by the Giant African SnailAchatina fulica",
+      "year": 2011,
+      "authors": [
+        "Diego E. Gutiérrez Gregoric",
+        "Verónica Núñez",
+        "Roberto E. Vogler",
+        "Alejandra Rumi"
+      ],
+      "relevance": "Literature anchor 2011 (published_first_record). Filtered GBIF year 2019 (lag 8); raw GBIF year 2019 (lag 8). Passes the early-date rule on the filtered year."
+    }
+  ],
+  "preregistered": false,
+  "exploratory": true,
+  "capsule": {
+    "git_commit": "94d1b4c",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T12:52:36+00:00",
+    "prereg_sha256": null,
+    "analysis_sha256": null,
+    "analysis_path": null
+  },
+  "runtime_s": 60.6,
+  "model": "grok-4.7",
+  "details": {
+    "stats": {
+      "question": "In GBIF, when was Lissachatina fulica (including the synonym Achatina fulica) first recorded in each of BR, CO, VE, EC, PE, AR, PY, CU, DO, MX, GT, CR, and PA, and what scenario range of ordinary-least-squares rates (km/yr) summarises the georeferenced envelope under the two stated rules for an isolated early record?",
+      "taxon_key": 8790531,
+      "synonym_key": 10928934,
+      "match_confidence": 97,
+      "n_global": 35018,
+      "n_scope": 6498,
+      "n_coord": 6430,
+      "n_nocoord": 68,
+      "n_inat": 6281,
+      "inat_share": 0.9666,
+      "inat_share_ci": [
+        0.962,
+        0.9707
+      ],
+      "n_human": 6411,
+      "n_preserved": 87,
+      "n_undated": 36,
+      "n_dated_qc": 6461,
+      "n_not_fulica": 5,
+      "n_fasciata_dated": 1,
+      "n_fasciata_undated": 4,
+      "n_fasciata_coord": 1,
+      "n_introduced": 47,
+      "n_2026": 1302,
+      "authority_year": 1822,
+      "ci_level": 95,
+      "pct_lo": 2.5,
+      "pct_hi": 97.5,
+      "facet_limit": 500,
+      "facet_limit_basis": 400,
+      "boot_min_points": 30,
+      "boot_min_years": 5,
+      "jump_km": 200.0,
+      "fasciata_year": 1861,
+      "y_end": 2025,
+      "y_partial": 2026,
+      "established_n": 3,
+      "singleton_n": 1,
+      "gap_years": 10,
+      "earth_km": 6371.0088,
+      "n_boot": 2000,
+      "n_perm": 2000,
+      "boot_seed": 42,
+      "perm_seed": 43,
+      "effort_year_n": 50,
+      "early0": 2005,
+      "early1": 2014,
+      "late0": 2015,
+      "late1": 2025,
+      "n_scope_countries": 13,
+      "n_countries_present": 11,
+      "present_ci": [
+        0.5777,
+        0.9567
+      ],
+      "n_established": 8,
+      "n_singleton_countries": 3,
+      "n_front": 5118,
+      "n_origin": 2,
+      "t0": 2005,
+      "olat": -23.827,
+      "olon": -46.405,
+      "slope": 269.5,
+      "slope_ci": [
+        233.1,
+        304.9
+      ],
+      "r2": 0.76,
+      "end_d": 6509.7,
+      "end_d_ci": [
+        6428.3,
+        6600.1
+      ],
+      "n_boot_kept": 2000,
+      "end_area": 18976148,
+      "area_ci": [
+        18492562,
+        18976148
+      ],
+      "area_slope": 897607,
+      "area_slope_ci": [
+        815980,
+        1101771
+      ],
+      "area_r2": 0.832,
+      "n_boot_area": 800,
+      "d_t0": 240.8,
+      "d_2008": 4411.3,
+      "null_median": 100.5,
+      "null_ci": [
+        38.2,
+        194.8
+      ],
+      "p_high": 0.0005,
+      "n_perm_ok": 2000,
+      "br_slope": 108.9,
+      "br_slope_ci": [
+        93.4,
+        152.7
+      ],
+      "br_r2": 0.619,
+      "br_n": 2298,
+      "br_end_d": 3345.3,
+      "br_year": 2000,
+      "br_n_first": 2,
+      "br_established": 2002,
+      "co_year": 1969,
+      "co_n_first": 1,
+      "co_second": 2010,
+      "co_gap": 41,
+      "co_lat": 5.853,
+      "co_lon": -76.181,
+      "co_event": "1969-12-31T19:00",
+      "mx_year": 1983,
+      "mx_locality": "Zentrales Hochland",
+      "mx_stylo_late": 8164,
+      "early_state_y0": 2000,
+      "early_state_y1": 2004,
+      "n_ungeoref_early_br": 32,
+      "n_states_early": 8,
+      "states_early_text": "Bahia, Ceará, Espírito Santo, Mato Grosso, Minas Gerais, Rio de Janeiro, Santa Catarina, São Paulo",
+      "state_lag_text": "Ceará is named in 2000. The first georeferenced Ceará record in this extract is 2012, a lag of 12 years. Mato Grosso is named in 2003; the first georeferenced Mato Grosso record is 2007.",
+      "origin_states": "Rio de Janeiro, São Paulo",
+      "n_out_of_box": 1,
+      "outlier_lat": 60.416,
+      "ce_text_year": 2000,
+      "ce_geo_year": 2012,
+      "ce_lag": 12,
+      "mt_text_year": 2003,
+      "mt_geo_year": 2007,
+      "min_lag": 56.0,
+      "median_lag": 90.5,
+      "median_lag_ci": [
+        70.0,
+        97.5
+      ],
+      "n_lag_countries": 10,
+      "latest_effort_onset": 1944,
+      "py_stylo": 195,
+      "gt_stylo": 2396,
+      "gt_stylo_late": 219,
+      "cr_stylo": 8600,
+      "cr_stylo_late": 523,
+      "py_year": 2025,
+      "pa_year": 2025,
+      "all_share": {
+        "k1": 90,
+        "n1": 3554,
+        "k2": 5035,
+        "n2": 29053,
+        "per1000_early": 25.32,
+        "per1000_early_ci": [
+          20.65,
+          31.02
+        ],
+        "per1000_late": 173.3,
+        "per1000_late_ci": [
+          168.99,
+          177.7
+        ],
+        "fold": 6.84,
+        "fold_ci": [
+          5.57,
+          8.4
+        ],
+        "p_twoprop": "7.47e-116"
+      },
+      "ho_share": {
+        "k1": 76,
+        "n1": 1060,
+        "k2": 5032,
+        "n2": 27960,
+        "per1000_early": 71.7,
+        "per1000_early_ci": [
+          57.67,
+          88.82
+        ],
+        "per1000_late": 179.97,
+        "per1000_late_ci": [
+          175.51,
+          184.52
+        ],
+        "fold": 2.51,
+        "fold_ci": [
+          2.02,
+          3.12
+        ],
+        "p_twoprop": "1.03e-19"
+      },
+      "pr_share": {
+        "k1": 14,
+        "n1": 2393,
+        "k2": 3,
+        "n2": 822,
+        "per1000_early": 5.85,
+        "per1000_early_ci": [
+          3.49,
+          9.8
+        ],
+        "per1000_late": 3.65,
+        "per1000_late_ci": [
+          1.24,
+          10.67
+        ],
+        "fold": 0.62,
+        "fold_ci": [
+          0.18,
+          2.17
+        ],
+        "p_twoprop": "4.53e-01"
+      },
+      "ga_share": {
+        "k1": 90,
+        "n1": 73235,
+        "k2": 5035,
+        "n2": 125933,
+        "per1000_early": 1.23,
+        "per1000_early_ci": [
+          1.0,
+          1.51
+        ],
+        "per1000_late": 39.98,
+        "per1000_late_ci": [
+          38.91,
+          41.08
+        ],
+        "fold": 32.53,
+        "fold_ci": [
+          26.42,
+          40.07
+        ],
+        "p_twoprop": "0.00e+00"
+      },
+      "est_t0": 2007,
+      "est_slope": 194.0,
+      "est_slope_ci": [
+        171.9,
+        242.3
+      ],
+      "est_r2": 0.733,
+      "est_n": 5090,
+      "est_end_d": 6248.8,
+      "n_noninat": 140,
+      "noninat_countries": "BR, CO, EC",
+      "noninat_slope": 190.9,
+      "noninat_slope_ci": [
+        124.7,
+        273.3
+      ],
+      "noninat_r2": 0.547,
+      "noninat_t0": 2006,
+      "noninat_end_d": 4880.5,
+      "gap_t0": 1969,
+      "gap_slope": 120.0,
+      "gap_slope_ci": [
+        117.2,
+        293.0
+      ],
+      "gap_r2": 0.702,
+      "gap_n": 5119,
+      "gap_end_d": 4926.8,
+      "y2026_slope": 255.2,
+      "y2026_slope_ci": [
+        222.4,
+        285.5
+      ],
+      "y2026_end_d": 6509.7,
+      "y2026_n": 6420,
+      "unc_max_m": 100000,
+      "n_high_unc": 25,
+      "unc_slope": 269.5,
+      "unc_slope_ci": [
+        230.0,
+        303.3
+      ],
+      "unc_n": 5093,
+      "jump_2008_year": 2008,
+      "jump_do_year": 2016,
+      "jump_cu_year": 2019,
+      "d_do": 5297.4,
+      "d_cu": 6508.7,
+      "staircase_text": "2007 reaches 1357.1 km at Mato Grosso, Brazil; 2008 reaches 4411.3 km at Santa Elena, Ecuador; also the first georeferenced year for Venezuela; 2016 reaches 5297.4 km at La Altagracia, Dominican Republic; 2019 reaches 6508.7 km at Ciudad de la Habana, Cuba; also the first georeferenced year for Peru and Argentina",
+      "countries": [
+        {
+          "country": "BR",
+          "name": "Brazil",
+          "n_taxon": 3202,
+          "n_qc": 3190,
+          "n_first": 2,
+          "n_geo": 2298,
+          "first_year": 2000,
+          "second_year": 2001,
+          "established_year": 2002,
+          "first_geo_year": 2005,
+          "singleton": false,
+          "isolated": false,
+          "gap": 1,
+          "stylo_dated": 16133,
+          "stylo_late": 7585,
+          "stylo_y50": 1944
+        },
+        {
+          "country": "CO",
+          "name": "Colombia",
+          "n_taxon": 1196,
+          "n_qc": 1188,
+          "n_first": 1,
+          "n_geo": 999,
+          "first_year": 1969,
+          "second_year": 2010,
+          "established_year": 2016,
+          "first_geo_year": 2010,
+          "singleton": false,
+          "isolated": true,
+          "gap": 41,
+          "stylo_dated": 4249,
+          "stylo_late": 2650,
+          "stylo_y50": 1913
+        },
+        {
+          "country": "VE",
+          "name": "Venezuela",
+          "n_taxon": 163,
+          "n_qc": 163,
+          "n_first": 1,
+          "n_geo": 120,
+          "first_year": 2008,
+          "second_year": 2011,
+          "established_year": 2011,
+          "first_geo_year": 2008,
+          "singleton": false,
+          "isolated": false,
+          "gap": 3,
+          "stylo_dated": 1291,
+          "stylo_late": 181,
+          "stylo_y50": 1920
+        },
+        {
+          "country": "EC",
+          "name": "Ecuador",
+          "n_taxon": 1566,
+          "n_qc": 1565,
+          "n_first": 1,
+          "n_geo": 1444,
+          "first_year": 2008,
+          "second_year": 2009,
+          "established_year": 2009,
+          "first_geo_year": 2008,
+          "singleton": false,
+          "isolated": false,
+          "gap": 1,
+          "stylo_dated": 6780,
+          "stylo_late": 3783,
+          "stylo_y50": 1906
+        },
+        {
+          "country": "PE",
+          "name": "Peru",
+          "n_taxon": 225,
+          "n_qc": 224,
+          "n_first": 10,
+          "n_geo": 142,
+          "first_year": 2019,
+          "second_year": 2020,
+          "established_year": 2019,
+          "first_geo_year": 2019,
+          "singleton": false,
+          "isolated": false,
+          "gap": 1,
+          "stylo_dated": 5520,
+          "stylo_late": 1147,
+          "stylo_y50": 1926
+        },
+        {
+          "country": "AR",
+          "name": "Argentina",
+          "n_taxon": 58,
+          "n_qc": 48,
+          "n_first": 3,
+          "n_geo": 45,
+          "first_year": 2019,
+          "second_year": 2020,
+          "established_year": 2019,
+          "first_geo_year": 2019,
+          "singleton": false,
+          "isolated": false,
+          "gap": 1,
+          "stylo_dated": 5063,
+          "stylo_late": 3320,
+          "stylo_y50": 1938
+        },
+        {
+          "country": "PY",
+          "name": "Paraguay",
+          "n_taxon": 1,
+          "n_qc": 1,
+          "n_first": 1,
+          "n_geo": 1,
+          "first_year": 2025,
+          "second_year": null,
+          "established_year": null,
+          "first_geo_year": 2025,
+          "singleton": true,
+          "isolated": false,
+          "gap": null,
+          "stylo_dated": 195,
+          "stylo_late": 26,
+          "stylo_y50": null
+        },
+        {
+          "country": "CU",
+          "name": "Cuba",
+          "n_taxon": 34,
+          "n_qc": 29,
+          "n_first": 1,
+          "n_geo": 26,
+          "first_year": 2019,
+          "second_year": 2020,
+          "established_year": 2023,
+          "first_geo_year": 2019,
+          "singleton": false,
+          "isolated": false,
+          "gap": 1,
+          "stylo_dated": 9968,
+          "stylo_late": 381,
+          "stylo_y50": 1904
+        },
+        {
+          "country": "DO",
+          "name": "Dominican Republic",
+          "n_taxon": 51,
+          "n_qc": 51,
+          "n_first": 1,
+          "n_geo": 42,
+          "first_year": 2016,
+          "second_year": 2020,
+          "established_year": 2024,
+          "first_geo_year": 2016,
+          "singleton": false,
+          "isolated": false,
+          "gap": 4,
+          "stylo_dated": 6088,
+          "stylo_late": 970,
+          "stylo_y50": 1932
+        },
+        {
+          "country": "MX",
+          "name": "Mexico",
+          "n_taxon": 1,
+          "n_qc": 1,
+          "n_first": 1,
+          "n_geo": 0,
+          "first_year": 1983,
+          "second_year": null,
+          "established_year": null,
+          "first_geo_year": null,
+          "singleton": true,
+          "isolated": false,
+          "gap": null,
+          "stylo_dated": 25357,
+          "stylo_late": 8164,
+          "stylo_y50": 1890
+        },
+        {
+          "country": "GT",
+          "name": "Guatemala",
+          "n_taxon": 0,
+          "n_qc": 0,
+          "n_first": 0,
+          "n_geo": 0,
+          "first_year": null,
+          "second_year": null,
+          "established_year": null,
+          "first_geo_year": null,
+          "singleton": false,
+          "isolated": false,
+          "gap": null,
+          "stylo_dated": 2396,
+          "stylo_late": 219,
+          "stylo_y50": 1913
+        },
+        {
+          "country": "CR",
+          "name": "Costa Rica",
+          "n_taxon": 0,
+          "n_qc": 0,
+          "n_first": 0,
+          "n_geo": 0,
+          "first_year": null,
+          "second_year": null,
+          "established_year": null,
+          "first_geo_year": null,
+          "singleton": false,
+          "isolated": false,
+          "gap": null,
+          "stylo_dated": 8600,
+          "stylo_late": 523,
+          "stylo_y50": 1929
+        },
+        {
+          "country": "PA",
+          "name": "Panama",
+          "n_taxon": 1,
+          "n_qc": 1,
+          "n_first": 1,
+          "n_geo": 1,
+          "first_year": 2025,
+          "second_year": null,
+          "established_year": null,
+          "first_geo_year": 2025,
+          "singleton": true,
+          "isolated": false,
+          "gap": null,
+          "stylo_dated": 1382,
+          "stylo_late": 104,
+          "stylo_y50": 1929
+        }
+      ],
+      "lit_tol": 2,
+      "locality_min": 4,
+      "cell_deg": 0.01,
+      "path_min_frac": 0.5,
+      "n_loc_front": 59,
+      "n_search_queries": 8,
+      "n_search_hits": 29,
+      "n_verified": 8,
+      "ec_years_before": 10,
+      "n_median": 5,
+      "lit_median_lag": 3.0,
+      "n_pass_median": 5,
+      "n_pass_all": 7,
+      "n_tested_all": 7,
+      "lit_pass_ci": [
+        0.5655,
+        1.0
+      ],
+      "scenario_low": 120.0,
+      "scenario_high": 269.5,
+      "scenario_width": 149.5,
+      "row_width": 71.8,
+      "headline_mode": "dataset",
+      "headline_label": "datasetKey",
+      "headline_seed": 54,
+      "headline_n_clusters": 13,
+      "headline_n_kept": 1993,
+      "slope_cluster_ci": [
+        136.5,
+        283.1
+      ],
+      "cluster_width": 146.6,
+      "width_ratio": 2.04,
+      "cluster_text": "locality-year, or a 0.01-degree cell when locality text is blank 233.9 to 303.0 (width 69.1, 3442 clusters, seed 52, 2000 kept); dataset × country × year 196.1 to 304.8 (width 108.7, 126 clusters, seed 53, 2000 kept); datasetKey 136.5 to 283.1 (width 146.6, 13 clusters, seed 54, 1993 kept)",
+      "cluster_modes": [
+        {
+          "mode": "locality_year",
+          "n_clusters": 3442,
+          "n_kept": 2000,
+          "seed": 52,
+          "slope_ci": [
+            233.9,
+            303.0
+          ],
+          "end_ci": [
+            6428.3,
+            6600.1
+          ],
+          "width": 69.1
+        },
+        {
+          "mode": "dataset_country_year",
+          "n_clusters": 126,
+          "n_kept": 2000,
+          "seed": 53,
+          "slope_ci": [
+            196.1,
+            304.8
+          ],
+          "end_ci": [
+            6182.5,
+            6599.8
+          ],
+          "width": 108.7
+        },
+        {
+          "mode": "dataset",
+          "n_clusters": 13,
+          "n_kept": 1993,
+          "seed": 54,
+          "slope_ci": [
+            136.5,
+            283.1
+          ],
+          "end_ci": [
+            4008.2,
+            6509.7
+          ],
+          "width": 146.6
+        }
+      ],
+      "end_d_cluster_ci": [
+        4008.2,
+        6509.7
+      ],
+      "gap_cluster_seed": 62,
+      "gap_cluster_ci": [
+        119.9,
+        263.4
+      ],
+      "gap_n_clusters": 13,
+      "gap_n_kept": 1997,
+      "noninat_cluster_seed": 72,
+      "noninat_cluster_ci": [
+        111.8,
+        277.8
+      ],
+      "noninat_n_clusters": 12,
+      "noninat_n_kept": 1972,
+      "br_cluster_seed": 82,
+      "br_cluster_ci": [
+        103.9,
+        120.7
+      ],
+      "br_n_clusters": 5,
+      "br_n_kept": 1850,
+      "lost_countries": "Argentina, Cuba, Dominican Republic, Panama, Peru, Paraguay, Venezuela",
+      "lost_codes": [
+        "AR",
+        "CU",
+        "DO",
+        "PA",
+        "PE",
+        "PY",
+        "VE"
+      ],
+      "plateau_y0": 2019,
+      "plateau_y1": 2025,
+      "plateau_d0": 6508.7,
+      "plateau_d1": 6509.7,
+      "plateau_delta": 1.0,
+      "plateau_span": 6,
+      "ols_end_km": 7441.6,
+      "ols_overshoot_km": 931.9,
+      "rel_est": 0.28,
+      "rel_gap": 0.555,
+      "rel_2026": 0.053,
+      "rel_unc": 0.0,
+      "rel_partial_rule": 0.15,
+      "rel_unc_rule": 0.05,
+      "holds_established": "true",
+      "holds_noninat": "false",
+      "holds_gap": "false",
+      "holds_2026": "true",
+      "holds_unc": "true",
+      "holds_cluster": "true",
+      "holds_literature": "true",
+      "holds_as_introduction": "false",
+      "anchors": [
+        {
+          "id": "br_introduction",
+          "country": "BR",
+          "doi": "10.1590/s1984-46702009000400012",
+          "title": "Avaliação dos problemas enfrentados no manejo do caramujo gigante africano Achatina fulica (Gastropoda: Pulmonata) no Brasil",
+          "publication_year": 2009,
+          "authors": [
+            "Eduardo Colley",
+            "Marta Luciane Fischer"
+          ],
+          "short": "Colley and Fischer",
+          "role": "introduction",
+          "kind": "decade",
+          "in_median": false,
+          "tested": true,
+          "lit_year": null,
+          "decade_start": 1980,
+          "decade_end": 1989,
+          "gbif_raw": 2000,
+          "gbif_filtered": 2000,
+          "lag_filtered": 11,
+          "lag_raw": 11,
+          "pass_filtered": true,
+          "pass_raw": true,
+          "years_before": null,
+          "relevance": "States that A. fulica was introduced into Paraná in the 1980s. GBIF's first Brazilian year is 2000, which is 11 years after 1989. Agrees that GBIF is not the introduction date. Conflicts with reading the post-2005 slope as spread since introduction."
+        },
+        {
+          "id": "br_detection",
+          "country": "BR",
+          "doi": "10.1590/s0034-89101997000300014",
+          "title": "Registro de Achatina fulica Bowdich, 1822 (Mollusca, Gastropoda) no Brasil: caramujo hospedeiro intermediário da angiostrongilíase",
+          "publication_year": 1997,
+          "authors": [
+            "Horácio Manuel Santana Teles",
+            "Jorge Faria Vaz",
+            "Luiz Roberto Fontes",
+            "Maria de Fátima Domingos"
+          ],
+          "short": "Teles and colleagues",
+          "role": "published_detection",
+          "kind": "publication_year",
+          "in_median": true,
+          "tested": true,
+          "lit_year": 1997,
+          "decade_start": null,
+          "decade_end": null,
+          "gbif_raw": 2000,
+          "gbif_filtered": 2000,
+          "lag_filtered": 3,
+          "lag_raw": 3,
+          "pass_filtered": true,
+          "pass_raw": true,
+          "years_before": null,
+          "relevance": "Literature anchor 1997 (published_detection). Filtered GBIF year 2000 (lag 3); raw GBIF year 2000 (lag 3). Passes the early-date rule on the filtered year."
+        },
+        {
+          "id": "br_spread",
+          "country": "BR",
+          "doi": "10.1007/s10530-006-9069-6",
+          "title": "Rapid spread of an invasive snail in South America: the giant African snail, Achatina fulica, in Brasil",
+          "publication_year": 2006,
+          "authors": [
+            "Silvana Carvalho Thiengo",
+            "Fábio André Faraco",
+            "Norma Campos Salgado",
+            "Robert H. Cowie"
+          ],
+          "short": "Thiengo and colleagues",
+          "role": "spread_synthesis",
+          "kind": "context_only",
+          "in_median": false,
+          "tested": false,
+          "lit_year": null,
+          "decade_start": null,
+          "decade_end": null,
+          "gbif_raw": 2000,
+          "gbif_filtered": 2000,
+          "lag_filtered": null,
+          "lag_raw": null,
+          "pass_filtered": null,
+          "pass_raw": null,
+          "years_before": null,
+          "relevance": "Peer-reviewed synthesis of the Brazilian spread, OpenAlex publication_year 2006. The GBIF coordinate origin is 2005, so the envelope slope starts during an invasion this paper already treats as widespread."
+        },
+        {
+          "id": "co_alert",
+          "country": "CO",
+          "doi": "10.21068/bc.v13i2.270",
+          "title": "Registro del caracol africano gigante Achatina fulica (Bowdich 1822) (Mollusca: Gastropoda-Achatinidae) en Sincelejo, costa Caribe de Colombia",
+          "publication_year": 2012,
+          "authors": [
+            "Alejandro De La Ossa-Lacayo",
+            "Jaime De La Ossa V",
+            "Carlos Andrés Lasso"
+          ],
+          "short": "De La Ossa-Lacayo and colleagues",
+          "role": "alert",
+          "kind": "stated_year",
+          "in_median": true,
+          "tested": true,
+          "lit_year": 2010,
+          "decade_start": null,
+          "decade_end": null,
+          "gbif_raw": 1969,
+          "gbif_filtered": 2010,
+          "lag_filtered": 0,
+          "lag_raw": -41,
+          "pass_filtered": true,
+          "pass_raw": false,
+          "years_before": null,
+          "relevance": "Abstract dates the first Colombian invasion alert to 2010. Raw GBIF year 1969 is -41 years relative to that alert and fails the early-date rule. The year kept after the isolated-year filter is 2010 (lag 0), which matches the alert year."
+        },
+        {
+          "id": "ec_arrival",
+          "country": "EC",
+          "doi": "10.15381/rpb.v26i1.14628",
+          "title": "Área de vida de la especia invasora Achatina fulica Browdich, 1822 (Gastropoda: Achatinidae) en un área de conservación de bosque seco ecuatoriano",
+          "publication_year": 2019,
+          "authors": [
+            "Jessica Cuasapaz-Sarabia",
+            "Jaime Antonio Salas"
+          ],
+          "short": "Cuasapaz-Sarabia and Salas",
+          "role": "approximate_arrival",
+          "kind": "years_before_publication",
+          "in_median": true,
+          "tested": true,
+          "lit_year": 2009,
+          "decade_start": null,
+          "decade_end": null,
+          "gbif_raw": 2008,
+          "gbif_filtered": 2008,
+          "lag_filtered": -1,
+          "lag_raw": -1,
+          "pass_filtered": true,
+          "pass_raw": true,
+          "years_before": 10,
+          "relevance": "Abstract says the snail arrived in Ecuador about 10 years before this 2019 paper, coded here as 2009. Filtered GBIF year 2008 differs by -1 years. Approximate agreement on the detection window, not a specimen date."
+        },
+        {
+          "id": "cu_detection",
+          "country": "CU",
+          "doi": "10.1080/13235818.2014.977837",
+          "title": "First record of the invasive land snailAchatina(Lissachatina)fulica(Bowdich, 1822) (Gastropoda: Achatinidae), vector ofAngiostrongylus cantonensis(Nematoda: Angiostrongylidae), in Havana, Cuba",
+          "publication_year": 2014,
+          "authors": [
+            "Antonio Alejandro Vázquez",
+            "Jorge Sánchez"
+          ],
+          "short": "Vázquez and Sánchez",
+          "role": "published_detection",
+          "kind": "publication_year",
+          "in_median": true,
+          "tested": true,
+          "lit_year": 2014,
+          "decade_start": null,
+          "decade_end": null,
+          "gbif_raw": 2019,
+          "gbif_filtered": 2019,
+          "lag_filtered": 5,
+          "lag_raw": 5,
+          "pass_filtered": true,
+          "pass_raw": true,
+          "years_before": null,
+          "relevance": "Literature anchor 2014 (published_detection). Filtered GBIF year 2019 (lag 5); raw GBIF year 2019 (lag 5). Passes the early-date rule on the filtered year."
+        },
+        {
+          "id": "ar_detection",
+          "country": "AR",
+          "doi": "10.5281/zenodo.18192973",
+          "title": "Expansión del rango de distribución de Achatina fulica Bowdich, 1822 (Gastropoda) en la Argentina y su concordancia con modelos predictivos",
+          "publication_year": 2013,
+          "authors": [
+            "Diego E. Gutiérrez Gregoric",
+            "Ariel A. Beltramino",
+            "Roberto E. Vogler"
+          ],
+          "short": "Gutiérrez Gregoric, Beltramino and Vogler",
+          "role": "stated_detection",
+          "kind": "stated_year",
+          "in_median": true,
+          "tested": true,
+          "lit_year": 2010,
+          "decade_start": null,
+          "decade_end": null,
+          "gbif_raw": 2019,
+          "gbif_filtered": 2019,
+          "lag_filtered": 9,
+          "lag_raw": 9,
+          "pass_filtered": true,
+          "pass_raw": true,
+          "years_before": null,
+          "relevance": "Literature anchor 2010 (stated_detection). Filtered GBIF year 2019 (lag 9); raw GBIF year 2019 (lag 9). Passes the early-date rule on the filtered year."
+        },
+        {
+          "id": "ar_first_paper",
+          "country": "AR",
+          "doi": "10.4003/006.029.0205",
+          "title": "Invasion of the Argentinean Paranense Rainforest by the Giant African SnailAchatina fulica",
+          "publication_year": 2011,
+          "authors": [
+            "Diego E. Gutiérrez Gregoric",
+            "Verónica Núñez",
+            "Roberto E. Vogler",
+            "Alejandra Rumi"
+          ],
+          "short": "Gutiérrez Gregoric and colleagues",
+          "role": "published_first_record",
+          "kind": "publication_year",
+          "in_median": false,
+          "tested": true,
+          "lit_year": 2011,
+          "decade_start": null,
+          "decade_end": null,
+          "gbif_raw": 2019,
+          "gbif_filtered": 2019,
+          "lag_filtered": 8,
+          "lag_raw": 8,
+          "pass_filtered": true,
+          "pass_raw": true,
+          "years_before": null,
+          "relevance": "Literature anchor 2011 (published_first_record). Filtered GBIF year 2019 (lag 8); raw GBIF year 2019 (lag 8). Passes the early-date rule on the filtered year."
+        }
+      ],
+      "co_lag_raw": -41,
+      "co_alert_year": 2010,
+      "co_pass_raw": "false",
+      "co_doi": "10.21068/bc.v13i2.270",
+      "br_decade_start": 1980,
+      "br_decade_end": 1989,
+      "br_decade_lag": 11,
+      "ar_stated_year": 2010,
+      "ar_paper_year": 2011,
+      "n_name_ok": 6493,
+      "n_names_matched": 2,
+      "n_names_submitted": 2,
+      "n_names_failed": 0,
+      "confidence": 0.38
+    },
+    "jumps": [
+      {
+        "year": 2005,
+        "dmax_km": 240.8,
+        "country": "BR",
+        "state": "Rio de Janeiro",
+        "lat": -23.143,
+        "lon": -44.164,
+        "dataset": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+        "n_year": 2,
+        "basis": "HUMAN_OBSERVATION"
+      },
+      {
+        "year": 2007,
+        "dmax_km": 1357.1,
+        "country": "BR",
+        "state": "Mato Grosso",
+        "lat": -15.412,
+        "lon": -55.804,
+        "dataset": "ffe38a37-d659-4b1a-a935-5a5264e3cc0a",
+        "n_year": 4,
+        "basis": "HUMAN_OBSERVATION"
+      },
+      {
+        "year": 2008,
+        "dmax_km": 4411.3,
+        "country": "EC",
+        "state": "Santa Elena",
+        "lat": -2.318,
+        "lon": -80.893,
+        "dataset": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+        "n_year": 6,
+        "basis": "HUMAN_OBSERVATION"
+      },
+      {
+        "year": 2016,
+        "dmax_km": 5297.4,
+        "country": "DO",
+        "state": "La Altagracia",
+        "lat": 18.685,
+        "lon": -68.45,
+        "dataset": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+        "n_year": 52,
+        "basis": "HUMAN_OBSERVATION"
+      },
+      {
+        "year": 2019,
+        "dmax_km": 6508.7,
+        "country": "CU",
+        "state": "Ciudad de la Habana",
+        "lat": 23.118,
+        "lon": -82.409,
+        "dataset": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+        "n_year": 382,
+        "basis": "HUMAN_OBSERVATION"
+      }
+    ],
+    "isolated_first_years": [
+      {
+        "country": "CO",
+        "year": 1969,
+        "next_year": 2010,
+        "gap": 41,
+        "n": 1
+      }
+    ],
+    "effort_annual": [
+      {
+        "year": 2000,
+        "all_per1000": 3.98,
+        "human_per1000": null,
+        "preserved_per1000": 3.98
+      },
+      {
+        "year": 2001,
+        "all_per1000": 1.96,
+        "human_per1000": 0.0,
+        "preserved_per1000": 1.98
+      },
+      {
+        "year": 2002,
+        "all_per1000": 6.01,
+        "human_per1000": 0.0,
+        "preserved_per1000": 6.05
+      },
+      {
+        "year": 2003,
+        "all_per1000": 10.39,
+        "human_per1000": 0.0,
+        "preserved_per1000": 11.08
+      },
+      {
+        "year": 2004,
+        "all_per1000": 40.18,
+        "human_per1000": 0.0,
+        "preserved_per1000": 45.92
+      },
+      {
+        "year": 2005,
+        "all_per1000": 19.07,
+        "human_per1000": 105.26,
+        "preserved_per1000": 14.49
+      },
+      {
+        "year": 2006,
+        "all_per1000": 6.8,
+        "human_per1000": 90.91,
+        "preserved_per1000": 4.81
+      },
+      {
+        "year": 2007,
+        "all_per1000": 8.81,
+        "human_per1000": 111.11,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2008,
+        "all_per1000": 15.92,
+        "human_per1000": 73.17,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2009,
+        "all_per1000": 17.65,
+        "human_per1000": 34.29,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2010,
+        "all_per1000": 30.23,
+        "human_per1000": 87.72,
+        "preserved_per1000": 7.52
+      },
+      {
+        "year": 2011,
+        "all_per1000": 68.63,
+        "human_per1000": 121.21,
+        "preserved_per1000": 21.05
+      },
+      {
+        "year": 2012,
+        "all_per1000": 20.98,
+        "human_per1000": 57.47,
+        "preserved_per1000": 5.41
+      },
+      {
+        "year": 2013,
+        "all_per1000": 54.98,
+        "human_per1000": 78.12,
+        "preserved_per1000": 10.53
+      },
+      {
+        "year": 2014,
+        "all_per1000": 40.3,
+        "human_per1000": 61.22,
+        "preserved_per1000": 7.35
+      },
+      {
+        "year": 2015,
+        "all_per1000": 59.62,
+        "human_per1000": 78.57,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2016,
+        "all_per1000": 92.2,
+        "human_per1000": 112.31,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2017,
+        "all_per1000": 69.46,
+        "human_per1000": 90.77,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2018,
+        "all_per1000": 72.42,
+        "human_per1000": 86.29,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2019,
+        "all_per1000": 174.67,
+        "human_per1000": 188.71,
+        "preserved_per1000": 6.76
+      },
+      {
+        "year": 2020,
+        "all_per1000": 120.94,
+        "human_per1000": 128.91,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2021,
+        "all_per1000": 150.16,
+        "human_per1000": 152.56,
+        "preserved_per1000": null
+      },
+      {
+        "year": 2022,
+        "all_per1000": 188.57,
+        "human_per1000": 194.37,
+        "preserved_per1000": 0.0
+      },
+      {
+        "year": 2023,
+        "all_per1000": 190.37,
+        "human_per1000": 192.52,
+        "preserved_per1000": null
+      },
+      {
+        "year": 2024,
+        "all_per1000": 170.19,
+        "human_per1000": 170.35,
+        "preserved_per1000": null
+      },
+      {
+        "year": 2025,
+        "all_per1000": 232.28,
+        "human_per1000": 232.42,
+        "preserved_per1000": null
+      }
+    ],
+    "early_brazil_states": [
+      "Bahia",
+      "Ceará",
+      "Espírito Santo",
+      "Mato grosso",
+      "Minas gerais",
+      "Rio de janeiro",
+      "Santa catarina",
+      "São Paulo"
+    ],
+    "literature_queries": [
+      {
+        "query": "Rapid spread of an invasive snail in South America giant African snail",
+        "retrieved_at": "2026-10-16T17:41:31.302687+00:00",
+        "url": "https://api.openalex.org/works?per-page=5&search=Rapid+spread+of+an+invasive+snail+in+South+America+giant+African+snail&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index"
+      },
+      {
+        "query": "Achatina fulica introduced into Paraná Brazil 1980s",
+        "retrieved_at": "2026-10-16T17:41:18.284394+00:00",
+        "url": "https://api.openalex.org/works?per-page=5&search=Achatina+fulica+introduced+into+Paran%C3%A1+Brazil+1980s&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index"
+      },
+      {
+        "query": "Registro de Achatina fulica Bowdich Brasil Itariri",
+        "retrieved_at": "2026-10-16T17:41:19.075371+00:00",
+        "url": "https://api.openalex.org/works?per-page=5&search=Registro+de+Achatina+fulica+Bowdich+Brasil+Itariri&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index"
+      },
+      {
+        "query": "First record of the invasive land snail Achatina fulica in Havana Cuba",
+        "retrieved_at": "2026-10-16T17:41:17.470824+00:00",
+        "url": "https://api.openalex.org/works?per-page=5&search=First+record+of+the+invasive+land+snail+Achatina+fulica+in+Havana+Cuba&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index"
+      },
+      {
+        "query": "Invasion of the Argentinean Paranense Rainforest Achatina fulica",
+        "retrieved_at": "2026-10-16T17:41:19.779089+00:00",
+        "url": "https://api.openalex.org/works?per-page=5&search=Invasion+of+the+Argentinean+Paranense+Rainforest+Achatina+fulica&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index"
+      },
+      {
+        "query": "Registro del caracol africano gigante Achatina fulica Sincelejo Colombia 2010",
+        "retrieved_at": "2026-10-16T17:41:28.870615+00:00",
+        "url": "https://api.openalex.org/works?per-page=5&search=Registro+del+caracol+africano+gigante+Achatina+fulica+Sincelejo+Colombia+2010&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index"
+      },
+      {
+        "query": "Área de vida Achatina fulica Ecuador Cerro Blanco",
+        "retrieved_at": "2026-10-16T17:41:29.563560+00:00",
+        "url": "https://api.openalex.org/works?per-page=5&search=%C3%81rea+de+vida+Achatina+fulica+Ecuador+Cerro+Blanco&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index"
+      },
+      {
+        "query": "Expansión del rango de distribución de Achatina fulica Argentina 2010 Puerto Iguazú",
+        "retrieved_at": "2026-10-16T17:41:30.391485+00:00",
+        "url": "https://api.openalex.org/works?per-page=5&search=Expansi%C3%B3n+del+rango+de+distribuci%C3%B3n+de+Achatina+fulica+Argentina+2010+Puerto+Iguaz%C3%BA&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Ccited_by_count%2Cprimary_location%2Cabstract_inverted_index"
+      }
+    ],
+    "confidence_note": "0.38 because the brief is an exploratory chronology. The OLS summary is a scenario from 120.0 to 269.5 km/yr, the headline interval is the cluster bootstrap 136.5 to 283.1, iNaturalist dominates the outer steps, and ungeoreferenced 2000-2004 Brazilian states already include the Northeast."
+  }
+}

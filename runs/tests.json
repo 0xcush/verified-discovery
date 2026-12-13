@@ -1,0 +1,271 @@
+{
+  "at": "2026-10-17T22:08:16+00:00",
+  "n_suites": 29,
+  "passed": 1096,
+  "failed": 0,
+  "ok": true,
+  "broken": [],
+  "suites": [
+    {
+      "suite": "tests/test_biotech.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 20.7,
+      "passed": 41,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_capability.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.1,
+      "passed": 30,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_chembl_ext.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 2.3,
+      "passed": 35,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_clinvar.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.6,
+      "passed": 30,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_cycle_gates.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.4,
+      "passed": 138,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_dispatch.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.1,
+      "passed": 16,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_ensembl_interpro.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 3.0,
+      "passed": 20,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_evaluate.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.2,
+      "passed": 14,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_genomics.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.4,
+      "passed": 28,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_http.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.2,
+      "passed": 20,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_infra.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 33.3,
+      "passed": 29,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_learn.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.1,
+      "passed": 16,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_lit_who.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.3,
+      "passed": 30,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_openalex.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.2,
+      "passed": 20,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_paper.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.4,
+      "passed": 147,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_plan.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.1,
+      "passed": 25,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_plm_ml.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 8.1,
+      "passed": 71,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_pubchem_ncbi.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.4,
+      "passed": 20,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_regions.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.2,
+      "passed": 32,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_replicates.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 21.4,
+      "passed": 36,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_review.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.3,
+      "passed": 16,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_routing.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.1,
+      "passed": 26,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_screening.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 7.9,
+      "passed": 29,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_selftest.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 1.2,
+      "passed": 18,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_string_ena.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.3,
+      "passed": 15,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_targets.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.9,
+      "passed": 38,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_trials.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.8,
+      "passed": 35,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_tritrypdb.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 14.1,
+      "passed": 34,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "tests/test_verify.py",
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.5,
+      "passed": 87,
+      "failed": 0,
+      "ok": true
+    }
+  ]
+}

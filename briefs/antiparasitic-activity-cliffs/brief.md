@@ -1,0 +1,99 @@
+# How predictable is antiparasitic potency from structure?
+
+**Status:** inconclusive
+**Confidence:** 0.42
+
+## Question
+
+Within antiparasitic bioactivity series against Trypanosoma cruzi, what fraction of highly similar compound pairs (Morgan fingerprint Tanimoto at least 0.80) differ in potency by at least 1.0 pChEMBL units, and is that activity-cliff rate higher than in a comparator class with commercial medicinal chemistry behind it?
+
+## Why it matters for Latin America
+
+Chagas disease, caused by Trypanosoma cruzi, is endemic in Latin America and has a thin commercial drug pipeline. The activity-cliff rate is a bound on how well any structure-based read of a series, machine-learned or not, can predict potency: a pair of compounds that look alike and differ by a log unit of potency is a place where similarity fails. If that rate is higher in T. cruzi series than in well-worked kinase programmes, ligand-based virtual screening trained on the usual medicinal-chemistry literature will transfer poorly to this neglected-disease set, and a regional group should not spend first on that transfer. The analysis is not stratified by country. The country list is the Latin American and Caribbean set in scope for the question, not a geographic sample.
+
+## Pre-registered hypothesis
+
+The pre-registered claim is that the pooled activity-cliff rate is higher for T. cruzi than for six human single-protein kinases (EGFR, ABL1, CDK2, JAK2, BRAF, PIM1). A cliff is a within-assay pair with Morgan radius 2 Tanimoto at least 0.80 and absolute pChEMBL difference at least 1.0. The null is that the two pooled rates are equal. The decision rule supports the claim only when the 95% percentile bootstrap interval of (T. cruzi minus kinase), resampling whole assays within each arm, 10000 times, seed 20261016, lies entirely above 0. An interval that includes 0 is a no-detectable-difference result. An interval entirely below 0 refutes the claim. The absolute T. cruzi rate is reported either way.
+
+## Data
+
+Source is ChEMBL (ChEMBL_37, release date 2026-05-01) via the activity endpoint, pChEMBL required, cached under the chembl cache. Retrieved totals: T. cruzi 44789 rows, of which 44789 unique activity records; human kinases 67071 declared and 67071 unique across the six resolved targets (0 unresolved); Leishmania donovani, the pre-registered replication organism, 8005 declared and 8005 unique. Paging gap (declared minus unique) is 0 for T. cruzi, 0 for kinases and 0 for L. donovani.
+
+After the equality-relation filter, groups are (assay, standard type) with at least 10 molecules. Included molecule slots: T. cruzi 13064 in 383 groups, kinases 54925 in 1400 groups, L. donovani 6323 in 215 groups. Groups above 800 molecules were a seeded subsample: 2 T. cruzi groups, 3 kinase groups, 0 L. donovani groups. SMILES parse failures at radius 2: T. cruzi 0, kinases 0, L. donovani 0.
+
+Assay confidence_score was joined from the assay endpoint and was not used as a filter. T. cruzi groups by score: {"1": 321, "8": 1, "9": 61}, with 0 groups missing a score. Kinase groups by score: {"8": 386, "9": 1014}, with 0 missing. A score of 1 is the ChEMBL code for a whole-organism phenotypic assay that was never assigned to a molecular target. Filtering the T. cruzi arm at confidence 8 or 9 would delete that phenotypic set, so the scores are reported and the rows are kept. Kinase targets were checked one by one: organism Homo sapiens and target type SINGLE PROTEIN.
+
+Similar pairs at the primary threshold: T. cruzi 4588 (694 cliffs) in 307 assays; kinases 63081 (8668 cliffs) in 1253 assays; L. donovani 3065 (168 cliffs) in 185 assays. The largest T. cruzi comparability group contributes 5.19% of that arm's similar pairs (CHEMBL1863510, IC50, 238 pairs). The largest kinase group contributes 4.77% (CHEMBL5731935, Ki, 3008 pairs).
+
+T. cruzi cut 28332 molecules out of 2 groups (CHEMBL1613769 Potency cut from 27983 to 800, CHEMBL1614195 Potency cut from 1949 to 800). Kinases cut 620 molecules out of 3 groups (CHEMBL5730501 IC50 cut from 1061 to 800, CHEMBL5733308 IC50 cut from 1057 to 800, CHEMBL5736995 IC50 cut from 902 to 800). L. donovani had no group above the molecule cap. Keeping 800 molecules from a screen of many thousands drops most of the pairs that screen would have contributed, so the T. cruzi rate is tilted toward the smaller series that were kept whole.
+
+Of the similar pairs, 3965 T. cruzi pairs sit in functional assays and 623 in binding assays. Kinase similar pairs are 61832 binding and 561 functional. Similar pairs by assay confidence_score, which is not the same count as groups: T. cruzi {"1": {"n_similar": 3745, "n_cliffs": 557}, "8": {"n_similar": 1, "n_cliffs": 0}, "9": {"n_similar": 842, "n_cliffs": 137}}; kinases {"8": {"n_similar": 24534, "n_cliffs": 2968}, "9": {"n_similar": 38547, "n_cliffs": 5700}}; L. donovani {"1": {"n_similar": 3018, "n_cliffs": 157}, "8": {"n_similar": 47, "n_cliffs": 11}}. A confidence score of 1 is a whole-organism assay with no target assignment. The pair counts, not the group counts, say which assays actually enter the cliff rate.
+
+## Method
+
+Potency is pChEMBL only, which is a negative log10 molar value, and only rows with standard_relation '=' . The comparability unit is the pair (assay_chembl_id, standard_type), so IC50 is not pooled with Ki. Repeated equality measurements of one molecule in a group collapse to the median. Fingerprints are Morgan radius 2, 2048 bits. Tanimoto and the cliff cut are the pre-registered values 0.80 and 1.0. The pooled rate is cliff pairs divided by similar pairs, in percent. The interval resamples assays, not pairs, because pairs inside an assay share compounds and are not independent. The primary estimand is the difference of the two pooled rates in percentage points.
+
+The same pair loop was checked against `biotech.chem.activity_cliffs` on the T. cruzi group with the most similar pairs (CHEMBL1863510): both report 16 cliffs out of 238 similar pairs. SALI is the absolute pChEMBL difference divided by one minus Tanimoto, on cliff pairs whose similarity is below 1. Identity-fingerprint pairs are counted separately and are left out of the median SALI because the denominator would be zero.
+
+A sensitivity holds only when its 95% interval excludes 0 on the same side as the primary interval, and the primary interval itself excludes 0. That is stricter than a sign check. The seven planned checks, in the pre-registered order, are the two alternative Tanimoto cuts (both must clear the bar), Morgan radius 3, dropping every compound with a PAINS alert and re-applying the minimum group size, dropping the comparability group that contributes the most similar pairs in each arm, restricting both arms to assay_type F, repeating the pipeline on L. donovani, and a frequent-hitter count on the compounds in the highest-SALI cliff pairs.
+
+## Results
+
+The difference in cliff rate, T. cruzi minus human kinases, is 1.39 percentage points (95% CI -2.61 to 5.80), and that interval includes 0. The decision rule is not met. Status is inconclusive.
+
+T. cruzi: 15.13% of similar pairs are cliffs (95% CI 11.94 to 18.90; n = 4588 similar pairs in 307 assays, 694 cliff pairs).
+Human kinases: 13.74% of similar pairs are cliffs (95% CI 11.61 to 15.99; n = 63081 similar pairs in 1253 assays, 8668 cliff pairs).
+The ratio of the T. cruzi rate to the kinase rate is 1.10. The unweighted mean of per-group cliff rates is 12.02% for T. cruzi (95% CI 9.95 to 14.23) and 15.69% for kinases (95% CI 14.65 to 16.78). The difference of the unweighted group means, T. cruzi minus kinase, is -3.68 percentage points (95% CI -6.02 to -1.27). That descriptive interval excludes 0. The pre-registered pair-weighted difference does not. Equal weight per group is not the pre-registered estimand.
+
+Median SALI on T. cruzi cliff pairs with similarity below 1 is 8.75 (95% CI 8.31 to 9.29; n = 600 pairs, 131 assays). The kinase median is 8.28 (95% CI 7.92 to 8.68; n = 8006). Identity-fingerprint pairs at the primary threshold: T. cruzi 94 cliffs among 507 stored identity pairs; kinases 662 cliffs among 3731 stored identity pairs. Stored identity pairs are those with Tanimoto at least 0.70, so the identity-pair count is not limited to the primary threshold.
+
+L. donovani: 5.48% of similar pairs are cliffs (95% CI 4.15 to 6.94; n = 3065 similar pairs in 185 assays, 168 cliff pairs). The L. donovani minus kinase difference is -8.26 percentage points (95% CI -10.82 to -5.71). That interval lies entirely below 0, so the second parasite is smoother than the kinase arm in this extract. It does not support a higher cliff rate for neglected-parasite chemistry as a class. This arm is the replication check, not a second primary estimand.
+
+Figure 1 shows the three rates with assay-clustered intervals. Figure 2 shows the rate at the three pre-registered Tanimoto cuts. Figure 3 shows one point per comparability group. Figure 4 shows the arm difference under each check that has an interval.
+
+## Sensitivity and triangulation
+
+6 of 7 sensitivity analyses did not hold. 1 of 7 met the interval rule. A sensitivity holds only when its interval excludes 0 on the same side as a primary interval that itself excludes 0. Checks that did not meet that rule are holds false. For this run, holds is false wherever a check did not place the T. cruzi rate above the kinase rate with an interval that excludes 0. A check whose own interval includes 0 repeats the primary null. A check whose interval lies entirely below 0 is a different result, and it does not support the claim that the T. cruzi rate is higher.
+
+1. Similarity threshold: repeat the whole comparison at Tanimoto >= 0.70 and >= 0.85 (holds if the sign of the arm difference is unchanged at both) — holds: false. At Tanimoto 0.70, T. cruzi 15.78% versus kinase 16.00%, difference -0.22 percentage points, 95% CI -4.88 to 4.32. At Tanimoto 0.85, T. cruzi 14.52% versus kinase 13.25%, difference 1.27 percentage points, 95% CI -3.07 to 5.94. The 0.70 interval does not exclude 0. The 0.85 interval does not exclude 0. It is not the case that both support a higher T. cruzi rate.
+2. Fingerprint: repeat at Morgan radius 3 (2048 bits) instead of radius 2 (holds if the sign of the arm difference is unchanged) — holds: false. Morgan radius 3: T. cruzi 15.00% versus kinase 13.34%, difference 1.66 percentage points, 95% CI -2.89 to 6.53. This interval does not exclude 0. The primary interval does not exclude 0, so this check does not support a higher T. cruzi rate.
+3. PAINS: recompute both arms after dropping every compound with >= 1 PAINS substructure alert (holds if the sign of the arm difference is unchanged) — holds: false. Dropped 843 of 9486 T. cruzi molecules and 1948 of 35345 kinase molecules with a PAINS alert. Groups falling below the minimum size: 46 and 88. T. cruzi 15.72% versus kinase 13.86%, difference 1.87 percentage points, 95% CI -2.45 to 6.56. This interval does not exclude 0. The primary interval does not exclude 0, so this check does not support a higher T. cruzi rate.
+4. Dominant-group leave-one-out: drop the assay group contributing the most similar pairs in each arm and recompute (holds if the sign of the arm difference is unchanged) — holds: false. Dropped CHEMBL1863510 / IC50 (238 similar pairs) from T. cruzi and CHEMBL5731935 / Ki (3008 similar pairs) from kinases. T. cruzi 15.59% versus kinase 14.38%, difference 1.21 percentage points, 95% CI -2.70 to 5.38. This interval does not exclude 0. The primary interval does not exclude 0, so this check does not support a higher T. cruzi rate.
+5. Assay-modality restriction: recompute restricted to assay_type == 'F' in both arms, since whole-organism antiparasitic potency is functional and kinase data is largely binding; this is the main confound of the primary comparison (holds if the sign of the arm difference is unchanged) — holds: false. Functional assays only: T. cruzi 14.27% (n_pairs 3965, n_assays 264) versus kinase 18.00% (n_pairs 561, n_assays 29), difference -3.73 percentage points, 95% CI -10.92 to 6.75. This interval does not exclude 0. The primary interval does not exclude 0, so this check does not support a higher T. cruzi rate.
+6. Independent-organism replication: run the identical pipeline on Leishmania donovani (target_organism) and check that a second neglected-parasite arm falls on the same side of the kinase comparator as T. cruzi (holds if it does) — holds: false. L. donovani 5.48% versus kinase 13.74%, difference -8.26 percentage points, 95% CI -10.82 to -5.71. This interval lies entirely below 0. The primary interval does not exclude 0, so this check does not support a higher T. cruzi rate.
+7. Promiscuity: for the compounds appearing in the highest-SALI cliff pairs of each arm, query ChEMBL promiscuity (distinct targets with pChEMBL >= 6) and report the counts, so that no cliff is attributed to chemistry when a frequent-hitter signature is the simpler explanation — holds: true. Checked 8 compounds from the highest-SALI cliff pairs (0 queries failed). Maximum distinct targets at pChEMBL >= 6 was 4. Frequent-hitter bar is more than 10 targets, the threshold stated on ChEMBL.promiscuity. No checked compound is above that bar and no count was truncated.
+
+No second bioactivity database is wrapped in this environment, so the cliff rate was not triangulated against an independently curated source. The L. donovani arm is a different organism and a different assay set, but it is the same ChEMBL curation pipeline. That is a replication, not an independent triangulation, and confidence is capped for that reason. Europe PMC was not used as a stand-in: a paper count does not measure a cliff rate.
+
+In included T. cruzi groups, 261 molecules have two or more equality measurements, and 6 of them span at least 1.0 pChEMBL units (median span 0.04). In the kinase arm the corresponding counts are 1891 and 306 (median span 0.19). A within-group replicate span of 1.0 or more means a log-unit "cliff" can be produced by discordant measurements of one compound, before any chemical change is involved.
+
+## Limitations
+
+ChEMBL stores published results. Inactive analogues are largely missing, and those missing pairs are exactly the ones that would add steep cliffs. Every cliff rate here is a lower bound on the discontinuity of the series as they exist in the lab, conditional on what was reported.
+
+The arms are not modality-matched. T. cruzi data mix whole-organism phenotypic assays (confidence score 1, no molecular-target assignment) with target-based binding assays. Kinase data are mostly purified-protein measurements. The functional-assay restriction is the pre-registered check on that confound, and it is reported above with its own holds flag. A functional kinase assay is still not a parasite-growth assay.
+
+Pairs exist only inside groups of at least 10 molecules, so singleton and small assays never contribute. That selects for systematic series. Groups larger than 800 were subsampled, which thins the similar-pair count in the largest screens. Documents are not the resampling unit: 604 documents contribute the T. cruzi rows and 2411 contribute the kinase rows, and assays from one paper remain dependent, so the assay-clustered interval can still be somewhat narrow.
+
+Tanimoto 0.80 on Morgan radius 2 is a convention. The threshold and radius checks exist because the cliff rate moves when the fingerprint changes. PAINS flags come from an AlphaScreen-derived catalogue applied here to phenotypic and enzyme data; a flag is a reason to recompute, not a verdict on a compound.
+
+L. donovani was the pre-registered second parasite. It is not the main Latin American Leishmania species. The comparison therefore replicates the pipeline on another kinetoplastid, and it does not by itself represent cutaneous leishmaniasis in the region.
+
+A one-unit pChEMBL gap is close to ordinary inter-laboratory scatter. Some counted cliffs are measurement noise. The replicate spans above are the part of that noise that is visible inside a single ChEMBL assay; they are not an inter-laboratory variance.
+
+Pair-weighted pooling gives large assays more say than small ones. The unweighted group means and the dominant-group check are there so a single screen cannot hide. Identity-fingerprint cliffs can be annotation conflicts or salt forms rather than a designed chemical change. There is no matched-molecular-pair transform in this environment, so the cliff is a fingerprint neighbourhood, not a single substitution.
+
+## Related work
+
+- Kenneth López‐Pérez, Ramón Alain Miranda‐Quintana (2024). Extended Activity Cliffs‐Driven Approaches on Data Splitting for the Study of Bioactivity Machine Learning Predictions. DOI `10.1002/minf.202400054`. Uses activity cliffs to show why a random split flatters potency models. This paper does not report a T. cruzi versus human-kinase cliff-rate contrast. Our interval includes 0, so this dataset does not establish which arm is rougher.
+- Rafael F. Lameiro, Carlos Alberto Montanari (2023). Investigating the Lack of Translation from Cruzain Inhibition to Trypanosoma cruzi Activity with Machine Learning and Chemical Space Analyses. DOI `10.1002/cmdc.202200434`. Measures the gap between cruzain inhibition and whole-parasite T. cruzi activity, which is the modality confound in this comparison. This paper does not report a T. cruzi versus human-kinase cliff-rate contrast. Our interval includes 0, so this dataset does not establish which arm is rougher.
+- Sean Ekins, Jair L. Siqueira-Neto, Laura‐Isobel McCall, Malabika Sarker (2015). Machine Learning Models and Pathway Genome Data Base for Trypanosoma cruzi Drug Discovery. DOI `10.1371/journal.pntd.0003878`. Fits ligand-based models for T. cruzi drug discovery, the use a cliff rate is meant to bound. This paper does not report a T. cruzi versus human-kinase cliff-rate contrast. Our interval includes 0, so this dataset does not establish which arm is rougher.
+- Lionel Urán Landaburu, Mercedes Didier Garnham, Emir Salas‐Sarduy, Fernán Agüero (2026). Prioritization of chemical scaffolds using the TDR Targets database: An integrative workflow for Trypanosoma cruzi drug discovery. DOI `10.1371/journal.pntd.0014648`. Prioritises T. cruzi scaffolds from public bioactivity, a downstream use of the same chemistry. This paper does not report a T. cruzi versus human-kinase cliff-rate contrast. Our interval includes 0, so this dataset does not establish which arm is rougher.
+
+## What would change our mind
+
+The primary interval already includes 0, so the claim that the T. cruzi rate is higher is not supported. A primary interval lying entirely above 0, or entirely below 0, would change that call. The L. donovani interval can lie entirely below 0 without moving the T. cruzi decision, and in this run it is reported as its own check. A functional-assay comparison whose interval excluded 0 would separate assay format from the organism; the kinase functional arm is small, so that check is currently wide. An independent bioactivity source, which was not available, giving an interval that excludes 0 would also change the call. So would a matched-molecular-pair definition that did the same, because the present cliffs are fingerprint neighbourhoods.
+
+## Next steps
+
+Matched molecular pairs inside the same assays would say whether the cliffs are single substitutions or distant fingerprint neighbours. A modality-matched comparator, human whole-cell assays against a kinase-pathway readout, would separate parasite biology from assay format. Repeating the pipeline on Leishmania infantum or Leishmania braziliensis would put the replication on the Latin American species. None of those is a licence to treat the present rate as a property of the parasite rather than of the published record.

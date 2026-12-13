@@ -1,0 +1,2425 @@
+{
+  "slug": "cliff-rate-vs-noise-floor",
+  "question": "At Morgan Tanimoto >= 0.8 and an absolute pChEMBL gap of 1.0, what fraction of the within-assay cliff rate on whole-organism Trypanosoma cruzi assays is the same-compound measurement floor, and does that contrast differ from a pre-registered human target panel?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Trypanosoma cruzi within-assay contrast of the analogue cliff rate excluding identical fingerprints minus the same-compound false-cliff noise floor",
+      "value": 0.10402711764489148,
+      "unit": "rate difference",
+      "n": 1807,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "ci": "[0.0529, 0.1432] 95%"
+    },
+    {
+      "claim": "Trypanosoma cruzi within-assay analogue cliff rate excluding identical fingerprints at Tanimoto 0.8 and a 1 log cut",
+      "value": 0.1474006116207951,
+      "unit": "fraction",
+      "n": 1520,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "ci": "[0.1300, 0.1642] 95%"
+    },
+    {
+      "claim": "Trypanosoma cruzi within-assay same-compound false-cliff noise floor at a 1 log cut",
+      "value": 0.043373493975903614,
+      "unit": "fraction",
+      "n": 287,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "ci": "[0.0080, 0.0912] 95%"
+    },
+    {
+      "claim": "Trypanosoma cruzi attributable fraction of the cliff rate accounted for by the within-assay noise floor",
+      "value": 0.2942558616207569,
+      "unit": "ratio of rates",
+      "n": 1807,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "ci": "[0.0548, 0.6232] 95%"
+    },
+    {
+      "claim": "Identical-fingerprint cliffs excluded from the Trypanosoma cruzi within-assay cliff rate",
+      "value": 83,
+      "n": 515,
+      "unit": "pairs"
+    },
+    {
+      "claim": "Number of pre-registered cuts at which the Trypanosoma cruzi cliff-rate interval lies entirely above the noise-floor interval",
+      "value": 2,
+      "n": 6,
+      "unit": "cuts"
+    },
+    {
+      "claim": "Human target panel within-assay contrast of the analogue cliff rate excluding identical fingerprints minus the noise floor",
+      "value": 0.04771297439047795,
+      "unit": "rate difference",
+      "n": 17285,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "ci": "[0.0313, 0.0643] 95%"
+    },
+    {
+      "claim": "Difference between the Trypanosoma cruzi within-assay contrast and the human target-panel contrast",
+      "value": 0.05631414325441353,
+      "unit": "rate difference",
+      "n": 19092,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "ci": "[-0.0011, 0.1024] 95%"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ChEMBL",
+        "query": "assay_organism=Trypanosoma cruzi, assay_type=F, pchembl activities",
+        "n_records": 41866,
+        "retrieved_at": "2026-10-17T14:37:36+00:00"
+      },
+      {
+        "name": "ChEMBL",
+        "query": "assay_organism=Leishmania donovani, assay_type=F, pchembl activities",
+        "n_records": 6832,
+        "retrieved_at": "2026-10-17T14:37:36+00:00"
+      },
+      {
+        "name": "ChEMBL",
+        "query": "activities for CHEMBL204, CHEMBL244, CHEMBL279, CHEMBL233, CHEMBL217, CHEMBL240",
+        "n_records": 69340,
+        "retrieved_at": "2026-10-17T14:37:36+00:00"
+      },
+      {
+        "name": "PubChem",
+        "query": "assay summary for up to 6 pref_names from the T. cruzi replicate set",
+        "n_records": 8041,
+        "retrieved_at": "2026-10-17T14:37:36+00:00"
+      }
+    ],
+    "n_records_analysed": 74178,
+    "datasets": [
+      {
+        "key": "chembl",
+        "title": "ChEMBL",
+        "version": "ChEMBL_37",
+        "doi_display": "ChEMBL_37",
+        "url": "https://www.ebi.ac.uk/chembl/",
+        "n_records": 41866
+      },
+      {
+        "key": "pubchem",
+        "title": "PubChem",
+        "version": "PUG-REST",
+        "doi_display": "PubChem PUG-REST",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/",
+        "n_records": 8041
+      }
+    ],
+    "provenance": {
+      "chembl_db_version": "ChEMBL_37",
+      "module_check": {
+        "target": "CHEMBL204",
+        "module_groups": 307,
+        "ours_groups": 307,
+        "module_strata": {
+          "within_assay": 95,
+          "cross_assay_same_document": 230,
+          "cross_document": 359
+        },
+        "ours_strata": {
+          "within_assay": 95,
+          "cross_assay_same_document": 230,
+          "cross_document": 359
+        },
+        "module_truncated": false,
+        "module_rows_pulled": 6516,
+        "ours_rows_kept": 6120,
+        "module_rows_kept": 6120,
+        "matches": true
+      },
+      "drop_potential_duplicates": true,
+      "phenotypic_standard_types": [
+        "IC50",
+        "EC50"
+      ],
+      "human_standard_types": [
+        "Ki",
+        "IC50",
+        "EC50",
+        "Kd",
+        "AC50",
+        "XC50",
+        "Potency"
+      ],
+      "group_on": "parent_molecule_chembl_id",
+      "units": "nM"
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Duplicate deposition kept",
+      "holds": true,
+      "result": "Rows carrying potential_duplicate among the phenotypic IC50 and EC50 rows: 0. Contrast 0.1040, interval [0.0529, 0.1432] 95%, n = 1807 clusters, floor clusters 287, structural similar pairs 3270. The interval excludes zero.",
+      "numbers": {
+        "estimate": 0.10402711764489148,
+        "ci": [
+          0.052910445831012246,
+          0.1432402030863332
+        ],
+        "n_units": 1807,
+        "n_flagged_potential_duplicate": 0
+      }
+    },
+    {
+      "what": "Phenotypic Potency endpoint included",
+      "holds": true,
+      "result": "Contrast 0.1092, interval [0.0751, 0.1379] 95%, n = 2115 clusters, floor clusters 514, structural similar pairs 3451. The interval excludes zero.",
+      "numbers": {
+        "estimate": 0.10917415241958853,
+        "ci": [
+          0.07505114257450808,
+          0.13786450205741616
+        ],
+        "n_units": 2115
+      }
+    },
+    {
+      "what": "Confidence score at least 8",
+      "holds": false,
+      "result": "Contrast 0.0000, interval [0.0000, 0.0308] 95%, n = 121 clusters, floor clusters 112, structural similar pairs 9. The interval does not exclude zero. Rows kept 616 against 11272 on the unfiltered phenotypic arm. Low-confidence rows dropped 10656.",
+      "numbers": {
+        "estimate": 0.0,
+        "ci": [
+          0.0,
+          0.03077069794747827
+        ],
+        "n_units": 121,
+        "n_rows_kept": 616,
+        "n_dropped_low_confidence": 10656
+      }
+    },
+    {
+      "what": "Assay-clustered bootstrap",
+      "holds": true,
+      "result": "Contrast 0.1040, interval [0.0478, 0.1652] 95%, n = 382 clusters, floor clusters 21, structural similar pairs 3270. The interval excludes zero.",
+      "numbers": {
+        "estimate": 0.10402711764489148,
+        "ci": [
+          0.047782111107291775,
+          0.16521642897085334
+        ],
+        "n_units": 382
+      }
+    },
+    {
+      "what": "Leishmania donovani phenotypic arm",
+      "holds": true,
+      "result": "Contrast 0.0541, interval [0.0446, 0.0640] 95%, n = 1338 clusters, floor clusters 173, structural similar pairs 2662. The interval excludes zero.",
+      "numbers": {
+        "estimate": 0.054094665664913597,
+        "ci": [
+          0.04463058972335213,
+          0.06398774103443991
+        ],
+        "n_units": 1338
+      }
+    },
+    {
+      "what": "PubChem cross-AID potency spread",
+      "holds": true,
+      "result": "PubChem cross-AID 1-log rate 0.3339, interval [0.3242, 0.6592] 95%, n = 6 compound clusters, pairs 225310. ChEMBL phenotypic cross-document floor 0.0971, interval [0.0563, 0.1398] 95%. Unpaired difference interval [0.1844, 0.6029] excludes zero.",
+      "numbers": {
+        "pubchem_estimate": 0.3338955217256225,
+        "pubchem_ci": [
+          0.32419361015460024,
+          0.6591734158930078
+        ],
+        "chembl_cross_document": 0.0970954356846473,
+        "difference_ci": [
+          0.18439802342739145,
+          0.6028733281339498
+        ],
+        "n_compounds": 6
+      }
+    },
+    {
+      "what": "Human panel floor versus published six-target floor",
+      "holds": false,
+      "result": "Our human within-assay floor 0.1062, interval [0.0914, 0.1228] 95%. Published within-assay rate 0.1062. Difference interval [-0.0148, 0.0166] does not exclude zero.",
+      "numbers": {
+        "our_estimate": 0.10620258813029898,
+        "published": 0.1062,
+        "difference_ci": [
+          -0.014809524087479584,
+          0.016625704663792026
+        ]
+      }
+    },
+    {
+      "what": "Seeded subsample of oversized assay groups",
+      "holds": true,
+      "result": "Oversized groups in the primary set: 2. Contrast 0.1014, interval [0.0530, 0.1423] 95%, n = 1859 clusters, floor clusters 287, structural similar pairs 3349. The interval excludes zero.",
+      "numbers": {
+        "estimate": 0.10144585508351711,
+        "ci": [
+          0.05297460703343815,
+          0.14231415624363855
+        ],
+        "n_units": 1859,
+        "n_oversized_groups": 2
+      }
+    }
+  ],
+  "limitations": [
+    "ChEMBL records what was published. A compound measured once contributes no replicate pair, and a missing measurement is not evidence that the compound is quiet.",
+    "When the cluster bootstrap of a zero rate has zero width, the reported interval is a one-sided Wilson upper bound on the number of molecule clusters. That bound assumes cluster-level binomial trials and is wider than a pair-level interval would be.",
+    "The floor is the false-positive rate of a cliff rule across a set of same-compound pairs. It folds assay-format differences in with transcription error. It was not subtracted from any pair or any molecule.",
+    "Analogue pairs are formed inside one assay and compared with the within-assay floor. A conventional dataset-wide cliff, which mixes laboratories inside a single median potency, is a different estimand and is not the primary result.",
+    "Assay groups with more than 350 parents are absent from the primary cliff rate. A seeded subsample of those groups is a sensitivity, not the primary.",
+    "Replicate groups larger than 12 measurements are refused. The floor does not include the most-replicated reference compounds.",
+    "Identical Morgan fingerprints include true duplicate structures, stereoisomers the fingerprint cannot see, and bit collisions. All of those are removed from the cliff rate because this representation cannot attribute the potency gap to a structural change.",
+    "The phenotypic arm keeps every confidence score. Many whole-organism assays are legitimately unassigned. Filtering at 8 is reported as a sensitivity because it deletes that annotation class.",
+    "Target organism on an activity row is the assigned target's organism, which is often not the organism in the well. The assay-organism join is the phenotypic definition.",
+    "PubChem triangulation uses up to 6 named compounds that happened to carry a pref_name and a resolvable CID. That is not a sample of the cliff pairs. Cross-AID spread is the matching stratum for different assays, not for within-assay replication.",
+    "Countries are not a factor in these assays. The Latin American link is the disease geography of T. cruzi and Leishmania, not the location of the screening laboratory."
+  ],
+  "confidence": 0.58,
+  "figures": [
+    {
+      "file": "figures/fig1_tcruzi_cut_curve.png",
+      "caption": "Trypanosoma cruzi functional IC50/EC50 assays. Fraction of within-assay pairs clearing each potency cut. Blue: analogue pairs with Morgan Tanimoto >= 0.8 after identical fingerprints are removed. Orange: same-compound pairs inside one assay. Bars are cluster-bootstrap 95% intervals."
+    },
+    {
+      "file": "figures/fig2_contrast_by_arm.png",
+      "caption": "Cliff rate minus within-assay same-compound false-cliff rate at a 1-log cut. Identical fingerprints are excluded from the cliff rate. Bars are cluster-bootstrap 95% intervals. A value above zero means analogue pairs clear the cut more often than replicate pairs."
+    },
+    {
+      "file": "figures/fig3_floor_by_stratum.png",
+      "caption": "Same-compound false-cliff rate at 1 log, by how the two measurements are related. Strata are not pooled. Bars are cluster-bootstrap 95% intervals."
+    }
+  ],
+  "countries": [
+    "all LATAM"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1021/jm201706b",
+      "title": "Exploring Activity Cliffs in Medicinal Chemistry",
+      "year": 2012,
+      "authors": [
+        "Dagmar Stumpfe",
+        "J\u00fcrgen Bajorath"
+      ],
+      "relevance": "Defines activity cliffs as small structural changes with large potency changes; this brief asks how often a 1-log gap is assay spread."
+    },
+    {
+      "doi": "10.1021/jm401120g",
+      "title": "Recent Progress in Understanding Activity Cliffs and Their Utility in Medicinal Chemistry",
+      "year": 2013,
+      "authors": [
+        "Dagmar Stumpfe",
+        "Ye Hu",
+        "Dilyana Dimova",
+        "J\u00fcrgen Bajorath"
+      ],
+      "relevance": "Quantifies how far replicate potency measurements move; this brief uses that spread as the null for a cliff call."
+    },
+    {
+      "doi": "10.1002/ddr.21208",
+      "title": "Activity Cliff Networks for Medicinal Chemistry",
+      "year": 2014,
+      "authors": [
+        "Dagmar Stumpfe",
+        "J\u00fcrgen Bajorath"
+      ],
+      "relevance": "Treats cliffs and matched pairs as structure-activity signal; identical structures and same-compound replicates are separated here before that claim."
+    },
+    {
+      "doi": "10.48550/arxiv.2604.07560",
+      "title": "Predicting Activity Cliffs for Autonomous Medicinal Chemistry",
+      "year": 2026,
+      "authors": [
+        "Michael F. Cuccarese"
+      ],
+      "relevance": "Places the 1-log convention in a chemical-similarity framework this analysis keeps, then compares the rate with a same-compound floor."
+    }
+  ],
+  "capability_gaps": [
+    "No plate-level instrument file sits behind ChEMBL activity rows, so the within-assay floor is a floor on deposited rows.",
+    "PubChem assay summaries do not name the depositing laboratory, so a cross-AID potency gap is not a pure inter-laboratory replicate."
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "runtime_s": 172.3,
+  "model": "cursor-grok-4.6",
+  "hypothesis": "On whole-organism phenotypic Trypanosoma cruzi functional assays, the within-assay analogue cliff rate at Morgan Tanimoto >= 0.8 and absolute delta pChEMBL >= 1.0, after identical-fingerprint pairs are excluded, exceeds the within-assay same-compound false-cliff noise floor measured on the same activity rows. The contrast (cliff rate minus noise floor) has a 95% cluster-bootstrap interval that excludes zero. That phenotypic contrast differs from the same contrast on a pre-registered human single-protein target panel (thrombin CHEMBL204, factor X CHEMBL244, VEGFR2 CHEMBL279, mu opioid CHEMBL233, dopamine D2 CHEMBL217, hERG CHEMBL240).",
+  "decision_rule": "Primary: the 95% cluster-bootstrap interval for the Trypanosoma cruzi contrast excludes zero. Secondary, also pre-registered: the interval for (T. cruzi contrast minus human-panel contrast) excludes zero. If the within-assay replicate stratum has fewer than 10 molecule clusters, the contrast is not estimated and the brief is inconclusive. A sensitivity holds only when its own contrast or difference interval excludes zero.",
+  "parameters": {
+    "seed": 7,
+    "n_boot": 800,
+    "max_mols": 350,
+    "sim_threshold": 0.8,
+    "primary_cut": 1.0,
+    "cuts": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "max_group_size": 12,
+    "fp_radius": 2,
+    "fp_bits": 2048,
+    "min_floor_clusters": 10,
+    "max_pubchem": 6
+  },
+  "pulls": {
+    "trypanosoma_cruzi": {
+      "assay_organism": "Trypanosoma cruzi",
+      "n_assays_matched": 3418,
+      "n_assays_queried": 3418,
+      "n_assays_with_activity": 973,
+      "n_activities": 41866,
+      "assay_truncated": false,
+      "truncated": false,
+      "n_activity_batches": 69,
+      "n_activity_batches_capped": 0,
+      "max_assays": 6000,
+      "assay_type_histogram": {
+        "F": 41866
+      },
+      "confidence_score_histogram": {
+        "9": 30635,
+        "1": 10649,
+        "8": 547,
+        "0": 35
+      },
+      "target_organism_histogram": {
+        "Trypanosoma cruzi": 41284,
+        "Trypanosoma cruzi (strain CL Brener)": 546,
+        "None": 35,
+        "Homo sapiens": 1
+      },
+      "note": "assay_organism is the organism the assay was performed on, which is not target_organism: a whole-organism phenotypic screen carries no target assignment and confidence_score 1, so filtering activities on target_organism misses it. The histograms are reported rather than applied; choosing the cut is the brief's job",
+      "truncation_warning": null,
+      "assay_truncation_warning": null
+    },
+    "leishmania_donovani": {
+      "assay_organism": "Leishmania donovani",
+      "n_assays_matched": 2259,
+      "n_assays_queried": 2259,
+      "n_assays_with_activity": 654,
+      "n_activities": 6832,
+      "assay_truncated": false,
+      "truncated": false,
+      "n_activity_batches": 46,
+      "n_activity_batches_capped": 0,
+      "max_assays": 6000,
+      "assay_type_histogram": {
+        "F": 6832
+      },
+      "confidence_score_histogram": {
+        "1": 6815,
+        "8": 13,
+        "0": 4
+      },
+      "target_organism_histogram": {
+        "Leishmania donovani": 6815,
+        "Leishmania donovani (strain BPK282A1)": 13,
+        "None": 4
+      },
+      "note": "assay_organism is the organism the assay was performed on, which is not target_organism: a whole-organism phenotypic screen carries no target assignment and confidence_score 1, so filtering activities on target_organism misses it. The histograms are reported rather than applied; choosing the cut is the brief's job",
+      "truncation_warning": null,
+      "assay_truncation_warning": null
+    },
+    "human_n_rows": 69340,
+    "human_n_truncated": 0,
+    "human_truncated": {
+      "CHEMBL204": false,
+      "CHEMBL244": false,
+      "CHEMBL279": false,
+      "CHEMBL233": false,
+      "CHEMBL217": false,
+      "CHEMBL240": false
+    }
+  },
+  "primary": {
+    "name": "Trypanosoma cruzi",
+    "filter": {
+      "n_in": 41866,
+      "n_dropped_other_standard_type": 30594,
+      "n_kept": 11272
+    },
+    "n_rows_kept": 11272,
+    "n_replicate_groups": 1513,
+    "n_groups_refused": 8,
+    "n_pairs_refused": 94328,
+    "refused_largest": [
+      {
+        "group_key": [
+          "CHEMBL110",
+          "CHEMBL368",
+          "IC50"
+        ],
+        "n": 413,
+        "n_pairs_would_be": 85078
+      },
+      {
+        "group_key": [
+          "CHEMBL290960",
+          "CHEMBL368",
+          "IC50"
+        ],
+        "n": 112,
+        "n_pairs_would_be": 6216
+      },
+      {
+        "group_key": [
+          "CHEMBL110",
+          "CHEMBL368",
+          "EC50"
+        ],
+        "n": 72,
+        "n_pairs_would_be": 2556
+      },
+      {
+        "group_key": [
+          "CHEMBL1275764",
+          "CHEMBL368",
+          "IC50"
+        ],
+        "n": 18,
+        "n_pairs_would_be": 153
+      },
+      {
+        "group_key": [
+          "CHEMBL423172",
+          "CHEMBL368",
+          "IC50"
+        ],
+        "n": 14,
+        "n_pairs_would_be": 91
+      },
+      {
+        "group_key": [
+          "CHEMBL157101",
+          "CHEMBL368",
+          "IC50"
+        ],
+        "n": 13,
+        "n_pairs_would_be": 78
+      },
+      {
+        "group_key": [
+          "CHEMBL290960",
+          "CHEMBL368",
+          "EC50"
+        ],
+        "n": 13,
+        "n_pairs_would_be": 78
+      },
+      {
+        "group_key": [
+          "CHEMBL39581",
+          "CHEMBL368",
+          "IC50"
+        ],
+        "n": 13,
+        "n_pairs_would_be": 78
+      }
+    ],
+    "strata_counts": {
+      "within_assay": 415,
+      "cross_assay_same_document": 3422,
+      "cross_document": 1205
+    },
+    "strata": {
+      "within_assay": {
+        "n_pairs": 415,
+        "n_units": 287,
+        "k": 18,
+        "rate": {
+          "estimate": 0.043373493975903614,
+          "ci": [
+            0.008037135556300272,
+            0.09115229164982619
+          ],
+          "ci_text": "[0.0080, 0.0912] 95%",
+          "n": 287,
+          "n_units": 287,
+          "n_valid": 800,
+          "width": 0.08311515609352592,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.08000000000000007,
+          "ci": [
+            0.0600000000000005,
+            0.11512500000000053
+          ],
+          "ci_text": "[0.0600, 0.1151] 95%",
+          "n": 287,
+          "n_units": 287,
+          "n_valid": 800,
+          "width": 0.055125000000000035,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.012048192771084338
+      },
+      "cross_assay_same_document": {
+        "n_pairs": 3422,
+        "n_units": 922,
+        "k": 299,
+        "rate": {
+          "estimate": 0.08737580362361193,
+          "ci": [
+            0.06931655630236033,
+            0.10799070760658308
+          ],
+          "ci_text": "[0.0693, 0.1080] 95%",
+          "n": 922,
+          "n_units": 922,
+          "n_valid": 800,
+          "width": 0.03867415130422275,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.2599999999999998,
+          "ci": [
+            0.23987499999999942,
+            0.28025000000000044
+          ],
+          "ci_text": "[0.2399, 0.2803] 95%",
+          "n": 922,
+          "n_units": 922,
+          "n_valid": 800,
+          "width": 0.04037500000000102,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.01636469900642899
+      },
+      "cross_document": {
+        "n_pairs": 1205,
+        "n_units": 516,
+        "k": 117,
+        "rate": {
+          "estimate": 0.0970954356846473,
+          "ci": [
+            0.056300087759057996,
+            0.1397955867272088
+          ],
+          "ci_text": "[0.0563, 0.1398] 95%",
+          "n": 516,
+          "n_units": 516,
+          "n_valid": 800,
+          "width": 0.0834954989681508,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.14000000000000057,
+          "ci": [
+            0.08000000000000007,
+            0.18999999999999953
+          ],
+          "ci_text": "[0.0800, 0.1900] 95%",
+          "n": 516,
+          "n_units": 516,
+          "n_valid": 800,
+          "width": 0.10999999999999946,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.2721991701244813
+      }
+    },
+    "n_similar_pairs": 3785,
+    "n_identical_pairs": 515,
+    "n_identical_cliffs": 83,
+    "n_same_smiles_identical": 0,
+    "n_structural_similar": 3270,
+    "k_cliffs": 482,
+    "n_cliff_clusters": 1520,
+    "n_floor_clusters": 287,
+    "n_floor_pairs": 415,
+    "cliff": {
+      "estimate": 0.1474006116207951,
+      "ci": [
+        0.12999534595097734,
+        0.1641857594137989
+      ],
+      "ci_text": "[0.1300, 0.1642] 95%",
+      "n": 1520,
+      "n_units": 1520,
+      "n_valid": 800,
+      "width": 0.03419041346282156,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "floor": {
+      "estimate": 0.043373493975903614,
+      "ci": [
+        0.008037135556300272,
+        0.09115229164982619
+      ],
+      "ci_text": "[0.0080, 0.0912] 95%",
+      "n": 287,
+      "n_units": 287,
+      "n_valid": 800,
+      "width": 0.08311515609352592,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "contrast": {
+      "estimate": 0.10402711764489148,
+      "ci": [
+        0.052910445831012246,
+        0.1432402030863332
+      ],
+      "ci_text": "[0.0529, 0.1432] 95%",
+      "n": 1807,
+      "n_units": 1807,
+      "n_valid": 800,
+      "width": 0.09032975725532096,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "attributable_ratio": {
+      "estimate": 0.2942558616207569,
+      "ci": [
+        0.05479897303717539,
+        0.6232381382098292
+      ],
+      "ci_text": "[0.0548, 0.6232] 95%",
+      "n": 1807,
+      "n_units": 1807,
+      "n_valid": 800,
+      "width": 0.5684391651726538,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "curve": [
+      {
+        "cut": 0.5,
+        "cliff": {
+          "estimate": 0.3706422018348624,
+          "ci": [
+            0.34893229990509333,
+            0.39322511714627806
+          ],
+          "ci_text": "[0.3489, 0.3932] 95%",
+          "n": 1520,
+          "n_units": 1520,
+          "n_valid": 800,
+          "width": 0.04429281724118472,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.1180722891566265,
+          "ci": [
+            0.052914477030005104,
+            0.187384992843999
+          ],
+          "ci_text": "[0.0529, 0.1874] 95%",
+          "n": 287,
+          "n_units": 287,
+          "n_valid": 800,
+          "width": 0.1344705158139939,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": true,
+        "n_structural_similar": 3270,
+        "k_cliffs": 1212,
+        "n_identical_cliffs": 208
+      },
+      {
+        "cut": 1.0,
+        "cliff": {
+          "estimate": 0.1474006116207951,
+          "ci": [
+            0.12999534595097734,
+            0.1641857594137989
+          ],
+          "ci_text": "[0.1300, 0.1642] 95%",
+          "n": 1520,
+          "n_units": 1520,
+          "n_valid": 800,
+          "width": 0.03419041346282156,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.043373493975903614,
+          "ci": [
+            0.008037135556300272,
+            0.09115229164982619
+          ],
+          "ci_text": "[0.0080, 0.0912] 95%",
+          "n": 287,
+          "n_units": 287,
+          "n_valid": 800,
+          "width": 0.08311515609352592,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": true,
+        "n_structural_similar": 3270,
+        "k_cliffs": 482,
+        "n_identical_cliffs": 83
+      },
+      {
+        "cut": 1.5,
+        "cliff": {
+          "estimate": 0.05657492354740061,
+          "ci": [
+            0.046598705973665513,
+            0.06771508620738687
+          ],
+          "ci_text": "[0.0466, 0.0677] 95%",
+          "n": 1520,
+          "n_units": 1520,
+          "n_valid": 800,
+          "width": 0.021116380233721352,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.024096385542168676,
+          "ci": [
+            0.0,
+            0.0631219964258977
+          ],
+          "ci_text": "[0.0000, 0.0631] 95%",
+          "n": 287,
+          "n_units": 287,
+          "n_valid": 800,
+          "width": 0.0631219964258977,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 3270,
+        "k_cliffs": 185,
+        "n_identical_cliffs": 29
+      },
+      {
+        "cut": 2.0,
+        "cliff": {
+          "estimate": 0.023241590214067277,
+          "ci": [
+            0.016920822942643392,
+            0.03028582414459339
+          ],
+          "ci_text": "[0.0169, 0.0303] 95%",
+          "n": 1520,
+          "n_units": 1520,
+          "n_valid": 800,
+          "width": 0.013365001201949996,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.016867469879518072,
+          "ci": [
+            0.0,
+            0.05060546533961934
+          ],
+          "ci_text": "[0.0000, 0.0506] 95%",
+          "n": 287,
+          "n_units": 287,
+          "n_valid": 800,
+          "width": 0.05060546533961934,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 3270,
+        "k_cliffs": 76,
+        "n_identical_cliffs": 9
+      },
+      {
+        "cut": 2.5,
+        "cliff": {
+          "estimate": 0.007339449541284404,
+          "ci": [
+            0.003720728758922404,
+            0.01198902545819187
+          ],
+          "ci_text": "[0.0037, 0.0120] 95%",
+          "n": 1520,
+          "n_units": 1520,
+          "n_valid": 800,
+          "width": 0.008268296699269467,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.01320808538187952
+          ],
+          "ci_text": "[0.0000, 0.0132] 95%",
+          "n": 287,
+          "n_units": 287,
+          "n_valid": 800,
+          "width": 0.01320808538187952,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 3270,
+        "k_cliffs": 24,
+        "n_identical_cliffs": 2
+      },
+      {
+        "cut": 3.0,
+        "cliff": {
+          "estimate": 0.0027522935779816515,
+          "ci": [
+            0.000600208636913885,
+            0.006066273386625629
+          ],
+          "ci_text": "[0.0006, 0.0061] 95%",
+          "n": 1520,
+          "n_units": 1520,
+          "n_valid": 800,
+          "width": 0.005466064749711744,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.01320808538187952
+          ],
+          "ci_text": "[0.0000, 0.0132] 95%",
+          "n": 287,
+          "n_units": 287,
+          "n_valid": 800,
+          "width": 0.01320808538187952,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 3270,
+        "k_cliffs": 9,
+        "n_identical_cliffs": 0
+      }
+    ],
+    "first_cut_nonoverlap": 0.5,
+    "n_cuts_nonoverlap": 2,
+    "oversized": [
+      {
+        "assay": "CHEMBL1863510",
+        "standard_type": "IC50",
+        "n_parents": 667
+      },
+      {
+        "assay": "CHEMBL3431458",
+        "standard_type": "IC50",
+        "n_parents": 373
+      }
+    ],
+    "n_oversized_groups": 2,
+    "n_failed_smiles": 1,
+    "n_salt_smiles": 556,
+    "n_cliff_groups": 789,
+    "n_cliff_parents": 9714,
+    "library_floor_estimate": 0.043373493975903614,
+    "library_floor_empty_reason": null,
+    "estimable": true
+  },
+  "human": {
+    "name": "human panel",
+    "filter": {
+      "n_in": 69340,
+      "n_flagged_potential_duplicate": 6235,
+      "n_dropped_potential_duplicate": 6235,
+      "n_dropped_variant_assay": 156,
+      "n_dropped_other_standard_type": 43,
+      "n_kept": 62906
+    },
+    "n_rows_kept": 62906,
+    "n_replicate_groups": 5875,
+    "n_groups_refused": 62,
+    "n_pairs_refused": 13352,
+    "refused_largest": [
+      {
+        "group_key": [
+          "CHEMBL1336",
+          "CHEMBL279",
+          "IC50"
+        ],
+        "n": 52,
+        "n_pairs_would_be": 1326
+      },
+      {
+        "group_key": [
+          "CHEMBL38874",
+          "CHEMBL233",
+          "EC50"
+        ],
+        "n": 48,
+        "n_pairs_would_be": 1128
+      },
+      {
+        "group_key": [
+          "CHEMBL54",
+          "CHEMBL217",
+          "Ki"
+        ],
+        "n": 48,
+        "n_pairs_would_be": 1128
+      },
+      {
+        "group_key": [
+          "CHEMBL240773",
+          "CHEMBL217",
+          "EC50"
+        ],
+        "n": 41,
+        "n_pairs_would_be": 820
+      },
+      {
+        "group_key": [
+          "CHEMBL59",
+          "CHEMBL217",
+          "Ki"
+        ],
+        "n": 37,
+        "n_pairs_would_be": 666
+      },
+      {
+        "group_key": [
+          "CHEMBL535",
+          "CHEMBL279",
+          "IC50"
+        ],
+        "n": 35,
+        "n_pairs_would_be": 595
+      },
+      {
+        "group_key": [
+          "CHEMBL38874",
+          "CHEMBL233",
+          "Ki"
+        ],
+        "n": 29,
+        "n_pairs_would_be": 406
+      },
+      {
+        "group_key": [
+          "CHEMBL59",
+          "CHEMBL217",
+          "EC50"
+        ],
+        "n": 29,
+        "n_pairs_would_be": 406
+      }
+    ],
+    "strata_counts": {
+      "within_assay": 2241,
+      "cross_assay_same_document": 7572,
+      "cross_document": 4086
+    },
+    "strata": {
+      "within_assay": {
+        "n_pairs": 2241,
+        "n_units": 1516,
+        "k": 238,
+        "rate": {
+          "estimate": 0.10620258813029898,
+          "ci": [
+            0.09139047591252042,
+            0.12282570466379203
+          ],
+          "ci_text": "[0.0914, 0.1228] 95%",
+          "n": 1516,
+          "n_units": 1516,
+          "n_valid": 800,
+          "width": 0.03143522875127161,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.07000000000000028,
+          "ci": [
+            0.04999999999999982,
+            0.09999999999999964
+          ],
+          "ci_text": "[0.0500, 0.1000] 95%",
+          "n": 1516,
+          "n_units": 1516,
+          "n_valid": 800,
+          "width": 0.04999999999999982,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.10977242302543508
+      },
+      "cross_assay_same_document": {
+        "n_pairs": 7572,
+        "n_units": 3367,
+        "k": 1674,
+        "rate": {
+          "estimate": 0.22107765451664024,
+          "ci": [
+            0.19440358149102574,
+            0.250525438219497
+          ],
+          "ci_text": "[0.1944, 0.2505] 95%",
+          "n": 3367,
+          "n_units": 3367,
+          "n_valid": 800,
+          "width": 0.05612185672847128,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.2699999999999996,
+          "ci": [
+            0.20000000000000018,
+            0.33999999999999986
+          ],
+          "ci_text": "[0.2000, 0.3400] 95%",
+          "n": 3367,
+          "n_units": 3367,
+          "n_valid": 800,
+          "width": 0.13999999999999968,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.020206022187004756
+      },
+      "cross_document": {
+        "n_pairs": 4086,
+        "n_units": 1479,
+        "k": 991,
+        "rate": {
+          "estimate": 0.2425354870288791,
+          "ci": [
+            0.22063281782181013,
+            0.2642554883397255
+          ],
+          "ci_text": "[0.2206, 0.2643] 95%",
+          "n": 1479,
+          "n_units": 1479,
+          "n_valid": 800,
+          "width": 0.04362267051791538,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.46999999999999975,
+          "ci": [
+            0.4399999999999995,
+            0.5
+          ],
+          "ci_text": "[0.4400, 0.5000] 95%",
+          "n": 1479,
+          "n_units": 1479,
+          "n_valid": 800,
+          "width": 0.0600000000000005,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.04282917278511992
+      }
+    },
+    "n_similar_pairs": 45752,
+    "n_identical_pairs": 3638,
+    "n_identical_cliffs": 631,
+    "n_same_smiles_identical": 0,
+    "n_structural_similar": 42114,
+    "k_cliffs": 6482,
+    "n_cliff_clusters": 15769,
+    "n_floor_clusters": 1516,
+    "n_floor_pairs": 2241,
+    "cliff": {
+      "estimate": 0.15391556252077693,
+      "ci": [
+        0.14862153131531414,
+        0.15946498951856317
+      ],
+      "ci_text": "[0.1486, 0.1595] 95%",
+      "n": 15769,
+      "n_units": 15769,
+      "n_valid": 800,
+      "width": 0.010843458203249029,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "floor": {
+      "estimate": 0.10620258813029898,
+      "ci": [
+        0.09139047591252042,
+        0.12282570466379203
+      ],
+      "ci_text": "[0.0914, 0.1228] 95%",
+      "n": 1516,
+      "n_units": 1516,
+      "n_valid": 800,
+      "width": 0.03143522875127161,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "contrast": {
+      "estimate": 0.04771297439047795,
+      "ci": [
+        0.03125397154345306,
+        0.06425695059985982
+      ],
+      "ci_text": "[0.0313, 0.0643] 95%",
+      "n": 17285,
+      "n_units": 17285,
+      "n_valid": 800,
+      "width": 0.03300297905640676,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "attributable_ratio": {
+      "estimate": 0.6900055224497704,
+      "ci": [
+        0.5854608713693698,
+        0.7959588419422282
+      ],
+      "ci_text": "[0.5855, 0.7960] 95%",
+      "n": 17285,
+      "n_units": 17285,
+      "n_valid": 800,
+      "width": 0.21049797057285846,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "curve": [
+      {
+        "cut": 0.5,
+        "cliff": {
+          "estimate": 0.3911763309113359,
+          "ci": [
+            0.3842354973452028,
+            0.3985246853360657
+          ],
+          "ci_text": "[0.3842, 0.3985] 95%",
+          "n": 15769,
+          "n_units": 15769,
+          "n_valid": 800,
+          "width": 0.014289187990862928,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.22356091030789826,
+          "ci": [
+            0.20017730323922028,
+            0.2485813099943535
+          ],
+          "ci_text": "[0.2002, 0.2486] 95%",
+          "n": 1516,
+          "n_units": 1516,
+          "n_valid": 800,
+          "width": 0.048404006755133205,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": true,
+        "n_structural_similar": 42114,
+        "k_cliffs": 16474,
+        "n_identical_cliffs": 1460
+      },
+      {
+        "cut": 1.0,
+        "cliff": {
+          "estimate": 0.15391556252077693,
+          "ci": [
+            0.14862153131531414,
+            0.15946498951856317
+          ],
+          "ci_text": "[0.1486, 0.1595] 95%",
+          "n": 15769,
+          "n_units": 15769,
+          "n_valid": 800,
+          "width": 0.010843458203249029,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.10620258813029898,
+          "ci": [
+            0.09139047591252042,
+            0.12282570466379203
+          ],
+          "ci_text": "[0.0914, 0.1228] 95%",
+          "n": 1516,
+          "n_units": 1516,
+          "n_valid": 800,
+          "width": 0.03143522875127161,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": true,
+        "n_structural_similar": 42114,
+        "k_cliffs": 6482,
+        "n_identical_cliffs": 631
+      },
+      {
+        "cut": 1.5,
+        "cliff": {
+          "estimate": 0.06095360212755853,
+          "ci": [
+            0.05729857497291447,
+            0.06455001010349518
+          ],
+          "ci_text": "[0.0573, 0.0646] 95%",
+          "n": 15769,
+          "n_units": 15769,
+          "n_valid": 800,
+          "width": 0.0072514351305807065,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.05042391789379741,
+          "ci": [
+            0.03952990712703571,
+            0.060930891189034914
+          ],
+          "ci_text": "[0.0395, 0.0609] 95%",
+          "n": 1516,
+          "n_units": 1516,
+          "n_valid": 800,
+          "width": 0.021400984061999202,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 42114,
+        "k_cliffs": 2567,
+        "n_identical_cliffs": 281
+      },
+      {
+        "cut": 2.0,
+        "cliff": {
+          "estimate": 0.02329391651232369,
+          "ci": [
+            0.021256283455299063,
+            0.02533814732837218
+          ],
+          "ci_text": "[0.0213, 0.0253] 95%",
+          "n": 15769,
+          "n_units": 15769,
+          "n_valid": 800,
+          "width": 0.004081863873073115,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.026327532351628737,
+          "ci": [
+            0.01961400211500392,
+            0.03390133984795836
+          ],
+          "ci_text": "[0.0196, 0.0339] 95%",
+          "n": 1516,
+          "n_units": 1516,
+          "n_valid": 800,
+          "width": 0.014287337732954437,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 42114,
+        "k_cliffs": 981,
+        "n_identical_cliffs": 120
+      },
+      {
+        "cut": 2.5,
+        "cliff": {
+          "estimate": 0.008643206534644062,
+          "ci": [
+            0.007435316031326762,
+            0.009842836946866086
+          ],
+          "ci_text": "[0.0074, 0.0098] 95%",
+          "n": 15769,
+          "n_units": 15769,
+          "n_valid": 800,
+          "width": 0.002407520915539324,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0142793395805444,
+          "ci": [
+            0.00952316340376042,
+            0.01935629992485179
+          ],
+          "ci_text": "[0.0095, 0.0194] 95%",
+          "n": 1516,
+          "n_units": 1516,
+          "n_valid": 800,
+          "width": 0.009833136521091369,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 42114,
+        "k_cliffs": 364,
+        "n_identical_cliffs": 54
+      },
+      {
+        "cut": 3.0,
+        "cliff": {
+          "estimate": 0.002778173528992734,
+          "ci": [
+            0.0021756411180700766,
+            0.003412835268550578
+          ],
+          "ci_text": "[0.0022, 0.0034] 95%",
+          "n": 15769,
+          "n_units": 15769,
+          "n_valid": 800,
+          "width": 0.0012371941504805014,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.005800981704596163,
+          "ci": [
+            0.0027312593813462057,
+            0.009043653726851545
+          ],
+          "ci_text": "[0.0027, 0.0090] 95%",
+          "n": 1516,
+          "n_units": 1516,
+          "n_valid": 800,
+          "width": 0.006312394345505339,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 42114,
+        "k_cliffs": 117,
+        "n_identical_cliffs": 22
+      }
+    ],
+    "first_cut_nonoverlap": 0.5,
+    "n_cuts_nonoverlap": 2,
+    "oversized": [
+      {
+        "assay": "CHEMBL1963788",
+        "standard_type": "Ki",
+        "n_parents": 497
+      },
+      {
+        "assay": "CHEMBL3880346",
+        "standard_type": "IC50",
+        "n_parents": 429
+      },
+      {
+        "assay": "CHEMBL3880341",
+        "standard_type": "IC50",
+        "n_parents": 534
+      },
+      {
+        "assay": "CHEMBL5291828",
+        "standard_type": "AC50",
+        "n_parents": 489
+      }
+    ],
+    "n_oversized_groups": 4,
+    "n_failed_smiles": 68,
+    "n_salt_smiles": 3168,
+    "n_cliff_groups": 4511,
+    "n_cliff_parents": 56906,
+    "library_floor_estimate": 0.10620258813029898,
+    "library_floor_empty_reason": null,
+    "estimable": true
+  },
+  "leishmania": {
+    "name": "Leishmania donovani",
+    "filter": {
+      "n_in": 6832,
+      "n_kept": 6832
+    },
+    "n_rows_kept": 6832,
+    "n_replicate_groups": 993,
+    "n_groups_refused": 6,
+    "n_pairs_refused": 30435,
+    "refused_largest": [
+      {
+        "group_key": [
+          "CHEMBL125",
+          "CHEMBL367",
+          "IC50"
+        ],
+        "n": 203,
+        "n_pairs_would_be": 20503
+      },
+      {
+        "group_key": [
+          "CHEMBL267345",
+          "CHEMBL367",
+          "IC50"
+        ],
+        "n": 107,
+        "n_pairs_would_be": 5671
+      },
+      {
+        "group_key": [
+          "CHEMBL55",
+          "CHEMBL367",
+          "IC50"
+        ],
+        "n": 79,
+        "n_pairs_would_be": 3081
+      },
+      {
+        "group_key": [
+          "CHEMBL267345",
+          "CHEMBL367",
+          "EC50"
+        ],
+        "n": 34,
+        "n_pairs_would_be": 561
+      },
+      {
+        "group_key": [
+          "CHEMBL125",
+          "CHEMBL367",
+          "EC50"
+        ],
+        "n": 33,
+        "n_pairs_would_be": 528
+      },
+      {
+        "group_key": [
+          "CHEMBL3991035",
+          "CHEMBL367",
+          "IC50"
+        ],
+        "n": 14,
+        "n_pairs_would_be": 91
+      }
+    ],
+    "strata_counts": {
+      "within_assay": 179,
+      "cross_assay_same_document": 1079,
+      "cross_document": 476
+    },
+    "strata": {
+      "within_assay": {
+        "n_pairs": 179,
+        "n_units": 173,
+        "k": 0,
+        "rate": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.02172261440451652
+          ],
+          "ci_text": "[0.0000, 0.0217] 95%",
+          "n": 173,
+          "n_units": 173,
+          "n_valid": 800,
+          "width": 0.02172261440451652,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.05000000000000071,
+          "ci": [
+            0.03000000000000025,
+            0.08000000000000007
+          ],
+          "ci_text": "[0.0300, 0.0800] 95%",
+          "n": 173,
+          "n_units": 173,
+          "n_valid": 800,
+          "width": 0.04999999999999982,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.00558659217877095
+      },
+      "cross_assay_same_document": {
+        "n_pairs": 1079,
+        "n_units": 626,
+        "k": 96,
+        "rate": {
+          "estimate": 0.08897126969416126,
+          "ci": [
+            0.06694820099737452,
+            0.1115161836945732
+          ],
+          "ci_text": "[0.0669, 0.1115] 95%",
+          "n": 626,
+          "n_units": 626,
+          "n_valid": 800,
+          "width": 0.04456798269719868,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.27999999999999936,
+          "ci": [
+            0.23999999999999977,
+            0.3200000000000003
+          ],
+          "ci_text": "[0.2400, 0.3200] 95%",
+          "n": 626,
+          "n_units": 626,
+          "n_valid": 800,
+          "width": 0.08000000000000052,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.025949953660797033
+      },
+      "cross_document": {
+        "n_pairs": 476,
+        "n_units": 232,
+        "k": 38,
+        "rate": {
+          "estimate": 0.07983193277310924,
+          "ci": [
+            0.04829192546583852,
+            0.1111111111111111
+          ],
+          "ci_text": "[0.0483, 0.1111] 95%",
+          "n": 232,
+          "n_units": 232,
+          "n_valid": 800,
+          "width": 0.06281918564527258,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "median_abs_delta": {
+          "estimate": 0.02999999999999936,
+          "ci": [
+            0.0,
+            0.0950000000000002
+          ],
+          "ci_text": "[0.0000, 0.0950] 95%",
+          "n": 232,
+          "n_units": 232,
+          "n_valid": 800,
+          "width": 0.0950000000000002,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "exact_tie_fraction": 0.2647058823529412
+      }
+    },
+    "n_similar_pairs": 3178,
+    "n_identical_pairs": 516,
+    "n_identical_cliffs": 28,
+    "n_same_smiles_identical": 0,
+    "n_structural_similar": 2662,
+    "k_cliffs": 144,
+    "n_cliff_clusters": 1165,
+    "n_floor_clusters": 173,
+    "n_floor_pairs": 179,
+    "cliff": {
+      "estimate": 0.054094665664913597,
+      "ci": [
+        0.04464539136442735,
+        0.0645643398792916
+      ],
+      "ci_text": "[0.0446, 0.0646] 95%",
+      "n": 1165,
+      "n_units": 1165,
+      "n_valid": 800,
+      "width": 0.019918948514864247,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "floor": {
+      "estimate": 0.0,
+      "ci": [
+        0.0,
+        0.02172261440451652
+      ],
+      "ci_text": "[0.0000, 0.0217] 95%",
+      "n": 173,
+      "n_units": 173,
+      "n_valid": 800,
+      "width": 0.02172261440451652,
+      "degenerate": false,
+      "bootstrap_degenerate": true,
+      "contains_estimate": true,
+      "excludes_zero": false,
+      "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "contrast": {
+      "estimate": 0.054094665664913597,
+      "ci": [
+        0.04463058972335213,
+        0.06398774103443991
+      ],
+      "ci_text": "[0.0446, 0.0640] 95%",
+      "n": 1338,
+      "n_units": 1338,
+      "n_valid": 800,
+      "width": 0.019357151311087777,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "attributable_ratio": {
+      "estimate": 0.0,
+      "ci": [
+        0.0,
+        0.0028628261524057197
+      ],
+      "ci_text": "[0.0000, 0.0029] 95%",
+      "n": 1338,
+      "n_units": 1338,
+      "n_valid": 800,
+      "width": 0.0028628261524057197,
+      "degenerate": false,
+      "bootstrap_degenerate": true,
+      "contains_estimate": true,
+      "excludes_zero": false,
+      "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "curve": [
+      {
+        "cut": 0.5,
+        "cliff": {
+          "estimate": 0.27235161532682195,
+          "ci": [
+            0.2510187499652057,
+            0.29445155008575163
+          ],
+          "ci_text": "[0.2510, 0.2945] 95%",
+          "n": 1165,
+          "n_units": 1165,
+          "n_valid": 800,
+          "width": 0.043432800120545956,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0223463687150838,
+          "ci": [
+            0.00546448087431694,
+            0.045714285714285714
+          ],
+          "ci_text": "[0.0055, 0.0457] 95%",
+          "n": 173,
+          "n_units": 173,
+          "n_valid": 800,
+          "width": 0.040249804839968775,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": true,
+        "n_structural_similar": 2662,
+        "k_cliffs": 725,
+        "n_identical_cliffs": 124
+      },
+      {
+        "cut": 1.0,
+        "cliff": {
+          "estimate": 0.054094665664913597,
+          "ci": [
+            0.04464539136442735,
+            0.0645643398792916
+          ],
+          "ci_text": "[0.0446, 0.0646] 95%",
+          "n": 1165,
+          "n_units": 1165,
+          "n_valid": 800,
+          "width": 0.019918948514864247,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.02172261440451652
+          ],
+          "ci_text": "[0.0000, 0.0217] 95%",
+          "n": 173,
+          "n_units": 173,
+          "n_valid": 800,
+          "width": 0.02172261440451652,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": true,
+        "n_structural_similar": 2662,
+        "k_cliffs": 144,
+        "n_identical_cliffs": 28
+      },
+      {
+        "cut": 1.5,
+        "cliff": {
+          "estimate": 0.014274981217129978,
+          "ci": [
+            0.009562103697736657,
+            0.019119905094821154
+          ],
+          "ci_text": "[0.0096, 0.0191] 95%",
+          "n": 1165,
+          "n_units": 1165,
+          "n_valid": 800,
+          "width": 0.009557801397084497,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.02172261440451652
+          ],
+          "ci_text": "[0.0000, 0.0217] 95%",
+          "n": 173,
+          "n_units": 173,
+          "n_valid": 800,
+          "width": 0.02172261440451652,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 2662,
+        "k_cliffs": 38,
+        "n_identical_cliffs": 6
+      },
+      {
+        "cut": 2.0,
+        "cliff": {
+          "estimate": 0.002629601803155522,
+          "ci": [
+            0.0003843013267360654,
+            0.005255750286835441
+          ],
+          "ci_text": "[0.0004, 0.0053] 95%",
+          "n": 1165,
+          "n_units": 1165,
+          "n_valid": 800,
+          "width": 0.0048714489600993754,
+          "degenerate": false,
+          "bootstrap_degenerate": false,
+          "contains_estimate": true,
+          "excludes_zero": true,
+          "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.02172261440451652
+          ],
+          "ci_text": "[0.0000, 0.0217] 95%",
+          "n": 173,
+          "n_units": 173,
+          "n_valid": 800,
+          "width": 0.02172261440451652,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 2662,
+        "k_cliffs": 7,
+        "n_identical_cliffs": 2
+      },
+      {
+        "cut": 2.5,
+        "cliff": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.0032865525017994964
+          ],
+          "ci_text": "[0.0000, 0.0033] 95%",
+          "n": 1165,
+          "n_units": 1165,
+          "n_valid": 800,
+          "width": 0.0032865525017994964,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.02172261440451652
+          ],
+          "ci_text": "[0.0000, 0.0217] 95%",
+          "n": 173,
+          "n_units": 173,
+          "n_valid": 800,
+          "width": 0.02172261440451652,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 2662,
+        "k_cliffs": 0,
+        "n_identical_cliffs": 0
+      },
+      {
+        "cut": 3.0,
+        "cliff": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.0032865525017994964
+          ],
+          "ci_text": "[0.0000, 0.0033] 95%",
+          "n": 1165,
+          "n_units": 1165,
+          "n_valid": 800,
+          "width": 0.0032865525017994964,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "floor": {
+          "estimate": 0.0,
+          "ci": [
+            0.0,
+            0.02172261440451652
+          ],
+          "ci_text": "[0.0000, 0.0217] 95%",
+          "n": 173,
+          "n_units": 173,
+          "n_valid": 800,
+          "width": 0.02172261440451652,
+          "degenerate": false,
+          "bootstrap_degenerate": true,
+          "contains_estimate": true,
+          "excludes_zero": false,
+          "method": "one-sided Wilson upper bound on molecule clusters, because every pair is below the cut and the cluster percentile bootstrap has zero width",
+          "seed": 7,
+          "n_boot": 800
+        },
+        "nonoverlap_cliff_above_floor": false,
+        "n_structural_similar": 2662,
+        "k_cliffs": 0,
+        "n_identical_cliffs": 0
+      }
+    ],
+    "first_cut_nonoverlap": 0.5,
+    "n_cuts_nonoverlap": 2,
+    "oversized": [
+      {
+        "assay": "CHEMBL3431450",
+        "standard_type": "IC50",
+        "n_parents": 402
+      }
+    ],
+    "n_oversized_groups": 1,
+    "n_failed_smiles": 33,
+    "n_salt_smiles": 591,
+    "n_cliff_groups": 513,
+    "n_cliff_parents": 6078,
+    "library_floor_estimate": 0.0,
+    "library_floor_empty_reason": null,
+    "estimable": true
+  },
+  "reference_panel": {
+    "within_assay_rate": 0.1062,
+    "within_assay_ci": [
+      0.0905,
+      0.123
+    ],
+    "within_assay_n_pairs": 2241,
+    "cross_document_rate": 0.2425,
+    "cross_document_ci": [
+      0.222,
+      0.2629
+    ],
+    "cross_document_n_pairs": 4086,
+    "note": "Copied from biotech.replicates.PANEL_MEASURED at runtime. Not this brief's estimate."
+  },
+  "decision": {
+    "primary_excludes_zero": true,
+    "secondary_excludes_zero": false,
+    "arm_difference": {
+      "estimate": 0.05631414325441353,
+      "ci": [
+        -0.0011044587166298722,
+        0.10243799773493158
+      ],
+      "ci_text": "[-0.0011, 0.1024] 95%",
+      "n": 19092,
+      "n_units": 19092,
+      "n_valid": 800,
+      "width": 0.10354245645156145,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": false,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800
+    },
+    "first_cut": 0.5,
+    "n_cuts_nonoverlap": 2
+  },
+  "pubchem": {
+    "compounds": [
+      {
+        "name": "BENZNIDAZOLE",
+        "cid": 31593,
+        "title": "Benznidazole",
+        "formula": "C12H12N4O3",
+        "n_rows": 3505,
+        "n_aids_with_potency": 616,
+        "n_within_pairs": 1,
+        "n_cross_pairs": 189420
+      },
+      {
+        "name": "NIFURTIMOX",
+        "cid": 6842999,
+        "title": "Nifurtimox",
+        "formula": "C10H13N3O5S",
+        "n_rows": 909,
+        "n_aids_with_potency": 256,
+        "n_within_pairs": 6,
+        "n_cross_pairs": 32640
+      },
+      {
+        "name": "POSACONAZOLE",
+        "cid": 468595,
+        "title": "Posaconazole",
+        "formula": "C37H42F2N8O4",
+        "n_rows": 3224,
+        "n_aids_with_potency": 78,
+        "n_within_pairs": 1,
+        "n_cross_pairs": 3003
+      },
+      {
+        "name": "KETOCONAZOLE",
+        "cid": 47576,
+        "title": "Ketoconazole",
+        "formula": "C26H28Cl2N4O4",
+        "n_rows": 238,
+        "n_aids_with_potency": 5,
+        "n_within_pairs": 11,
+        "n_cross_pairs": 10
+      },
+      {
+        "name": "MEGAZOL",
+        "cid": 29698,
+        "title": "Megazol",
+        "formula": "C6H6N6O2S",
+        "n_rows": 129,
+        "n_aids_with_potency": 19,
+        "n_within_pairs": 1,
+        "n_cross_pairs": 171
+      },
+      {
+        "name": "BRAZILIZONE A",
+        "cid": 136180640,
+        "title": "brazilizone A",
+        "formula": "C13H11N7O4S",
+        "n_rows": 36,
+        "n_aids_with_potency": 12,
+        "n_within_pairs": 0,
+        "n_cross_pairs": 66
+      }
+    ],
+    "n_names_attempted": 12,
+    "n_resolved_used": 6,
+    "unmapped_names": [],
+    "cross_aid": {
+      "estimate": 0.3338955217256225,
+      "ci": [
+        0.32419361015460024,
+        0.6591734158930078
+      ],
+      "ci_text": "[0.3242, 0.6592] 95%",
+      "n": 6,
+      "n_units": 6,
+      "n_valid": 800,
+      "width": 0.3349798057384076,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": true,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800,
+      "k": 75230,
+      "n_pairs": 225310
+    },
+    "within_aid": {
+      "estimate": 0.15,
+      "ci": [
+        0.0,
+        0.2571428571428571
+      ],
+      "ci_text": "[0.0000, 0.2571] 95%",
+      "n": 5,
+      "n_units": 5,
+      "n_valid": 800,
+      "width": 0.2571428571428571,
+      "degenerate": false,
+      "bootstrap_degenerate": false,
+      "contains_estimate": true,
+      "excludes_zero": false,
+      "method": "percentile bootstrap, 800 resamples, resampled by cluster, 95% CI",
+      "seed": 7,
+      "n_boot": 800,
+      "k": 3,
+      "n_pairs": 20
+    },
+    "note": "Activity Value [uM] converted as 6 - log10(uM), which is -log10(molar). Pairs are inside one CID. Cross-AID uses one median per AID. A capped summary was not used."
+  },
+  "cliff_function_check": {
+    "assay": "CHEMBL2028073",
+    "standard_type": "IC50",
+    "n_molecules": 222,
+    "library_n_cliffs_excluding_identical": 0,
+    "library_n_identical_cliffs": 0,
+    "library_n_similar": 5,
+    "library_empty_reason": null,
+    "ours_n_structural_cliffs": 0,
+    "ours_n_identical_cliffs": 0,
+    "ours_n_similar": 5,
+    "agrees": true
+  },
+  "curve_note": "Marginal intervals on each cut. nonoverlap_cliff_above_floor is cliff_ci_low > floor_ci_high.",
+  "capsule": {
+    "git_commit": "94d1b4c",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T14:37:37+00:00",
+    "prereg_sha256": "082166acf73269e7539facca8c66bf40593fb08beee35640e21a68772cac87ec",
+    "analysis_sha256": "0d02fbcaa6c1803e1c498641638ce50007128b2e6824d3d76f84f97cbe71b9fa",
+    "analysis_path": "briefs/cliff-rate-vs-noise-floor/analysis.py"
+  }
+}

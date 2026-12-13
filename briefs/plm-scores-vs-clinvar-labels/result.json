@@ -1,0 +1,351 @@
+{
+  "slug": "plm-scores-vs-clinvar-labels",
+  "question": "Do zero-shot ESM-2 scores separate ClinVar pathogenic from benign missense better than allele frequency or BLOSUM62 on held-out genes?",
+  "status": "completed",
+  "key_findings": [
+    {
+      "claim": "Held-out-gene test-set ROC AUC for ESM-2 masked-marginal scores separating ClinVar pathogenic from benign missense (\u22652 stars)",
+      "value": 0.2725,
+      "unit": "AUC",
+      "ci": "[0.1719, 0.3873] 95%",
+      "n": 212,
+      "method": "gene-grouped split frac_train=0.7; bootstrap clusters=protein_change_key"
+    },
+    {
+      "claim": "Held-out-gene test-set ROC AUC for gnomAD allele-frequency baseline (-log10 AF; absent variants AF=0)",
+      "value": 1.0,
+      "unit": "AUC",
+      "ci": null,
+      "n": 212,
+      "method": "same split and clustering as primary"
+    },
+    {
+      "claim": "Held-out-gene test-set ROC AUC for BLOSUM62 substitution baseline",
+      "value": 0.7029,
+      "unit": "AUC",
+      "ci": "[0.5807, 0.8051] 95%",
+      "n": 212,
+      "method": "biotite std_protein_matrix; predictor -BLOSUM(wt,mt)"
+    },
+    {
+      "claim": "Held-out-gene test-set ROC AUC for constant majority-class baseline",
+      "value": 0.5,
+      "unit": "AUC",
+      "ci": null,
+      "n": 212,
+      "method": "sklearn DummyClassifier prior fit on training genes"
+    },
+    {
+      "claim": "Paired difference ROC AUC: ESM-2 minus constant baseline on the same test variants",
+      "value": -0.2275,
+      "unit": "AUC difference",
+      "ci": "[-0.3347, -0.1129] 95%",
+      "n": 212,
+      "method": "ml.compare clustered on protein_change_key"
+    },
+    {
+      "claim": "Paired difference ROC AUC: ESM-2 minus gnomAD AF baseline",
+      "value": -0.7275,
+      "unit": "AUC difference",
+      "ci": "[-0.8347, -0.6129] 95%",
+      "n": 212,
+      "method": "ml.compare clustered on protein_change_key"
+    },
+    {
+      "claim": "Paired difference ROC AUC: ESM-2 minus BLOSUM62 baseline",
+      "value": -0.4304,
+      "unit": "AUC difference",
+      "ci": "[-0.6040, -0.2345] 95%",
+      "n": 212,
+      "method": "ml.compare clustered on protein_change_key"
+    },
+    {
+      "claim": "Wild-type residue rejection rate for plm.score_variants vs UniProt canonical sequence",
+      "value": 0.0,
+      "unit": "percent",
+      "ci": "[0.0000, 0.5521] 95%",
+      "n": 692,
+      "method": "Wilson score interval"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "ClinVar via NCBI E-utilities",
+        "query": "labels_for_plm missense \u22652 stars",
+        "n_records": 692,
+        "retrieved_at": "2026-10-17T14:52:05.850565+00:00"
+      },
+      {
+        "name": "gnomAD v4 GraphQL",
+        "query": "missense_table gnomad_r4 per gene",
+        "n_records": 285,
+        "retrieved_at": "2026-10-17T14:52:05.850565+00:00"
+      },
+      {
+        "name": "UniProt REST",
+        "query": "reviewed human canonical sequences",
+        "n_records": 10,
+        "retrieved_at": "2026-10-17T14:52:05.850565+00:00"
+      }
+    ],
+    "n_records_analysed": 692,
+    "datasets": [
+      {
+        "key": "clinvar",
+        "title": "ClinVar",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
+        "n_records": 692
+      },
+      {
+        "key": "gnomad_r4",
+        "title": "gnomAD v4",
+        "url": "https://gnomad.broadinstitute.org/",
+        "n_records": 285
+      },
+      {
+        "key": "uniprot",
+        "title": "UniProtKB",
+        "url": "https://rest.uniprot.org",
+        "n_records": 10
+      },
+      {
+        "key": "esm2_35m",
+        "title": "ESM-2 esm2_t12_35M_UR50D",
+        "url": "https://github.com/facebookresearch/esm",
+        "n_records": 692
+      }
+    ],
+    "provenance": {
+      "genes_kept": [
+        "MLH1",
+        "MSH2",
+        "OTC",
+        "PMS2",
+        "SDHB",
+        "TP53",
+        "TTR",
+        "VHL"
+      ],
+      "genes_dropped_uniprot": [],
+      "gene_meta": {
+        "TP53": {
+          "skipped": false,
+          "n_labels": 200,
+          "n_scored": 200,
+          "n_rejected": 0,
+          "reject_rate": 0.0,
+          "wt_match_rate": 1.0,
+          "truncated": false,
+          "n_join_failed": 1
+        },
+        "MLH1": {
+          "skipped": false,
+          "n_labels": 113,
+          "n_scored": 113,
+          "n_rejected": 0,
+          "reject_rate": 0.0,
+          "wt_match_rate": 1.0,
+          "truncated": false,
+          "n_join_failed": 1
+        },
+        "MSH2": {
+          "skipped": false,
+          "n_labels": 102,
+          "n_scored": 102,
+          "n_rejected": 0,
+          "reject_rate": 0.0,
+          "wt_match_rate": 1.0,
+          "truncated": false,
+          "n_join_failed": 2
+        },
+        "VHL": {
+          "skipped": false,
+          "n_labels": 100,
+          "n_scored": 100,
+          "n_rejected": 0,
+          "reject_rate": 0.0,
+          "wt_match_rate": 1.0,
+          "truncated": false,
+          "n_join_failed": 3
+        },
+        "TTR": {
+          "skipped": false,
+          "n_labels": 65,
+          "n_scored": 65,
+          "n_rejected": 0,
+          "reject_rate": 0.0,
+          "wt_match_rate": 1.0,
+          "truncated": false,
+          "n_join_failed": 0
+        },
+        "G6PD": {
+          "skipped": true,
+          "reason": "high_reject_rate",
+          "reject_rate": 0.4915254237288136
+        },
+        "SDHB": {
+          "skipped": false,
+          "n_labels": 46,
+          "n_scored": 46,
+          "n_rejected": 0,
+          "reject_rate": 0.0,
+          "wt_match_rate": 1.0,
+          "truncated": false,
+          "n_join_failed": 0
+        },
+        "MUTYH": {
+          "skipped": true,
+          "reason": "high_reject_rate",
+          "reject_rate": 0.9
+        },
+        "PMS2": {
+          "skipped": false,
+          "n_labels": 28,
+          "n_scored": 28,
+          "n_rejected": 0,
+          "reject_rate": 0.0,
+          "wt_match_rate": 1.0,
+          "truncated": false,
+          "n_join_failed": 9
+        },
+        "OTC": {
+          "skipped": false,
+          "n_labels": 38,
+          "n_scored": 38,
+          "n_rejected": 0,
+          "reject_rate": 0.0,
+          "wt_match_rate": 1.0,
+          "truncated": false,
+          "n_join_failed": 0
+        }
+      },
+      "split": {
+        "split": "grouped",
+        "n_groups": 8,
+        "usable": true,
+        "empty_reason": null,
+        "deterministic": true,
+        "seed_used": null,
+        "n_train_groups": 4,
+        "n_test_groups": 4,
+        "n_train": 480,
+        "n_test": 212,
+        "frac_train_actual": 0.6936416184971098
+      },
+      "n_protein_changes": 692,
+      "n_pathogenic": 599,
+      "n_benign": 93,
+      "frac_gnomad_matched": 0.41184971098265893
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Review status min_stars=3 instead of 2",
+      "result": "delta_plm_vs_constant=0.1026, CI [-0.0704, 0.2583]",
+      "holds": false
+    },
+    {
+      "what": "Optimistic random row split (frac_train=0.7, seed 20261017)",
+      "result": "delta_plm_vs_constant=-0.1479, CI [-0.2529, -0.0340]",
+      "holds": true
+    },
+    {
+      "what": "Strict ClinVar labels (include_likely=False)",
+      "result": "delta_plm_vs_constant=-0.1622, CI [-0.3075, -0.0037]",
+      "holds": true
+    },
+    {
+      "what": "Triangulation: test variants with gnomAD v4 missense match only",
+      "result": "n=83; AUC_plm=0.2481, AUC_af=1.0000, delta_plm-af=-0.7519",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "ESM-2 35M is far smaller than published 650M benchmarks; absolute AUC is not comparable to literature.",
+    "ClinVar is clinically ascertained and dense on sequenced genes; results do not imply performance in LATAM cohorts.",
+    "Long genes (BRCA1, BRCA2, ATM) were excluded by the 1022-residue model limit.",
+    "gnomAD AF=0 imputation for absent variants conflates absent with ultra-rare."
+  ],
+  "confidence": 0.58,
+  "figures": [
+    {
+      "file": "figures/fig1_auc.png",
+      "caption": "Test-set ROC AUC by scorer with cluster-bootstrap 95% intervals."
+    },
+    {
+      "file": "figures/fig2_paired_delta.png",
+      "caption": "Paired \u0394AUC (ESM-2 minus each baseline) with 95% CIs."
+    }
+  ],
+  "countries": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "DO",
+    "EC",
+    "SV",
+    "GT",
+    "HN",
+    "JM",
+    "MX",
+    "NI",
+    "PA",
+    "PY",
+    "PE",
+    "PR",
+    "UY",
+    "VE"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1038/s41588-023-01465-0",
+      "title": "Genome-wide prediction of disease variant effects with a deep protein language model",
+      "year": null,
+      "authors": null,
+      "relevance": "PLM or zero-shot variant effect vs clinical labels"
+    },
+    {
+      "doi": "10.1038/s41598-024-51489-7",
+      "title": "Enhancing missense variant pathogenicity prediction with protein language models using VariPred",
+      "year": null,
+      "authors": null,
+      "relevance": "PLM or zero-shot variant effect vs clinical labels"
+    },
+    {
+      "doi": "10.1016/j.ailsci.2026.100165",
+      "title": "PATHOS: Predicting variant pathogenicity by combining protein language models and biological features",
+      "year": null,
+      "authors": null,
+      "relevance": "PLM or zero-shot variant effect vs clinical labels"
+    }
+  ],
+  "capability_gaps": [],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "26ecf9a",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T14:55:15+00:00",
+    "prereg_sha256": "5a912dffb0ab0049615f50096b32c2d48e0329ad76bb4e3c1116118e8e552ee8",
+    "analysis_sha256": "228944625be641eb033274d8efea415c638d798ad13c8ac9394b813f176750e4",
+    "analysis_path": "briefs/plm-scores-vs-clinvar-labels/analysis.py"
+  },
+  "runtime_s": 189.6,
+  "model": "composer-2.5",
+  "decision": "held-out-gene AUC_plm is below constant: paired CI excludes 0"
+}

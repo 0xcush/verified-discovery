@@ -1,0 +1,116 @@
+{
+  "slug": "scaffold-novelty-over-time",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 1,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered Theil-Sen slope of the novelty gap is +1.0703 pp/yr (95% CI [0.1879, 2.1001], n=21), falsifying the hypothesized relative decline; the series is visually a post-2016 step in the kinase arm, not a steady trend. Status inconclusive for the paper-focused question is appropriate because the PUBLICATION-only slope interval includes zero. Replication matches and limitations are unusually frank, but the antiparasitic pull was never field-repaired like the comparator, prereg robustness is scored with a stricter rule than prereg.json states, and serial-dependence intervals at block length 4–5 include zero.",
+  "strengths": [
+    "Estimand matches prereg.json (Murcko novelty, D(t), Theil-Sen, seed 20261016, 10000 resamples). Recomputing from provenance.novelty_gap_by_year recovers slope 1.0703, mean gap 9.3071, and lag-1 autocorrelation 0.4704.",
+    "The 2016 comparator patent block is quantified (2388 molecules, 2155 patent-only, 849 scaffolds, novelty 90.2238%; largest doc CHEMBL3886836, 429 molecules). Publication-only slope 0.7827 with CI [-0.1816, 1.5826] and late-minus-early 9.0891 pp with CI [-0.8903, 19.3679] support inconclusive for papers.",
+    "Within-window gap slopes (-0.2550 and -0.9884 pp/yr, both CIs include zero) and leave-one-year-out checks are reported, correctly framing the full-window slope as a level-shift summary.",
+    "Undated deposition bias is named (33737/44789 antiparasitic vs 1186/17823 comparator). Europe PMC triangulation is reported as a volume check with rho 0.3746 and a bootstrap CI that includes zero.",
+    "orchestrator replication is identical (replication.json ok). Within-year curve bands are labeled descriptive per METHODS §3e. Six related-work DOIs verified."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The antiparasitic arm uses the same broken primary field projection as the comparator had: on the cached pull, 1275/11052 dated rows (all of 2007, 2019, 2022) have null target_chembl_id and null assay_type. Re-fetching with assay_chembl_id populated gives 9339 rows on organism target CHEMBL368 and 1713 on single-protein targets (e.g. cruzipain CHEMBL3563, 1028 rows). A CHEMBL368-only gap slope is about +1.25 pp/yr (2000-resample CI about [0.28, 2.38]); single-protein-only is about +0.61 pp/yr with CI about [-1.56, 3.52] and mean gap about -1.0 pp. The brief still describes the arm only as 'whole-organism phenotypic' without this stratification or a repair pull.",
+      "fix": "Mirror the comparator repair for T. cruzi dated rows; report organism-target vs single-protein novelty curves, slopes, and scaffold denominators as a planned sensitivity, and temper any library-access narrative that leans on protein-target chemistry."
+    },
+    {
+      "severity": "major",
+      "text": "prereg.json requires robustness when the primary slope sign is preserved in at least three of four planned sensitivities and Europe PMC holds if Spearman rho is positive. Generic-scaffold slope is +0.5662 (same sign) and rho is +0.3746, which is four-of-four on sign/rho. The brief instead applies interval exclusion of zero and reports two of four holds (n_preregistered_sign_checks_holding = 2). Separately, the primary decision rule says a CI excluding zero reports divergence with the sign of the slope; the dated-document CI excludes zero on the positive side while status is inconclusive from a post-hoc PUBLICATION filter not in prereg.json.",
+      "fix": "Report both the literal prereg sign/rho rule and the interval-exclusion rule in a table; state explicitly that inconclusive status follows the task's paper wording and publication-only interval, not the primary dated-document decision rule alone."
+    },
+    {
+      "severity": "major",
+      "text": "Lag-1 autocorrelation of D(t) is 0.4704, but key_findings[0] and figures/novelty_gap.png use biotech.stats.block_bootstrap_slope, which resamples years independently (provenance labels this 'block bootstrap over 21 x-units'). Circular moving-block intervals at length 4 ([-0.0523, 2.3702]) and 5 ([-0.1835, 2.437]) include zero. The positive full-window slope does not persist within 2005-2016 or 2017-2025 (both gap slopes negative, CIs include zero).",
+      "fix": "Pair the primary interval with the moving-block intervals in key_findings[0] and the gap figure; if exclusion of zero depends on the dependence model, say so in Results and downgrade any dated-document 'divergence' wording when publication-only does not hold."
+    },
+    {
+      "severity": "minor",
+      "text": "provenance.assay_filters still contains the literal substring '{n_target_null_repaired}' (analysis.py line 1358 is not an f-string). target_chembl_id_null_rows_repaired is 0 elsewhere; brief.md revision notes claim this was fixed.",
+      "fix": "Concatenate assay_filters as one f-string and re-run analysis.py."
+    },
+    {
+      "severity": "minor",
+      "text": "Source totals are 11052 antiparasitic and 16637 comparator activity rows; n_records_analysed is 27678 (11048 + 16630), i.e. 11 rows dropped for missing canonical_smiles while RDKit parse failures are reported as 0.",
+      "fix": "Report missing-SMILES exclusions beside parse-failure counts."
+    },
+    {
+      "severity": "minor",
+      "text": "figures/slope_sensitivity.png shows only full-window positive slopes and omits moving-block primary intervals and within-window gap slopes (-0.2550, -0.9884), which overstates visual consistency with a monotonic trend.",
+      "fix": "Add within-window and moving-block rows to the forest plot or annotate that the primary line summarizes a step change."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Theil-Sen slope of D(t) is 1.0703 pp/yr, 95% CI [0.1879, 2.1001], n=21.",
+      "verified": true,
+      "note": "Recomputed Theil-Sen on provenance.novelty_gap_by_year is 1.0703; 2000-resample block_bootstrap_slope with seed 20261016 gave about [0.21, 2.16]."
+    },
+    {
+      "claim": "Pre-registered directional decline hypothesis is falsified; full-window gap slope CI excludes zero on the positive side.",
+      "verified": true,
+      "note": "Hypothesis required negative slope with CI excluding zero; estimate is +1.0703 with CI [0.1879, 2.1001]."
+    },
+    {
+      "claim": "PUBLICATION-only gap slope 0.7827 pp/yr, 95% CI [-0.1816, 1.5826]; status inconclusive for the paper-focused question.",
+      "verified": true,
+      "note": "Values match result.json key_findings and sensitivity entries; interval includes zero."
+    },
+    {
+      "claim": "2016 comparator: 849 scaffolds, 766 new, 2388 molecules, 2155 patent-only, gap in 2016 is -1.9585 pp.",
+      "verified": true,
+      "note": "766/849 = 90.2238%; 2173 patent and 233 publication molecules with 18 overlap gives 2155 patent-only."
+    },
+    {
+      "claim": "Two of four pre-registered sensitivities hold under the brief's interval-exclusion rule.",
+      "verified": true,
+      "note": "drop-largest and rarefied hold; generic and Europe PMC do not. Under prereg sign preservation plus positive rho, four of four would hold."
+    },
+    {
+      "claim": "Europe PMC triangulation: Spearman rho = 0.3746, 95% CI [-0.0683, 0.7057], holds: false.",
+      "verified": true,
+      "note": "Interval includes zero; triangulation is document volume only, not scaffold novelty."
+    },
+    {
+      "claim": "The T. cruzi dated arm is adequately characterized as homogeneous whole-organism phenotypic data without target stratification.",
+      "verified": false,
+      "note": "After field repair on cached years, CHEMBL368 dominates row count; single-protein subset mean gap is about -1.0 pp with wide CI including zero."
+    },
+    {
+      "claim": "brief.md headline numbers match result.json key_findings.",
+      "verified": true,
+      "note": "Spot-checked 1.0703, 9.0891, 18.4061, 0.7827, 33737, 44789, 0.3746 in both files."
+    }
+  ],
+  "prereg_deviations": [
+    "Primary decision rule: CI excluding zero should report divergence with the sign of the slope on the pre-registered dated-document series; status is inconclusive because a post-hoc PUBLICATION-only slope CI includes zero (not in prereg.json).",
+    "Robustness rule in prereg.json uses sign preservation in three of four sensitivities and positive rho for Europe PMC; published holds flags require CI exclusion of zero (two of four).",
+    "Data plan described comparator kinases as confidence_score 9; primary series is unfiltered (6862 score 9, 9775 score 8 on repaired pull).",
+    "Post-hoc: 2017/2025 window cut, moving-block intervals, per-kinase splits, confidence_score 9 filter, drop-2016 history, and leave-one-year-out (disclosed as post-hoc).",
+    "Comparator activity pull was re-fetched with assay_chembl_id; antiparasitic pull was not, leaving null targets on three full years in the primary projection."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.35,
+    "reviewer_confidence": 0.72,
+    "note": "Worker 0.35 is reasonable: publication-only intervals include zero, the window cut is post-hoc, undated T. cruzi rows dominate the archive, and there is no external novelty series. Reviewer confidence is moderate-high because replication passed, numbers reconcile, and the brief correctly falsifies the preregistered decline; remaining gaps are repairable stratification and decision-rule reporting, not invented statistics."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T092802-review2-scaffold-novelty-over-time.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

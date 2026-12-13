@@ -1,0 +1,114 @@
+{
+  "slug": "ntd-chemical-space-quality",
+  "rubric": {
+    "data_validity": 1,
+    "effort_control": 1,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 1
+  },
+  "score": 7,
+  "verdict": "revise",
+  "summary": "The pre-registered PAINS-rate hypothesis is correctly rejected (difference 1.61 pp, 95% CI −0.75 to 4.79; decision_rule_met false), and physicochemical shifts versus approved drugs are rigorously quantified with clustered uncertainty. The brief is weakened by a ChEMBL population definition that likely under-covers standard whole-cell phenotypic deposits, heavy document-cluster imbalance, and a pooled primary estimand that hides a Leishmania-only PAINS excess.",
+  "strengths": [
+    "Primary decision rule and null PAINS result are stated upfront in brief.md and result.json (confidence 0.48), with figure 4 titled \"Primary PAINS-rate interval includes zero\" rather than implying an artefact enrichment.",
+    "Uncertainty practice is strong: document-block bootstrap for alert-rate differences, Benjamini–Hochberg on six document-clustered Cliff's-delta permutations, Wilson intervals relegated to provenance, and METHODS 3e respected for the singleton-scaffold fraction (point estimate only, n=4113).",
+    "Deposit concentration is diagnosed transparently (1440/5062 molecules in three clusters; outside clusters PAINS 8.83% vs 2.99% inside) and post-hoc arms are colour-coded separately from pre-registered sensitivities.",
+    "Independent re-run to briefs/ntd-chemical-space-quality/_review reproduced all 16 key_findings values exactly; prereg hash matches capsule."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "Antiparasitic actives are defined by activity.json target_organism filters (prereg data plan), but lib/bio/chembl.py documents that whole-organism and host-cell phenotypic assays often carry target_organism Homo sapiens or null while assay_organism is the parasite—so this pull is not guaranteed to be \"the published antiparasitic hit list,\" only rows ChEMBL tagged to a parasite target. No sensitivity replays activities_for_assay_organism despite 6941 functional (F) assay rows in the pull.",
+      "fix": "Add a pre-registered or clearly exploratory sensitivity that rebuilds the active set via activities_for_assay_organism for each taxon (report assay_truncated and n_activity_batches_capped), then recompute the PAINS difference and organism splits; state which estimand is primary."
+    },
+    {
+      "severity": "major",
+      "text": "Pooled PAINS comparison (7.17% vs 5.56%, difference CI includes 0) averages heterogeneous organisms: exclusive Leishmania spp. PAINS 12.57% (190/1511) versus Trypanosoma cruzi 4.77% (151/3168), and pre-registered S5 did not hold (Leishmania difference 5.63 pp with CI [1.22, 10.92] excludes 0; T. cruzi −0.69 pp with CI including 0). For Latin American leishmaniasis the actionable PAINS signal lives in a stratum the primary estimand dilutes.",
+      "fix": "Either pre-register organism-specific PAINS contrasts as co-primary estimands or downgrade pooled prose; report dual-organism overlap (383 molecules) in the Results lead and avoid LA screening guidance based on the pooled 1-in-14 figure alone."
+    },
+    {
+      "severity": "major",
+      "text": "Post-hoc P1 applies a data-driven \"largest multiplicative gap\" rule (ratio 5.30 at n≥387) to drop three deposit clusters, then reports PAINS difference 3.27 pp (95% CI [0.69, 6.21])—significant only after removing 28% of actives whose within-cluster PAINS rate was 2.99%. This is post-labelled but sits beside failed pre-registered arms on figure 4 and invites deposit-tuned reading of the same null primary.",
+      "fix": "Register deposit-exclusion rules before analysis or treat P1 as purely descriptive; if retained, show PAINS rates inside vs outside clusters on figure 1 and state that low-PAINS bulk deposits mechanically raise the outside rate."
+    },
+    {
+      "severity": "minor",
+      "text": "Pre-registered S3 \"holds\" after excluding 1/200 promiscuous compounds (remainder n=199, PAINS 10.55% vs drug point rate 5.56%); the flagged interval (4.99 pp, CI [0.16, 11.44]) is on a subsampled, nearly unchanged set and is not a robust promiscuity control.",
+      "fix": "Report full-panel promiscuity via promiscuity_panel or a larger stratified sample; redefine S3 hold criterion to require a clustered difference interval on the full active set after promiscuity tagging."
+    },
+    {
+      "severity": "minor",
+      "text": "Brief.md Results table lists molecular weight with BH-adjusted p=0.02234777 under the same block as three \"called\" descriptors, while key_findings and prose correctly mark MW as not called (|Cliff's delta| 0.1204 < 0.147).",
+      "fix": "Split the table into called vs tested-not-called rows or move MW to a footnote so readers are not nudged toward four positive property shifts."
+    },
+    {
+      "severity": "minor",
+      "text": "41 molecules appear in both antiparasitic and approved-drug arms (listed in result.json); overlap is noted in limitations but slightly couples the two PAINS numerators.",
+      "fix": "Report a sensitivity excluding overlap from both arms, or analyse overlap PAINS rate separately."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "PAINS-rate difference antiparasitic minus approved drugs is 1.61 pp with 95% CI −0.75 to 4.79 (primary estimand).",
+      "verified": true,
+      "note": "Matches result.json key_findings[0] and _review replication; decision_rule_met false in provenance."
+    },
+    {
+      "claim": "363/5062 (7.17%) antiparasitic actives and 190/3417 (5.56%) approved drugs carry ≥1 PAINS alert.",
+      "verified": true,
+      "note": "Arithmetic matches alert_catalogues.pains_actives and pains_drugs."
+    },
+    {
+      "claim": "Pre-registered hypothesis (PAINS excess) is not supported.",
+      "verified": true,
+      "note": "Primary CI includes 0; brief.md states decision rule not met."
+    },
+    {
+      "claim": "cLogP Cliff's delta 0.4224 (95% CI [0.3618, 0.48]) is among called descriptors.",
+      "verified": true,
+      "note": "BH-adjusted p=0.00019998; magnitude gate passed."
+    },
+    {
+      "claim": "Brenk triangulation difference −6.82 pp (95% CI includes 0), opposite sign from PAINS.",
+      "verified": true,
+      "note": "key_findings[4]; sensitivity T1 holds false."
+    },
+    {
+      "claim": "Leishmania spp. arm PAINS difference 5.63 pp with CI excluding 0 while pooled and T. cruzi arms do not.",
+      "verified": true,
+      "note": "From sensitivity S5 text in result.json; S5 holds false by joint rule."
+    },
+    {
+      "claim": "Singleton-scaffold fraction difference 21.78 pp reported without bootstrap CI.",
+      "verified": true,
+      "note": "key_findings[13] documents METHODS 3e rationale; actives 72.71% vs drugs 50.93%."
+    },
+    {
+      "claim": "Europe PMC MEDLINE counts 40783 (T. cruzi) and 72707 (Leishmania) support a non-trivial record base.",
+      "verified": true,
+      "note": "Stored in provenance.europepmc_counts; sum 113490 matches source n_records."
+    }
+  ],
+  "prereg_deviations": [
+    "Data-plan item 3 (target confidence_score distribution via assay join) was not executed; HTTP 500 on bulk assay pull is documented in limitations.",
+    "Descriptor testing deviates from prereg: document-clustered permutation of Cliff's delta (not unclustered mean test), six-descriptor BH family including aromatic ring count, and a three-part call rule (BH + |delta|≥0.147 + clustered CI)—disclosed in limitations and descriptor_call.",
+    "task.md suggested a random sample of max_phase=4 drugs; analysis uses the full parseable comparator (3417 molecules)—reasonable but not literal prereg wording.",
+    "Post-hoc deposit exclusions P1–P4 and parent-fragment cLogP (P4) were added after review; labelled in sensitivity and revision_notes but not in prereg.json."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.48,
+    "reviewer_confidence": 0.72,
+    "note": "Worker confidence is appropriately low given a null primary PAINS interval, failed Brenk sign triangulation, and deposit skew. Reviewer confidence is limited by not re-pulling the full assay-organism active set (would be cache-heavy) and by reliance on ChEMBL field semantics documentation for the target_organism concern."
+  },
+  "reproducible": true,
+  "reviewer_model": "composer-2.5",
+  "review_run": "runs/logs/20261017T104100-review2-ntd-chemical-space-quality.log",
+  "citations": {
+    "n": 5,
+    "n_verified": 5,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

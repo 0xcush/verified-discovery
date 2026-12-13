@@ -1,0 +1,95 @@
+{
+  "slug": "lionfish-caribbean-invasion",
+  "rubric": {
+    "data_validity": 2,
+    "effort_control": 1,
+    "statistics": 2,
+    "reproducibility": 2,
+    "calibration": 2
+  },
+  "score": 9,
+  "verdict": "accept",
+  "summary": "This is a confirmatory brief whose two pre-registered hypotheses both failed (acceleration rejected, dAIC 1.703 < 2; southward rate not established once the dataset leave-one-out flips sign to +0.129 deg/yr) and which honestly reports that outcome as `inconclusive` rather than hunting for a positive result. The worker also caught and transparently disclosed that its own pre-registered effort-null was statistically degenerate, replaced it with a boundary-free test, and triangulated first-detection years against two independent published chronologies. I reproduced every headline number exactly from a fresh run and found no critical defect, only a residual confound in the one surviving (exploratory) finding and a couple of data-hygiene nits.",
+  "strengths": [
+    "Independently reproduced: a fresh `.venv/bin/python analysis.py` run (compared against the worker's own `_review/result.json`, generated after the final edit to `analysis.py`) reproduces `key_findings[0..4].value` and `.ci` exactly (1.703, -0.4404, 2188.5, 17, 2014) and `decision_rules`/`sensitivity[*].holds` identically.",
+    "Record bias handled correctly at the source: 21,307 of 28,404 raw Pterois records in the polygon are `occurrenceStatus=ABSENT` survey zeros and are explicitly excluded (`result.json.data.provenance.excluded_absent_records`) — keeping them would have inverted the whole geography of the invasion, and the brief says so.",
+    "Caught its own broken null rather than hiding it: `sensitivity[6]` (\"Degeneracy check...\") reports the pre-registered Monte-Carlo null's slope SD collapses to 0.0000 on both effort surfaces, documents that the resulting p=0.0000 'only re-tests whether the observed slope is negative', and replaces it with an effort-share trend test — exactly the kind of self-correction the review process is supposed to produce.",
+    "Real triangulation (§2b): GBIF-only first-detection years for the Caribbean mainland (MX/HN/CU/DO/PR/JM/VE all 2009-2010) and Brazil (2014) are checked against two independent, vetted published chronologies (Schofield 2010; Ferreira et al. 2015, 10.1371/journal.pone.0123002) and agree, which is non-trivial external validation of the whole pipeline.",
+    "Calibration: confidence 0.5, status `inconclusive`, both confirmatory decision rules reported as not met in `decision_rules`, exploratory findings explicitly flagged `\"exploratory\": true`, and the 'What would change our mind' section states concrete falsification conditions rather than hedging vaguely."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "text": "The only surviving (exploratory) finding — that the front sits a median 34.87° north of where comparable reef-fish records exist (`key_findings[3]`, 17/18 years) — rests on a null that conditions on the number of Pterois records actually made each year (n_y), not on survey/dive effort. If a rare, low-density invader is reported at a much lower rate per unit of underlying diving/collecting activity than an entire reef-fish community (plausible, since a lone cryptic fish is easy to miss while a whole family assemblage is not), the observed 'records cluster unexpectedly far north' pattern is also exactly what you would see for an already-arrived-but-sparse southern population, not only for a genuinely absent one. This differential-detectability confound is not named anywhere in the 12-item `limitations` list.",
+      "fix": "Add this as an explicit limitation, and ideally test it: compare the per-record 'rarity' of Pterois to a genuinely rare native congener or a known rare reef species recorded by the same observer base, to see whether rare taxa in general show a similar northward-shifted extreme-value pattern independent of invasion status."
+    },
+    {
+      "severity": "minor",
+      "text": "`key_findings[0]` (dAIC) and `key_findings[3]` (\"17 ... years out of 18\") each pair a `value` with a `ci` that is not the interval for that value: `value: 1.703` (dAIC) is paired with `ci: [-2.9527, 9.8047]`, which is actually the CI of the slope-difference `effect_size` (5.0318), not of dAIC; `value: 17` is paired with `ci: [0.7424, 0.9901]`, a Wilson proportion interval for `effect_size: 0.9444` (=17/18), not for the count 17. Both are explained in the `method` prose, but a reader of the structured fields alone would see an estimate that falls outside its own stated interval.",
+      "fix": "Either report `ci` against `value` directly (e.g. report the dAIC bootstrap interval, or report k_north as a proportion in `value`), or rename the field so it's unambiguous that the interval belongs to `effect_size`."
+    },
+    {
+      "severity": "minor",
+      "text": "`task.md` explicitly suggests a sensitivity analysis excluding aquarium/captive records via `establishmentMeans`. `analysis.py` pulls `establishmentMeans` into the dataframe (line 156) but never uses it anywhere — not in `prereg.json.planned_sensitivity`, not in `sensitivity`, not in `limitations`. I checked the field live: 6,771 of 7,097 numerator records have `establishmentMeans=None` and only 326 are tagged `introduced`, so the check would likely have been uninformative, but that finding is never reported — the field is silently dropped rather than checked-and-reported-null.",
+      "fix": "Add one line to limitations or sensitivity noting the field was pulled, found >95% null, and is therefore not usable as a captive/aquarium filter, so the task.md suggestion is explicitly addressed rather than silently skipped."
+    },
+    {
+      "severity": "minor",
+      "text": "Reviewer 1's minor issue ('country first-detection outputs still contain known implausible pre-2008 dates ... these values remain in machine-readable first-detection outputs') is not fixed in this revision: `result.json.first_detection.CO.first_year` is still `2000` and `.BZ.first_year` is still `2004` with no flag field on the record itself; the correction only exists as a separate `early_records_flagged` list and in the brief's prose/figure. A downstream consumer reading `first_detection` alone (as the revision notes themselves warn against for first-detection years in general) would still get the implausible value with nothing attached to say so.",
+      "fix": "Add `\"flagged_implausible\": true` directly on `first_detection.CO` and `.BZ` (and `.first_year_corrected` if a later unflagged record exists), per reviewer 1's original suggestion."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim": "Acceleration test fails: dAIC = 1.703 (< 2 threshold), breakpoint 2014, pre-break slope -4.113, post-break slope +0.919 deg/yr, slope-difference CI [-2.9527, 9.8047] includes 0.",
+      "verified": true,
+      "note": "Reproduced exactly in a fresh run (`_review/result.json`, generated after the final edit to analysis.py); matches `key_findings[0]`."
+    },
+    {
+      "claim": "No robust southward trend: Theil-Sen slope -0.4404 deg/yr, 95% CI [-1.2555, -0.014]; sign flips to +0.129 under dataset leave-one-out; only 2/5 pre-registered sensitivities hold.",
+      "verified": true,
+      "note": "Reproduced exactly; cross-checked against `sensitivity[0..4].holds` = [true, false, true, false, false], i.e. 2 of 5, matching the stated count."
+    },
+    {
+      "claim": "Pre-registered effort-null is degenerate (slope SD ≈ 0 on both surfaces), so its Monte-Carlo p-value is not a valid rate test.",
+      "verified": true,
+      "note": "Confirmed in `sensitivity[6]`; independently plausible from `front_series`, where the full-surface null (`null_med_full_surface`) sits at -27.5 in nearly every year 2009-2022, i.e. pinned at the polygon's southern reach rather than varying with where effort actually concentrates."
+    },
+    {
+      "claim": "Brazil's first GBIF Pterois record is 2014, matching Ferreira et al. 2015 (10.1371/journal.pone.0123002).",
+      "verified": true,
+      "note": "`first_detection.BR.first_year = 2014` matches; the cited paper documents the first Brazilian specimen collected in 2014 at Arraial do Cabo, consistent with the two PRESERVED_SPECIMEN records at -22.97/-22.98° in `front_records`."
+    },
+    {
+      "claim": "Colombia (2000) and Belize (2004) first-detection records predate the documented 2008-2009 arrival wave and are treated as date errors.",
+      "verified": true,
+      "note": "Consistent with Schofield 2010 (10.3391/ai.2010.5.s1.024), the cited canonical chronology, which places southern Caribbean arrival in 2008-2009; both flagged records are single HUMAN_OBSERVATION entries from the same dataset (`50c9509d-22c7-4a22-a47d-8c48425ef4a7`, iNaturalist), supporting the retrospective-upload-error explanation."
+    },
+    {
+      "claim": "Southern reef-fish effort is not an iNaturalist artefact: of 22,501 records south of 20°S, only 641 (2.8%) are iNaturalist.",
+      "verified": true,
+      "note": "Matches `effort_surfaces.south_of_20S_inaturalist_records = 641` and `south_of_20S_records = 22501`; 641/22501 = 2.85%, consistent."
+    }
+  ],
+  "prereg_deviations": [
+    "Decision rule (a)'s Monte-Carlo effort-null criterion was judged degenerate post-hoc and replaced by an effort-share trend test that was not specified in `prereg.json.decision_rule`; the replacement is well-justified and disclosed, but it means the literal pre-registered rule was never actually evaluated as a valid test.",
+    "The level claims promoted into `key_findings[2]` and `[3]` (records south of the front; years north of the null) are not the `primary_metric` in `prereg.json` and were added after the pre-registered rate tests came back weak; correctly labelled `exploratory: true`, which is the allowed path under METHODS.md §1b, but it is the only claim in the brief with any positive support.",
+    "`prereg.json.planned_sensitivity` lists 6 analyses; the dataset-disjoint effort surface, the level leave-one-out, the effort-share rate test, the spatial-continuity audit, the basisOfRecord-composition audit, and the early-record data-quality check (6 of the 14 entries in `result.json.sensitivity`) are additional, explicitly marked 'unplanned, added after seeing' the initial results — disclosed, but a real expansion beyond the pre-registered analysis plan.",
+    "task.md's suggested establishmentMeans/aquarium-captive sensitivity analysis was dropped from `prereg.json.planned_sensitivity` without comment and never revisited in the final analysis despite the field being collected."
+  ],
+  "confidence_assessment": {
+    "worker_confidence": 0.5,
+    "reviewer_confidence": 0.5,
+    "note": "Worker confidence (0.5) is well calibrated to the amount of genuine uncertainty here: both confirmatory hypotheses failed, and the single surviving exploratory claim has an unaddressed differential-detectability confound that could explain part of the 'front sits north of effort' pattern even under an established, sparse southern population. I'd place reviewer confidence at the same level — not lower, because the brief's own hedging already accounts for most of the fragility I could find, and not higher, because the one new confound I identified is real and unaddressed."
+  },
+  "reproducible": true,
+  "reviewer_model": "claude-sonnet-5-thinking-high",
+  "review_run": "runs/logs/20261016T175314-review2-lionfish-caribbean-invasion.log",
+  "citations": {
+    "n": 6,
+    "n_verified": 6,
+    "unverified": []
+  },
+  "prereg_present": true,
+  "validator_errors": []
+}

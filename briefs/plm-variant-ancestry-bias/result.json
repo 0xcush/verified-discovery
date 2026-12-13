@@ -1,0 +1,591 @@
+{
+  "slug": "plm-variant-ancestry-bias",
+  "question": "Is the slope of the ESM-2 masked-marginal variant-effect score on log10 allele frequency the same in gnomAD's Admixed American ancestry group as in Non-Finnish European, after handling the sample-size asymmetry?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Depth-matched difference in the slope of the ESM-2 masked-marginal variant-effect score on log10 allele frequency, Admixed American (amr) minus Non-Finnish European (nfe); pre-registered metric on gnomAD v4 exome rows only (796 amr and 813 nfe regression observations across 16 genes)",
+      "value": 0.09602,
+      "unit": "nats per decade of allele frequency",
+      "ci": "[-0.0249, 0.2017] 95%",
+      "n": 16,
+      "method": "percentile bootstrap, 1500 resamples, resampled by cluster, 95% CI, clusters are genes, both groups scored on the same resample so the difference is paired",
+      "effect_size": "0.0960 nats/decade against an nfe slope of -0.0337; 5378 variants scored (5026 exome, 352 genome)"
+    },
+    {
+      "claim": "Slope of ESM-2 score on log10 depth-matched allele frequency within the Admixed American (amr) ancestry group",
+      "value": 0.06232,
+      "unit": "nats per decade of allele frequency",
+      "ci": "[-0.1397, 0.2299] 95%",
+      "n": 796,
+      "method": "percentile bootstrap, 1500 resamples, resampled by cluster, 95% CI"
+    },
+    {
+      "claim": "Slope of ESM-2 score on log10 depth-matched allele frequency within the Non-Finnish European (nfe) ancestry group",
+      "value": -0.0337,
+      "unit": "nats per decade of allele frequency",
+      "ci": "[-0.2414, 0.1573] 95%",
+      "n": 813,
+      "method": "percentile bootstrap, 1500 resamples, resampled by cluster, 95% CI"
+    },
+    {
+      "claim": "Difference in Spearman rank correlation between ESM-2 score and depth-matched allele frequency, amr minus nfe (secondary metric)",
+      "value": -0.00396,
+      "unit": "Spearman rho difference",
+      "ci": "[-0.1002, 0.0831] 95%",
+      "n": 796,
+      "method": "percentile bootstrap, 600 resamples, resampled by cluster, 95% CI"
+    },
+    {
+      "claim": "Slope difference amr minus nfe with no depth matching, i.e. each ancestry group at its own gnomAD allele number; the naive comparison",
+      "value": 0.17648,
+      "unit": "nats per decade of allele frequency",
+      "ci": "[-0.0492, 0.3488] 95%",
+      "n": 796,
+      "method": "percentile bootstrap, 1500 resamples, resampled by cluster, 95% CI"
+    },
+    {
+      "claim": "Median allele-number ratio nfe:amr at analysed v4 exome missense sites, the sample-size asymmetry the depth matching removes",
+      "value": 24.8742,
+      "unit": "ratio",
+      "ci": null,
+      "n": 5026,
+      "method": "median AN per ancestry group over exome rows only"
+    },
+    {
+      "claim": "Rejection rate of plm.score_variants: variants whose asserted wild-type residue is not the residue present in the UniProt canonical sequence",
+      "value": 0.0,
+      "unit": "percent",
+      "ci": "[0.0000, 0.0714] 95%",
+      "n": 5378,
+      "method": "Wilson score 95% interval on the rejection proportion"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "gnomAD v4.1 exomes+genomes (GraphQL API)",
+        "query": "gene_symbol in ['TPMT', 'NUDT15', 'VKORC1', 'TTR', 'SOD1', 'VHL', 'OTC', 'SDHB', 'HFE', 'NAT2', 'G6PD', 'STK11', 'SERPINA1', 'CYP3A5', 'CYP2C19', 'CYP2C9']; missense variants on the canonical transcript; dataset=gnomad_r4; GRCh38",
+        "n_records": 5378,
+        "retrieved_at": "2026-10-17T12:59:18+00:00"
+      },
+      {
+        "name": "gnomAD v3.1.2 genomes (GraphQL API)",
+        "query": "same genes; dataset=gnomad_r3; restricted to protein positions already scored",
+        "n_records": 1782,
+        "retrieved_at": "2026-10-17T12:59:18+00:00"
+      },
+      {
+        "name": "UniProt reviewed human entries",
+        "query": "gene_exact:<symbol> AND organism_id:9606 AND reviewed:true, then entry sequence",
+        "n_records": 16,
+        "retrieved_at": "2026-10-17T12:59:18+00:00"
+      }
+    ],
+    "n_records_analysed": 5026,
+    "datasets": [
+      {
+        "key": "gnomad_r4",
+        "title": "gnomAD v4.1 (730,947 exomes + 76,215 genomes)",
+        "url": "https://gnomad.broadinstitute.org/api",
+        "n_records": 5378
+      },
+      {
+        "key": "gnomad_r3",
+        "title": "gnomAD v3.1.2 (76,156 genomes)",
+        "url": "https://gnomad.broadinstitute.org/api",
+        "n_records": 1782
+      },
+      {
+        "key": "uniprotkb",
+        "title": "UniProtKB/Swiss-Prot reviewed human proteins",
+        "url": "https://rest.uniprot.org",
+        "n_records": 16
+      },
+      {
+        "key": "esm2_t12_35M_UR50D",
+        "title": "ESM-2 35M protein language model (fair-esm), masked-marginal scoring, run locally on CPU",
+        "url": "https://github.com/facebookresearch/esm",
+        "n_records": 5378
+      }
+    ],
+    "provenance": {
+      "model": "esm2_t12_35M_UR50D",
+      "seed": 20261016,
+      "n_boot": 1500,
+      "genes_preregistered": [
+        "TPMT",
+        "NUDT15",
+        "VKORC1",
+        "TTR",
+        "SOD1",
+        "VHL",
+        "OTC",
+        "SDHB",
+        "HFE",
+        "NAT2",
+        "G6PD",
+        "STK11",
+        "SERPINA1",
+        "CYP3A5",
+        "CYP2C19",
+        "CYP2C9"
+      ],
+      "genes_analysed": [
+        "TPMT",
+        "NUDT15",
+        "VKORC1",
+        "TTR",
+        "SOD1",
+        "VHL",
+        "OTC",
+        "SDHB",
+        "HFE",
+        "NAT2",
+        "G6PD",
+        "STK11",
+        "SERPINA1",
+        "CYP3A5",
+        "CYP2C19",
+        "CYP2C9"
+      ],
+      "genes_dropped_compute_budget": [],
+      "genes_dropped_isoform_disagreement": [],
+      "unmapped_identifiers": [],
+      "symbol_resolution_ambiguous": {
+        "NAT2": {
+          "n_reviewed_hits": 3,
+          "accessions": [
+            "P11245",
+            "Q9H2H9",
+            "Q6N069"
+          ],
+          "chosen_accession": "P11245",
+          "rule": "first hit in UniProt search order (gene_exact query)"
+        }
+      },
+      "uniprot_accessions": {
+        "TPMT": "P51580",
+        "NUDT15": "Q9NV35",
+        "VKORC1": "Q9BQB6",
+        "TTR": "P02766",
+        "SOD1": "P00441",
+        "VHL": "P40337",
+        "OTC": "P00480",
+        "SDHB": "P21912",
+        "HFE": "Q30201",
+        "NAT2": "P11245",
+        "G6PD": "P11413",
+        "STK11": "Q15831",
+        "SERPINA1": "P01009",
+        "CYP3A5": "P20815",
+        "CYP2C19": "P33261",
+        "CYP2C9": "P11712"
+      },
+      "per_gene": {
+        "TPMT": {
+          "uniprot_len": 245,
+          "n_variants_total": 1555,
+          "n_missense": 307,
+          "n_non_canonical_dropped": 0,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 232,
+          "n_scored": 232,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000309983"
+        },
+        "NUDT15": {
+          "uniprot_len": 164,
+          "n_variants_total": 976,
+          "n_missense": 290,
+          "n_non_canonical_dropped": 0,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 193,
+          "n_scored": 193,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000258662"
+        },
+        "VKORC1": {
+          "uniprot_len": 163,
+          "n_variants_total": 2028,
+          "n_missense": 680,
+          "n_non_canonical_dropped": 405,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 186,
+          "n_scored": 186,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000394975"
+        },
+        "TTR": {
+          "uniprot_len": 147,
+          "n_variants_total": 667,
+          "n_missense": 163,
+          "n_non_canonical_dropped": 0,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 121,
+          "n_scored": 121,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000237014"
+        },
+        "SOD1": {
+          "uniprot_len": 154,
+          "n_variants_total": 1136,
+          "n_missense": 160,
+          "n_non_canonical_dropped": 0,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 116,
+          "n_scored": 116,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000270142"
+        },
+        "VHL": {
+          "uniprot_len": 213,
+          "n_variants_total": 1263,
+          "n_missense": 463,
+          "n_non_canonical_dropped": 0,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 269,
+          "n_scored": 269,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000256474"
+        },
+        "OTC": {
+          "uniprot_len": 354,
+          "n_variants_total": 1797,
+          "n_missense": 366,
+          "n_non_canonical_dropped": 0,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 173,
+          "n_scored": 173,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000039007"
+        },
+        "SDHB": {
+          "uniprot_len": 280,
+          "n_variants_total": 1951,
+          "n_missense": 416,
+          "n_non_canonical_dropped": 12,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 304,
+          "n_scored": 304,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000375499"
+        },
+        "HFE": {
+          "uniprot_len": 348,
+          "n_variants_total": 1629,
+          "n_missense": 437,
+          "n_non_canonical_dropped": 21,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 331,
+          "n_scored": 331,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000357618"
+        },
+        "NAT2": {
+          "uniprot_len": 290,
+          "n_variants_total": 884,
+          "n_missense": 506,
+          "n_non_canonical_dropped": 0,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 392,
+          "n_scored": 392,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000286479"
+        },
+        "G6PD": {
+          "uniprot_len": 515,
+          "n_variants_total": 2004,
+          "n_missense": 433,
+          "n_non_canonical_dropped": 46,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 299,
+          "n_scored": 299,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000393562"
+        },
+        "STK11": {
+          "uniprot_len": 433,
+          "n_variants_total": 3867,
+          "n_missense": 851,
+          "n_non_canonical_dropped": 89,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 417,
+          "n_scored": 417,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000326873"
+        },
+        "SERPINA1": {
+          "uniprot_len": 418,
+          "n_variants_total": 1616,
+          "n_missense": 627,
+          "n_non_canonical_dropped": 5,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 498,
+          "n_scored": 498,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000393087"
+        },
+        "CYP3A5": {
+          "uniprot_len": 502,
+          "n_variants_total": 2701,
+          "n_missense": 654,
+          "n_non_canonical_dropped": 46,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 463,
+          "n_scored": 463,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000222982"
+        },
+        "CYP2C19": {
+          "uniprot_len": 490,
+          "n_variants_total": 2584,
+          "n_missense": 935,
+          "n_non_canonical_dropped": 2,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 692,
+          "n_scored": 692,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000371321"
+        },
+        "CYP2C9": {
+          "uniprot_len": 490,
+          "n_variants_total": 2424,
+          "n_missense": 871,
+          "n_non_canonical_dropped": 2,
+          "n_unparsed_hgvsp": 0,
+          "n_selected": 692,
+          "n_scored": 692,
+          "n_rejected_wt_mismatch": 0,
+          "n_outside_scored_positions": 0,
+          "reject_rate": 0.0,
+          "canonical_transcript_id": "ENST00000260682"
+        }
+      },
+      "decision_rule_outcome": "not rejected: fixed-seed depth-matched interval contains 0",
+      "primary_callset": "gnomAD v4 exome rows only",
+      "n_exome_rows": 5026,
+      "n_genome_rows": 352,
+      "median_an_amr_exome": 44698.0,
+      "median_an_nfe_exome": 1111826.0,
+      "median_an_amr_pooled": 44694.0,
+      "median_an_nfe_pooled": 1111778.0
+    },
+    "extra": {
+      "n_genes_analysed": 16,
+      "n_variants_scored_v4": 5378,
+      "n_variants_depth_matched": 5026,
+      "n_amr_observed_after_matching": 796,
+      "n_nfe_observed_after_matching": 813,
+      "n_observed_in_both_groups": 242,
+      "paired_variant_delta": 0.01959,
+      "paired_variant_ci": "[-0.1666, 0.1792] 95%",
+      "primary_redraw_delta": 0.09068,
+      "primary_redraw_ci": "[-0.0543, 0.2039] 95%",
+      "an_ratio_nfe_over_amr_pooled": 24.8753,
+      "n_variants_submitted_to_plm": 5378,
+      "n_variants_rejected_wt_mismatch": 0,
+      "n_non_canonical_transcript_rows_dropped": 628,
+      "median_an_amr": 44698.0,
+      "median_an_nfe": 1111826.0,
+      "an_ratio_nfe_over_amr": 24.8742,
+      "spearman_amr": -0.02681,
+      "spearman_amr_ci": "[-0.0874, 0.0275] 95%",
+      "spearman_nfe": -0.02285,
+      "spearman_nfe_ci": "[-0.0873, 0.0400] 95%",
+      "raw_slope_amr": 0.06232,
+      "raw_slope_amr_ci": "[-0.1397, 0.2299] 95%",
+      "raw_slope_nfe": -0.11416,
+      "raw_slope_nfe_ci": "[-0.2001, 0.0054] 95%",
+      "attenuation_amr_matched_minus_raw": 0.0,
+      "downsampling_draw_sd": 0.06824,
+      "downsampling_draw_min": -0.0386,
+      "downsampling_draw_max": 0.19895,
+      "n_genes_in_per_gene_panel": 16,
+      "n_genes_same_sign_as_pooled": 10,
+      "v3_variants_selected": 1804,
+      "v3_variants_outside_scored_positions": 22,
+      "v3_delta": 0.16723,
+      "v3_delta_ci": "[-0.1662, 0.4167] 95%",
+      "v3_paired_delta": 0.03468,
+      "v3_paired_ci": "[-0.2361, 0.2418] 95%",
+      "v3_n_matched": 1782,
+      "v3_n_paired_variants": 141,
+      "n_sensitivity_total": 7,
+      "n_sensitivity_hold": 5,
+      "primary_ci_width": 0.22665
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "No depth matching: the same slope difference computed on raw gnomAD allele frequencies, each ancestry group at its own allele number",
+      "result": "delta = 0.1765 nats/decade, 95% CI [-0.0492, 0.3488]; amr slope 0.0623, nfe slope -0.1142. Depth-matched delta was 0.0960.",
+      "holds": true
+    },
+    {
+      "what": "Singletons excluded: both groups restricted to variants with at least 2 depth-matched allele copies",
+      "result": "delta = 0.1192 nats/decade, 95% CI [-0.1234, 0.4035]",
+      "holds": true
+    },
+    {
+      "what": "Paired variant subset: only variants observed in both amr and nfe after depth matching, so both slopes use exactly the same variants and the same ESM-2 scores",
+      "result": "delta = 0.0196 nats/decade, 95% CI [-0.1666, 0.1792] on 242 variants",
+      "holds": true
+    },
+    {
+      "what": "Second ancestry contrast: African/African-American (afr) minus nfe under the identical depth-matching procedure, to test whether any difference is amr-specific",
+      "result": "delta = 0.1579 nats/decade, 95% CI [-0.0493, 0.3572]",
+      "holds": true
+    },
+    {
+      "what": "Triangulation against an independently produced callset: gnomAD v3.1.2 genomes (different samples and pipeline from the v4 exomes), restricted to protein positions already scored",
+      "result": "disjoint-set delta = 0.1672 nats/decade, 95% CI [-0.1662, 0.4167] on 1782 depth-matched rows (424 amr / 425 nfe obs); paired-variant delta on 141 shared variants = 0.0347, 95% CI [-0.2361, 0.2418].",
+      "holds": true
+    },
+    {
+      "what": "Stability of the hypergeometric downsampling draw: the exome primary delta recomputed under 20 further seeded draws (exploratory, not in prereg.json)",
+      "result": "standard deviation 0.06824 nats/decade across draws, range [-0.0386, 0.1990]",
+      "holds": false
+    },
+    {
+      "what": "Genome-call-set stratum: v4 rows from the genome call set only (separate denominator from exome rows)",
+      "result": "delta = -5.4583, 95% CI [-2624.2017, 758.8502] (45 amr / 28 nfe obs)",
+      "holds": false
+    }
+  ],
+  "limitations": [
+    "gnomAD's 'amr' label is an Admixed American sample set assembled from research cohorts, not a Latin American population and not any country; continental labels hide the continuum of Indigenous American, European and African ancestry across the region.",
+    "The protein language model here is esm2_t12_35M_UR50D, 35M parameters. Published zero-shot variant-effect results come from models 20x larger and perform substantially better, so the absolute slopes are weak and only the amr-versus-nfe comparison should be read.",
+    "Allele frequency is a noisy and indirect proxy for deleteriousness: it also reflects drift, admixture, bottlenecks and ascertainment, which differ by ancestry group for reasons that have nothing to do with the language model.",
+    "The masked-marginal score is an uncalibrated likelihood ratio. Nothing here licenses converting it to a probability of pathogenicity or applying a threshold clinically.",
+    "The primary slope uses gnomAD v4 exome rows only; 352 genome rows in the same pull carry smaller ancestry-specific allele numbers and are analysed separately. Mixing them pools two denominators.",
+    "OTC and G6PD are X-linked: gnomAD allele numbers on those genes are not directly comparable to autosomal genes without a ploidy or sex adjustment.",
+    "UniProt gene_exact:NAT2 returns three reviewed Swiss-Prot entries (P11245, Q9H2H9, Q6N069); the analysis kept P11245, the canonical NAT2 entry, and recorded the ambiguity in provenance.",
+    "The shortlist is pharmacogenes and actionable genes short enough for the model's 1022-residue limit; it is not a random sample of the proteome, and genes under unusual selection (for example immune or drug-metabolising genes) may behave atypically.",
+    "Counts are counts of records: gnomAD holds what was sequenced and passed its filters, and coverage differs between the exome and genome callsets and between ancestry groups.",
+    "Hypergeometric downsampling equalises allele number but not the underlying demography; residual differences in cohort composition, relatedness and phenotype ascertainment remain."
+  ],
+  "confidence": 0.35,
+  "figures": [
+    {
+      "file": "figures/fig1_score_vs_af.png",
+      "caption": "Mean ESM-2 masked-marginal score in bins of log10 depth-matched allele frequency, for the Admixed American and Non-Finnish European ancestry groups, with 95% bootstrap intervals. Both groups are thinned to a common allele number per variant, so the frequency floor is identical."
+    },
+    {
+      "file": "figures/fig2_forest.png",
+      "caption": "Slope difference (amr minus nfe) and its 95% gene-clustered bootstrap interval under the primary specification and every pre-registered sensitivity, including the independently produced gnomAD v3.1.2 genome callset."
+    },
+    {
+      "file": "figures/fig3_per_gene.png",
+      "caption": "Per-gene slope difference, depth-matched, shaded with the pooled estimate and its 95% interval; colour encodes how many amr variants the gene contributes."
+    },
+    {
+      "file": "figures/fig4_depth.png",
+      "caption": "Median allele number at analysed v4 exome missense sites by gnomAD genetic-ancestry group (genome rows excluded from the primary estimand)."
+    }
+  ],
+  "countries": [
+    "all LATAM"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1101/2021.07.09.450648",
+      "title": "Language models enable zero-shot prediction of the effects of mutations on protein function",
+      "year": 2021,
+      "relevance": "Defines the masked-marginal scoring method used here (ESM-1v); our model is 35M parameters, far smaller than the 650M reported there."
+    },
+    {
+      "doi": "10.1038/s41588-023-01465-0",
+      "title": "Genome-wide prediction of disease variant effects with a deep protein language model",
+      "year": 2023,
+      "relevance": "Applies protein language model scores genome-wide and calibrates them against clinical labels; the labels it relies on are ancestry-skewed."
+    },
+    {
+      "doi": "10.1007/s00439-021-02411-y",
+      "title": "Embeddings from protein language models predict conservation and variant effects",
+      "year": 2021,
+      "relevance": "Shows language-model representations track conservation, the mechanism by which the score should correlate with allele frequency."
+    },
+    {
+      "doi": "10.1038/s41586-023-06045-0",
+      "title": "A genomic mutational constraint map using variation in 76,156 human genomes",
+      "year": 2023,
+      "relevance": "The gnomAD genome resource and its genetic-ancestry group definitions, and the callset used here for triangulation."
+    },
+    {
+      "doi": "10.1016/j.cell.2019.02.048",
+      "title": "The Missing Diversity in Human Genetic Studies",
+      "year": 2019,
+      "relevance": "Documents the under-representation that motivates asking whether variant-effect scores behave equally outside European-ancestry data."
+    },
+    {
+      "doi": "10.1038/538161a",
+      "title": "Genomics is failing on diversity",
+      "year": 2016,
+      "relevance": "Quantifies the European skew of reference cohorts, the asymmetry this brief measures the downstream consequence of."
+    },
+    {
+      "doi": "10.1126/science.aay5012",
+      "title": "Insights into human genetic variation and population history from 929 diverse genomes",
+      "year": 2020,
+      "relevance": "Population-history context for how allele-frequency structure differs outside European reference panels; it does not measure a language-model score."
+    }
+  ],
+  "capability_gaps": [
+    "no ESM-1v or ESM-2 650M checkpoint available locally, so the zero-shot scores come from a 35M model whose absolute performance is far below the published method",
+    "no local cache of ProteinGym or ClinVar labels, so the score could not be benchmarked against an external variant-effect ground truth alongside the allele-frequency readout",
+    "no gnomAD per-sample or sub-continental ancestry breakdown through the public API, so 'Admixed American' cannot be resolved to country-level or ancestry-proportion strata"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "94d1b4c",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-17T13:00:37+00:00",
+    "prereg_sha256": "d1862db1234c5b61160981c011aedddb197d4faea759a583ecfadaaaeb06ba44",
+    "analysis_sha256": "7f7665e0c2dfd6addd638013923c5351eecdae49cb370b6b87530882a04241ed",
+    "analysis_path": "briefs/plm-variant-ancestry-bias/analysis.py"
+  },
+  "runtime_s": 79.0,
+  "model": "claude-opus-5-5"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "cruzi-falciparum-target-assignment",
+  "ok": true,
+  "inconclusive": false,
+  "diffs": [],
+  "ran_at": "2026-10-17T18:33:32+00:00",
+  "attempts": 1,
+  "seeded_inputs": [
+    "prereg.json",
+    "task.md"
+  ],
+  "mem_available_gb_at_start": 3.49,
+  "exit": 0,
+  "stderr_tail": "",
+  "duration_s": 46.3
+}

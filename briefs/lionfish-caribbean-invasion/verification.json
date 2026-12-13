@@ -1,0 +1,151 @@
+{
+  "slug": "lionfish-caribbean-invasion",
+  "passed": true,
+  "n_critical_failed": 0,
+  "n_major_failed": 0,
+  "ran_at": "2026-10-16T20:25:38+00:00",
+  "checks": [
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 6,
+      "detail": "6 integer(s) unmatched (advisory, likely identifiers): 2334438; 2334433; 4499; 8517; 4233; 8535",
+      "flagged": [],
+      "advisory": [
+        {
+          "value": "2334438",
+          "context": "tor.**   (genus *Pterois*, hierarchical, so it includes *P. volitans* 2334438 and *P. miles* 2334433),  ,  ,  , insid"
+        },
+        {
+          "value": "2334433",
+          "context": "s*, hierarchical, so it includes *P. volitans* 2334438 and *P. miles* 2334433),  ,  ,  , inside a polygon covering th"
+        },
+        {
+          "value": "4499",
+          "context": "families that the same divers and collectors record — Pomacentridae (4499), Chaetodontidae (8517), Acanthuridae ("
+        },
+        {
+          "value": "8517",
+          "context": "divers and collectors record — Pomacentridae (4499), Chaetodontidae (8517), Acanthuridae (4233), Labridae (8535)"
+        },
+        {
+          "value": "4233",
+          "context": "s record — Pomacentridae (4499), Chaetodontidae (8517), Acanthuridae (4233), Labridae (8535) — same polygon, same"
+        },
+        {
+          "value": "8535",
+          "context": "ntridae (4499), Chaetodontidae (8517), Acanthuridae (4233), Labridae (8535) — same polygon, same flags,  , faceted"
+        }
+      ],
+      "name": "number_provenance"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no key-finding value appears as a typed literal in analysis.py",
+      "flagged": [],
+      "name": "no_hardcoded_results"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all intervals ordered and containing their estimate",
+      "flagged": [],
+      "name": "ci_coherence"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "all values within their declared ranges",
+      "flagged": [],
+      "name": "value_ranges"
+    },
+    {
+      "passed": true,
+      "severity": "critical",
+      "n_flagged": 0,
+      "detail": "no failed sensitivity analysis is described in affirmative language",
+      "flagged": [],
+      "name": "sensitivity_language"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "no interval is narrower than its stated n supports",
+      "flagged": [],
+      "name": "fake_precision"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "prereg hash matches; 0 of 5 findings share little vocabulary with the plan",
+      "flagged": [],
+      "name": "prereg_fidelity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "6 of 6 DOIs resolved in OpenAlex with matching titles",
+      "flagged": [],
+      "advisory": [],
+      "name": "citations"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "3 sources declared; 6277 cached API responses on disk across 20 source caches",
+      "flagged": [],
+      "name": "source_reality"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "4 figures present, all non-trivial and captioned",
+      "flagged": [],
+      "name": "figure_integrity"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "randomness seeded from an integer (default_rng() at line 250)",
+      "name": "determinism"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "no predictive claim detected; section 3b does not apply",
+      "name": "predictive_rigour"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "result.json is at least as new as analysis.py",
+      "name": "result_freshness"
+    },
+    {
+      "passed": true,
+      "severity": "major",
+      "n_flagged": 0,
+      "detail": "7 of 14 sensitivity analyses did not hold",
+      "name": "sensitivity_majority"
+    },
+    {
+      "passed": true,
+      "severity": "minor",
+      "n_flagged": 0,
+      "detail": "not a completed brief",
+      "name": "sensitivity_present"
+    }
+  ]
+}

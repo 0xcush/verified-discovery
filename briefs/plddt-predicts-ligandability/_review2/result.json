@@ -1,0 +1,444 @@
+{
+  "slug": "plddt-predicts-ligandability",
+  "question": "Across the reviewed proteomes of Trypanosoma cruzi and Leishmania infantum, does a protein's mean AlphaFold pLDDT and its confident fraction (pLDDT >= 70) predict whether ChEMBL holds a target record against it, after controlling for how long the protein has been annotated and how well studied it is?",
+  "status": "inconclusive",
+  "key_findings": [
+    {
+      "claim": "Mean AlphaFold pLDDT ranks reviewed kinetoplastid proteins that carry a ChEMBL target cross-reference above those that do not, and the 95% bootstrap CI of the AUC excludes the no-information value of 0.5",
+      "value": 0.8602,
+      "unit": "AUC",
+      "ci": "[0.7534, 0.9497] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by row; Mann-Whitney form of the ROC AUC",
+      "effect_size": "Cliff's delta 0.720 (large)"
+    },
+    {
+      "claim": "The confident fraction of residues at pLDDT >= 70 discriminates the ChEMBL target label about as well as mean pLDDT does",
+      "value": 0.8586,
+      "unit": "AUC",
+      "ci": "[0.7549, 0.9406] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by row"
+    },
+    {
+      "claim": "Difference in mean pLDDT between proteins with and without a ChEMBL target cross-reference",
+      "value": 10.83,
+      "unit": "pLDDT points",
+      "ci": "[7.892, 13.602] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by row; label permutation p = 4.00e-04 over 10000 permutations (resolution floor 1.00e-04)"
+    },
+    {
+      "claim": "Standardised log-odds coefficient of mean pLDDT after adjustment for UniProt annotation score, Europe PMC hits, sequence length and years since the entry was first public; the interval excludes zero, so the association is not wholly explained by these effort proxies",
+      "value": 1.3076,
+      "unit": "log-odds per SD",
+      "ci": "[0.6535, 1.9611] 95%",
+      "n": 160,
+      "method": "L2-penalised logistic regression on standardised predictors, 2000 bootstrap resamples over proteins, seed 20261016",
+      "effect_size": "unadjusted coefficient 1.5684 [0.9177, 2.2428]"
+    },
+    {
+      "claim": "Study effort, measured as Europe PMC hits for the protein name, discriminates the ChEMBL label as well as AlphaFold confidence does, so confidence and curation effort cannot be separated in this sample",
+      "value": 0.8668,
+      "unit": "AUC",
+      "ci": "[0.7760, 0.9448] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by row",
+      "effect_size": "UniProt annotation score alone reaches AUC 0.8976 [0.7908, 0.9690]"
+    },
+    {
+      "claim": "Prevalence of the ChEMBL target cross-reference among reviewed proteins with an AlphaFold model, i.e. the positive class this analysis had to work with",
+      "value": 5.0,
+      "unit": "percent",
+      "ci": "[2.555, 9.555] 95%",
+      "n": 160,
+      "method": "Wilson score 95% CI",
+      "effect_size": "8 positives of 160 proteins"
+    },
+    {
+      "claim": "Mean pLDDT also ranks proteins that have an experimental PDB structure above those that do not, an independently produced label used as the cross-source triangulation check",
+      "value": 0.8175,
+      "unit": "AUC",
+      "ci": "[0.7072, 0.9081] 95%",
+      "n": 160,
+      "method": "percentile bootstrap, 5000 resamples, resampled by row",
+      "effect_size": "23 proteins with >=1 PDB entry"
+    },
+    {
+      "claim": "Group mean AlphaFold pLDDT for proteins carrying a ChEMBL target cross-reference, against the mean for the unlabelled proteins of the same two reviewed proteomes",
+      "value": 94.11,
+      "unit": "pLDDT points",
+      "ci": "[91.79, 96.31] 95%",
+      "n": 8,
+      "method": "percentile bootstrap, 5000 resamples, resampled by row",
+      "effect_size": "unlabelled mean 83.28 [81.56, 84.88]"
+    }
+  ],
+  "data": {
+    "sources": [
+      {
+        "name": "UniProtKB (reviewed, Swiss-Prot)",
+        "query": "Trypanosoma cruzi: taxonomy_id:5693 AND reviewed:true (n=115); Leishmania infantum: taxonomy_id:5671 AND reviewed:true (n=46)",
+        "n_records": 161,
+        "retrieved_at": "2026-10-16T19:18:53+00:00"
+      },
+      {
+        "name": "AlphaFold Protein Structure Database",
+        "query": "prediction/{accession} then mmCIF download for 161 reviewed accessions; per-residue pLDDT from the B-factor column",
+        "n_records": 160,
+        "retrieved_at": "2026-10-16T19:18:53+00:00"
+      },
+      {
+        "name": "Europe PMC",
+        "query": "search count for \"<UniProt protein name>\" AND \"<genus species>\", one query per protein",
+        "n_records": 66,
+        "retrieved_at": "2026-10-16T19:18:53+00:00"
+      },
+      {
+        "name": "ChEMBL (via UniProtKB cross-reference)",
+        "query": "UniProtKB DR ChEMBL lines for the reviewed accessions; ChEMBL REST activity endpoint probe attempted (8 targets), API reachable: True",
+        "n_records": 8,
+        "retrieved_at": "2026-10-16T19:18:53+00:00"
+      },
+      {
+        "name": "RCSB PDB (via UniProtKB cross-reference)",
+        "query": "UniProtKB DR PDB lines for the reviewed accessions",
+        "n_records": 23,
+        "retrieved_at": "2026-10-16T19:18:53+00:00"
+      }
+    ],
+    "n_records_analysed": 160,
+    "datasets": [
+      {
+        "key": "uniprotkb",
+        "title": "UniProtKB reviewed (Swiss-Prot), release 2026_04 as served by the REST API on the retrieval date",
+        "n_records": 161,
+        "url": "https://rest.uniprot.org"
+      },
+      {
+        "key": "alphafold",
+        "title": "AlphaFold Protein Structure Database, model version v6",
+        "n_records": 160,
+        "url": "https://alphafold.ebi.ac.uk/api"
+      },
+      {
+        "key": "europepmc",
+        "title": "Europe PMC RESTful search API",
+        "n_records": 160,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest"
+      },
+      {
+        "key": "chembl",
+        "title": "ChEMBL target identifiers as cross-referenced from UniProtKB (ChEMBL REST API unavailable at run time)",
+        "n_records": 8,
+        "url": "https://www.ebi.ac.uk/chembl/api/data"
+      },
+      {
+        "key": "pdb",
+        "title": "RCSB PDB entry identifiers as cross-referenced from UniProtKB",
+        "n_records": 23,
+        "url": "https://data.rcsb.org/rest/v1"
+      }
+    ],
+    "provenance": {
+      "uniprot": {
+        "base": "https://rest.uniprot.org",
+        "n_calls_live": 0,
+        "n_calls_cached": 2,
+        "n_urls": 2,
+        "first_retrieved": "2026-10-16T19:12:47+00:00",
+        "last_retrieved": "2026-10-16T19:12:48+00:00",
+        "sample_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cid%2Cprotein_name%2Cannotation_score%2Clength%2Cxref_pdb%2Cxref_chembl%2Cdate_created%2Corganism_name%2Cgene_names&format=json&query=taxonomy_id%3A5693+AND+reviewed%3Atrue&size=500",
+          "https://rest.uniprot.org/uniprotkb/search?fields=accession%2Cid%2Cprotein_name%2Cannotation_score%2Clength%2Cxref_pdb%2Cxref_chembl%2Cdate_created%2Corganism_name%2Cgene_names&format=json&query=taxonomy_id%3A5671+AND+reviewed%3Atrue&size=500"
+        ]
+      },
+      "europepmc": {
+        "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+        "n_calls_live": 0,
+        "n_calls_cached": 161,
+        "n_urls": 161,
+        "first_retrieved": "2026-10-16T18:03:13+00:00",
+        "last_retrieved": "2026-10-16T18:04:14+00:00",
+        "sample_urls": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Formimidoylglutamase%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Trypanothione+reductase%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Cruzipain%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Bifunctional+dihydrofolate+reductase-thymidylate+synthase%22+AND+%22Trypanosoma+cruzi%22",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&query=%22Metacaspase-3%22+AND+%22Trypanosoma+cruzi%22"
+        ]
+      },
+      "n_reviewed_entries": 161,
+      "n_without_alphafold_model": 1,
+      "n_alphafold_unparsed": 0,
+      "n_without_recommended_protein_name": 0,
+      "n_positive_chembl": 8,
+      "n_positive_pdb": 23,
+      "chembl_api_probe": {
+        "attempted": 8,
+        "ok": true,
+        "counts": {
+          "CHEMBL1075110": 444,
+          "CHEMBL1163130": 31,
+          "CHEMBL3108659": 37,
+          "CHEMBL3563": 31596,
+          "CHEMBL3988589": 4,
+          "CHEMBL5131": 322,
+          "CHEMBL5834": 20,
+          "CHEMBL5926": 29
+        },
+        "error": null
+      },
+      "permutation_p_value": 0.00039996000399960006,
+      "permutation_method": "permutation test, 10000 permutations, two-sided",
+      "auc_annotation_score": {
+        "estimate": 0.8976151315789473,
+        "ci": [
+          0.7908297788812495,
+          0.9690419275254668
+        ]
+      },
+      "auc_confident_fraction_90": {
+        "estimate": 0.8108552631578947,
+        "ci": [
+          0.6857289226765291,
+          0.9230769230769231
+        ]
+      },
+      "auc_holdout_test": {
+        "estimate": 0.8913043478260869,
+        "ci": [
+          0.723404255319149,
+          1.0
+        ],
+        "n": 48,
+        "n_positive": 2
+      },
+      "coefficient_unadjusted_plddt": {
+        "estimate": 1.5683678929307543,
+        "ci": [
+          0.9177054771231822,
+          2.2428499182956556
+        ],
+        "n_valid": 1999
+      },
+      "coefficients_adjusted": {
+        "mean pLDDT": {
+          "estimate": 1.3076014270261753,
+          "ci": [
+            0.6534690993024079,
+            1.9611351360853042
+          ],
+          "n_valid": 1999
+        },
+        "UniProt annotation score": {
+          "estimate": 1.0811175300459281,
+          "ci": [
+            0.6622299318349391,
+            1.581082307556326
+          ],
+          "n_valid": 1999
+        },
+        "log Europe PMC hits": {
+          "estimate": 0.26272122432645933,
+          "ci": [
+            -0.250051921002614,
+            1.0106701110100418
+          ],
+          "n_valid": 1999
+        },
+        "log sequence length": {
+          "estimate": 0.41873255938112264,
+          "ci": [
+            -0.006736883015098319,
+            0.9933990593018822
+          ],
+          "n_valid": 1999
+        },
+        "years since first public": {
+          "estimate": 0.681975313292217,
+          "ci": [
+            -0.19427414064794143,
+            1.4718009836355914
+          ],
+          "n_valid": 1999
+        }
+      },
+      "decision_rule_a_auc_excludes_half": true,
+      "decision_rule_b_coefficient_excludes_zero": true,
+      "hypothesis_supported": true,
+      "underpowered_below_15_positives": true,
+      "seed": 20261016,
+      "citations_verified": {
+        "n": 5,
+        "n_verified": 5
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "what": "Confident-fraction threshold raised from 70 to 90",
+      "result": "AUC 0.811 [0.686, 0.923] on n=160 proteins; the interval stays above 0.5, so the discrimination does not depend on where the confidence threshold is drawn",
+      "holds": true
+    },
+    {
+      "what": "Restricted to proteins with no PDB cross-reference (never experimentally solved)",
+      "result": "AUC 0.870 [0.762, 0.963] on n=137 proteins with 2 positives; the interval stays above 0.5, so the ranking is not an artefact of proteins that already have a crystal structure, but it rests on very few positives",
+      "holds": true
+    },
+    {
+      "what": "Restricted to Trypanosoma cruzi only",
+      "result": "AUC 0.861 [0.745, 0.956] on n=114 proteins with 8 positives; L. infantum contributed 0 positives, so the pooled estimate is entirely a T. cruzi result and says nothing about L. infantum",
+      "holds": true
+    },
+    {
+      "what": "Triangulation against an independently produced label: presence of >=1 experimental PDB structure instead of the ChEMBL cross-reference",
+      "result": "AUC 0.818 [0.707, 0.908] on n=160 proteins with 23 positives; the second source moves the same way and with a similar magnitude as the ChEMBL label (AUC 0.860), which is what a study-effort explanation also predicts",
+      "holds": true
+    },
+    {
+      "what": "Pre-registered random 30% stratified hold-out (seed fixed), test-set AUC only",
+      "result": "AUC 0.891 [0.723, 1.000] on n=48 held-out proteins with 2 positives; consistent with the full sample but too small to be informative on its own, and reported only because it was pre-registered",
+      "holds": true
+    },
+    {
+      "what": "Label permutation as the explicit null model",
+      "result": "permuting the ChEMBL label 10000 times gives p = 4.00e-04 for the observed AUC against a resolution floor of 1.00e-04, so a separation this large is not what the null produces",
+      "holds": true
+    },
+    {
+      "what": "Label validity check against the ChEMBL REST activity endpoint, which recovered from an outage late in the run",
+      "result": "every one of the 8 cross-referenced ChEMBL targets returned at least one activity record (range 4 to 31596 activities), so the UniProtKB cross-reference label does correspond to 'ChEMBL holds bioactivity against this protein'",
+      "holds": true
+    }
+  ],
+  "limitations": [
+    "The positive class is tiny: 8 of 160 reviewed proteins with an AlphaFold model carry a ChEMBL target cross-reference. The pre-registration declared the analysis underpowered below 15 positives, so the status is inconclusive even though both arms of the decision rule were met; a result that rests on 8 proteins can be moved by one or two curation decisions.",
+    "Confidence and curation effort cannot be separated here. The UniProt annotation score alone reaches a higher AUC (0.898) than mean pLDDT (0.860), and Europe PMC hits match it (0.867). The adjusted logistic coefficient for pLDDT keeps its interval away from zero, but with four crude and mutually correlated effort proxies and this few positives, residual confounding is the most likely explanation for part of the effect.",
+    "The label is the UniProtKB ChEMBL cross-reference. The ChEMBL REST API returned HTTP 500 on every endpoint, including /status.json, for most of this run, and recovered only in time to confirm that each cross-referenced target carries activity records; it was never fast enough to re-derive the label from ChEMBL's own target list. So assay filters (assay_type, confidence_score, pchembl_value) were not applied, the label means 'any bioactivity record' rather than 'comparable potency against a high-confidence target', and false negatives are possible wherever ChEMBL holds a target that UniProt does not cross-reference. Such false negatives would most likely attenuate the association.",
+    "Reviewed (Swiss-Prot) coverage of these genomes is a curation artefact, not a biological sample: 115 of 31,643 T. cruzi and 46 of 8,317 UniProtKB L. infantum entries are reviewed, and the reviewed ones are precisely the proteins someone chose to study. The finding therefore describes which already-curated proteins have been drugged, and does not license ranking an unreviewed proteome by pLDDT.",
+    "Leishmania infantum contributed 0 positives, so the headline is a T. cruzi result that the pooled framing makes look broader than it is.",
+    "Europe PMC hit counts matched on the UniProt recommended protein name are a noisy effort proxy: generic enzyme names over-count, and 0 entries had no recommended name and were assigned zero hits.",
+    "AlphaFold pLDDT is read from the mmCIF B-factor column of the current model release (v6); a future release would shift the numbers. 1 accession(s) had no model at all, and absence of a model is not random.",
+    "This is an association between a global confidence score and a record of past drug-discovery attention. It is not pocket-level evidence and not causal: nothing here says a high-pLDDT protein is ligandable, only that the proteins people have already assayed tend to be the ones AlphaFold models confidently."
+  ],
+  "confidence": 0.6,
+  "figures": [
+    {
+      "file": "figures/fig1_roc.png",
+      "caption": "ROC curves for ranking reviewed T. cruzi and L. infantum proteins by mean AlphaFold pLDDT, by confident fraction (pLDDT >= 70) and by Europe PMC hit count, against the ChEMBL target cross-reference label. Shaded band is the 95% bootstrap envelope for the mean-pLDDT curve; the study-effort curve sits as high as the two structural ones."
+    },
+    {
+      "file": "figures/fig2_groups.png",
+      "caption": "Mean AlphaFold pLDDT per protein, split by whether ChEMBL holds a target record. Black markers are group means with 95% bootstrap CIs; the dotted line marks pLDDT 70."
+    },
+    {
+      "file": "figures/fig3_coefficients.png",
+      "caption": "Standardised log-odds coefficients (per 1 SD) from the L2-penalised logistic model, with 95% bootstrap CIs over proteins. The mean-pLDDT coefficient is shown unadjusted and adjusted for four study-effort covariates."
+    },
+    {
+      "file": "figures/fig4_sensitivity.png",
+      "caption": "AUC of mean pLDDT with 95% bootstrap CI under every pre-registered variant of the question, including the independently produced PDB-structure label and the 30% stratified hold-out."
+    }
+  ],
+  "countries": [
+    "MX",
+    "GT",
+    "BZ",
+    "HN",
+    "SV",
+    "NI",
+    "CR",
+    "PA",
+    "CO",
+    "VE",
+    "EC",
+    "PE",
+    "BO",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "CL"
+  ],
+  "related_work": [
+    {
+      "doi": "10.1016/j.jmb.2021.167208",
+      "title": "AlphaFold and Implications for Intrinsically Disordered Proteins",
+      "year": 2021,
+      "authors": [
+        "Kiersten M. Ruff",
+        "Rohit V. Pappu"
+      ],
+      "relevance": "matched the query 'AlphaFold druggability target assessment proteome'"
+    },
+    {
+      "doi": "10.1038/s41467-025-56572-9",
+      "title": "AlphaFold prediction of structural ensembles of disordered proteins",
+      "year": 2025,
+      "authors": [
+        "Z. Faidon Brotzakis",
+        "Shengyu Zhang",
+        "Mhd Hussein Murtada"
+      ],
+      "relevance": "matched the query 'pLDDT intrinsic disorder prediction AlphaFold confidence'"
+    },
+    {
+      "doi": "10.1371/journal.pntd.0000651",
+      "title": "Structural Characterization of CYP51 from Trypanosoma cruzi and Trypanosoma brucei Bound to the Antifungal Drugs Posaconazole and Fluconazole",
+      "year": 2010,
+      "authors": [
+        "Chiung-Kuang Chen",
+        "Siegfried S. F. Leung",
+        "Christophe Guilbert"
+      ],
+      "relevance": "matched the query 'Trypanosoma cruzi drug target structural genomics'"
+    },
+    {
+      "doi": "10.1186/s13321-018-0285-8",
+      "title": "P2Rank: machine learning based tool for rapid and accurate prediction of ligand binding sites from protein structure",
+      "year": 2018,
+      "authors": [
+        "Radoslav Krivák",
+        "David Hoksza"
+      ],
+      "relevance": "matched the query 'ligandability prediction protein structure machine learning'"
+    },
+    {
+      "doi": "10.83080/rejost.vol6no8.336",
+      "title": "The Schistosoma mansoni Phosphatome as a Frontier for Antischistosomal Drug Discovery: Molecular Functions, Target Validation and Therapeutic Perspectives",
+      "year": 2026,
+      "authors": [
+        "A. O. Sulyman",
+        "A. A. Bashar",
+        "S. A. Adewale"
+      ],
+      "relevance": "matched the query 'neglected tropical disease target prioritisation structural bioinformatics'"
+    }
+  ],
+  "capability_gaps": [
+    "no geometric pocket detector (fpocket or equivalent) in the venv, so ligandability could only be proxied by global pLDDT rather than by pocket-level confidence or cavity volume",
+    "no offline ChEMBL snapshot or SQL dump, so an outage of the ChEMBL REST API leaves no way to apply assay_type/pchembl_value/confidence_score filters or to count activities per target",
+    "lib/bio/targets.py UniProt.search() returns a single page of at most 500 records and silently drops cursor paging, so any proteome larger than 500 entries cannot be pulled with the provided client"
+  ],
+  "preregistered": true,
+  "exploratory": false,
+  "capsule": {
+    "git_commit": "15cf422",
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1"
+    },
+    "run_at": "2026-10-16T19:23:03+00:00",
+    "gbif_api": "v1",
+    "prereg_sha256": "ab3bddedf3856756921fc357363d7e3dfe8a207802967d44ae61c004370ea150"
+  },
+  "runtime_s": 249.9,
+  "model": "claude-opus-4.5 (autonomous research worker)"
+}
